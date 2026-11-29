@@ -62,7 +62,7 @@ input[type="number"], input[type="range"], select { width: 100%; padding: 10px 1
    Tool comparison matrix (tool-matrix.html) — additive only.
    New class names; nothing here changes the other pages.
    ============================================================ */
-.wrap.wide { max-width: 1140px; }
+.wrap.wide { max-width: 1180px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .matrix-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
@@ -94,7 +94,7 @@ table.matrix { display: table; width: 100%; min-width: 1080px; border-collapse: 
 .matrix .cat { display: block; font-size: 11px; color: #64748b; margin-top: 3px; }
 .matrix .checked { display: block; font-size: 10.5px; color: #94a3b8; margin-top: 2px; letter-spacing: .02em; }
 
-.cell { position: relative; display: block; width: 100%; min-width: 150px; max-width: 240px; padding: 10px; background: transparent; border: 0; font: inherit; color: inherit; text-align: left; line-height: 1.45; cursor: pointer; border-radius: 8px; }
+.cell { position: relative; display: block; width: 100%; min-width: 150px; padding: 10px; background: transparent; border: 0; font: inherit; color: inherit; text-align: left; line-height: 1.45; cursor: pointer; border-radius: 8px; }
 .cell .val { color: #1e293b; }
 .cell .sym { float: left; margin-right: 6px; }
 .cell:hover { background: #eff6ff; }
@@ -128,6 +128,10 @@ body.drawer-open { overflow: hidden; }
 .ev-note { display: block; margin-top: 6px; font-size: 12px; color: #64748b; }
 .ev-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .ev-actions .cta { margin: 0; font-size: 14px; padding: 10px 14px; }
+@media (min-width: 1400px) {
+  /* let the table use the whole window on a big screen while the prose stays narrow */
+  .matrix-scroll { margin-left: calc(50% - 50vw + 24px); margin-right: calc(50% - 50vw + 24px); }
+}
 @media (max-width: 700px) {
   .swipe-hint { display: block; }
   .cell { min-width: 140px; }
