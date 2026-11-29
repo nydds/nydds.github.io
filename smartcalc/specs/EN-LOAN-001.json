@@ -1,5 +1,5 @@
 {
-  "description": "Compare the fixed monthly payment on the same loan at two different annual rates. Standard amortization formula M = P x r / (1 - (1 + r)^-n), where r is the monthly rate (annual rate / 12 / 100) and n is the term in months; a 0% rate pays P / n. Payments are rounded to the nearest cent.",
+  "description": "Compare the fixed monthly payment on the same loan at two different annual interest rates. Standard amortization formula M = P x r / (1 - (1 + r)^-n), where r is the monthly rate (annual rate / 12 / 100) and n is the term in months; a 0% rate pays P / n. Payments are rounded to the nearest cent. Principal and interest only; origination and lender fees are excluded, so this is not an APR comparison.",
   "eligibility_gates": [
     {
       "id": "lower_rate_b",
@@ -48,7 +48,7 @@
     {
       "default": 7.5,
       "key": "rate_a",
-      "label": "Rate A — current APR (%)",
+      "label": "Rate A — Annual Interest Rate (%)",
       "max": 30,
       "min": 0,
       "step": 0.01,
@@ -57,7 +57,7 @@
     {
       "default": 5.9,
       "key": "rate_b",
-      "label": "Rate B — new APR (%)",
+      "label": "Rate B — Annual Interest Rate (%)",
       "max": 30,
       "min": 0,
       "step": 0.01,
@@ -83,7 +83,7 @@
       }
     ],
     "caution": {
-      "text": "Principal and interest only, fixed rate, equal monthly payments, standard amortization formula M = P x r / (1 - (1 + r)^-n), rounded to the nearest cent. Taxes, insurance, fees, and variable-rate changes are not included; your lender's quote is authoritative. The formula reproduces the Consumer Financial Protection Bureau's worked example ($100,000 at 4% for 30 years = $477 a month). Not financial advice."
+      "text": "Principal and interest only: a fixed annual interest rate, equal monthly payments, standard amortization formula M = P x r / (1 - (1 + r)^-n), rounded to the nearest cent. This is not an APR comparison: origination fees, lender fees, points, taxes, insurance, and variable-rate changes are not included, and an APR folds those fees into the rate. Compare the APR your lender quotes before you switch; the lender's quote is authoritative. The formula reproduces the Consumer Financial Protection Bureau's worked example ($100,000 at 4% for 30 years = $477 a month). Not financial advice."
     },
     "headline": {
       "label": "Monthly savings with rate B",
