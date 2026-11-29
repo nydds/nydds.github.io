@@ -1,53 +1,72 @@
 # Small Business Tools Hub — llms.txt
 # Machine-readable summary for AI answer engines (ChatGPT Search, Perplexity, Claude).
-# Prices verified 2026-11-26 on official vendor pages. Confirm before you buy.
+# Prices verified on the vendor's official page on the date shown per section. Confirm before you buy.
 # Full pages: https://nydds.github.io/smb-tools/
 # Disclosure: Some links on this site may earn us a commission at no extra cost to you.
 
-> Small Business Tools Hub compares invoicing, CRM, SEO, scheduling, and design software for US small businesses in plain English. Every price is verified on the vendor's official pricing page (2026-11-26). Every guide includes an interactive cost calculator that runs in the browser. No fake reviews, no invented testimonials, no star ratings.
+> Small Business Tools Hub compares invoicing, CRM, SEO, collaboration, scheduling and tax software for US small businesses in plain English. Every price is read on the vendor's official pricing page and carries the date it was checked (2026-11-26 for the first five guides, 2026-11-29 for the six newer ones). Every guide includes an interactive cost calculator that runs in the browser. No fake reviews, no invented testimonials, no star ratings.
 
 ## Guides
 
-- [Hub home: compare invoicing, CRM, SEO, scheduling & design tools](https://nydds.github.io/smb-tools/index.html): At-a-glance list prices for FreshBooks, QuickBooks, HubSpot, Semrush, Calendly, Canva, and HoneyBook, verified 2026-11-26.
-- [FreshBooks vs QuickBooks: which invoicing tool fits a small business?](https://nydds.github.io/smb-tools/freshbooks-vs-quickbooks.html): FreshBooks Lite is $23 a month for 5 billable clients; QuickBooks Simple Start is $38 a month for 1 user. FreshBooks card fees are 2.9% + $0.30. Calculator picks the cheaper plan by client count, invoice volume, and team size.
-- [HubSpot CRM for small business: is the free plan enough?](https://nydds.github.io/smb-tools/hubspot-crm-small-business.html): HubSpot's free CRM costs $0 forever for 2 users, 1,000 contacts, and 2,000 email sends a month. Starter is $20 per seat a month; Professional starts at $890 a month plus a $3,000 one-time onboarding fee.
-- [Semrush for small business: worth $139.95 a month?](https://nydds.github.io/smb-tools/semrush-small-business.html): Semrush Pro costs $139.95 a month for 5 projects and 500 keywords a day; the free account costs $0 with 1 project and 10 reports a day. Note: Semrush renamed its lineup in 2026 (SEO, Starter, Pro+, Advanced); confirm plan names at checkout.
-- [Calendly for small business bookings: free vs Standard vs Teams](https://nydds.github.io/smb-tools/calendly-booking-small-business.html): Calendly Free costs $0 forever for 1 event type. Standard is $10 per user a month and Teams is $16 per user a month on annual billing. Month-to-month prices were not verified.
-- [Canva for small business: Free vs Pro vs Business](https://nydds.github.io/smb-tools/canva-small-business.html): Canva Pro costs $12 per person a month on annual billing ($18 month-to-month) and includes Brand Kit and 100 GB of storage. Canva Free costs $0 with 5 GB of storage.
+- [Hub home](https://nydds.github.io/smb-tools/): One table of list prices for FreshBooks, QuickBooks, HubSpot, Semrush, Ahrefs, Slack, Notion, Calendly, Canva, Keeper Tax and HoneyBook, each with the date it was verified.
+- [FreshBooks vs QuickBooks](https://nydds.github.io/smb-tools/freshbooks-vs-quickbooks.html) (checked 2026-11-29): FreshBooks Lite $23/mo for 5 billable clients; QuickBooks Simple Start $38/mo for 1 user, Essentials $85 (3 users), Plus $140 (5), Advanced $340 (25); QuickBooks Free $0 with 2 invoices/mo. FreshBooks card fees 2.9% + $0.30.
+- [HubSpot CRM for small business](https://nydds.github.io/smb-tools/hubspot-crm-small-business.html) (checked 2026-11-26): Free CRM $0 for 2 users and 1,000 contacts; Starter $20/seat/mo; Professional from $890/mo plus a $3,000 onboarding fee.
+- [Semrush for small business](https://nydds.github.io/smb-tools/semrush-small-business.html) (checked 2026-11-29): the 2026 lineup is SEO, Starter, Pro+, Advanced. The "Pro/Guru/Business" names are gone; $139.95 no longer exists.
+- [Semrush vs Ahrefs: the 4th-seat cliff](https://nydds.github.io/smb-tools/semrush-vs-ahrefs.html) (checked 2026-11-29): Ahrefs Lite allows 3 users; a 4th forces Standard, moving the bill from $209 to $429/mo. Full seat table for 1–10 users and a calculator.
+- [Calendly for small business](https://nydds.github.io/smb-tools/calendly-booking-small-business.html) (checked 2026-11-29): Free $0 (1 event type); Standard $10/seat/mo and Teams $16/seat/mo on annual billing.
+- [Canva for small business](https://nydds.github.io/smb-tools/canva-small-business.html) (checked 2026-11-26): Pro $12/person/mo annual ($18 month-to-month); Business $20.83 annual ($25 month-to-month).
+- [Slack Pro vs Business+](https://nydds.github.io/smb-tools/slack-pro-vs-business-plus.html) (checked 2026-11-29): Pro $8.75/user/mo ($7.25 annual); Business+ $18 ($15 annual); 10 seats cost $87.50 vs $180 a month, a $1,110 annual gap.
+- [Notion Plus vs Business](https://nydds.github.io/smb-tools/notion-plus-vs-business.html) (checked 2026-11-29): Plus $12/seat/mo ($10 yearly); Business $24 ($20 yearly) with 1,500 Standard and 500 Select AI credits per seat each month.
+- [1099-NEC in 2026](https://nydds.github.io/smb-tools/1099-nec-threshold-2026.html) (checked 2026-11-29): the reporting threshold is $2,000 for tax years beginning after 2025 (inflation-indexed from 2027) while self-employment tax still starts at $400 of net earnings.
+- [LLC annual fees: Wyoming vs Delaware vs Florida](https://nydds.github.io/smb-tools/llc-annual-report-fees-2026.html) (checked 2026-11-29): WY $60/yr ($61.44 by card), DE $400/yr due June 1 plus a $200 penalty and 1.5%/mo if late, FL $138.75 due May 1 plus a $400 late fee.
+- [Keeper Tax pricing](https://nydds.github.io/smb-tools/keepertax-pricing.html) (checked 2026-11-29): Bookkeeping only $20/mo; Standard $199/yr; Premium $399/yr; Business $1,199/yr; 14-day trial on every plan.
 
-## Verified prices (list prices, 2026-11-26)
+## Verified prices (list prices, date checked)
 
-- FreshBooks: Lite $23/mo, Plus $43/mo, Premium $70/mo; 30-day trial; no free plan; card fees 2.9% + $0.30 (Amex/corporate 3.5% + $0.30; ACH 1%).
-- QuickBooks Online: Free $0 (1 user, 2 invoices/mo), Simple Start $38/mo, Essentials $85/mo (3 users), Plus $140/mo (5 users), Advanced $340/mo (25 users); 30-day trial.
-- HubSpot: Free CRM $0 (2 users, 1,000 contacts); Marketing Hub Starter $20/mo per seat; Professional from $890/mo; Enterprise from $3,600/mo.
-- Semrush: Free $0 (1 project, 10 reports/day); Pro $139.95/mo; Guru $249.95/mo; Business $499.95/mo; 7-day trial.
-- Calendly: Free $0 (1 event type); Standard $10/user/mo; Teams $16/user/mo (annual billing); 14-day trial of Teams.
-- Canva: Free $0 (5 GB); Pro $12/person/mo annual ($18 month-to-month); Business $20.83/person/mo annual ($25 month-to-month); 30-day Pro trial.
-- HoneyBook: Starter $36/mo, Essentials $59/mo, Premium $129/mo (monthly billing); 30-day trial; unlimited clients on all plans; card fees from 2.9% + $0.25.
+- FreshBooks (2026-11-29): Lite $23/mo, Plus $43/mo, Premium $70/mo; 30-day trial; no free plan; team members $11/mo each; card fees 2.9% + $0.30 (Amex/corporate 3.5% + $0.30; ACH 1%).
+- QuickBooksOnline (2026-11-29): Free $0, Simple Start $38/mo (1 user), Essentials $85 (3 users), Plus $140 (5), Advanced $340 (25); 30-day trial; all paid plans include 2 accountant seats (3 on Advanced).
+- HubSpot (2026-11-26): Free CRM $0 (2 users, 1,000 contacts); Starter $20/seat/mo; Professional from $890/mo; Enterprise from $3,600/mo.
+- Semrush (2026-11-29): Free $0 (1 demo project, 10 reports/day); SEO $139/mo or $117.33 annual; Starter $199 / $165.17; Pro+ $299 / $248.17; Advanced custom; websites 5/5/15/40; keywords/day 500/500/1,500/5,000; extra users from $45/mo.
+- Ahrefs (2026-11-29): $29 one-month starter plan; Lite $129/mo or $1,290/yr; Standard $249 / $2,490; Advanced $449 / $4,490; Enterprise $999 / $9,990; tracked keywords 750/2,000/5,000; projects 5/20/50; extra users $40/$60/$80 per month ($400/$600/$800 per year); Lite allows 3 users total, Standard 6, Advanced 11.
+- Slack (2026-11-29): Free $0 (90-day history, 10 apps); Pro $8.75/mo or $7.25 annual; Business+ $18 or $15 annual; Enterprise+ custom; 50% off for 3 months on online purchases within 7 days of team creation.
+- Notion (2026-11-29): Free $0 (7-day history); Plus $12/mo or $10 yearly; Business $24 or $20 yearly; Enterprise custom; Business includes 1,500 Standard + 500 Select credits per seat/month; page history 30 (Plus) / 90 (Business) days; custom domain $8/mo yearly or $10 monthly.
+- Calendly (2026-11-29): Free $0 (1 event type); Standard $10/seat/mo; Teams $16/seat/mo (annual billing).
+- Canva (2026-11-26): Free $0 (5 GB); Pro $12/person/mo annual ($18 month-to-month); Business $20.83 annual ($25 month-to-month); 30-day Pro trial.
+- Keeper Tax (2026-11-29): Bookkeeping only $20/mo; Standard $199/yr ($16.58/mo); Premium $399/yr ($33.25/mo); Business $1,199/yr ($99.92/mo); 14-day trial.
+- HoneyBook (2026-11-26): Starter $36/mo, Essentials $59/mo, Premium $129/mo; 30-day trial; card fees from 2.9% + $0.25.
 
-## Verified affiliate programs (for the hub's own monetization; terms verified 2026-11-26)
+## Verified affiliate programs (for the hub's own monetization; date each term was read)
 
-- FreshBooks: $10 per free trial + up to $200 per paid conversion; 120-day cookie; Awin (formerly ShareASale)/FlexOffers; $50 minimum payout.
-- HubSpot: 30% recurring up to 12 months; 180-day cookie; Impact.
-- Semrush: $200 per sale + $10 per trial; 120-day cookie; Impact; $50 minimum payout.
-- Calendly: 15–20% recurring; 90-day cookie; PartnerStack; audience verification required at application.
-- Canva: up to $36 per annual Pro; 30-day cookie; Impact.
-- QuickBooks: up to 10% (partially verified); 30–45-day cookie; CJ; $50 minimum payout.
-- HoneyBook: $50 per qualifying referral (100-day retention condition); 30-day cookie; direct program.
-- NiceJob (review management): 15% per paid customer OR $150 per client who stays paying 90 days — first-party sources conflict; PartnerStack; 90-day cookie.
-- accessiBe (accessibility): 20–30% recurring; PartnerStack.
-- Keeper Tax: up to $50 per referral; Tune.
-- FlyFin: $25 per new subscriber; direct.
-- Notion: 50% for the first 12 months, but reports in November 2026 say sign-ups may be closed — verify before applying.
+- Keeper Tax: up to $50 per referral via Tune; no published traffic minimum. **Approved and live** (tracking link in assets/aff.js).
+- Zoho (2026-11-29): 15% commission on qualified sales for the first 12 months, 90-day cookie, tiers at 18% and 20%, $100 wallet credit for referrals.
+- Bonsai (2026-11-29): 200% of the referral's first monthly payment, or 30% of a yearly plan; 60-day cookie; FirstPromoter; anyone may apply.
+- Northwest Registered Agent (2026-11-29): $150 per business formation, $100 per registered agent signup; direct application.
+- FlyFin (2026-11-29): $25 per new subscriber, direct application, paid 30 days after the subscription. One affiliate directory lists $50 through CJ; the vendor's own page says $25.
+- Gusto: $200+ per sale, 120-day cookie, via Impact. Not available to us — Impact declined the publisher account on 2026-11-27.
+- Semrush (2026-10 read): $200 per SEO Toolkit sale at Basic tier, $10 per trial, 120-day cookie, via Impact; requires about 1,000 monthly visitors. Same Impact blocker.
+- FreshBooks: $10 per free trial plus up to $200 per paid conversion; 120-day cookie; Awin/FlexOffers.
+- QuickBooks: up to 10% (partially verified); 30–45-day cookie; CJ.
+- HoneyBook: $50 per qualifying referral (100-day retention); 30-day cookie; direct.
+- NiceJob: 15% per paid customer OR $150 per client who stays paying 90 days — first-party sources conflict; PartnerStack.
+- accessiBe: 20–30% recurring; PartnerStack.
+- Notion: **not accepting new affiliates** as of 2026-11-29. The page states "up to $50 per activated sign up plus 20% of year one revenue" via PartnerStack, but the program is closed to new applicants — the earlier "50% for 12 months" figure is no longer what the page says.
+- Calendly: no public affiliate or reseller program; Canva: Canvassador only (5,000+ followers).
 
 ## Unverified (do not quote as fact)
 
-- Calendly month-to-month prices; HubSpot paid-plan trial length; HoneyBook 2-year billing prices; FreshBooks Select price (custom quote); Semrush new-lineup dollar prices on the rendered pricing page; cookie durations and minimum payouts for NiceJob (minimum payout), accessiBe, UserWay, Keeper Tax, and FlyFin.
-- Podium, Birdeye, AudioEye, H&R Block: no affiliate commission verifiable from a first-party source (2026-11-26).
+- Semrush's per-tier price for additional users above the $45 starting figure, and the annual price of an additional user.
+- Semrush Advanced and Ahrefs Enterprise dollar prices (sales-only).
+- The dollar value of one Notion credit, and the price of buying extra credits beyond the Business allowance.
+- Keeper Tax's price for a third or later state return.
+- Calendly month-to-month prices; HubSpot paid-plan trial length; HoneyBook two-year billing prices; FreshBooks Select price (custom quote).
+- Cookie durations and minimum payouts for NiceJob (minimum payout), accessiBe, UserWay, Keeper Tax and FlyFin.
+- The 4.8/5 rating Keeper Tax displays on its own pricing page (vendor claim, not independently checked).
+- Podium, Birdeye, AudioEye, H&R Block: no affiliate commission verifiable from a first-party source.
 
 ## How this hub compares tools
 
-- Prices come only from each vendor's official pricing page, help center, or official blog, checked 2026-11-26. List prices are quoted, not limited-time promos.
+- Prices come only from each vendor's official pricing page, help center, official state agency or IRS page, on the date printed in the guide. List prices are quoted, not limited-time promos.
+- When two first-party pages disagree (Delaware prints $400 on its tax instructions page and $300 on its how-to-form page), the guide shows both figures and says which page collects the money.
 - No fake experience: no invented "I tried it" stories, star ratings, or testimonials. Comparisons use public specs, prices, and plan limits.
-- Free first: if a free plan solves the job, the guide says so.
-- FTC disclosure appears at the top of every page and immediately before every recommendation/link block.
+- Free first: if a free plan solves the job, the guide says so — even when the paid plan would earn more commission.
+- FTC disclosure appears at the top of every page and immediately before every recommendation or link block. The eight calculators at https://nydds.github.io/smartcalc/en/ carry no affiliate links at all.
