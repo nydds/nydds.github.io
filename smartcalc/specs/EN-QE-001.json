@@ -257,12 +257,29 @@
       "then": {
         "op": "div",
         "left": {
-          "op": "var",
-          "name": "paid_so_far"
+          "op": "round",
+          "value": {
+            "op": "mul",
+            "left": {
+              "op": "div",
+              "left": {
+                "op": "var",
+                "name": "paid_so_far"
+              },
+              "right": {
+                "op": "var",
+                "name": "required"
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 10000
+            }
+          }
         },
         "right": {
-          "op": "var",
-          "name": "required"
+          "op": "const",
+          "value": 10000
         }
       },
       "else": {
@@ -454,7 +471,7 @@
         "text": "2026 safe harbor: 90% of {current_tax|usd} = {req_current|usd}."
       },
       {
-        "text": "2025 safe harbor: {prior_multiplier|pct} of {prior_tax|usd} = {req_prior|usd} (2025 AGI {prior_agi|usd} against the {threshold|usd} threshold)."
+        "text": "2025 safe harbor: {prior_multiplier|pct}% of {prior_tax|usd} = {req_prior|usd} (2025 AGI {prior_agi|usd} against the {threshold|usd} threshold)."
       },
       {
         "text": "The IRS penalty is avoided by paying at least the smaller figure, {required|usd}, across withholding and estimated payments."

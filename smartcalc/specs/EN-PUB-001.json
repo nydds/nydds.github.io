@@ -208,12 +208,29 @@
     "newspaper_share": {
       "op": "div",
       "left": {
-        "op": "var",
-        "name": "paper"
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "paper"
+            },
+            "right": {
+              "op": "var",
+              "name": "total"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 10000
+          }
+        }
       },
       "right": {
-        "op": "var",
-        "name": "total"
+        "op": "const",
+        "value": 10000
       }
     }
   },
@@ -286,7 +303,7 @@
     ],
     "applied": [
       {
-        "text": "Department of State: $200 for the Articles of Organization, $50 for the Certificate of Publication = {dos_total|usd} with handling."
+        "text": "Department of State fees: $200 for the Articles of Organization and $50 for the Certificate of Publication, {dos_total|usd} with any expedited handling."
       },
       {
         "when": {
@@ -341,7 +358,7 @@
       }
     ],
     "caution": {
-      "text": "The $200 and $50 are fixed Department of State fees. Newspaper fees are not: they are set by the papers your county clerk designates, so the county figures here are mid-points of a 2026 third-party survey of what publishers charge (Manhattan about $1,600–$2,300, Brooklyn $1,300–$1,700, Queens $1,100–$1,450, Bronx $1,550–$2,050, Staten Island $1,000–$1,450, Albany $180–$350) and not a quote. Miss the 120-day deadline and the LLC's authorityto do business is suspended until you publish and file. Not legal advice."
+      "text": "The $200 and $50 are fixed Department of State fees. Newspaper fees are not: they are set by the papers your county clerk designates, so the county figures here are mid-points of a 2026 third-party survey of what publishers charge (Manhattan about $1,600–$2,300, Brooklyn $1,300–$1,700, Queens $1,100–$1,450, Bronx $1,550–$2,050, Staten Island $1,000–$1,450, Albany $180–$350) and not a quote. Miss the 120-day deadline and the LLC's authority to do business is suspended until you publish and file. Not legal advice."
     }
   },
   "sources": [

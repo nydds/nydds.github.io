@@ -368,12 +368,29 @@
       "then": {
         "op": "div",
         "left": {
-          "op": "var",
-          "name": "se_tax"
+          "op": "round",
+          "value": {
+            "op": "mul",
+            "left": {
+              "op": "div",
+              "left": {
+                "op": "var",
+                "name": "se_tax"
+              },
+              "right": {
+                "op": "var",
+                "name": "net_profit"
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 10000
+            }
+          }
         },
         "right": {
-          "op": "var",
-          "name": "net_profit"
+          "op": "const",
+          "value": 10000
         }
       },
       "else": {

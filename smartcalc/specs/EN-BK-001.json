@@ -140,6 +140,17 @@
         "name": "balance"
       }
     },
+    "apy_frac": {
+      "op": "div",
+      "left": {
+        "op": "var",
+        "name": "apy"
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
     "interest": {
       "op": "div",
       "left": {
@@ -153,15 +164,8 @@
               "name": "eligible_balance"
             },
             "right": {
-              "op": "div",
-              "left": {
-                "op": "var",
-                "name": "apy"
-              },
-              "right": {
-                "op": "const",
-                "value": 100
-              }
+              "op": "var",
+              "name": "apy_frac"
             }
           },
           "right": {
@@ -377,23 +381,57 @@
     "net_yield": {
       "op": "div",
       "left": {
-        "op": "var",
-        "name": "net"
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "net"
+            },
+            "right": {
+              "op": "var",
+              "name": "balance"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 10000
+          }
+        }
       },
       "right": {
-        "op": "var",
-        "name": "balance"
+        "op": "const",
+        "value": 10000
       }
     },
     "breakeven_apy": {
       "op": "div",
       "left": {
-        "op": "var",
-        "name": "total_cost"
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "total_cost"
+            },
+            "right": {
+              "op": "var",
+              "name": "eligible_balance"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 10000
+          }
+        }
       },
       "right": {
-        "op": "var",
-        "name": "eligible_balance"
+        "op": "const",
+        "value": 10000
       }
     },
     "monthly_net": {
@@ -529,7 +567,7 @@
     ],
     "applied": [
       {
-        "text": "{eligible_balance|usd} earns {apy|pct} APY = {interest|usd} for the year."
+        "text": "{eligible_balance|usd} earns {apy_frac|pct}% APY = {interest|usd} for the year."
       },
       {
         "text": "Fees: {annual_fee|usd} monthly service, {transfer_cost|usd} transfers, {wire_cost|usd} wires = {total_cost|usd}."
@@ -620,7 +658,7 @@
             "value": 0
           }
         },
-        "text": "You keep {net|usd} a year, which is {net_yield|pct} on your balance rather than the advertised {apy|pct}."
+        "text": "You keep {net|usd} a year, which is {net_yield|pct}% on your balance rather than the advertised {apy_frac|pct}%."
       },
       {
         "when": {
@@ -637,7 +675,7 @@
         "text": "The fees cost more than the interest: the account runs a net loss of {-net|usd} here."
       },
       {
-        "text": "The APY would have to reach {breakeven_apy|pct} on the interest-bearing balance for this account to pay for its own fees at this usage."
+        "text": "The APY would have to reach {breakeven_apy|pct}% on the interest-bearing balance for this account to pay for its own fees at this usage."
       }
     ],
     "caution": {
@@ -753,7 +791,7 @@
           "interest": 4375,
           "total_cost": 0,
           "net": 4375,
-          "net_yield": 0.0109375
+          "net_yield": 0.0109
         }
       },
       "note": "Only 250,000 earns; 1.75% x 250,000 = 4,375 = 1.09% of the 400,000 balance."
