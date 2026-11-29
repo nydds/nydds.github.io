@@ -1,0 +1,681 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "EN-SE-001",
+  "version": 1,
+  "title": "Self-employment tax estimator (2026)",
+  "tab_label": "SE tax",
+  "description": "Estimate the Social Security and Medicare tax a sole proprietor, single-member LLC owner or 1099 contractor owes for 2026. Works the way Schedule SE does: 92.35% of net profit, 12.4% Social Security up to the $184,500 wage base (less any W-2 wages already taxed), 2.9% Medicare with no cap, an extra 0.9% Medicare above the filing-status threshold, and half of the tax deductible from income.",
+  "inputs": [
+    {
+      "key": "net_profit",
+      "type": "number",
+      "label": "Net profit from self-employment ($)",
+      "default": 60000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "Schedule C line 31, or your share of partnership income."
+    },
+    {
+      "key": "w2_wages",
+      "type": "number",
+      "label": "W-2 wages already subject to Social Security ($)",
+      "default": 0,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "A day job's wages reduce how much Social Security tax self-employment income still owes."
+    },
+    {
+      "key": "filing_status",
+      "type": "select",
+      "label": "Filing status (for the extra 0.9% Medicare)",
+      "default": "single",
+      "options": [
+        {
+          "value": "single",
+          "label": "Single"
+        },
+        {
+          "value": "mfj",
+          "label": "Married filing jointly"
+        },
+        {
+          "value": "mfs",
+          "label": "Married filing separately"
+        },
+        {
+          "value": "hoh",
+          "label": "Head of household"
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "addl_threshold": {
+      "type": "map",
+      "rows": {
+        "single": 200000,
+        "mfj": 250000,
+        "mfs": 125000,
+        "hoh": 200000
+      }
+    },
+    "wage_base": {
+      "type": "map",
+      "rows": {
+        "cap": 184500
+      }
+    }
+  },
+  "eligibility_gates": [
+    {
+      "id": "below_400",
+      "when": {
+        "op": "lt",
+        "left": {
+          "op": "mul",
+          "left": {
+            "op": "var",
+            "name": "net_profit"
+          },
+          "right": {
+            "op": "const",
+            "value": 0.9235
+          }
+        },
+        "right": {
+          "op": "const",
+          "value": 400
+        }
+      },
+      "reason": "Net earnings from self-employment are under $400, so no self-employment tax is due and Schedule SE is not required.",
+      "alternative": "Enter net profit above roughly $433 (92.35% of it must reach $400) if you expect more self-employment income this year."
+    }
+  ],
+  "steps": {
+    "se_base": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "net_profit"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.9235
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "ss_room": {
+      "op": "max",
+      "values": [
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "sub",
+          "left": {
+            "op": "lookup",
+            "table": "wage_base",
+            "key": {
+              "op": "const",
+              "value": "cap"
+            }
+          },
+          "right": {
+            "op": "var",
+            "name": "w2_wages"
+          }
+        }
+      ]
+    },
+    "ss_base": {
+      "op": "min",
+      "values": [
+        {
+          "op": "var",
+          "name": "se_base"
+        },
+        {
+          "op": "var",
+          "name": "ss_room"
+        }
+      ]
+    },
+    "ss_tax": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "ss_base"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.124
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "medicare_tax": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "se_base"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.029
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "combined": {
+      "op": "add",
+      "left": {
+        "op": "var",
+        "name": "w2_wages"
+      },
+      "right": {
+        "op": "var",
+        "name": "net_profit"
+      }
+    },
+    "addl_threshold": {
+      "op": "lookup",
+      "table": "addl_threshold",
+      "key": {
+        "op": "var",
+        "name": "filing_status"
+      }
+    },
+    "addl_base": {
+      "op": "max",
+      "values": [
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "combined"
+          },
+          "right": {
+            "op": "var",
+            "name": "addl_threshold"
+          }
+        }
+      ]
+    },
+    "addl_medicare": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "addl_base"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.009
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "se_tax": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "add",
+              "left": {
+                "op": "var",
+                "name": "ss_tax"
+              },
+              "right": {
+                "op": "var",
+                "name": "medicare_tax"
+              }
+            },
+            "right": {
+              "op": "var",
+              "name": "addl_medicare"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "deduction": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "add",
+              "left": {
+                "op": "var",
+                "name": "ss_tax"
+              },
+              "right": {
+                "op": "var",
+                "name": "medicare_tax"
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 0.5
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "effective_rate": {
+      "op": "if",
+      "cond": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "net_profit"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "then": {
+        "op": "div",
+        "left": {
+          "op": "var",
+          "name": "se_tax"
+        },
+        "right": {
+          "op": "var",
+          "name": "net_profit"
+        }
+      },
+      "else": {
+        "op": "const",
+        "value": 0
+      }
+    },
+    "quarterly": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "se_tax"
+            },
+            "right": {
+              "op": "const",
+              "value": 4
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "at_cap": {
+      "op": "ge",
+      "left": {
+        "op": "var",
+        "name": "se_base"
+      },
+      "right": {
+        "op": "var",
+        "name": "ss_room"
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "Self-employment tax for the year",
+      "value": {
+        "op": "var",
+        "name": "se_tax"
+      },
+      "format": "usd"
+    },
+    "rows": [
+      {
+        "label": "Net earnings subject to SE tax (92.35% of profit)",
+        "value": {
+          "op": "var",
+          "name": "se_base"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Social Security wages subject to the 12.4% part",
+        "value": {
+          "op": "var",
+          "name": "ss_base"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Social Security tax (12.4%)",
+        "value": {
+          "op": "var",
+          "name": "ss_tax"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Medicare tax (2.9%, no cap)",
+        "value": {
+          "op": "var",
+          "name": "medicare_tax"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Extra 0.9% Medicare",
+        "value": {
+          "op": "var",
+          "name": "addl_medicare"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Total self-employment tax",
+        "value": {
+          "op": "var",
+          "name": "se_tax"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Deductible half (reduces taxable income)",
+        "value": {
+          "op": "var",
+          "name": "deduction"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Effective rate on net profit",
+        "value": {
+          "op": "var",
+          "name": "effective_rate"
+        },
+        "format": "pct"
+      },
+      {
+        "label": "Set aside per quarter",
+        "value": {
+          "op": "var",
+          "name": "quarterly"
+        },
+        "format": "usd"
+      }
+    ],
+    "applied": [
+      {
+        "text": "92.35% of {net_profit|usd} of net profit is {se_base|usd} of net earnings."
+      },
+      {
+        "text": "Social Security: 12.4% on {ss_base|usd} = {ss_tax|usd} (2026 wage base $184,500, less your W-2 wages)."
+      },
+      {
+        "text": "Medicare: 2.9% on all {se_base|usd} = {medicare_tax|usd}. There is no wage cap on this part."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "addl_medicare"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Wages plus profit of {combined|usd} is above the {addl_threshold|usd} threshold, so an extra 0.9% Medicare tax adds {addl_medicare|usd}."
+      },
+      {
+        "when": {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "ss_room"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Your W-2 wages already reach the $184,500 wage base, so none of the 12.4% Social Security part applies to this business income."
+      },
+      {
+        "text": "Half of the Social Security and Medicare parts, {deduction|usd}, is deductible on Form 1040 — it lowers income tax, not the self-employment tax itself."
+      },
+      {
+        "text": "Reminder: income tax on this profit is separate. Estimated payments for 2026 are due April 15, June 15, September 15, 2026 and January 15, 2027."
+      }
+    ],
+    "caution": {
+      "text": "Schedule SE figures only. It leaves out income tax, the Section 199A deduction, state taxes, and the extra Medicare tax your spouse's wages may push you into — the 0.9% is computed here on wages plus profit only. Above the wage base, a W-2 employer may already have withheld some of it. Not tax advice; confirm with a CPA or the Schedule SE instructions for 2026."
+    }
+  },
+  "sources": [
+    {
+      "label": "IRS — Self-employment tax (Social Security and Medicare taxes), 2026 wage base $184,500",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    },
+    {
+      "label": "IRS — 2026 Instructions for Schedule SE (Form 1040)",
+      "url": "https://www.irs.gov/pub/irs-pdf/i1040sse.pdf"
+    },
+    {
+      "label": "SSA — Update 2026: self-employed Social Security 12.4% up to $184,500, Medicare 2.9%",
+      "url": "https://www.ssa.gov/pubs/EN-05-10003.pdf"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 $60,000 net profit, no W-2 wages, single",
+      "inputs": {
+        "net_profit": 60000,
+        "w2_wages": 0,
+        "filing_status": "single"
+      },
+      "expect": {
+        "values": {
+          "se_base": 55410,
+          "ss_tax": 6870.84,
+          "medicare_tax": 1606.89,
+          "addl_medicare": 0,
+          "se_tax": 8477.73,
+          "deduction": 4238.87
+        }
+      },
+      "note": "0.9235 x 60,000 = 55,410; 12.4% = 6,870.84; 2.9% = 1,606.89; total 8,477.73; half 4,238.865 -> 4,238.87."
+    },
+    {
+      "name": "V2 $250,000 net profit hits the wage base and the 0.9% Medicare surtax",
+      "inputs": {
+        "net_profit": 250000,
+        "w2_wages": 0,
+        "filing_status": "single"
+      },
+      "expect": {
+        "values": {
+          "se_base": 230875,
+          "ss_base": 184500,
+          "ss_tax": 22878,
+          "medicare_tax": 6695.38,
+          "addl_medicare": 450,
+          "se_tax": 30023.38
+        }
+      },
+      "note": "Social Security stops at 184,500 (22,878.00); Medicare 2.9% x 230,875 = 6,695.375 -> 6,695.38; 0.9% x (250,000-200,000) = 450."
+    },
+    {
+      "name": "V3 $80,000 profit on top of $120,000 of W-2 wages, married filing jointly",
+      "inputs": {
+        "net_profit": 80000,
+        "w2_wages": 120000,
+        "filing_status": "mfj"
+      },
+      "expect": {
+        "values": {
+          "se_base": 73880,
+          "ss_base": 64500,
+          "ss_tax": 7998,
+          "medicare_tax": 2142.52,
+          "addl_medicare": 0,
+          "se_tax": 10140.52
+        }
+      },
+      "note": "Only 64,500 of room is left under the cap; combined income 200,000 stays under the 250,000 MFJ threshold."
+    },
+    {
+      "name": "V4 W-2 wages already above the wage base",
+      "inputs": {
+        "net_profit": 100000,
+        "w2_wages": 200000,
+        "filing_status": "single"
+      },
+      "expect": {
+        "values": {
+          "se_base": 92350,
+          "ss_base": 0,
+          "ss_tax": 0,
+          "medicare_tax": 2678.15,
+          "addl_medicare": 900,
+          "se_tax": 3578.15
+        }
+      },
+      "note": "No Social Security part; 2.9% x 92,350 = 2,678.15; 0.9% x 100,000 over the 200,000 threshold = 900."
+    },
+    {
+      "name": "V5 Profit of $400 is below the $400 net-earnings floor",
+      "inputs": {
+        "net_profit": 400,
+        "w2_wages": 0,
+        "filing_status": "single"
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "below_400"
+      },
+      "note": "0.9235 x 400 = 369.40, under the 400 net-earnings threshold."
+    },
+    {
+      "name": "V6 $200,000 profit, married filing jointly (no surtax)",
+      "inputs": {
+        "net_profit": 200000,
+        "w2_wages": 0,
+        "filing_status": "mfj"
+      },
+      "expect": {
+        "values": {
+          "se_base": 184700,
+          "ss_tax": 22878,
+          "medicare_tax": 5356.3,
+          "addl_medicare": 0,
+          "se_tax": 28234.3,
+          "deduction": 14117.15
+        }
+      },
+      "note": "2.9% x 184,700 = 5,356.30; 200,000 is below the 250,000 MFJ threshold."
+    }
+  ],
+  "footnote": "2026 figures: Social Security wage base $184,500; SE tax 15.3% on 92.35% of net profit; extra 0.9% Medicare above $200,000 single / $250,000 joint / $125,000 married filing separately. Read from first-party sources on 2026-11-28."
+}

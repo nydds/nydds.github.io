@@ -1,0 +1,477 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "EN-PUB-001",
+  "version": 1,
+  "title": "New York LLC formation + newspaper publication cost",
+  "tab_label": "NY LLC cost",
+  "description": "New York makes every new LLC publish a notice in two newspapers — one daily, one weekly — for six consecutive weeks and file a Certificate of Publication within 120 days. Together with the $200 Articles of Organization and the $50 certificate fee, that is the whole state bill. This adds your newspaper quote (or a typical county estimate) and any expedited handling to show the real total.",
+  "inputs": [
+    {
+      "key": "county",
+      "type": "select",
+      "label": "County on your Articles of Organization",
+      "default": "queens",
+      "options": [
+        {
+          "value": "new_york",
+          "label": "New York (Manhattan)"
+        },
+        {
+          "value": "kings",
+          "label": "Kings (Brooklyn)"
+        },
+        {
+          "value": "queens",
+          "label": "Queens"
+        },
+        {
+          "value": "bronx",
+          "label": "Bronx"
+        },
+        {
+          "value": "richmond",
+          "label": "Richmond (Staten Island)"
+        },
+        {
+          "value": "albany",
+          "label": "Albany (upstate example)"
+        }
+      ],
+      "hint": "The county clerk there designates the two newspapers. Publication happens in this county, not where you live."
+    },
+    {
+      "key": "quote",
+      "type": "number",
+      "label": "Newspaper quotes for both papers, 6 weeks ($)",
+      "default": 0,
+      "min": 0,
+      "max": 20000,
+      "step": 50,
+      "hint": "Leave 0 to use the county estimate. Ask both designated papers for their legal-notice rate before you file."
+    },
+    {
+      "key": "expedite",
+      "type": "select",
+      "label": "Expedited handling at the Department of State",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None — mail it"
+        },
+        {
+          "value": "h24",
+          "label": "Within 24 hours (+$25)"
+        },
+        {
+          "value": "same_day",
+          "label": "Same business day (+$75)"
+        },
+        {
+          "value": "two_hour",
+          "label": "Within 2 hours (+$150)"
+        }
+      ]
+    }
+  ],
+  "tables": {
+    "county_est": {
+      "type": "map",
+      "rows": {
+        "new_york": 1750,
+        "kings": 1500,
+        "queens": 1275,
+        "bronx": 1800,
+        "richmond": 1225,
+        "albany": 265
+      }
+    },
+    "expedite_fee": {
+      "type": "map",
+      "rows": {
+        "none": 0,
+        "h24": 25,
+        "same_day": 75,
+        "two_hour": 150
+      }
+    }
+  },
+  "eligibility_gates": [],
+  "steps": {
+    "county_paper": {
+      "op": "lookup",
+      "table": "county_est",
+      "key": {
+        "op": "var",
+        "name": "county"
+      }
+    },
+    "paper": {
+      "op": "if",
+      "cond": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "quote"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "then": {
+        "op": "var",
+        "name": "quote"
+      },
+      "else": {
+        "op": "var",
+        "name": "county_paper"
+      }
+    },
+    "using_quote": {
+      "op": "gt",
+      "left": {
+        "op": "var",
+        "name": "quote"
+      },
+      "right": {
+        "op": "const",
+        "value": 0
+      }
+    },
+    "articles": {
+      "op": "const",
+      "value": 200
+    },
+    "cert_pub": {
+      "op": "const",
+      "value": 50
+    },
+    "expedite_fee": {
+      "op": "lookup",
+      "table": "expedite_fee",
+      "key": {
+        "op": "var",
+        "name": "expedite"
+      }
+    },
+    "dos_total": {
+      "op": "add",
+      "left": {
+        "op": "add",
+        "left": {
+          "op": "var",
+          "name": "articles"
+        },
+        "right": {
+          "op": "var",
+          "name": "cert_pub"
+        }
+      },
+      "right": {
+        "op": "var",
+        "name": "expedite_fee"
+      }
+    },
+    "total": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "var",
+              "name": "dos_total"
+            },
+            "right": {
+              "op": "var",
+              "name": "paper"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "biennial": {
+      "op": "const",
+      "value": 9
+    },
+    "newspaper_share": {
+      "op": "div",
+      "left": {
+        "op": "var",
+        "name": "paper"
+      },
+      "right": {
+        "op": "var",
+        "name": "total"
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "Total to form and publish a New York LLC",
+      "value": {
+        "op": "var",
+        "name": "total"
+      },
+      "format": "usd"
+    },
+    "rows": [
+      {
+        "label": "Articles of Organization filing fee",
+        "value": {
+          "op": "var",
+          "name": "articles"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Certificate of Publication filing fee",
+        "value": {
+          "op": "var",
+          "name": "cert_pub"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Newspaper publication (two papers, six weeks)",
+        "value": {
+          "op": "var",
+          "name": "paper"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Expedited handling",
+        "value": {
+          "op": "var",
+          "name": "expedite_fee"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Total",
+        "value": {
+          "op": "var",
+          "name": "total"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Newspaper share of the bill",
+        "value": {
+          "op": "var",
+          "name": "newspaper_share"
+        },
+        "format": "pct"
+      },
+      {
+        "label": "Biennial statement, from year 2 (every two years)",
+        "value": {
+          "op": "var",
+          "name": "biennial"
+        },
+        "format": "usd"
+      }
+    ],
+    "applied": [
+      {
+        "text": "Department of State: $200 for the Articles of Organization, $50 for the Certificate of Publication = {dos_total|usd} with handling."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "quote"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Newspaper cost: your quote of {paper|usd} for both papers."
+      },
+      {
+        "when": {
+          "op": "le",
+          "left": {
+            "op": "var",
+            "name": "quote"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Newspaper cost: the {paper|usd} county estimate is used because no quote was entered — replace it with your own quotes for a real number."
+      },
+      {
+        "text": "Section 206 requires one daily and one weekly newspaper, chosen by the county clerk, published once a week for six consecutive weeks, then the Certificate of Publication with both affidavits within 120 days."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "expedite_fee"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Expedited handling adds {expedite_fee|usd} at the Department of State; the newspapers set their own schedules."
+      },
+      {
+        "text": "All-in formation cost {total|usd}."
+      },
+      {
+        "text": "After formation: a $9 biennial statement every two years, and no annual report."
+      }
+    ],
+    "caution": {
+      "text": "The $200 and $50 are fixed Department of State fees. Newspaper fees are not: they are set by the papers your county clerk designates, so the county figures here are mid-points of a 2026 third-party survey of what publishers charge (Manhattan about $1,600–$2,300, Brooklyn $1,300–$1,700, Queens $1,100–$1,450, Bronx $1,550–$2,050, Staten Island $1,000–$1,450, Albany $180–$350) and not a quote. Miss the 120-day deadline and the LLC's authorityto do business is suspended until you publish and file. Not legal advice."
+    }
+  },
+  "sources": [
+    {
+      "label": "NY Department of State — forming an LLC in New York (publication, two newspapers, six weeks, $50, 120 days)",
+      "url": "https://dos.ny.gov/forming-limited-liability-company-new-york"
+    },
+    {
+      "label": "NY Department of State — Certificate of Publication, $50 filing fee",
+      "url": "https://dos.ny.gov/certificate-publication-domestic-limited-liability-company-0"
+    },
+    {
+      "label": "NY Department of State — Articles of Organization $200, expedited $25/$75/$150, biennial statement $9",
+      "url": "https://dos.ny.gov/expedited-handling-services-division-corporations"
+    },
+    {
+      "label": "NY Business Express — LLC (Domestic) required fees and publication rule",
+      "url": "https://www.businessexpress.ny.gov/app/answers/cms/a_id/2443/kw/domestic%20LLC"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 Queens, county estimate, no expedite",
+      "inputs": {
+        "county": "queens",
+        "quote": 0,
+        "expedite": "none"
+      },
+      "expect": {
+        "values": {
+          "paper": 1275,
+          "expedite_fee": 0,
+          "total": 1525
+        }
+      },
+      "note": "200 + 50 + 1,275 = 1,525."
+    },
+    {
+      "name": "V2 Manhattan, county estimate",
+      "inputs": {
+        "county": "new_york",
+        "quote": 0,
+        "expedite": "none"
+      },
+      "expect": {
+        "values": {
+          "paper": 1750,
+          "total": 2000
+        }
+      },
+      "note": "The most expensive borough: 200 + 50 + 1,750 = 2,000."
+    },
+    {
+      "name": "V3 Albany with 24-hour handling",
+      "inputs": {
+        "county": "albany",
+        "quote": 0,
+        "expedite": "h24"
+      },
+      "expect": {
+        "values": {
+          "paper": 265,
+          "expedite_fee": 25,
+          "total": 540
+        }
+      },
+      "note": "Upstate papers are far cheaper: 200 + 50 + 265 + 25 = 540."
+    },
+    {
+      "name": "V4 Brooklyn with the user's own $1,450 quote and same-day handling",
+      "inputs": {
+        "county": "kings",
+        "quote": 1450,
+        "expedite": "same_day"
+      },
+      "expect": {
+        "values": {
+          "paper": 1450,
+          "expedite_fee": 75,
+          "total": 1775
+        }
+      },
+      "note": "A real quote replaces the county estimate."
+    },
+    {
+      "name": "V5 Staten Island with 2-hour handling",
+      "inputs": {
+        "county": "richmond",
+        "quote": 0,
+        "expedite": "two_hour"
+      },
+      "expect": {
+        "values": {
+          "paper": 1225,
+          "expedite_fee": 150,
+          "total": 1625
+        }
+      },
+      "note": "200 + 50 + 1,225 + 150 = 1,625."
+    },
+    {
+      "name": "V6 Bronx, county estimate",
+      "inputs": {
+        "county": "bronx",
+        "quote": 0,
+        "expedite": "none"
+      },
+      "expect": {
+        "values": {
+          "paper": 1800,
+          "total": 2050
+        }
+      },
+      "note": "200 + 50 + 1,800 = 2,050."
+    },
+    {
+      "name": "V7 Queens with a $900 quote",
+      "inputs": {
+        "county": "queens",
+        "quote": 900,
+        "expedite": "two_hour"
+      },
+      "expect": {
+        "values": {
+          "paper": 900,
+          "total": 1300
+        }
+      },
+      "note": "200 + 50 + 900 + 150 = 1,300."
+    }
+  ],
+  "footnote": "New York domestic LLC only. Fixed state fees: $200 Articles of Organization, $50 Certificate of Publication, $9 biennial statement every two years, expedited handling $25 / $75 / $150. Read from first-party sources on 2026-11-28."
+}

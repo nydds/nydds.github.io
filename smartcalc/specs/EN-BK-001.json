@@ -1,0 +1,805 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "EN-BK-001",
+  "version": 1,
+  "title": "Business checking net yield after fees (1099 owner)",
+  "tab_label": "Business checking",
+  "description": "A business checking account's headline APY is not what you keep. Enter the balance you keep there, its APY and cap, the monthly fee and its waiver balance, and how many transfers and outgoing wires you send: this returns the interest earned, the fees paid, the net dollar yield, the effective APY on your balance, and the APY the account would need to just cover its own fees.",
+  "inputs": [
+    {
+      "key": "balance",
+      "type": "number",
+      "label": "Average balance kept in the account ($)",
+      "default": 50000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000
+    },
+    {
+      "key": "apy",
+      "type": "number",
+      "label": "Stated APY (%)",
+      "default": 1.3,
+      "min": 0,
+      "max": 15,
+      "step": 0.05,
+      "hint": "Use the plan you would actually be on, including any spending or deposit requirement."
+    },
+    {
+      "key": "apy_cap",
+      "type": "number",
+      "label": "Balance cap that earns interest ($, 0 = no cap)",
+      "default": 250000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "Many plans pay the stated APY only up to $250,000."
+    },
+    {
+      "key": "monthly_fee",
+      "type": "number",
+      "label": "Monthly service fee ($)",
+      "default": 0,
+      "min": 0,
+      "max": 500,
+      "step": 5
+    },
+    {
+      "key": "waive_balance",
+      "type": "number",
+      "label": "Balance that waives the monthly fee ($, 0 = never waived)",
+      "default": 20000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000
+    },
+    {
+      "key": "transfers",
+      "type": "number",
+      "label": "ACH or transfer fees charged per month (count)",
+      "default": 4,
+      "min": 0,
+      "max": 500,
+      "step": 1
+    },
+    {
+      "key": "transfer_fee",
+      "type": "number",
+      "label": "Fee per transfer ($)",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wires",
+      "type": "number",
+      "label": "Outgoing wires per month (count)",
+      "default": 1,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "wire_fee",
+      "type": "number",
+      "label": "Fee per outgoing wire ($)",
+      "default": 15,
+      "min": 0,
+      "max": 100,
+      "step": 5
+    }
+  ],
+  "eligibility_gates": [
+    {
+      "id": "no_balance",
+      "when": {
+        "op": "le",
+        "left": {
+          "op": "var",
+          "name": "balance"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "reason": "Enter a balance above $0 — with nothing in the account there is no interest to earn and the yield cannot be worked out.",
+      "alternative": "Enter the average balance you would keep in the account."
+    }
+  ],
+  "steps": {
+    "eligible_balance": {
+      "op": "if",
+      "cond": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "apy_cap"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "then": {
+        "op": "min",
+        "values": [
+          {
+            "op": "var",
+            "name": "balance"
+          },
+          {
+            "op": "var",
+            "name": "apy_cap"
+          }
+        ]
+      },
+      "else": {
+        "op": "var",
+        "name": "balance"
+      }
+    },
+    "interest": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "eligible_balance"
+            },
+            "right": {
+              "op": "div",
+              "left": {
+                "op": "var",
+                "name": "apy"
+              },
+              "right": {
+                "op": "const",
+                "value": 100
+              }
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "fee_waived": {
+      "op": "and",
+      "values": [
+        {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "waive_balance"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        {
+          "op": "ge",
+          "left": {
+            "op": "var",
+            "name": "balance"
+          },
+          "right": {
+            "op": "var",
+            "name": "waive_balance"
+          }
+        }
+      ]
+    },
+    "annual_fee": {
+      "op": "if",
+      "cond": {
+        "op": "var",
+        "name": "fee_waived"
+      },
+      "then": {
+        "op": "const",
+        "value": 0
+      },
+      "else": {
+        "op": "div",
+        "left": {
+          "op": "round",
+          "value": {
+            "op": "mul",
+            "left": {
+              "op": "mul",
+              "left": {
+                "op": "var",
+                "name": "monthly_fee"
+              },
+              "right": {
+                "op": "const",
+                "value": 12
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 100
+            }
+          }
+        },
+        "right": {
+          "op": "const",
+          "value": 100
+        }
+      }
+    },
+    "transfer_cost": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "mul",
+              "left": {
+                "op": "var",
+                "name": "transfers"
+              },
+              "right": {
+                "op": "var",
+                "name": "transfer_fee"
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 12
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "wire_cost": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "mul",
+              "left": {
+                "op": "var",
+                "name": "wires"
+              },
+              "right": {
+                "op": "var",
+                "name": "wire_fee"
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 12
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "total_cost": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "add",
+              "left": {
+                "op": "var",
+                "name": "annual_fee"
+              },
+              "right": {
+                "op": "var",
+                "name": "transfer_cost"
+              }
+            },
+            "right": {
+              "op": "var",
+              "name": "wire_cost"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "net": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "interest"
+            },
+            "right": {
+              "op": "var",
+              "name": "total_cost"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "net_yield": {
+      "op": "div",
+      "left": {
+        "op": "var",
+        "name": "net"
+      },
+      "right": {
+        "op": "var",
+        "name": "balance"
+      }
+    },
+    "breakeven_apy": {
+      "op": "div",
+      "left": {
+        "op": "var",
+        "name": "total_cost"
+      },
+      "right": {
+        "op": "var",
+        "name": "eligible_balance"
+      }
+    },
+    "monthly_net": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "net"
+            },
+            "right": {
+              "op": "const",
+              "value": 12
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "profitable": {
+      "op": "gt",
+      "left": {
+        "op": "var",
+        "name": "net"
+      },
+      "right": {
+        "op": "const",
+        "value": 0
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "Net interest kept per year",
+      "value": {
+        "op": "var",
+        "name": "net"
+      },
+      "format": "usd"
+    },
+    "rows": [
+      {
+        "label": "Balance earning interest",
+        "value": {
+          "op": "var",
+          "name": "eligible_balance"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Interest at the stated APY",
+        "value": {
+          "op": "var",
+          "name": "interest"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Monthly service fees",
+        "value": {
+          "op": "var",
+          "name": "annual_fee"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Transfer fees",
+        "value": {
+          "op": "var",
+          "name": "transfer_cost"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Outgoing wire fees",
+        "value": {
+          "op": "var",
+          "name": "wire_cost"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Total fees",
+        "value": {
+          "op": "var",
+          "name": "total_cost"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Net for the year",
+        "value": {
+          "op": "var",
+          "name": "net"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Effective APY after fees",
+        "value": {
+          "op": "var",
+          "name": "net_yield"
+        },
+        "format": "pct"
+      },
+      {
+        "label": "APY needed just to cover the fees",
+        "value": {
+          "op": "var",
+          "name": "breakeven_apy"
+        },
+        "format": "pct"
+      },
+      {
+        "label": "Net per month",
+        "value": {
+          "op": "var",
+          "name": "monthly_net"
+        },
+        "format": "usd"
+      }
+    ],
+    "applied": [
+      {
+        "text": "{eligible_balance|usd} earns {apy|pct} APY = {interest|usd} for the year."
+      },
+      {
+        "text": "Fees: {annual_fee|usd} monthly service, {transfer_cost|usd} transfers, {wire_cost|usd} wires = {total_cost|usd}."
+      },
+      {
+        "when": {
+          "op": "and",
+          "values": [
+            {
+              "op": "gt",
+              "left": {
+                "op": "var",
+                "name": "waive_balance"
+              },
+              "right": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "ge",
+              "left": {
+                "op": "var",
+                "name": "balance"
+              },
+              "right": {
+                "op": "var",
+                "name": "waive_balance"
+              }
+            }
+          ]
+        },
+        "text": "Your {balance|usd} balance clears the {waive_balance|usd} waiver, so the monthly service fee is $0."
+      },
+      {
+        "when": {
+          "op": "and",
+          "values": [
+            {
+              "op": "gt",
+              "left": {
+                "op": "var",
+                "name": "waive_balance"
+              },
+              "right": {
+                "op": "const",
+                "value": 0
+              }
+            },
+            {
+              "op": "lt",
+              "left": {
+                "op": "var",
+                "name": "balance"
+              },
+              "right": {
+                "op": "var",
+                "name": "waive_balance"
+              }
+            }
+          ]
+        },
+        "text": "Your balance is below the {waive_balance|usd} waiver, so the monthly fee is charged in full: {annual_fee|usd} a year."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "apy_cap"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Interest is paid only on the first {apy_cap|usd}, so anything above that earns nothing."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "net"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "You keep {net|usd} a year, which is {net_yield|pct} on your balance rather than the advertised {apy|pct}."
+      },
+      {
+        "when": {
+          "op": "le",
+          "left": {
+            "op": "var",
+            "name": "net"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "The fees cost more than the interest: the account runs a net loss of {-net|usd} here."
+      },
+      {
+        "text": "The APY would have to reach {breakeven_apy|pct} on the interest-bearing balance for this account to pay for its own fees at this usage."
+      }
+    ],
+    "caution": {
+      "text": "Simple-interest estimate of one year at a steady balance and a steady APY, which no real account holds: rates change, interest usually compounds monthly, and eligibility rules (card spend, incoming deposits, minimum balance) can drop the APY to 0% for a month you miss. Wire and transfer fees differ by provider and by whether the payment is incoming or outgoing — enter the ones on your fee schedule. Not financial advice; the bank's fee schedule and interest terms control."
+    }
+  },
+  "sources": [
+    {
+      "label": "Bluevine business checking — plans, APY tiers and $0 monthly fee on the Standard plan",
+      "url": "https://www.bluevine.com/business-checking/plans-and-pricing"
+    },
+    {
+      "label": "Bluevine — terms of interest accrual, APY and balance cap (effective 2026-11-04)",
+      "url": "https://www.bluevine.com/checking-interest"
+    },
+    {
+      "label": "FDIC national average savings rate, November 2026 (0.39% APY, for comparison)",
+      "url": "https://www.fdic.gov/national-rates-and-rate-caps"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 $50,000 at 1.3% with one $15 wire a month",
+      "inputs": {
+        "balance": 50000,
+        "apy": 1.3,
+        "apy_cap": 250000,
+        "monthly_fee": 0,
+        "waive_balance": 20000,
+        "transfers": 4,
+        "transfer_fee": 0,
+        "wires": 1,
+        "wire_fee": 15
+      },
+      "expect": {
+        "values": {
+          "interest": 650,
+          "annual_fee": 0,
+          "wire_cost": 180,
+          "total_cost": 180,
+          "net": 470,
+          "net_yield": 0.0094,
+          "breakeven_apy": 0.0036
+        }
+      },
+      "note": "1.3% x 50,000 = 650; 12 x 15 = 180; net 470 = 0.94% of the balance."
+    },
+    {
+      "name": "V2 $200,000 at 3.3%, fee waived, 10 transfers and 2 wires a month",
+      "inputs": {
+        "balance": 200000,
+        "apy": 3.3,
+        "apy_cap": 0,
+        "monthly_fee": 95,
+        "waive_balance": 100000,
+        "transfers": 10,
+        "transfer_fee": 0.5,
+        "wires": 2,
+        "wire_fee": 25
+      },
+      "expect": {
+        "values": {
+          "interest": 6600,
+          "annual_fee": 0,
+          "transfer_cost": 60,
+          "wire_cost": 600,
+          "total_cost": 660,
+          "net": 5940,
+          "net_yield": 0.0297
+        }
+      },
+      "note": "3.3% x 200,000 = 6,600; the 95 fee is waived at this balance; 60 + 600 of transaction fees."
+    },
+    {
+      "name": "V3 $5,000 below the waiver: a $30 fee wipes out the interest",
+      "inputs": {
+        "balance": 5000,
+        "apy": 1.3,
+        "apy_cap": 250000,
+        "monthly_fee": 30,
+        "waive_balance": 20000,
+        "transfers": 0,
+        "transfer_fee": 0,
+        "wires": 0,
+        "wire_fee": 0
+      },
+      "expect": {
+        "values": {
+          "interest": 65,
+          "annual_fee": 360,
+          "net": -295,
+          "net_yield": -0.059
+        }
+      },
+      "note": "65 of interest against 360 of fees: -295, or -5.9% of the balance."
+    },
+    {
+      "name": "V4 $400,000 capped at $250,000 of interest",
+      "inputs": {
+        "balance": 400000,
+        "apy": 1.75,
+        "apy_cap": 250000,
+        "monthly_fee": 30,
+        "waive_balance": 20000,
+        "transfers": 0,
+        "transfer_fee": 0,
+        "wires": 0,
+        "wire_fee": 0
+      },
+      "expect": {
+        "values": {
+          "eligible_balance": 250000,
+          "interest": 4375,
+          "total_cost": 0,
+          "net": 4375,
+          "net_yield": 0.0109375
+        }
+      },
+      "note": "Only 250,000 earns; 1.75% x 250,000 = 4,375 = 1.09% of the 400,000 balance."
+    },
+    {
+      "name": "V5 $100,000 at 1.3% with a waived fee and one wire a month",
+      "inputs": {
+        "balance": 100000,
+        "apy": 1.3,
+        "apy_cap": 250000,
+        "monthly_fee": 30,
+        "waive_balance": 20000,
+        "transfers": 4,
+        "transfer_fee": 0,
+        "wires": 1,
+        "wire_fee": 15
+      },
+      "expect": {
+        "values": {
+          "interest": 1300,
+          "annual_fee": 0,
+          "net": 1120,
+          "net_yield": 0.0112
+        }
+      },
+      "note": "1,300 - 180 = 1,120 = 1.12%."
+    },
+    {
+      "name": "V6 No balance (not applicable)",
+      "inputs": {
+        "balance": 0,
+        "apy": 1.3,
+        "apy_cap": 250000,
+        "monthly_fee": 0,
+        "waive_balance": 20000,
+        "transfers": 0,
+        "transfer_fee": 0,
+        "wires": 0,
+        "wire_fee": 0
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "no_balance"
+      },
+      "note": "Nothing to calculate without a balance."
+    }
+  ],
+  "footnote": "One year, steady balance and APY, simple interest. APY tiers and fee waivers quoted from the provider's own pages on 2026-11-28; every bank sets its own. Read from first-party sources on 2026-11-28."
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small-business tax &amp; cost calculators (2026) — free, no sign-up</title>
+<meta name="description" content="Free 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, LLC state fees, New York publication cost, business checking net yield, loan payments and savings APY. Every figure links to its first-party source.">
+<link rel="canonical" href="https://nydds.github.io/smartcalc/en/">
+<link rel="alternate" hreflang="en" href="https://nydds.github.io/smartcalc/en/">
+<link rel="alternate" hreflang="ko" href="https://nydds.github.io/smartcalc/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartCalc">
+<meta property="og:title" content="Small-business tax &amp; cost calculators (2026)">
+<meta property="og:description" content="Eight free calculators that answer one money question each — self-employment tax, estimated tax, S-corp vs LLC, state LLC fees, NY publication, business checking yield.">
+<meta property="og:url" content="https://nydds.github.io/smartcalc/en/">
+<meta name="twitter:card" content="summary">
+<style>
+  * { box-sizing: border-box; }
+  :root { --ink:#0f172a; --muted:#5b6b7c; --line:#dbe4f0; --accent:#1d4ed8; --tint:#eef3ff; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         background:#f5f7fb; color:var(--ink); line-height:1.55; }
+  .wrap { max-width:860px; margin:0 auto; padding:22px 16px 56px; }
+  header.site { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  header.site a.home { font-weight:800; color:var(--ink); text-decoration:none; font-size:15px; }
+  h1 { font-size:27px; line-height:1.25; margin:10px 0 8px; letter-spacing:-0.01em; }
+  .lede { color:var(--muted); font-size:15px; margin:0 0 20px; max-width:62ch; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:18px; }
+  .panel h2 { font-size:18px; margin:0 0 4px; }
+  .panel .desc { color:var(--muted); font-size:14px; margin:0 0 14px; }
+  .dir { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; padding:0; margin:0; list-style:none; }
+  .dir a { display:block; height:100%; padding:13px 14px; border:1px solid var(--line); border-radius:12px;
+           background:#fff; text-decoration:none; color:var(--ink); }
+  .dir a:hover, .dir a:focus { border-color:var(--accent); background:var(--tint); }
+  .dir .t { font-weight:750; font-size:14.5px; display:block; margin-bottom:3px; }
+  .dir .d { color:var(--muted); font-size:12.5px; }
+  .dir .badge { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--tint);
+                border:1px solid #c7d7f7; border-radius:999px; padding:1px 7px; margin-bottom:6px; }
+  label { display:block; font-size:13px; font-weight:700; margin:14px 0 4px; }
+  input[type=number], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;
+                               font-size:16px; background:#fff; color:var(--ink); }
+  .hint { font-size:12px; color:var(--muted); margin:4px 0 0; }
+  .check { display:flex; gap:8px; align-items:flex-start; margin-top:14px; font-size:14px; }
+  .check input { width:18px; height:18px; margin-top:2px; }
+  .result { background:var(--tint); border:1px solid #c2d4ef; border-radius:12px; padding:14px 16px; margin-top:18px; }
+  .result .k { font-size:13px; color:var(--muted); margin:0; }
+  .result .v { font-size:30px; font-weight:800; margin:2px 0 8px; letter-spacing:-0.01em; }
+  .result ul { margin:0; padding-left:18px; font-size:13.5px; color:#334155; }
+  .result ul li { margin:3px 0; }
+  .warn { color:#92400e; font-size:13px; margin:12px 0 0; }
+  .bad { background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px 16px; margin-top:18px; }
+  .bad .t { font-weight:800; color:#b42318; margin:0 0 6px; }
+  .bad p { margin:0; font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:12px; }
+  th { text-align:left; background:var(--tint); padding:8px 10px; border-bottom:1px solid var(--line); font-size:12.5px; }
+  td { padding:8px 10px; border-bottom:1px solid #eef2f7; }
+  td.num { text-align:right; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .foot, .sources { font-size:12px; color:var(--muted); margin-top:14px; }
+  .sources h3 { font-size:12px; text-transform:uppercase; letter-spacing:.04em; margin:18px 0 6px; color:#475569; }
+  .sources ul { margin:0; padding-left:16px; }
+  .sources a { color:var(--accent); word-break:break-word; }
+  .foot a { color:var(--accent); }
+  .back { font-size:13px; margin:0 0 12px; }
+  .back a { color:var(--accent); text-decoration:none; }
+  nav.kr { font-size:12.5px; color:var(--muted); margin-top:26px; }
+  nav.kr a { color:var(--accent); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="home" href="https://nydds.github.io/smartcalc/en/">SmartCalc</a>
+    <span style="color:var(--muted);font-size:12.5px">Free calculators for US small-business owners · updated 2026-11-28</span>
+  </header>
+
+  <p class="back" id="backline" hidden><a href="./" id="backlink">← All calculators</a></p>
+
+  <h1 id="page-title">Small-business tax &amp; cost calculators</h1>
+  <p class="lede" id="page-lede">Each calculator answers one money question with the formula, the first-party source and a test case you can check by hand. Nothing you type leaves your browser — there is no account and no server call.</p>
+
+  <!-- ==================== directory ==================== -->
+  <section class="panel" id="directory">
+    <h2>Pick a question</h2>
+    <p class="desc">Eight calculators, 2026 rules. Open one and the numbers update as you type.</p>
+    <ul class="dir">
+      <li><a href="?spec=EN-SE-001">
+        <span class="badge">Self-employed</span>
+        <span class="t">How much self-employment tax do I owe?</span>
+        <span class="d">92.35% of profit, 12.4% up to the $184,500 wage base, 2.9% Medicare, half deductible.</span>
+      </a></li>
+      <li><a href="?spec=EN-QE-001">
+        <span class="badge">Deadline</span>
+        <span class="t">What do I still owe on January 15?</span>
+        <span class="d">The 90% / 100% / 110% safe harbors minus what you have already paid.</span>
+      </a></li>
+      <li><a href="?spec=EN-SC-001">
+        <span class="badge">Entity choice</span>
+        <span class="t">Does an S corp pay for itself?</span>
+        <span class="d">Payroll-tax saving on the distribution against payroll and 1120-S costs.</span>
+      </a></li>
+      <li><a href="?spec=EN-FEE-001">
+        <span class="badge">State fees</span>
+        <span class="t">What does an LLC cost in my state?</span>
+        <span class="d">First-year filing plus annual reports in 12 states, from the agencies themselves.</span>
+      </a></li>
+      <li><a href="?spec=EN-PUB-001">
+        <span class="badge">New York</span>
+        <span class="t">What is the real cost of a New York LLC?</span>
+        <span class="d">$200 articles, $50 certificate, two newspapers for six weeks, expedited handling.</span>
+      </a></li>
+      <li><a href="?spec=EN-BK-001">
+        <span class="badge">Banking</span>
+        <span class="t">What does my business checking really yield?</span>
+        <span class="d">Interest after the monthly fee, transfers, wires and the APY cap.</span>
+      </a></li>
+      <li><a href="?spec=EN-LOAN-001">
+        <span class="badge">Borrowing</span>
+        <span class="t">How much does a lower loan rate save?</span>
+        <span class="d">Monthly payment at rate A against rate B, and the savings over the term.</span>
+      </a></li>
+      <li><a href="?spec=EN-APY-001">
+        <span class="badge">Savings</span>
+        <span class="t">What does moving my savings earn?</span>
+        <span class="d">Interest at your current APY against a higher one over the months you choose.</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <!-- ==================== calculator mount point ==================== -->
+  <div id="calc-root"></div>
+
+  <p class="foot" id="site-foot">
+    Figures and rules were read from the sources listed under each calculator on 2026-11-28. These are
+    estimators, not tax, legal or financial advice, and no page here accepts a payment or an account.
+  </p>
+  <nav class="kr">Looking for the Korean policy calculators (housing pension, parental leave, health-cost cap)? They live at <a href="https://nydds.github.io/smartcalc/">nydds.github.io/smartcalc/</a>.</nav>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "SmartCalc — small-business tax and cost calculators",
+      "url": "https://nydds.github.io/smartcalc/en/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the formulas and sources are in the HTML.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "description": "Eight 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate comparison and savings APY comparison.",
+      "featureList": [
+        "Self-employment tax estimator (2026 wage base $184,500)",
+        "Q4 estimated tax safe harbor check",
+        "S-corp vs LLC breakeven",
+        "State LLC first-year and annual cost",
+        "New York LLC formation and publication cost",
+        "Business checking net yield after fees",
+        "Loan monthly payment comparison",
+        "Savings APY comparison"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Calculators",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Self-employment tax estimator", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-SE-001" },
+        { "@type": "ListItem", "position": 2, "name": "Q4 estimated tax helper", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-QE-001" },
+        { "@type": "ListItem", "position": 3, "name": "S-corp vs LLC breakeven", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-SC-001" },
+        { "@type": "ListItem", "position": 4, "name": "State LLC cost estimator", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-FEE-001" },
+        { "@type": "ListItem", "position": 5, "name": "New York LLC publication cost", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-PUB-001" },
+        { "@type": "ListItem", "position": 6, "name": "Business checking net yield", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-BK-001" },
+        { "@type": "ListItem", "position": 7, "name": "Loan payment comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-LOAN-001" },
+        { "@type": "ListItem", "position": 8, "name": "Savings APY comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-APY-001" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SmartCalc", "item": "https://nydds.github.io/smartcalc/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://nydds.github.io/smartcalc/en/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="../calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var S = window.SMARTCALC;
+  var BASE = "https://nydds.github.io/smartcalc/en/";
+  var root = document.getElementById("calc-root");
+  var KNOWN = {
+    "EN-SE-001": "Self-employment tax estimator (2026)",
+    "EN-QE-001": "Q4 estimated tax helper (safe harbor check)",
+    "EN-SC-001": "S-corp vs LLC: does the election pay for itself?",
+    "EN-FEE-001": "State LLC first-year and annual cost estimator",
+    "EN-PUB-001": "New York LLC formation + newspaper publication cost",
+    "EN-BK-001": "Business checking net yield after fees (1099 owner)",
+    "EN-LOAN-001": "Loan monthly-payment comparison calculator",
+    "EN-APY-001": "Savings APY comparison calculator"
+  };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function specParam() {
+    var m = /[?&]spec=([A-Za-z][A-Za-z0-9_-]{0,15})/.exec(String(window.location.search || ""));
+    return m ? m[1] : null;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function errorCard(message) {
+    var box = el("section", "panel");
+    var bad = el("div", "bad");
+    bad.appendChild(el("p", "t", "This calculator could not be loaded"));
+    bad.appendChild(el("p", message));
+    bad.appendChild(el("p", null, "The spec file may be missing or the address mistyped. The rest of the calculators are still available from the list above."));
+    box.appendChild(bad);
+    return box;
+  }
+
+  function gateCard(result) {
+    var bad = el("div", "bad");
+    bad.appendChild(el("p", "t", "Not applicable with these inputs"));
+    bad.appendChild(el("p", null, result.failReason));
+    if (result.alternative) bad.appendChild(el("p", null, "Try instead: " + result.alternative));
+    return bad;
+  }
+
+  function resultBlock(result) {
+    var frag = document.createDocumentFragment();
+    var box = el("div", result.eligible ? "result" : "bad");
+    if (!result.eligible) return gateCard(result);
+    box.appendChild(el("p", "k", result.headline.label));
+    box.appendChild(el("p", "v", result.headline.text));
+    if (result.applied && result.applied.length) {
+      var ul = el("ul");
+      result.applied.forEach(function (line) { ul.appendChild(el("li", null, line)); });
+      box.appendChild(ul);
+    }
+    frag.appendChild(box);
+    if (result.rows && result.rows.length) {
+      var table = el("table");
+      var thead = el("thead");
+      var hr = el("tr");
+      hr.appendChild(el("th", null, "Line"));
+      var th2 = el("th", null, "Value");
+      th2.style.textAlign = "right";
+      hr.appendChild(th2);
+      thead.appendChild(hr);
+      table.appendChild(thead);
+      var tbody = el("tbody");
+      result.rows.forEach(function (row) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, row.label));
+        tr.appendChild(el("td", "num", row.text));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      frag.appendChild(table);
+    }
+    if (result.caution) frag.appendChild(el("p", "warn", "Note: " + result.caution));
+    return frag;
+  }
+
+  function buildControl(spec, input, onChange) {
+    var holder = el("div");
+    var id = "in-" + spec.id + "-" + input.key;
+    if (input.type === "toggle") {
+      var wrap = el("label", "check");
+      var box = el("input");
+      box.type = "checkbox";
+      box.id = id;
+      box.checked = input.default === true;
+      box.addEventListener("change", onChange);
+      wrap.appendChild(box);
+      wrap.appendChild(el("span", null, input.label));
+      holder.appendChild(wrap);
+      holder.control = box;
+    } else {
+      var lab = el("label", null, input.label);
+      lab.setAttribute("for", id);
+      holder.appendChild(lab);
+      var ctrl;
+      if (input.type === "select") {
+        ctrl = el("select");
+        input.options.forEach(function (option) {
+          var opt = el("option", null, option.label);
+          opt.value = option.value;
+          ctrl.appendChild(opt);
+        });
+        ctrl.value = input.default;
+        ctrl.addEventListener("change", onChange);
+      } else {
+        ctrl = el("input");
+        ctrl.type = "number";
+        ctrl.inputMode = "decimal";
+        ctrl.value = String(input.default);
+        if (input.min !== undefined) ctrl.setAttribute("min", String(input.min));
+        if (input.max !== undefined) ctrl.setAttribute("max", String(input.max));
+        if (input.step !== undefined) ctrl.setAttribute("step", String(input.step));
+        ctrl.addEventListener("input", onChange);
+        ctrl.addEventListener("change", onChange);
+      }
+      ctrl.id = id;
+      holder.appendChild(ctrl);
+      holder.control = ctrl;
+    }
+    if (input.hint) holder.appendChild(el("p", "hint", input.hint));
+    holder.inputSpec = input;
+    return holder;
+  }
+
+  function renderSpec(spec) {
+    clear(root);
+    var panel = el("section", "panel");
+    panel.id = "calc-" + spec.id;
+    panel.appendChild(el("h2", null, spec.title));
+    if (spec.description) panel.appendChild(el("p", "desc", spec.description));
+
+    var out = el("div");
+    var controls = [];
+    function read() {
+      var raw = {};
+      controls.forEach(function (c) {
+        raw[c.inputSpec.key] = c.inputSpec.type === "toggle" ? c.control.checked : c.control.value;
+      });
+      return raw;
+    }
+    function draw() {
+      clear(out);
+      var result;
+      try {
+        result = S.evaluateSpec(spec, read());
+      } catch (e) {
+        out.appendChild(errorCard("The calculation stopped: " + (e && e.message ? e.message : String(e))));
+        return;
+      }
+      out.appendChild(resultBlock(result));
+    }
+    spec.inputs.forEach(function (input) {
+      var holder = buildControl(spec, input, draw);
+      controls.push(holder);
+      panel.appendChild(holder);
+    });
+    panel.appendChild(out);
+    if (spec.footnote) panel.appendChild(el("p", "foot", spec.footnote));
+    if (spec.sources && spec.sources.length) {
+      var src = el("div", "sources");
+      src.appendChild(el("h3", null, "Sources"));
+      var ul = el("ul");
+      spec.sources.forEach(function (source) {
+        var li = el("li");
+        var a = el("a", null, source.label);
+        a.href = source.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      src.appendChild(ul);
+      panel.appendChild(src);
+    }
+    root.appendChild(panel);
+    draw();
+  }
+
+  function setMeta(spec) {
+    try {
+      document.title = spec.title + " (2026) — SmartCalc";
+      var canonical = document.querySelector('link[rel=canonical]');
+      if (canonical) canonical.setAttribute("href", BASE + "?spec=" + spec.id);
+      var og = document.querySelector('meta[property="og:url"]');
+      if (og) og.setAttribute("content", BASE + "?spec=" + spec.id);
+      var desc = document.querySelector('meta[name=description]');
+      if (desc && spec.description) desc.setAttribute("content", spec.description.slice(0, 300));
+      var head = document.getElementById("page-title");
+      if (head) head.textContent = spec.title;
+      var lede = document.getElementById("page-lede");
+      if (lede && spec.description) lede.textContent = spec.description;
+      document.getElementById("directory").hidden = true;
+      document.getElementById("backline").hidden = false;
+    } catch (e) { /* file:// or an old browser: the page still works */ }
+  }
+
+  function loadSpec(specId) {
+    clear(root);
+    root.appendChild(errorCard("Loading " + specId + "…"));
+    if (typeof fetch !== "function") {
+      clear(root);
+      root.appendChild(errorCard("This browser cannot load the calculator file."));
+      return;
+    }
+    fetch("../specs/" + encodeURIComponent(specId) + ".json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status + " for specs/" + specId + ".json");
+        return res.json();
+      })
+      .then(function (spec) {
+        if (spec.id !== specId) throw new Error("The spec file holds " + spec.id + ", not " + specId);
+        renderSpec(spec);
+        setMeta(spec);
+      })
+      .catch(function (e) {
+        clear(root);
+        root.appendChild(errorCard(e && e.message ? e.message : String(e)));
+      });
+  }
+
+  function showDirectory() {
+    clear(root);
+    document.getElementById("directory").hidden = false;
+    document.getElementById("backline").hidden = true;
+    try {
+      history.replaceState(null, "", "./");
+    } catch (e) { /* file:// */ }
+  }
+
+  var backlink = document.getElementById("backlink");
+  if (backlink) backlink.addEventListener("click", function (event) {
+    event.preventDefault();
+    showDirectory();
+  });
+
+  window.addEventListener("popstate", function () {
+    var id = specParam();
+    if (id) loadSpec(id); else showDirectory();
+  });
+
+  var requested = specParam();
+  if (requested) loadSpec(requested);
+})();
+</script>
+</body>
+</html>

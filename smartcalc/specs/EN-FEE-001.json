@@ -1,0 +1,707 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "EN-FEE-001",
+  "version": 1,
+  "title": "State LLC first-year and annual cost estimator",
+  "tab_label": "State LLC cost",
+  "description": "What an LLC actually costs in twelve states, using the state filing fee, the required first-year extras and the recurring annual report or franchise charge read from the state agencies on 2026-11-28 — not from a comparison blog. Add a registered-agent fee, set the number of years you plan to keep the LLC open, and see the all-in state bill and the average per year.",
+  "inputs": [
+    {
+      "key": "state",
+      "type": "select",
+      "label": "State of formation",
+      "default": "de",
+      "options": [
+        {
+          "value": "ny",
+          "label": "New York"
+        },
+        {
+          "value": "nj",
+          "label": "New Jersey"
+        },
+        {
+          "value": "de",
+          "label": "Delaware"
+        },
+        {
+          "value": "wy",
+          "label": "Wyoming"
+        },
+        {
+          "value": "fl",
+          "label": "Florida"
+        },
+        {
+          "value": "ca",
+          "label": "California"
+        },
+        {
+          "value": "tx",
+          "label": "Texas"
+        },
+        {
+          "value": "wa",
+          "label": "Washington"
+        },
+        {
+          "value": "il",
+          "label": "Illinois"
+        },
+        {
+          "value": "ga",
+          "label": "Georgia"
+        },
+        {
+          "value": "nc",
+          "label": "North Carolina"
+        },
+        {
+          "value": "co",
+          "label": "Colorado"
+        }
+      ]
+    },
+    {
+      "key": "years",
+      "type": "number",
+      "label": "Years you will keep the LLC open",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    {
+      "key": "agent",
+      "type": "number",
+      "label": "Registered agent fee per year ($)",
+      "default": 0,
+      "min": 0,
+      "max": 2000,
+      "step": 25,
+      "hint": "Leave 0 to use your own address, or enter what an agent charges."
+    }
+  ],
+  "tables": {
+    "formation": {
+      "type": "map",
+      "rows": {
+        "ny": 200,
+        "nj": 100,
+        "de": 110,
+        "wy": 100,
+        "fl": 125,
+        "ca": 70,
+        "tx": 300,
+        "wa": 200,
+        "il": 150,
+        "ga": 110,
+        "nc": 125,
+        "co": 50
+      }
+    },
+    "extra_year1": {
+      "type": "map",
+      "rows": {
+        "ny": 0,
+        "nj": 0,
+        "de": 0,
+        "wy": 0,
+        "fl": 0,
+        "ca": 20,
+        "tx": 0,
+        "wa": 0,
+        "il": 0,
+        "ga": 0,
+        "nc": 0,
+        "co": 0
+      }
+    },
+    "annual": {
+      "type": "map",
+      "rows": {
+        "ny": 4.5,
+        "nj": 75,
+        "de": 400,
+        "wy": 60,
+        "fl": 138.75,
+        "ca": 810,
+        "tx": 0,
+        "wa": 70,
+        "il": 75,
+        "ga": 60,
+        "nc": 200,
+        "co": 25
+      }
+    },
+    "state_names": {
+      "type": "map",
+      "rows": {
+        "ny": "New York",
+        "nj": "New Jersey",
+        "de": "Delaware",
+        "wy": "Wyoming",
+        "fl": "Florida",
+        "ca": "California",
+        "tx": "Texas",
+        "wa": "Washington",
+        "il": "Illinois",
+        "ga": "Georgia",
+        "nc": "North Carolina",
+        "co": "Colorado"
+      }
+    }
+  },
+  "eligibility_gates": [],
+  "steps": {
+    "state_name": {
+      "op": "lookup",
+      "table": "state_names",
+      "key": {
+        "op": "var",
+        "name": "state"
+      }
+    },
+    "formation": {
+      "op": "lookup",
+      "table": "formation",
+      "key": {
+        "op": "var",
+        "name": "state"
+      }
+    },
+    "extra_year1": {
+      "op": "lookup",
+      "table": "extra_year1",
+      "key": {
+        "op": "var",
+        "name": "state"
+      }
+    },
+    "annual": {
+      "op": "lookup",
+      "table": "annual",
+      "key": {
+        "op": "var",
+        "name": "state"
+      }
+    },
+    "first_year": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "var",
+              "name": "formation"
+            },
+            "right": {
+              "op": "var",
+              "name": "extra_year1"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "later_years": {
+      "op": "max",
+      "values": [
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "years"
+          },
+          "right": {
+            "op": "const",
+            "value": 1
+          }
+        }
+      ]
+    },
+    "recurring_total": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "annual"
+            },
+            "right": {
+              "op": "var",
+              "name": "later_years"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "agent_total": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "agent"
+            },
+            "right": {
+              "op": "var",
+              "name": "years"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "total": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "add",
+              "left": {
+                "op": "var",
+                "name": "first_year"
+              },
+              "right": {
+                "op": "var",
+                "name": "recurring_total"
+              }
+            },
+            "right": {
+              "op": "var",
+              "name": "agent_total"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "avg": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "total"
+            },
+            "right": {
+              "op": "var",
+              "name": "years"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "has_annual": {
+      "op": "gt",
+      "left": {
+        "op": "var",
+        "name": "annual"
+      },
+      "right": {
+        "op": "const",
+        "value": 0
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "All-in state cost for the years you plan",
+      "value": {
+        "op": "var",
+        "name": "total"
+      },
+      "format": "usd"
+    },
+    "rows": [
+      {
+        "label": "State formation filing fee",
+        "value": {
+          "op": "var",
+          "name": "formation"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Required first-year extras",
+        "value": {
+          "op": "var",
+          "name": "extra_year1"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "First year total",
+        "value": {
+          "op": "var",
+          "name": "first_year"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Recurring state fee per year",
+        "value": {
+          "op": "var",
+          "name": "annual"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Years after the first",
+        "value": {
+          "op": "var",
+          "name": "later_years"
+        },
+        "format": "raw"
+      },
+      {
+        "label": "Recurring fees for those years",
+        "value": {
+          "op": "var",
+          "name": "recurring_total"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Registered agent over the period",
+        "value": {
+          "op": "var",
+          "name": "agent_total"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "All-in total",
+        "value": {
+          "op": "var",
+          "name": "total"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Average per year",
+        "value": {
+          "op": "var",
+          "name": "avg"
+        },
+        "format": "usd"
+      }
+    ],
+    "applied": [
+      {
+        "text": "State: {state_name}."
+      },
+      {
+        "text": "First year {first_year|usd} = filing fee {formation|usd} + first-year extras {extra_year1|usd}."
+      },
+      {
+        "text": "Each later year {annual|usd} of state recurring fees."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "later_years"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Years 2 to {years|raw}: {recurring_total|usd}."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "agent"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "Registered agent: {agent_total|usd} over {years|raw} years."
+      },
+      {
+        "text": "All-in {total|usd}, an average of {avg|usd} a year."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "annual"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "The recurring fee is due on the state's own schedule: annual reports are typically due in the formation anniversary month, and late filing adds a penalty or dissolves the LLC."
+      }
+    ],
+    "caution": {
+      "text": "State entity fees only. Not included: publication (New York, $250 plus newspaper cost), taxes measured by revenue (California's $800 minimum franchise tax is included; Texas charges nothing below $2.65 million of annualized revenue but taxes margin above it), local business licenses, professional-service filings, and any expedited or card processing fee. New York's recurring line is the $9 biennial statement every two years, averaged to $4.50 a year; California adds a $20 Statement of Information with the first filing and every two years, averaged into its annual line. The state's current fee schedule decides — check it against the agency page before you pay."
+    }
+  },
+  "sources": [
+    {
+      "label": "New York Department of State — fee schedules (LLC articles $200, publication $50, biennial statement $9)",
+      "url": "https://dos.ny.gov/fee-schedules"
+    },
+    {
+      "label": "New Jersey Division of Revenue — LLC filing fees ($100 formation, $75 annual report, updated 2026-07-01)",
+      "url": "https://nj.gov/treasury/revenue/fees.shtml"
+    },
+    {
+      "label": "Delaware Division of Corporations — LLC/LP/GP annual tax $400",
+      "url": "https://corp.delaware.gov/alt-entitytaxinstructions/"
+    },
+    {
+      "label": "Wyoming Secretary of State — business filing fee schedule (revised June 2026)",
+      "url": "https://sos.wyo.gov/business/docs/businessfees.pdf"
+    },
+    {
+      "label": "Florida Division of Corporations — LLC fees ($125 formation, $138.75 annual report)",
+      "url": "https://dos.fl.gov/sunbiz/forms/fees"
+    },
+    {
+      "label": "California FTB — LLC annual tax $800",
+      "url": "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html"
+    },
+    {
+      "label": "California Secretary of State — articles of organization $70, Statement of Information $20",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=12190"
+    },
+    {
+      "label": "Texas Comptroller — franchise tax: $2.65 million no-tax-due threshold for report year 2026",
+      "url": "https://comptroller.texas.gov/taxes/franchise/forms/2026-franchise.php"
+    },
+    {
+      "label": "Washington Secretary of State — annual report $70; certificate of formation $200 online",
+      "url": "https://www.sos.wa.gov/corporations-charities/business-entities/online-filing-instructions/file-annual-report-multiple-entity-types-online"
+    },
+    {
+      "label": "Illinois LLC Act 805 ILCS 180/50-10 — articles $150, annual report $75",
+      "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/080501800K50-10.htm"
+    },
+    {
+      "label": "Georgia Code §14-11-1101 — articles of organization $100, annual registration $50 (state charges a $10 service charge on each)",
+      "url": "https://law.justia.com/codes/georgia/title-14/chapter-11/article-11/section-14-11-1101/"
+    },
+    {
+      "label": "North Carolina Secretary of State — articles $125, LLC annual report $200",
+      "url": "https://sosnc.gov/divisions/business_registration/annual_report_due_dates"
+    },
+    {
+      "label": "Colorado Secretary of State — business organizations fee schedule ($50 articles, $25 periodic report)",
+      "url": "https://www.coloradosos.gov/pubs/info_center/fees/business.html"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 New York, 3 years, no agent",
+      "inputs": {
+        "state": "ny",
+        "years": 3,
+        "agent": 0
+      },
+      "expect": {
+        "values": {
+          "first_year": 200,
+          "annual": 4.5,
+          "recurring_total": 9,
+          "total": 209,
+          "avg": 69.67
+        }
+      },
+      "note": "200 + 2 x 4.50 = 209."
+    },
+    {
+      "name": "V2 California, 3 years: the $800 franchise tax dominates",
+      "inputs": {
+        "state": "ca",
+        "years": 3,
+        "agent": 0
+      },
+      "expect": {
+        "values": {
+          "formation": 70,
+          "extra_year1": 20,
+          "first_year": 90,
+          "recurring_total": 1620,
+          "total": 1710,
+          "avg": 570
+        }
+      },
+      "note": "70 + 20 first-year Statement of Information; 810 a year thereafter."
+    },
+    {
+      "name": "V3 Texas, 5 years with a $150 agent",
+      "inputs": {
+        "state": "tx",
+        "years": 5,
+        "agent": 150
+      },
+      "expect": {
+        "values": {
+          "first_year": 300,
+          "annual": 0,
+          "recurring_total": 0,
+          "agent_total": 750,
+          "total": 1050,
+          "avg": 210
+        }
+      },
+      "note": "No annual state fee; 750 of agent cost makes the total 1,050."
+    },
+    {
+      "name": "V4 Delaware, 2 years",
+      "inputs": {
+        "state": "de",
+        "years": 2,
+        "agent": 0
+      },
+      "expect": {
+        "values": {
+          "first_year": 110,
+          "recurring_total": 400,
+          "total": 510
+        }
+      },
+      "note": "110 + 400 annual tax."
+    },
+    {
+      "name": "V5 Wyoming for a single year",
+      "inputs": {
+        "state": "wy",
+        "years": 1,
+        "agent": 0
+      },
+      "expect": {
+        "values": {
+          "first_year": 100,
+          "recurring_total": 0,
+          "total": 100,
+          "avg": 100
+        }
+      },
+      "note": "One year, no annual report yet."
+    },
+    {
+      "name": "V6 North Carolina, 3 years",
+      "inputs": {
+        "state": "nc",
+        "years": 3,
+        "agent": 0
+      },
+      "expect": {
+        "values": {
+          "first_year": 125,
+          "annual": 200,
+          "total": 525
+        }
+      },
+      "note": "125 + 2 x 200 = 525."
+    },
+    {
+      "name": "V7 Florida, 4 years with a $100 agent",
+      "inputs": {
+        "state": "fl",
+        "years": 4,
+        "agent": 100
+      },
+      "expect": {
+        "values": {
+          "first_year": 125,
+          "recurring_total": 416.25,
+          "agent_total": 400,
+          "total": 941.25,
+          "avg": 235.31
+        }
+      },
+      "note": "125 + 3 x 138.75 + 400."
+    },
+    {
+      "name": "V8 Washington, 2 years",
+      "inputs": {
+        "state": "wa",
+        "years": 2,
+        "agent": 0
+      },
+      "expect": {
+        "values": {
+          "first_year": 200,
+          "recurring_total": 70,
+          "total": 270
+        }
+      },
+      "note": "200 formation + 70 annual report."
+    }
+  ],
+  "footnote": "Fees per state, read from the agencies above on 2026-11-28: NY 200 / 4.50, NJ 100 / 75, DE 110 / 400, WY 100 / 60, FL 125 / 138.75, CA 70+20 / 810, TX 300 / 0, WA 200 / 70, IL 150 / 75, GA 110 / 60, NC 125 / 200, CO 50 / 25. First number is the formation filing fee, second the recurring annual charge. Not legal or tax advice."
+}

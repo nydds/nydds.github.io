@@ -1,0 +1,805 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "EN-SC-001",
+  "version": 1,
+  "title": "S-corp vs LLC: does the election pay for itself?",
+  "tab_label": "S-corp vs LLC",
+  "description": "The S election saves self-employment tax on the profit you leave in the business as a distribution — but only after you take a defensible salary, pay payroll tax on it, and add payroll and 1120-S filing costs. This compares both structures on the same profit: 15.3% on 92.35% of profit as an LLC against 15.3% on the salary plus FUTA as an S corporation, then shows the net gain, the compliance cost that would break even, and the profit level where the election starts to win.",
+  "inputs": [
+    {
+      "key": "net_profit",
+      "type": "number",
+      "label": "Net profit before owner pay ($)",
+      "default": 120000,
+      "min": 1000,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "Business profit for the year, before your salary or draws."
+    },
+    {
+      "key": "salary",
+      "type": "number",
+      "label": "Salary you would pay yourself (W-2) ($)",
+      "default": 65000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "Must be reasonable pay for the work you do — not the smallest number that saves tax."
+    },
+    {
+      "key": "admin_cost",
+      "type": "number",
+      "label": "Extra payroll and filing cost per year ($)",
+      "default": 1800,
+      "min": 0,
+      "max": 50000,
+      "step": 100,
+      "hint": "Payroll service, Forms 941/940 and W-2, Form 1120-S and K-1 prep: roughly $900–$2,700 for one owner."
+    },
+    {
+      "key": "other_wages",
+      "type": "number",
+      "label": "W-2 wages from another job ($)",
+      "default": 0,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "Wages already subject to Social Security tax reduce the room left under the $184,500 base."
+    }
+  ],
+  "tables": {
+    "wage_base": {
+      "type": "map",
+      "rows": {
+        "cap": 184500
+      }
+    }
+  },
+  "eligibility_gates": [
+    {
+      "id": "salary_above_profit",
+      "when": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "var",
+          "name": "net_profit"
+        }
+      },
+      "reason": "The salary cannot exceed the profit the business makes.",
+      "alternative": "Lower the salary to an amount the business can actually pay, or raise the profit."
+    },
+    {
+      "id": "no_salary",
+      "when": {
+        "op": "le",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "reason": "An S corporation owner who works in the business must be paid reasonable compensation; a zero salary is the arrangement the IRS reclassifies.",
+      "alternative": "Enter the salary you would defend as reasonable pay for your role."
+    }
+  ],
+  "steps": {
+    "se_base": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "net_profit"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.9235
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "ss_room": {
+      "op": "max",
+      "values": [
+        {
+          "op": "const",
+          "value": 0
+        },
+        {
+          "op": "sub",
+          "left": {
+            "op": "lookup",
+            "table": "wage_base",
+            "key": {
+              "op": "const",
+              "value": "cap"
+            }
+          },
+          "right": {
+            "op": "var",
+            "name": "other_wages"
+          }
+        }
+      ]
+    },
+    "llc_ss": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "min",
+              "values": [
+                {
+                  "op": "var",
+                  "name": "se_base"
+                },
+                {
+                  "op": "var",
+                  "name": "ss_room"
+                }
+              ]
+            },
+            "right": {
+              "op": "const",
+              "value": 0.124
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "llc_med": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "se_base"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.029
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "se_tax_llc": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "var",
+              "name": "llc_ss"
+            },
+            "right": {
+              "op": "var",
+              "name": "llc_med"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "scorp_ss": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "min",
+              "values": [
+                {
+                  "op": "var",
+                  "name": "salary"
+                },
+                {
+                  "op": "var",
+                  "name": "ss_room"
+                }
+              ]
+            },
+            "right": {
+              "op": "const",
+              "value": 0.124
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "scorp_med": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "salary"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.029
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "fica_scorp": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "var",
+              "name": "scorp_ss"
+            },
+            "right": {
+              "op": "var",
+              "name": "scorp_med"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "futa": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "const",
+              "value": 0.006
+            },
+            "right": {
+              "op": "min",
+              "values": [
+                {
+                  "op": "const",
+                  "value": 7000
+                },
+                {
+                  "op": "var",
+                  "name": "salary"
+                }
+              ]
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "payroll_saving": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "se_tax_llc"
+            },
+            "right": {
+              "op": "var",
+              "name": "fica_scorp"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "net_saving": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "sub",
+              "left": {
+                "op": "var",
+                "name": "payroll_saving"
+              },
+              "right": {
+                "op": "var",
+                "name": "admin_cost"
+              }
+            },
+            "right": {
+              "op": "var",
+              "name": "futa"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "abs_net": {
+      "op": "abs",
+      "value": {
+        "op": "var",
+        "name": "net_saving"
+      }
+    },
+    "breakeven_admin": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "sub",
+            "left": {
+              "op": "var",
+              "name": "payroll_saving"
+            },
+            "right": {
+              "op": "var",
+              "name": "futa"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "breakeven_profit": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "div",
+            "left": {
+              "op": "add",
+              "left": {
+                "op": "add",
+                "left": {
+                  "op": "var",
+                  "name": "fica_scorp"
+                },
+                "right": {
+                  "op": "var",
+                  "name": "admin_cost"
+                }
+              },
+              "right": {
+                "op": "var",
+                "name": "futa"
+              }
+            },
+            "right": {
+              "op": "const",
+              "value": 0.1412955
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "distribution": {
+      "op": "sub",
+      "left": {
+        "op": "var",
+        "name": "net_profit"
+      },
+      "right": {
+        "op": "var",
+        "name": "salary"
+      }
+    },
+    "wins": {
+      "op": "gt",
+      "left": {
+        "op": "var",
+        "name": "net_saving"
+      },
+      "right": {
+        "op": "const",
+        "value": 0
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "Net annual gain from the S election",
+      "value": {
+        "op": "var",
+        "name": "net_saving"
+      },
+      "format": "usd"
+    },
+    "rows": [
+      {
+        "label": "SE tax as a default LLC (15.3% on 92.35% of profit)",
+        "value": {
+          "op": "var",
+          "name": "se_tax_llc"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Payroll tax as an S corp (15.3% on the salary)",
+        "value": {
+          "op": "var",
+          "name": "fica_scorp"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "FUTA ($42 at a $7,000+ salary)",
+        "value": {
+          "op": "var",
+          "name": "futa"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Payroll-tax saving before costs",
+        "value": {
+          "op": "var",
+          "name": "payroll_saving"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Payroll and filing cost you enter",
+        "value": {
+          "op": "var",
+          "name": "admin_cost"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Net annual gain (or loss)",
+        "value": {
+          "op": "var",
+          "name": "net_saving"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Compliance cost this saving can absorb",
+        "value": {
+          "op": "var",
+          "name": "breakeven_admin"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Profit where the election breaks even at this salary",
+        "value": {
+          "op": "var",
+          "name": "breakeven_profit"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Distribution left untaxed by payroll (as S corp)",
+        "value": {
+          "op": "var",
+          "name": "distribution"
+        },
+        "format": "usd"
+      }
+    ],
+    "applied": [
+      {
+        "text": "As a default LLC: 92.35% of {net_profit|usd} = {se_base|usd} of net earnings, taxed {se_tax_llc|usd}."
+      },
+      {
+        "text": "As an S corp: 15.3% on a {salary|usd} salary = {fica_scorp|usd}, plus {futa|usd} of FUTA."
+      },
+      {
+        "text": "Payroll-tax saving {payroll_saving|usd}, minus {admin_cost|usd} of payroll and filing cost and {futa|usd} of FUTA = {net_saving|usd}."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "net_saving"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "At this salary the election clears its own cost by {net_saving|usd} a year, before the Section 199A effect described below."
+      },
+      {
+        "when": {
+          "op": "le",
+          "left": {
+            "op": "var",
+            "name": "net_saving"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "At this salary the election costs {abs_net|usd} a year: the compliance bill is bigger than the payroll-tax saving."
+      },
+      {
+        "text": "The S corp leaves {distribution|usd} as a distribution with no payroll tax — that is where the saving comes from."
+      },
+      {
+        "text": "Section 199A: the salary is not qualified business income, so each dollar moved from distribution to salary shrinks the 20% deduction. At a 22% bracket that gives back about 4.4 cents per dollar against the 15.3 cents saved — the real gap is smaller than the payroll-tax line suggests."
+      }
+    ],
+    "caution": {
+      "text": "Federal payroll tax only. Income tax, the Section 199A deduction, state franchise or entity-level taxes, workers' compensation, state unemployment insurance and your own time are not included; add them to the compliance cost. The breakeven profit assumes the salary stays the same and that profit times 92.35% stays below the $184,500 Social Security base. Salary must be reasonable compensation (IRS Fact Sheet 2008-25 factors). Not tax advice."
+    }
+  },
+  "sources": [
+    {
+      "label": "IRS — S corporation compensation and medical insurance issues (reasonable compensation)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporation-compensation-and-medical-insurance-issues"
+    },
+    {
+      "label": "IRS — Self-employment tax: 15.3% = 12.4% Social Security + 2.9% Medicare, 2026 base $184,500",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+    },
+    {
+      "label": "IRS — Instructions for Form 1120-S (S corporation return)",
+      "url": "https://www.irs.gov/instructions/i1120s"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 $120,000 profit, $65,000 salary, $1,800 of costs",
+      "inputs": {
+        "net_profit": 120000,
+        "salary": 65000,
+        "admin_cost": 1800,
+        "other_wages": 0
+      },
+      "expect": {
+        "values": {
+          "se_base": 110820,
+          "se_tax_llc": 16955.46,
+          "fica_scorp": 9945,
+          "futa": 42,
+          "payroll_saving": 7010.46,
+          "net_saving": 5168.46,
+          "breakeven_admin": 6968.46,
+          "distribution": 55000
+        }
+      },
+      "note": "LLC: 13,741.68 + 3,213.78 = 16,955.46. S corp: 8,060 + 1,885 = 9,945. Saving 7,010.46; minus 42 FUTA and 1,800 = 5,168.46."
+    },
+    {
+      "name": "V2 $60,000 profit with a $45,000 salary loses money",
+      "inputs": {
+        "net_profit": 60000,
+        "salary": 45000,
+        "admin_cost": 1800,
+        "other_wages": 0
+      },
+      "expect": {
+        "values": {
+          "se_tax_llc": 8477.73,
+          "fica_scorp": 6885,
+          "payroll_saving": 1592.73,
+          "net_saving": -249.27,
+          "breakeven_admin": 1550.73
+        }
+      },
+      "note": "Saving 1,592.73 does not cover 42 + 1,800: the election loses 249.27."
+    },
+    {
+      "name": "V3 $250,000 profit, $100,000 salary, $2,500 of costs",
+      "inputs": {
+        "net_profit": 250000,
+        "salary": 100000,
+        "admin_cost": 2500,
+        "other_wages": 0
+      },
+      "expect": {
+        "values": {
+          "se_tax_llc": 29573.38,
+          "fica_scorp": 15300,
+          "payroll_saving": 14273.38,
+          "net_saving": 11731.38,
+          "breakeven_profit": 126274.37
+        }
+      },
+      "note": "LLC 22,878 + 6,695.38 = 29,573.38; S corp 12,400 + 2,900 = 15,300; net 14,273.38 - 2,542 = 11,731.38."
+    },
+    {
+      "name": "V4 Salary above profit is rejected",
+      "inputs": {
+        "net_profit": 50000,
+        "salary": 60000,
+        "admin_cost": 1800,
+        "other_wages": 0
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "salary_above_profit"
+      },
+      "note": "A salary cannot be larger than the profit."
+    },
+    {
+      "name": "V5 $40,000 profit with a $30,000 salary",
+      "inputs": {
+        "net_profit": 40000,
+        "salary": 30000,
+        "admin_cost": 2000,
+        "other_wages": 0
+      },
+      "expect": {
+        "values": {
+          "se_tax_llc": 5651.82,
+          "fica_scorp": 4590,
+          "payroll_saving": 1061.82,
+          "net_saving": -980.18
+        }
+      },
+      "note": "1,061.82 - 42 - 2,000 = -980.18."
+    },
+    {
+      "name": "V6 Another job already uses the whole Social Security base",
+      "inputs": {
+        "net_profit": 100000,
+        "salary": 60000,
+        "admin_cost": 1800,
+        "other_wages": 200000
+      },
+      "expect": {
+        "values": {
+          "ss_room": 0,
+          "se_tax_llc": 2678.15,
+          "fica_scorp": 1740,
+          "payroll_saving": 938.15,
+          "net_saving": -903.85
+        }
+      },
+      "note": "With no Social Security room both sides pay 2.9% only: 2,678.15 vs 1,740."
+    },
+    {
+      "name": "V7 Zero salary is rejected",
+      "inputs": {
+        "net_profit": 150000,
+        "salary": 0,
+        "admin_cost": 1800,
+        "other_wages": 0
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "no_salary"
+      },
+      "note": "Reasonable compensation is required."
+    }
+  ],
+  "footnote": "One owner-operator, federal payroll tax only, 2026 wage base $184,500, FUTA 0.6% on the first $7,000 of wages. Payroll-tax saving = 15.3% x 92.35% x profit - 15.3% x salary while total earnings stay under the wage base. Read from first-party sources on 2026-11-28."
+}

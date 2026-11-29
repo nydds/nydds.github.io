@@ -1,0 +1,667 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "EN-QE-001",
+  "version": 1,
+  "title": "Q4 estimated tax helper (safe harbor check)",
+  "tab_label": "Q4 estimated tax",
+  "description": "How much do you still have to send the IRS by January 15, 2027? Compare the two federal safe harbors — 90% of this year's tax, or 100% of last year's tax (110% when last year's AGI was over $150,000) — subtract what you have already paid, and see both the amount that stops the underpayment penalty and the balance you will still owe in April.",
+  "inputs": [
+    {
+      "key": "current_tax",
+      "type": "number",
+      "label": "Projected total 2026 tax ($)",
+      "default": 32000,
+      "min": 0,
+      "max": 10000000,
+      "step": 500,
+      "hint": "Line 11c of Form 1040-ES: all income tax plus self-employment tax for 2026."
+    },
+    {
+      "key": "prior_tax",
+      "type": "number",
+      "label": "Total tax on your 2025 return ($)",
+      "default": 24000,
+      "min": 0,
+      "max": 10000000,
+      "step": 500,
+      "hint": "Form 1040 line 24 of the return you filed for 2025."
+    },
+    {
+      "key": "prior_agi",
+      "type": "number",
+      "label": "Adjusted gross income on your 2025 return ($)",
+      "default": 180000,
+      "min": 0,
+      "max": 10000000,
+      "step": 1000,
+      "hint": "Over $150,000 ($75,000 married filing separately) lifts the prior-year safe harbor from 100% to 110%."
+    },
+    {
+      "key": "filing_status",
+      "type": "select",
+      "label": "Filing status for 2026",
+      "default": "single",
+      "options": [
+        {
+          "value": "single",
+          "label": "Single"
+        },
+        {
+          "value": "mfj",
+          "label": "Married filing jointly"
+        },
+        {
+          "value": "mfs",
+          "label": "Married filing separately"
+        },
+        {
+          "value": "hoh",
+          "label": "Head of household"
+        }
+      ]
+    },
+    {
+      "key": "paid_so_far",
+      "type": "number",
+      "label": "Already paid for 2026 ($)",
+      "default": 18000,
+      "min": 0,
+      "max": 10000000,
+      "step": 500,
+      "hint": "W-2 withholding plus estimated payments you have already sent."
+    }
+  ],
+  "tables": {
+    "agi_threshold": {
+      "type": "map",
+      "rows": {
+        "single": 150000,
+        "mfj": 150000,
+        "mfs": 75000,
+        "hoh": 150000
+      }
+    }
+  },
+  "eligibility_gates": [
+    {
+      "id": "no_current_tax",
+      "when": {
+        "op": "le",
+        "left": {
+          "op": "var",
+          "name": "current_tax"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "reason": "With no projected 2026 tax there is no estimated tax to pay.",
+      "alternative": "Enter the total tax you expect for 2026 (income tax plus self-employment tax)."
+    }
+  ],
+  "steps": {
+    "threshold": {
+      "op": "lookup",
+      "table": "agi_threshold",
+      "key": {
+        "op": "var",
+        "name": "filing_status"
+      }
+    },
+    "prior_multiplier": {
+      "op": "if",
+      "cond": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "prior_agi"
+        },
+        "right": {
+          "op": "var",
+          "name": "threshold"
+        }
+      },
+      "then": {
+        "op": "const",
+        "value": 1.1
+      },
+      "else": {
+        "op": "const",
+        "value": 1.0
+      }
+    },
+    "req_current": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "current_tax"
+            },
+            "right": {
+              "op": "const",
+              "value": 0.9
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "req_prior": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "mul",
+            "left": {
+              "op": "var",
+              "name": "prior_tax"
+            },
+            "right": {
+              "op": "var",
+              "name": "prior_multiplier"
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "required": {
+      "op": "min",
+      "values": [
+        {
+          "op": "var",
+          "name": "req_current"
+        },
+        {
+          "op": "var",
+          "name": "req_prior"
+        }
+      ]
+    },
+    "gap_raw": {
+      "op": "sub",
+      "left": {
+        "op": "var",
+        "name": "required"
+      },
+      "right": {
+        "op": "var",
+        "name": "paid_so_far"
+      }
+    },
+    "q4_payment": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "max",
+            "values": [
+              {
+                "op": "const",
+                "value": 0
+              },
+              {
+                "op": "var",
+                "name": "gap_raw"
+              }
+            ]
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "paid_ratio": {
+      "op": "if",
+      "cond": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "required"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "then": {
+        "op": "div",
+        "left": {
+          "op": "var",
+          "name": "paid_so_far"
+        },
+        "right": {
+          "op": "var",
+          "name": "required"
+        }
+      },
+      "else": {
+        "op": "const",
+        "value": 1
+      }
+    },
+    "owed_at_filing": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "max",
+            "values": [
+              {
+                "op": "const",
+                "value": 0
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "current_tax"
+                },
+                "right": {
+                  "op": "var",
+                  "name": "paid_so_far"
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "balance_after_q4": {
+      "op": "div",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "mul",
+          "left": {
+            "op": "max",
+            "values": [
+              {
+                "op": "const",
+                "value": 0
+              },
+              {
+                "op": "sub",
+                "left": {
+                  "op": "sub",
+                  "left": {
+                    "op": "var",
+                    "name": "current_tax"
+                  },
+                  "right": {
+                    "op": "var",
+                    "name": "paid_so_far"
+                  }
+                },
+                "right": {
+                  "op": "var",
+                  "name": "q4_payment"
+                }
+              }
+            ]
+          },
+          "right": {
+            "op": "const",
+            "value": 100
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 100
+      }
+    },
+    "met_safe_harbor": {
+      "op": "ge",
+      "left": {
+        "op": "var",
+        "name": "paid_so_far"
+      },
+      "right": {
+        "op": "var",
+        "name": "required"
+      }
+    },
+    "under_1000": {
+      "op": "lt",
+      "left": {
+        "op": "var",
+        "name": "owed_at_filing"
+      },
+      "right": {
+        "op": "const",
+        "value": 1000
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "Pay by January 15, 2027 to stay safe",
+      "value": {
+        "op": "var",
+        "name": "q4_payment"
+      },
+      "format": "usd"
+    },
+    "rows": [
+      {
+        "label": "90% of 2026 projected tax",
+        "value": {
+          "op": "var",
+          "name": "req_current"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Prior-year safe harbor (100% or 110% of 2025 tax)",
+        "value": {
+          "op": "var",
+          "name": "req_prior"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Required annual payment (the smaller of the two)",
+        "value": {
+          "op": "var",
+          "name": "required"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Already paid for 2026",
+        "value": {
+          "op": "var",
+          "name": "paid_so_far"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Share of the safe harbor already covered",
+        "value": {
+          "op": "var",
+          "name": "paid_ratio"
+        },
+        "format": "pct"
+      },
+      {
+        "label": "January 15, 2027 payment needed",
+        "value": {
+          "op": "var",
+          "name": "q4_payment"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Balance still due with the 2026 return",
+        "value": {
+          "op": "var",
+          "name": "balance_after_q4"
+        },
+        "format": "usd"
+      },
+      {
+        "label": "Total tax still unpaid before the January payment",
+        "value": {
+          "op": "var",
+          "name": "owed_at_filing"
+        },
+        "format": "usd"
+      }
+    ],
+    "applied": [
+      {
+        "text": "2026 safe harbor: 90% of {current_tax|usd} = {req_current|usd}."
+      },
+      {
+        "text": "2025 safe harbor: {prior_multiplier|pct} of {prior_tax|usd} = {req_prior|usd} (2025 AGI {prior_agi|usd} against the {threshold|usd} threshold)."
+      },
+      {
+        "text": "The IRS penalty is avoided by paying at least the smaller figure, {required|usd}, across withholding and estimated payments."
+      },
+      {
+        "text": "You have paid {paid_so_far|usd}, so {q4_payment|usd} is still due on January 15, 2027."
+      },
+      {
+        "when": {
+          "op": "ge",
+          "left": {
+            "op": "var",
+            "name": "paid_so_far"
+          },
+          "right": {
+            "op": "var",
+            "name": "required"
+          }
+        },
+        "text": "You have already met the 2026 safe harbor, so nothing is required on January 15, 2027 — any shortfall is simply settled with the return."
+      },
+      {
+        "when": {
+          "op": "lt",
+          "left": {
+            "op": "var",
+            "name": "owed_at_filing"
+          },
+          "right": {
+            "op": "const",
+            "value": 1000
+          }
+        },
+        "text": "The unpaid balance is under $1,000, which by itself generally avoids the underpayment penalty."
+      },
+      {
+        "text": "After the January payment, roughly {balance_after_q4|usd} of tax would still be due with the 2026 return filed by mid-April 2027."
+      },
+      {
+        "when": {
+          "op": "le",
+          "left": {
+            "op": "var",
+            "name": "prior_tax"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "You had no 2025 tax liability, so the prior-year route gives no cushion here; the 90% test is the one that applies. If you were a full-year US resident with zero 2025 tax, the estimated tax rules did not require payments at all for 2026."
+      }
+    ],
+    "caution": {
+      "text": "The January 15, 2027 payment covers income from September 1 to December 31, 2026, and you do not owe it if you file the 2026 return by February 1, 2027 and pay the whole balance. Paying the safe-harbor amount stops the penalty but does not pay your tax: the difference is still due in April. Annualized installments, farming and fishing income, and state estimated tax follow different rules. Not tax advice."
+    }
+  },
+  "sources": [
+    {
+      "label": "IRS — Estimated taxes for individuals (90% / 100% / 110% safe harbors)",
+      "url": "https://www.irs.gov/faqs/estimated-tax/individuals/individuals"
+    },
+    {
+      "label": "IRS — 2026 Form 1040-ES: due dates April 15, June 15, September 15, 2026 and January 15, 2027",
+      "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"
+    },
+    {
+      "label": "IRS — Topic no. 306, penalty for underpayment of estimated tax",
+      "url": "https://www.irs.gov/taxtopics/tc306"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 $32,000 projected tax, $24,000 prior tax, AGI $180,000 (110%), $18,000 paid",
+      "inputs": {
+        "current_tax": 32000,
+        "prior_tax": 24000,
+        "prior_agi": 180000,
+        "filing_status": "single",
+        "paid_so_far": 18000
+      },
+      "expect": {
+        "values": {
+          "prior_multiplier": 1.1,
+          "req_current": 28800,
+          "req_prior": 26400,
+          "required": 26400,
+          "q4_payment": 8400,
+          "balance_after_q4": 5600
+        }
+      },
+      "note": "90% = 28,800; 110% x 24,000 = 26,400 is smaller; 26,400 - 18,000 = 8,400; 32,000 - 18,000 - 8,400 = 5,600 left for April."
+    },
+    {
+      "name": "V2 Same numbers but AGI $140,000 keeps the 100% test",
+      "inputs": {
+        "current_tax": 32000,
+        "prior_tax": 24000,
+        "prior_agi": 140000,
+        "filing_status": "single",
+        "paid_so_far": 18000
+      },
+      "expect": {
+        "values": {
+          "prior_multiplier": 1.0,
+          "req_prior": 24000,
+          "required": 24000,
+          "q4_payment": 6000,
+          "balance_after_q4": 8000
+        }
+      },
+      "note": "100% x 24,000 = 24,000; 24,000 - 18,000 = 6,000 due in January."
+    },
+    {
+      "name": "V3 Safe harbor already met",
+      "inputs": {
+        "current_tax": 50000,
+        "prior_tax": 20000,
+        "prior_agi": 300000,
+        "filing_status": "mfj",
+        "paid_so_far": 30000
+      },
+      "expect": {
+        "values": {
+          "req_current": 45000,
+          "req_prior": 22000,
+          "required": 22000,
+          "q4_payment": 0,
+          "balance_after_q4": 20000
+        }
+      },
+      "note": "22,000 required, 30,000 already paid: nothing due in January, 20,000 remains for April."
+    },
+    {
+      "name": "V4 No 2025 tax liability",
+      "inputs": {
+        "current_tax": 8000,
+        "prior_tax": 0,
+        "prior_agi": 0,
+        "filing_status": "single",
+        "paid_so_far": 7000
+      },
+      "expect": {
+        "values": {
+          "req_prior": 0,
+          "required": 0,
+          "q4_payment": 0,
+          "balance_after_q4": 1000
+        }
+      },
+      "note": "Prior-year route gives zero, so the smaller figure is 0 and only the 1,000 balance is left."
+    },
+    {
+      "name": "V5 $12,000 tax against $15,000 last year",
+      "inputs": {
+        "current_tax": 12000,
+        "prior_tax": 15000,
+        "prior_agi": 90000,
+        "filing_status": "single",
+        "paid_so_far": 5000
+      },
+      "expect": {
+        "values": {
+          "req_current": 10800,
+          "req_prior": 15000,
+          "required": 10800,
+          "q4_payment": 5800,
+          "balance_after_q4": 1200
+        }
+      },
+      "note": "90% x 12,000 = 10,800 is smaller than 15,000; 10,800 - 5,000 = 5,800."
+    },
+    {
+      "name": "V6 Married filing separately: the 110% trigger drops to $75,000",
+      "inputs": {
+        "current_tax": 30000,
+        "prior_tax": 20000,
+        "prior_agi": 80000,
+        "filing_status": "mfs",
+        "paid_so_far": 20000
+      },
+      "expect": {
+        "values": {
+          "prior_multiplier": 1.1,
+          "req_prior": 22000,
+          "required": 22000,
+          "q4_payment": 2000,
+          "balance_after_q4": 8000
+        }
+      },
+      "note": "AGI 80,000 > 75,000 so 110% applies: 22,000; 22,000 - 20,000 = 2,000."
+    },
+    {
+      "name": "V7 No projected tax (not applicable)",
+      "inputs": {
+        "current_tax": 0,
+        "prior_tax": 0,
+        "prior_agi": 0,
+        "filing_status": "single",
+        "paid_so_far": 0
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "no_current_tax"
+      },
+      "note": "Nothing to pay when the projected tax is zero."
+    }
+  ],
+  "footnote": "Federal individuals only, calendar-year taxpayer, one annualized safe-harbor test. 2026 quarterly due dates: April 15, June 15, September 15, 2026 and January 15, 2027. Read from first-party sources on 2026-11-28."
+}
