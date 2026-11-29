@@ -1,5 +1,5 @@
 {
-  "description": "Compare what your savings earn at your current APY versus a higher APY over a number of months. Simple-interest estimate: balance x APY x months/12, rounded to the nearest cent. The FDIC national average savings APY was 0.39% in November 2026, while many high-yield accounts paid around 4%.",
+  "description": "Compare what your savings earn at your current APY versus a higher APY over a number of months. Simple-interest estimate: balance x APY x months/12, rounded to the nearest cent. The FDIC national average savings APY was 0.39% in November 2026, and the new-APY field starts at 4%, a rate common at online high-yield savings accounts.",
   "eligibility_gates": [
     {
       "id": "higher_rate",
@@ -133,12 +133,8 @@
   },
   "sources": [
     {
-      "label": "FDIC national average savings rate, November 2026 (0.39% APY) — via NerdWallet",
-      "url": "https://www.nerdwallet.com/banking/learn/average-rates-for-deposit-accounts?trk_channel=web&trk_copy=Average+Bank+Interest+Rates+for+Savings+Accounts%2C+CDs+and+More&trk_element=hyperlink&trk_elementPosition=8&trk_location=PostList&trk_subLocation=tiles"
-    },
-    {
-      "label": "Average savings account interest rate, November 2026 (FDIC data) — Motley Fool",
-      "url": "https://www.fool.com/money/research/average-savings-account-interest-rate/"
+      "label": "FDIC national average savings rate, November 2026 (0.39% APY)",
+      "url": "https://www.fdic.gov/national-rates-and-rate-caps"
     }
   ],
   "steps": {
