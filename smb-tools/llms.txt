@@ -4,7 +4,7 @@
 # Full pages: https://nydds.github.io/smb-tools/
 # Disclosure: Some links on this site may earn us a commission at no extra cost to you.
 
-> Small Business Tools Hub compares invoicing, CRM, SEO, collaboration, scheduling and tax software for US small businesses in plain English. Every price is read on the vendor's official pricing page and carries the date it was checked (2026-11-26 for the first five guides, 2026-11-29 for the six newer ones). Every guide includes an interactive cost calculator that runs in the browser. No fake reviews, no invented testimonials, no star ratings.
+> Small Business Tools Hub compares invoicing, CRM, SEO, collaboration, scheduling and tax software for US small businesses in plain English. Every price is read on the vendor's official pricing page and carries the date it was checked (2026-11-26 for the first five guides, 2026-11-29 for the eight newer ones). Every guide includes an interactive cost calculator that runs in the browser. No fake reviews, no invented testimonials, no star ratings.
 
 ## Guides
 
@@ -20,11 +20,17 @@
 - [1099-NEC in 2026](https://nydds.github.io/smb-tools/1099-nec-threshold-2026.html) (checked 2026-11-29): the reporting threshold is $2,000 for tax years beginning after 2025 (inflation-indexed from 2027) while self-employment tax still starts at $400 of net earnings.
 - [LLC annual fees: Wyoming vs Delaware vs Florida](https://nydds.github.io/smb-tools/llc-annual-report-fees-2026.html) (checked 2026-11-29): WY $60/yr ($61.44 by card), DE $400/yr due June 1 plus a $200 penalty and 1.5%/mo if late, FL $138.75 due May 1 plus a $400 late fee.
 - [Keeper Tax pricing](https://nydds.github.io/smb-tools/keepertax-pricing.html) (checked 2026-11-29): Bookkeeping only $20/mo; Standard $199/yr; Premium $399/yr; Business $1,199/yr; 14-day trial on every plan.
+- [QuickBooks vs Wave](https://nydds.github.io/smb-tools/quickbooks-vs-wave.html) (checked 2026-11-29): QuickBooks Free $0 is capped at 1 user, 2 invoices/mo, 1 bank, no accountant access; Wave Starter $0 has unlimited invoices but no bank feed, and user/accountant access is Pro-only. Wave Pro $19/mo ($190/yr) vs QuickBooks Lite $20/mo; QuickBooks Simple Start $38 (1 user + 2 accountant seats).
+- [Gusto vs OnPay](https://nydds.github.io/smb-tools/gusto-vs-onpay.html) (checked 2026-11-29): both charge $49/mo + $6 per person on the base plan. Gusto Plus $80 + $12 for multi-state/time tracking; Gusto Premium $180 + $22 for HR. OnPay includes multi-state, sells time tracking at +$15 base + $4/worker and HR at +$15 base + $2/worker, bundle $70 base + $10/worker.
 
 ## Verified prices (list prices, date checked)
 
 - FreshBooks (2026-11-29): Lite $23/mo, Plus $43/mo, Premium $70/mo; 30-day trial; no free plan; team members $11/mo each; card fees 2.9% + $0.30 (Amex/corporate 3.5% + $0.30; ACH 1%).
 - QuickBooksOnline (2026-11-29): Free $0, Simple Start $38/mo (1 user), Essentials $85 (3 users), Plus $140 (5), Advanced $340 (25); 30-day trial; all paid plans include 2 accountant seats (3 on Advanced).
+- QuickBooks Lite (2026-11-29): $20/mo list, 1 user, no accountant access, unlimited invoices, 2 banks, 3 contractors; 70% promo was running on 11-29.
+- Wave (2026-11-29): Starter $0 (unlimited invoices/estimates/bills/bookkeeping records, manual entry, no extra users); Pro $19/mo or $190/yr with auto bank imports, auto-categorization, user access; card fees Starter 2.9% + $0.60, Pro 2.9% + $0 on first 10 card transactions/mo then 2.9% + $0.60; receipts add-on $8/mo or $72/yr; payroll add-on from $40/mo; bookkeepers from $149/mo.
+- Gusto (2026-11-29): Solo $49/mo + $6/person; Simple $49 + $6; Plus $80 + $12 (multi-state, time tracking, contractor invoice upload, next-day pay); Premium $180 + $22 (named advisor, HR, compliance, same-day pay); Time & Attendance Plus on Simple $6/person; contractors billed per person only in months paid.
+- OnPay (2026-11-29): Payroll Essentials $49 base + $6/worker (unlimited pay runs, W-2/1099, all states, federal/state/local filings); HR add-on +$15 base + $2/worker; Time Tracking +$15 base + $4/worker; bundle payroll+time+HR $70 base + $10/worker; Compliance Resources +$10 base; Live HR Support +$65 base; page advertises "get your first month free" (conditions not printed).
 - HubSpot (2026-11-26): Free CRM $0 (2 users, 1,000 contacts); Starter $20/seat/mo; Professional from $890/mo; Enterprise from $3,600/mo.
 - Semrush (2026-11-29): Free $0 (1 demo project, 10 reports/day); SEO $139/mo or $117.33 annual; Starter $199 / $165.17; Pro+ $299 / $248.17; Advanced custom; websites 5/5/15/40; keywords/day 500/500/1,500/5,000; extra users from $45/mo.
 - Ahrefs (2026-11-29): $29 one-month starter plan; Lite $129/mo or $1,290/yr; Standard $249 / $2,490; Advanced $449 / $4,490; Enterprise $999 / $9,990; tracked keywords 750/2,000/5,000; projects 5/20/50; extra users $40/$60/$80 per month ($400/$600/$800 per year); Lite allows 3 users total, Standard 6, Advanced 11.

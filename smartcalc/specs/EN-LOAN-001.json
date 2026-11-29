@@ -83,7 +83,7 @@
       }
     ],
     "caution": {
-      "text": "Principal and interest only, fixed rate, equal monthly payments, standard amortization formula M = P x r / (1 - (1 + r)^-n), rounded to the nearest cent. Taxes, insurance, fees, and variable-rate changes are not included; your lender's quote is authoritative. Not financial advice."
+      "text": "Principal and interest only, fixed rate, equal monthly payments, standard amortization formula M = P x r / (1 - (1 + r)^-n), rounded to the nearest cent. Taxes, insurance, fees, and variable-rate changes are not included; your lender's quote is authoritative. The formula reproduces the Consumer Financial Protection Bureau's worked example ($100,000 at 4% for 30 years = $477 a month). Not financial advice."
     },
     "headline": {
       "label": "Monthly savings with rate B",
@@ -138,12 +138,16 @@
   },
   "sources": [
     {
-      "label": "Standard amortization formula M = P x r / (1 - (1 + r)^-n) — CampusDown loan calculator",
-      "url": "https://campusdown.com/en/calc/loan"
+      "label": "How mortgage lenders calculate monthly payments — Consumer Financial Protection Bureau (lenders use a standard formula; $100,000 at 4% for 30 years is $477 a month)",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/"
     },
     {
-      "label": "Loan amortization and the standard payment formula — Chase mortgage education",
-      "url": "https://www.chase.com/personal/mortgage/education/financing-a-home/loan-amortization"
+      "label": "What is amortization and how could it affect my auto loan? — Consumer Financial Protection Bureau (fixed monthly payment; more of each early payment goes to interest)",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/"
+    },
+    {
+      "label": "What is the difference between a mortgage interest rate and an APR? — Consumer Financial Protection Bureau (APR includes points and fees on top of the interest rate)",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/"
     }
   ],
   "steps": {
