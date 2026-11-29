@@ -1,0 +1,753 @@
+{
+  "description": "대출 잔액·연 금리·상환 기간·상환 방식을 넣으면 월 상환액과 총 이자·총 상환액을 계산합니다. 원리금균등상환은 매달 같은 금액, 원금균등상환은 원금은 매달 같고 이자는 줄어듭니다. 두 방식의 총 이자 차이와 양수 전·후에 따른 상환 채널 안내도 함께 보여줍니다.",
+  "eligibility_gates": [
+    {
+      "alternative": "대출 잔액을 0보다 크게 입력하세요. HF 홈페이지에서 내 대출 잔액을 먼저 확인하세요.",
+      "id": "balance_positive",
+      "reason": "대출 잔액이 0원이면 계산할 상환액이 없습니다.",
+      "when": {
+        "left": {
+          "name": "balance",
+          "op": "var"
+        },
+        "op": "le",
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      }
+    }
+  ],
+  "id": "B264",
+  "inputs": [
+    {
+      "default": 200000000,
+      "key": "balance",
+      "label": "대출 잔액 (원)",
+      "max": 2000000000,
+      "min": 0,
+      "step": 1000000,
+      "type": "number"
+    },
+    {
+      "default": 4.5,
+      "key": "annual_rate",
+      "label": "연 금리 (% 연이율)",
+      "max": 20,
+      "min": 0,
+      "step": 0.1,
+      "type": "number"
+    },
+    {
+      "default": 360,
+      "key": "months",
+      "label": "상환 기간 (개월)",
+      "max": 480,
+      "min": 1,
+      "step": 1,
+      "type": "number"
+    },
+    {
+      "default": "annuity",
+      "key": "method",
+      "label": "상환 방식",
+      "options": [
+        {
+          "label": "원리금균등상환 (매달 같은 금액)",
+          "value": "annuity"
+        },
+        {
+          "label": "원금균등상환 (원금은 매달 동일, 이자는 감소)",
+          "value": "equal_principal"
+        }
+      ],
+      "type": "select"
+    },
+    {
+      "key": "transfer_status",
+      "type": "select",
+      "label": "대출 양수 여부",
+      "default": "after",
+      "options": [
+        {
+          "value": "after",
+          "label": "양수 후 (주택금융공사로 넘어온 계좌)"
+        },
+        {
+          "value": "before",
+          "label": "양수 전 (아직 은행에 있는 계좌)"
+        }
+      ]
+    }
+  ],
+  "outputs": {
+    "applied": [
+      {
+        "text": "월 상환액 {monthly_payment} × {months|raw}개월 = 총 상환액 {total_repayment} (총 이자 {total_interest})"
+      },
+      {
+        "text": "첫 달 {first_payment} → 마지막 달 {last_payment}"
+      },
+      {
+        "when": {
+          "op": "var",
+          "name": "is_annuity"
+        },
+        "text": "원금균등으로 바꾸면 총 이자를 {interest_diff} 아낄 수 있습니다 (첫 달 {eq_first}, 마지막 달 {eq_last})."
+      },
+      {
+        "when": {
+          "op": "not",
+          "value": {
+            "op": "var",
+            "name": "is_annuity"
+          }
+        },
+        "text": "원리금균등이면 월 {an_monthly}씩 내고 총 이자 {an_interest} — 원금균등이 {interest_diff} 이자를 아낍니다."
+      },
+      {
+        "when": {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "transfer_status"
+          },
+          "right": {
+            "op": "const",
+            "value": "before"
+          }
+        },
+        "text": "양수 전 계좌는 가상계좌를 쓸 수 없습니다. CMS 실시간 이체(오전 8시 30분~오후 6시)나 홈페이지 실시간 이체(평일 오전 8시 30분~오후 6시)를 이용하세요."
+      },
+      {
+        "when": {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "transfer_status"
+          },
+          "right": {
+            "op": "const",
+            "value": "after"
+          }
+        },
+        "text": "양수 후 계좌는 가상계좌(오전 8시 30분~오후 11시, 발급 당일만 유효·취소 불가)로 상환할 수 있습니다."
+      }
+    ],
+    "caution": {
+      "text": "월 상환액은 원 단위 반올림 결과이며, 실제 상환액은 금리 변동·대출 조건·중도상환에 따라 달라집니다. 마지막 달 상환액은 반올림 잔액 정산으로 달라질 수 있습니다. 금리는 한국주택금융공사 홈페이지에서 최신 조건을 확인하세요. 참고용 계산이며 금융 자문이 아닙니다."
+    },
+    "headline": {
+      "format": "krw",
+      "label": "월 상환액 (첫 달 기준)",
+      "value": {
+        "name": "monthly_payment",
+        "op": "var"
+      }
+    },
+    "rows": [
+      {
+        "format": "krw",
+        "label": "대출 잔액",
+        "value": {
+          "name": "balance",
+          "op": "var"
+        }
+      },
+      {
+        "format": "raw",
+        "label": "연 금리",
+        "value": {
+          "name": "annual_rate",
+          "op": "var"
+        }
+      },
+      {
+        "format": "raw",
+        "label": "상환 기간 (개월)",
+        "value": {
+          "name": "months",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "첫 달 상환액",
+        "value": {
+          "name": "first_payment",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "마지막 달 상환액",
+        "value": {
+          "name": "last_payment",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "총 이자",
+        "value": {
+          "name": "total_interest",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "총 상환액",
+        "value": {
+          "name": "total_repayment",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "총 이자 차이(원리금균등 − 원금균등)",
+        "value": {
+          "op": "var",
+          "name": "interest_diff"
+        }
+      }
+    ]
+  },
+  "schema": "calc_spec/v1",
+  "sources": [
+    {
+      "label": "한국주택금융공사 홈페이지",
+      "url": "https://www.hf.go.kr/"
+    },
+    {
+      "label": "한국주택금융공사 HF톡 챗봇·인터넷 금융서비스 안내",
+      "url": "https://www.hf.go.kr/ko/sub04/sub04_08.do?mode=view&articleNo=498588&article.offset=210&articleLimit=10"
+    }
+  ],
+  "steps": {
+    "monthly_rate": {
+      "left": {
+        "name": "annual_rate",
+        "op": "var"
+      },
+      "op": "div",
+      "right": {
+        "op": "const",
+        "value": 1200
+      }
+    },
+    "principal": {
+      "left": {
+        "name": "balance",
+        "op": "var"
+      },
+      "op": "div",
+      "right": {
+        "name": "months",
+        "op": "var"
+      }
+    },
+    "neg_months": {
+      "op": "neg",
+      "value": {
+        "name": "months",
+        "op": "var"
+      }
+    },
+    "base": {
+      "left": {
+        "op": "const",
+        "value": 1
+      },
+      "op": "add",
+      "right": {
+        "name": "monthly_rate",
+        "op": "var"
+      }
+    },
+    "powf": {
+      "left": {
+        "name": "base",
+        "op": "var"
+      },
+      "op": "pow",
+      "right": {
+        "name": "neg_months",
+        "op": "var"
+      }
+    },
+    "denom": {
+      "left": {
+        "op": "const",
+        "value": 1
+      },
+      "op": "sub",
+      "right": {
+        "name": "powf",
+        "op": "var"
+      }
+    },
+    "numer": {
+      "left": {
+        "name": "balance",
+        "op": "var"
+      },
+      "op": "mul",
+      "right": {
+        "name": "monthly_rate",
+        "op": "var"
+      }
+    },
+    "an_raw": {
+      "cond": {
+        "left": {
+          "name": "annual_rate",
+          "op": "var"
+        },
+        "op": "eq",
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "else": {
+        "left": {
+          "name": "numer",
+          "op": "var"
+        },
+        "op": "div",
+        "right": {
+          "name": "denom",
+          "op": "var"
+        }
+      },
+      "op": "if",
+      "then": {
+        "name": "principal",
+        "op": "var"
+      }
+    },
+    "an_monthly": {
+      "op": "round",
+      "value": {
+        "name": "an_raw",
+        "op": "var"
+      }
+    },
+    "an_total": {
+      "left": {
+        "name": "an_monthly",
+        "op": "var"
+      },
+      "op": "mul",
+      "right": {
+        "name": "months",
+        "op": "var"
+      }
+    },
+    "an_interest": {
+      "left": {
+        "name": "an_total",
+        "op": "var"
+      },
+      "op": "sub",
+      "right": {
+        "name": "balance",
+        "op": "var"
+      }
+    },
+    "eq_first": {
+      "op": "round",
+      "value": {
+        "left": {
+          "name": "principal",
+          "op": "var"
+        },
+        "op": "add",
+        "right": {
+          "left": {
+            "name": "balance",
+            "op": "var"
+          },
+          "op": "mul",
+          "right": {
+            "name": "monthly_rate",
+            "op": "var"
+          }
+        }
+      }
+    },
+    "eq_last": {
+      "op": "round",
+      "value": {
+        "left": {
+          "name": "principal",
+          "op": "var"
+        },
+        "op": "add",
+        "right": {
+          "left": {
+            "name": "principal",
+            "op": "var"
+          },
+          "op": "mul",
+          "right": {
+            "name": "monthly_rate",
+            "op": "var"
+          }
+        }
+      }
+    },
+    "eq_interest": {
+      "op": "round",
+      "value": {
+        "left": {
+          "left": {
+            "left": {
+              "name": "balance",
+              "op": "var"
+            },
+            "op": "mul",
+            "right": {
+              "name": "monthly_rate",
+              "op": "var"
+            }
+          },
+          "op": "mul",
+          "right": {
+            "left": {
+              "name": "months",
+              "op": "var"
+            },
+            "op": "add",
+            "right": {
+              "op": "const",
+              "value": 1
+            }
+          }
+        },
+        "op": "div",
+        "right": {
+          "op": "const",
+          "value": 2
+        }
+      }
+    },
+    "eq_total": {
+      "left": {
+        "name": "balance",
+        "op": "var"
+      },
+      "op": "add",
+      "right": {
+        "name": "eq_interest",
+        "op": "var"
+      }
+    },
+    "interest_diff": {
+      "op": "sub",
+      "left": {
+        "op": "var",
+        "name": "an_interest"
+      },
+      "right": {
+        "op": "var",
+        "name": "eq_interest"
+      }
+    },
+    "is_annuity": {
+      "left": {
+        "name": "method",
+        "op": "var"
+      },
+      "op": "eq",
+      "right": {
+        "op": "const",
+        "value": "annuity"
+      }
+    },
+    "monthly_payment": {
+      "cond": {
+        "name": "is_annuity",
+        "op": "var"
+      },
+      "else": {
+        "name": "eq_first",
+        "op": "var"
+      },
+      "op": "if",
+      "then": {
+        "name": "an_monthly",
+        "op": "var"
+      }
+    },
+    "first_payment": {
+      "cond": {
+        "name": "is_annuity",
+        "op": "var"
+      },
+      "else": {
+        "name": "eq_first",
+        "op": "var"
+      },
+      "op": "if",
+      "then": {
+        "name": "an_monthly",
+        "op": "var"
+      }
+    },
+    "last_payment": {
+      "cond": {
+        "name": "is_annuity",
+        "op": "var"
+      },
+      "else": {
+        "name": "eq_last",
+        "op": "var"
+      },
+      "op": "if",
+      "then": {
+        "name": "an_monthly",
+        "op": "var"
+      }
+    },
+    "total_interest": {
+      "cond": {
+        "name": "is_annuity",
+        "op": "var"
+      },
+      "else": {
+        "name": "eq_interest",
+        "op": "var"
+      },
+      "op": "if",
+      "then": {
+        "name": "an_interest",
+        "op": "var"
+      }
+    },
+    "total_repayment": {
+      "cond": {
+        "name": "is_annuity",
+        "op": "var"
+      },
+      "else": {
+        "name": "eq_total",
+        "op": "var"
+      },
+      "op": "if",
+      "then": {
+        "name": "an_total",
+        "op": "var"
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "applied_contains": [
+        "월 상환액 1,013,371",
+        "총 이자 164,813,560",
+        "29,438,560"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 1013371,
+        "values": {
+          "first_payment": 1013371,
+          "last_payment": 1013371,
+          "monthly_payment": 1013371,
+          "total_interest": 164813560,
+          "total_repayment": 364813560,
+          "interest_diff": 29438560
+        }
+      },
+      "inputs": {
+        "annual_rate": 4.5,
+        "balance": 200000000,
+        "method": "annuity",
+        "months": 360,
+        "transfer_status": "after"
+      },
+      "name": "V1 원리금균등 2억·4.5%·30년",
+      "note": "월 상환액 1,013,371원 × 360개월"
+    },
+    {
+      "applied_contains": [
+        "월 상환액 554,598",
+        "2,978,520"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 554598,
+        "values": {
+          "first_payment": 554598,
+          "last_payment": 554598,
+          "monthly_payment": 554598,
+          "total_interest": 33103520,
+          "total_repayment": 133103520,
+          "interest_diff": 2978520
+        }
+      },
+      "inputs": {
+        "annual_rate": 3.0,
+        "balance": 100000000,
+        "method": "annuity",
+        "months": 240,
+        "transfer_status": "after"
+      },
+      "name": "V2 원리금균등 1억·3%·20년",
+      "note": "월 상환액 554,598원 × 240개월"
+    },
+    {
+      "applied_contains": [
+        "첫 달 1,400,000",
+        "총 이자 24,200,000",
+        "1,593,040"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 1400000,
+        "values": {
+          "first_payment": 1400000,
+          "last_payment": 1003333,
+          "monthly_payment": 1400000,
+          "total_interest": 24200000,
+          "total_repayment": 144200000,
+          "interest_diff": 1593040
+        }
+      },
+      "inputs": {
+        "annual_rate": 4.0,
+        "balance": 120000000,
+        "method": "equal_principal",
+        "months": 120,
+        "transfer_status": "after"
+      },
+      "name": "V3 원금균등 1.2억·4%·10년",
+      "note": "월 원금 100만 원 정확 — 첫 달 140만 원, 마지막 달 1,003,333원"
+    },
+    {
+      "applied_contains": [
+        "월 상환액 500,000"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 500000,
+        "values": {
+          "first_payment": 500000,
+          "last_payment": 500000,
+          "monthly_payment": 500000,
+          "total_interest": 0,
+          "total_repayment": 60000000,
+          "interest_diff": 0
+        }
+      },
+      "inputs": {
+        "annual_rate": 0,
+        "balance": 60000000,
+        "method": "annuity",
+        "months": 120,
+        "transfer_status": "after"
+      },
+      "name": "V4 금리 0% 원리금균등",
+      "note": "금리 0%면 원금만 균등 상환 — 월 50만 원 × 120개월"
+    },
+    {
+      "expect": {
+        "eligible": false,
+        "gate": "balance_positive"
+      },
+      "inputs": {
+        "annual_rate": 4.5,
+        "balance": 0,
+        "method": "annuity",
+        "months": 360,
+        "transfer_status": "after"
+      },
+      "name": "V5 gate balance_positive (잔액 0원)",
+      "note": "대출 잔액 0원이면 계산 불가"
+    },
+    {
+      "applied_contains": [
+        "월 상환액 943,562",
+        "259,553"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 943562,
+        "values": {
+          "first_payment": 943562,
+          "last_payment": 943562,
+          "monthly_payment": 943562,
+          "total_interest": 6613720,
+          "total_repayment": 56613720,
+          "interest_diff": 259553
+        }
+      },
+      "inputs": {
+        "annual_rate": 5.0,
+        "balance": 50000000,
+        "method": "annuity",
+        "months": 60,
+        "transfer_status": "after"
+      },
+      "name": "V6 원리금균등 5천만·5%·5년",
+      "note": "월 상환액 943,562원 × 60개월"
+    },
+    {
+      "applied_contains": [
+        "첫 달 1,708,333",
+        "27,030,740"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 1708333,
+        "values": {
+          "first_payment": 1708333,
+          "last_payment": 835764,
+          "monthly_payment": 1708333,
+          "total_interest": 157937500,
+          "total_repayment": 457937500,
+          "interest_diff": 27030740
+        }
+      },
+      "inputs": {
+        "annual_rate": 3.5,
+        "balance": 300000000,
+        "method": "equal_principal",
+        "months": 360,
+        "transfer_status": "after"
+      },
+      "name": "V7 원금균등 3억·3.5%·30년",
+      "note": "첫 달 1,708,333원 → 마지막 달 835,764원, 총 이자 157,937,500원"
+    },
+    {
+      "name": "V8 양수 전 — 가상계좌 불가 안내",
+      "inputs": {
+        "annual_rate": 4.5,
+        "balance": 200000000,
+        "method": "annuity",
+        "months": 360,
+        "transfer_status": "before"
+      },
+      "expect": {
+        "eligible": true,
+        "headline": 1013371,
+        "values": {
+          "first_payment": 1013371,
+          "last_payment": 1013371,
+          "monthly_payment": 1013371,
+          "total_interest": 164813560,
+          "total_repayment": 364813560,
+          "interest_diff": 29438560
+        }
+      },
+      "applied_contains": [
+        "월 상환액 1,013,371",
+        "양수 전 계좌는 가상계좌를 쓸 수 없습니다"
+      ],
+      "note": "양수 전 계좌에서 가상계좌 상환을 선택하면 불가 안내가 뜬다 (본문: 가상계좌는 양수 후 계좌에만 가능)"
+    }
+  ],
+  "title": "주택금융공사 대출 상환 계산기",
+  "version": 1
+}

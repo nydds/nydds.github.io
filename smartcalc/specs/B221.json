@@ -1,0 +1,403 @@
+{
+  "description": "수술료와 수술재료대를 넣으면 국민권익위원회 2003-12828 사건과 같은 방식(수술료 50% + 수술재료대 전액)으로 감액조정 금액과 총 청구액 대비 감액 비율, 그리고 감액 후 인정 금액(실지급액)을 계산합니다. 감액조정은 청구액의 일부이므로 총 청구액을 초과할 수 없습니다(상한).",
+  "eligibility_gates": [
+    {
+      "alternative": "수술료 또는 수술재료대를 0보다 크게 입력하세요.",
+      "id": "both_zero",
+      "reason": "수술료와 수술재료대가 모두 0원이면 감액조정할 금액이 없습니다.",
+      "when": {
+        "op": "and",
+        "values": [
+          {
+            "left": {
+              "name": "surgery_fee",
+              "op": "var"
+            },
+            "op": "eq",
+            "right": {
+              "op": "const",
+              "value": 0
+            }
+          },
+          {
+            "left": {
+              "name": "materials",
+              "op": "var"
+            },
+            "op": "eq",
+            "right": {
+              "op": "const",
+              "value": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "id": "B221",
+  "inputs": [
+    {
+      "default": 349036,
+      "key": "surgery_fee",
+      "label": "수술료 (원)",
+      "max": 100000000,
+      "min": 0,
+      "step": 1000,
+      "type": "number"
+    },
+    {
+      "default": 1579120,
+      "key": "materials",
+      "label": "수술재료대 (원)",
+      "max": 100000000,
+      "min": 0,
+      "step": 1000,
+      "type": "number"
+    },
+    {
+      "default": 6000130,
+      "key": "total_claim",
+      "label": "총 의료급여비용 청구액 (원)",
+      "max": 1000000000,
+      "min": 1,
+      "step": 1000,
+      "type": "number"
+    }
+  ],
+  "outputs": {
+    "applied": [
+      {
+        "text": "수술료 {surgery_fee}의 50%인 {surgery_cut} + 수술재료대 {materials_cut} = 감액조정 {reduction}"
+      },
+      {
+        "text": "총 청구액 {total_claim} 대비 감액 비율은 {ratio|pct}%이고, 인정 금액(실지급액)은 {recognized}입니다."
+      }
+    ],
+    "caution": {
+      "text": "국민권익위원회 2003-12828 사건의 감액조정 방식(수술료 50% + 수술재료대 전액)을 시뮬레이션한 것입니다. 감액조정은 청구액의 일부이므로 총 청구액을 초과할 수 없습니다(상한 적용). 개인 사건의 결과는 심사 기준과 사실관계에 따라 달라지므로 실제 감액조정 금액을 예측하지 않습니다. 참고용 계산이며 법률·의료 자문이 아닙니다."
+    },
+    "headline": {
+      "format": "krw",
+      "label": "감액조정 금액",
+      "value": {
+        "name": "reduction",
+        "op": "var"
+      }
+    },
+    "rows": [
+      {
+        "format": "krw",
+        "label": "수술료",
+        "value": {
+          "op": "var",
+          "name": "surgery_fee"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "수술료 50% 감액분",
+        "value": {
+          "op": "var",
+          "name": "surgery_cut"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "수술재료대 감액분",
+        "value": {
+          "op": "var",
+          "name": "materials_cut"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "감액조정 금액",
+        "value": {
+          "op": "var",
+          "name": "reduction"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "총 의료급여비용 청구액",
+        "value": {
+          "op": "var",
+          "name": "total_claim"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "인정 금액(실지급액)",
+        "value": {
+          "op": "var",
+          "name": "recognized"
+        }
+      },
+      {
+        "format": "pct",
+        "label": "총 청구액 대비 감액 비율",
+        "value": {
+          "op": "var",
+          "name": "ratio"
+        }
+      }
+    ]
+  },
+  "schema": "calc_spec/v1",
+  "sources": [
+    {
+      "label": "법제처 국가법령정보센터 심판례 — 국민권익위원회 2003-12828",
+      "url": "https://www.law.go.kr/LSW/deccInfoP.do?deccSeq=235995"
+    }
+  ],
+  "steps": {
+    "surgery_cut": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "surgery_fee"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.5
+        }
+      }
+    },
+    "materials_cut": {
+      "op": "var",
+      "name": "materials"
+    },
+    "reduction_raw": {
+      "op": "add",
+      "left": {
+        "op": "var",
+        "name": "surgery_cut"
+      },
+      "right": {
+        "op": "var",
+        "name": "materials_cut"
+      }
+    },
+    "reduction": {
+      "op": "min",
+      "values": [
+        {
+          "op": "var",
+          "name": "reduction_raw"
+        },
+        {
+          "op": "var",
+          "name": "total_claim"
+        }
+      ]
+    },
+    "recognized": {
+      "op": "sub",
+      "left": {
+        "op": "var",
+        "name": "total_claim"
+      },
+      "right": {
+        "op": "var",
+        "name": "reduction"
+      }
+    },
+    "ratio": {
+      "op": "if",
+      "cond": {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "total_claim"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "then": {
+        "op": "const",
+        "value": 0
+      },
+      "else": {
+        "op": "div",
+        "left": {
+          "op": "var",
+          "name": "reduction"
+        },
+        "right": {
+          "op": "var",
+          "name": "total_claim"
+        }
+      }
+    }
+  },
+  "test_vectors": [
+    {
+      "applied_contains": [
+        "감액조정 1,753,638",
+        "29.2267%"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 1753638,
+        "values": {
+          "materials_cut": 1579120,
+          "ratio": 0.2922666675555363,
+          "reduction": 1753638,
+          "surgery_cut": 174518,
+          "reduction_raw": 1753638,
+          "recognized": 4246492
+        }
+      },
+      "inputs": {
+        "materials": 1579120,
+        "surgery_fee": 349036,
+        "total_claim": 6000130
+      },
+      "name": "V1 본문 사건 그대로",
+      "note": "본문 사건: 수술료 349,036원×50% + 재료대 1,579,120원 = 감액조정 1,753,638원"
+    },
+    {
+      "applied_contains": [
+        "감액조정 2,200,000",
+        "27.5%"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 2200000,
+        "values": {
+          "materials_cut": 2000000,
+          "ratio": 0.275,
+          "reduction": 2200000,
+          "surgery_cut": 200000,
+          "reduction_raw": 2200000,
+          "recognized": 5800000
+        }
+      },
+      "inputs": {
+        "materials": 2000000,
+        "surgery_fee": 400000,
+        "total_claim": 8000000
+      },
+      "name": "V2 반올림 없는 예시",
+      "note": "수술료 40만 원×50% + 재료대 200만 원"
+    },
+    {
+      "applied_contains": [
+        "감액조정 174,519"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 174519,
+        "values": {
+          "materials_cut": 0,
+          "ratio": 0.174519,
+          "reduction": 174519,
+          "surgery_cut": 174519,
+          "reduction_raw": 174519,
+          "recognized": 825481
+        }
+      },
+      "inputs": {
+        "materials": 0,
+        "surgery_fee": 349037,
+        "total_claim": 1000000
+      },
+      "name": "V3 홀수 수술료 반올림",
+      "note": "수술료 50% = 174,518.5원 → 원 단위 반올림 174,519원 (half-up)"
+    },
+    {
+      "expect": {
+        "eligible": false,
+        "gate": "both_zero"
+      },
+      "inputs": {
+        "materials": 0,
+        "surgery_fee": 0,
+        "total_claim": 6000130
+      },
+      "name": "V4 gate both_zero (둘 다 0원)",
+      "note": "수술료·재료대 모두 0원이면 계산 불가"
+    },
+    {
+      "applied_contains": [
+        "감액조정 500,000",
+        "100%"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 500000,
+        "values": {
+          "materials_cut": 500000,
+          "ratio": 1.0,
+          "reduction": 500000,
+          "surgery_cut": 0,
+          "reduction_raw": 500000,
+          "recognized": 0
+        }
+      },
+      "inputs": {
+        "materials": 500000,
+        "surgery_fee": 0,
+        "total_claim": 500000
+      },
+      "name": "V5 재료대만 있음",
+      "note": "수술료 0원, 재료대 50만 원 전액 감액"
+    },
+    {
+      "applied_contains": [
+        "감액조정 1,500,000",
+        "15%"
+      ],
+      "expect": {
+        "eligible": true,
+        "headline": 1500000,
+        "values": {
+          "materials_cut": 1000000,
+          "ratio": 0.15,
+          "reduction": 1500000,
+          "surgery_cut": 500000,
+          "reduction_raw": 1500000,
+          "recognized": 8500000
+        }
+      },
+      "inputs": {
+        "materials": 1000000,
+        "surgery_fee": 1000000,
+        "total_claim": 10000000
+      },
+      "name": "V6 경계 비율 15%",
+      "note": "수술료 100만 원×50% + 재료대 100만 원"
+    },
+    {
+      "name": "V7 상한 — 감액 합계가 총 청구액 초과",
+      "inputs": {
+        "materials": 3000000,
+        "surgery_fee": 4000000,
+        "total_claim": 4000000
+      },
+      "expect": {
+        "eligible": true,
+        "headline": 4000000,
+        "values": {
+          "surgery_cut": 2000000,
+          "materials_cut": 3000000,
+          "reduction_raw": 5000000,
+          "reduction": 4000000,
+          "recognized": 0,
+          "ratio": 1.0
+        }
+      },
+      "applied_contains": [
+        "감액조정 4,000,000",
+        "100%"
+      ],
+      "note": "감액 합계 500만 원이 총 청구액 400만 원을 초과하면 상한 400만 원으로 감액조정되고 인정 금액은 0원"
+    }
+  ],
+  "title": "의료급여비용 감액조정 계산기",
+  "version": 1
+}
