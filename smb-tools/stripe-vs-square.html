@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe vs Square (2026): which processor is cheaper for a solo service business?</title>
+<meta name="description" content="Stripe charges 2.9% + 30¢ online and 2.7% + 5¢ in person with no monthly fee. Square Free charges 3.3% + 30¢ online, 2.6% + 15¢ in person; Square Plus is $49/mo for 2.9% + 30¢ online. ACH: Stripe 0.8% capped $5, Square 1% capped $10. Verified 2026-11-29.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stripe vs Square (2026): which processor is cheaper for a solo service business?">
+<meta property="og:description" content="Stripe 2.9% + 30¢ online, 2.7% + 5¢ in person, no monthly fee. Square Free 3.3% + 30¢ online, 2.6% + 15¢ in person. Where the two rate cards cross, and a calculator for your own mix.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/stripe-vs-square.html">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/stripe-vs-square.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/stripe-vs-square.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/stripe-vs-square.html",
+      "name": "Stripe vs Square (2026): which processor is cheaper for a solo service business?",
+      "description": "Verified rate-card comparison of Stripe and Square for US solo operators and service businesses, with a monthly-fee calculator that mixes online, in-person, invoiced card and ACH volume."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/stripe-vs-square.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Stripe or Square cheaper for a solo service business?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For online card payments and invoiced work, Stripe: 2.9% + 30¢ against Square Free's 3.3% + 30¢, with no monthly fee at either. Square's 2.9% + 30¢ online rate only arrives with Square Plus at $49 a month, which needs $12,250 a month of online card volume to pay for itself. Square is cheaper in person on larger tickets: its Free rate is 2.6% + 15¢ against Stripe's 2.7% + 5¢, and the two cross at an average ticket of $100." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Square charge a monthly fee?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Square Free is $0 per location and includes the POS app, invoicing, booking and a basic online site. Square Plus is $49 per location per month and Square Premium is $149; both have a 30-day trial. Square Pro is custom pricing for businesses processing more than $250,000 a year. Stripe charges no monthly fee for card processing at all — its subscriptions start with products like Billing ($620/mo) and Tax Complete ($90/mo), which this page does not assume you need." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which is cheaper for ACH bank payments?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Stripe, on any invoice over $625. Stripe's ACH Direct Debit is 0.8% with a $5.00 cap per payment, so a $3,000 invoice costs $5.00. Square's invoice ACH is 1% with a $1 minimum — $30 on the same invoice on Square Free (no cap listed), or $10 on Square Plus and Premium, which cap the fee at $10. Square's API ACH caps at $5 on every plan." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Stripe charge for invoicing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, on the Starter plan: 0.4% per paid invoice on top of Stripe's payment fee. The Plus invoicing plan is 0.5% per paid invoice. The 0.4% is exactly the gap between Stripe's 2.9% + 30¢ online rate and Square Free's 3.3% + 30¢, so a card-paid $3,000 invoice costs $99.30 on Stripe and $99.30 on Square Free. Square's own invoicing carries no platform percentage on any plan." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Stripe and Square at the same time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, and many solo operators do: Square for in-person and the retail POS, Stripe for online checkout and bank-debit invoices. Neither vendor requires exclusivity and neither charges a monthly fee to keep an account open. The cost is administrative — two dashboards, two payout schedules, two sets of 1099-K forms, and two reconciliation imports into your books." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Payments</p>
+  <h1>Stripe vs Square: which processor actually costs a solo service business less?</h1>
+  <p class="lede">Both publish a rate card, and the cards disagree in ways that matter at small volume. Stripe has no monthly fee and its online rate is lower. Square has no monthly fee on its Free plan and its in-person rate is lower on bigger tickets — but Square's <em>online</em> rate only drops to Stripe's level once you pay $49 a month. The deciding number is not the rate; it is where your money arrives from.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> Some links on this page may earn us a commission at no extra cost to you. Every rate below was read on the vendor's own pricing page on 2026-11-29; limited-time promotions running that day are not quoted.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>You bill clients online or by invoice and take bank transfers? <strong>Stripe</strong>: 2.9% + 30¢ per card payment, 0.8% capped at $5.00 for ACH, and $0 a month. You sell in person with an average ticket above $100, or you want a point-of-sale, booking and invoicing in one $0 app? <strong>Square Free</strong>: 2.6% + 15¢ in person and 3.3% + 30¢ online. Both rates matter only if you actually have both kinds of volume — pay $49 for Square Plus and you are buying a 0.4-point cut on online cards that needs <strong>$12,250 a month</strong> of online card sales before it pays for itself.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> For a US solo operator whose money arrives as invoices, Stripe is the cheaper and simpler card, and by far the cheaper bank-debit rail — a $3,000 ACH invoice costs $5.00 on Stripe against $10 on Square Plus and $30 on Square Free. Square wins the moment a customer hands over a card in person on a large ticket, and it wins outright if you want one free app for POS, invoices and bookings instead of assembling Stripe plus three other tools.</div>
+
+  <h2>Rate cards, checked 2026-11-29</h2>
+  <table>
+    <thead><tr><th>Fee</th><th>Stripe</th><th>Square Free</th><th>Square Plus</th><th>Square Premium</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Monthly fee</strong></td><td class="num">$0</td><td class="num">$0/location</td><td class="num">$49/location</td><td class="num">$149/location</td></tr>
+      <tr><td><strong>Online card</strong> (checkout, payment link, invoice)</td><td class="num">2.9% + 30¢</td><td class="num">3.3% + 30¢</td><td class="num">2.9% + 30¢</td><td class="num">2.9% + 30¢</td></tr>
+      <tr><td><strong>In person</strong> (tap, dip, swipe)</td><td class="num">2.7% + 5¢</td><td class="num">2.6% + 15¢</td><td class="num">2.5% + 15¢</td><td class="num">2.4% + 15¢</td></tr>
+      <tr><td><strong>Keyed card or saved card on file</strong></td><td class="num">3.4% + 30¢ keyed<sup>4</sup></td><td class="num">3.5% + 15¢</td><td class="num">3.5% + 15¢</td><td class="num">3.5% + 15¢</td></tr>
+      <tr><td><strong>Platform fee on invoices</strong></td><td class="num">0.4% per paid invoice<sup>1</sup></td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr>
+      <tr><td><strong>ACH / bank transfer</strong></td><td class="num">0.8%, $5.00 cap</td><td class="num">1%, $1 min, no cap<sup>2</sup></td><td class="num">1%, $1 min, $10 cap</td><td class="num">1%, $1 min, $10 cap</td></tr>
+      <tr><td><strong>Card reader to start</strong></td><td class="num">M2 $59 · S700/S710 $299</td><td class="num">Terminal $299 · Handheld $399<sup>3</sup></td><td class="num">Same hardware</td><td class="num">Same hardware</td></tr>
+      <tr><td><strong>International cards</strong></td><td class="num">+1.5%</td><td class="num">Not on the fee page</td><td class="num">Not on the fee page</td><td class="num">Not on the fee page</td></tr>
+      <tr><td><strong>Dispute (chargeback) fee</strong></td><td class="num">$15.00</td><td class="num">Not quoted here</td><td class="num">Not quoted here</td><td class="num">Not quoted here</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Sources and reading notes: Stripe's pricing page lists 2.9% + 30¢ domestic online, +0.5% for manually entered cards (so 3.4% + 30¢ keyed), +1.5% for international cards and +1% more when currency conversion is required; Terminal is 2.7% + 5¢ with +$0.10 per Tap to Pay authorization and +$0.05 per P2PE authorization; ACH Direct Debit is 0.8% with a $5.00 cap. Square's fee page lists tap/dip/swipe 2.6% + 15¢ (Free), 2.5% + 15¢ (Plus), 2.4% + 15¢ (Premium); online 3.3% + 30¢ (Free) and 2.9% + 30¢ (Plus, Premium); ACH via invoice 1% with a $1 minimum and a $10 cap on paid plans, via API 1% with a $5 cap on every plan; manual entry or card on file 3.5% + 15¢. Both pages read 2026-11-29.</p>
+  <p class="hint"><sup>1</sup> Stripe Invoicing Starter is 0.4% per paid invoice, Plus 0.5%; Stripe's payment fee applies on top. <sup>2</sup> Square's fee table shows the $10 cap only on Plus and Premium, so Free's invoice ACH has a floor and no ceiling. <sup>3</sup> Square's hardware page prices the Terminal at $299, the Handheld at $399, the Stand at $149 and the Register at $899; the pocketable Reader's price did not render on the page read here and is not quoted. <sup>4</sup> Stripe charges +0.5% on manually entered cards, which gives 3.4% + 30¢; a card saved on file and charged later is not described as manually entered on that page, so treat 3.4% as the keyed rate.</p>
+
+  <h2>Where the two rate cards cross</h2>
+  <p>A lower rate is only worth a monthly fee if the volume repays it. These are the break-evens from the numbers above, computed, not estimated:</p>
+  <table>
+    <thead><tr><th>Upgrade</th><th class="num">What you save</th><th class="num">Monthly volume needed to break even</th></tr></thead>
+    <tbody>
+      <tr><td>Square Free → Plus ($49)</td><td class="num">0.4 pt online, 0.1 pt in person</td><td class="num">$12,250 online <em>or</em> $49,000 in person</td></tr>
+      <tr><td>Square Free → Premium ($149)</td><td class="num">0.4 pt online, 0.2 pt in person</td><td class="num">$37,250 online <em>or</em> $74,500 in person</td></tr>
+      <tr><td>Square Plus → Premium (+$100)</td><td class="num">0 pt online, 0.1 pt in person</td><td class="num">$100,000 in person; never on online cards</td></tr>
+      <tr><td>Stripe vs Square Free, in person</td><td class="num">Stripe is +0.1 pt but −10¢</td><td class="num">Square wins above a $100 average ticket</td></tr>
+      <tr><td>Stripe vs Square Free, online</td><td class="num">Stripe is −0.4 pt, same 30¢</td><td class="num">Stripe wins at every volume</td></tr>
+    </tbody>
+  </table>
+  <p>The last two rows are the ones solo operators get wrong. On in-person cards, Stripe's 2.7% + 5¢ and Square Free's 2.6% + 15¢ cross at exactly $100 a transaction: below that, Stripe's ten cents less per sale beats Square's tenth of a point; above it, Square pulls ahead. At a $250 average ticket, Square Free charges $0.80 less per sale. On online cards there is no crossing point at all — Stripe is 0.4 points cheaper with the same 30¢ until you buy Square Plus.</p>
+  <p>Square Premium's extra $100 a month buys 24/7 phone support, advanced reporting and a 0.1-point cut on in-person cards — not a different online rate. Unless you take more than $100,000 a month in person, the rate does not pay for the plan; you would be buying the support and the reporting.</p>
+
+  <h2>Invoices and bank transfers: where the real gap is</h2>
+  <p>Most solo service businesses are paid by invoice, and a large share of those invoices are paid by bank transfer because the client does not want to absorb a card fee. Here the two vendors are not close.</p>
+  <table>
+    <thead><tr><th>One $3,000 invoice paid by…</th><th class="num">Stripe</th><th class="num">Square Free</th><th class="num">Square Plus</th></tr></thead>
+    <tbody>
+      <tr><td>Card</td><td class="num">$99.30</td><td class="num">$99.30</td><td class="num">$87.30</td></tr>
+      <tr><td>ACH bank transfer</td><td class="num">$5.00</td><td class="num">$30.00</td><td class="num">$10.00</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Stripe card: 2.9% of $3,000 = $87.00, plus $0.30, plus the 0.4% invoicing fee = $12.00. Square Free card: 3.3% = $99.00 plus $0.30. Square Plus card: 2.9% plus $0.30, and the $49 monthly plan fee is separate. Stripe ACH: 0.8% of $3,000 is $24.00, capped at $5.00. Square Free ACH: 1% = $30.00, no cap printed. Square Plus ACH: 1% = $30.00 capped at $10.00.</p>
+  <p>The card line is a coincidence worth knowing: Stripe's 0.4% invoicing fee is exactly the difference between its 2.9% online rate and Square Free's 3.3%, so card-paid invoices cost the same on both at any amount. The ACH line is not a coincidence. Stripe caps the bank-debit fee at $5, so every invoice over $625 costs five dollars no matter how large it gets. Square's paid plans cap at $10, and Square Free does not cap at all — on a $10,000 invoice that is $100.</p>
+  <p>Two conditions on that: Stripe's 0.8% ACH fee is for ACH Direct Debit, and Stripe charges $15 per dispute on card payments. Square's dispute fee is not printed on the page read here, so this page does not quote one.</p>
+
+  <div class="warn"><strong>Watch the add-ons, not the headline rate.</strong> Stripe's Billing product is 0.7% of billing volume pay-as-you-go, or from $620 a month on an annual contract, and Tax Complete starts at $90 a month — neither is needed to take a card, and neither is included in the 2.9% + 30¢. Square's paid plans bundle marketing, loyalty and staff tools you may not use; if you would not use them, Square Free plus Stripe for online is a legitimate two-vendor setup.</div>
+
+  <h2>What each one is actually good at</h2>
+  <table>
+    <thead><tr><th></th><th>Stripe</th><th>Square</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Core job</strong></td><td>Developer-first payments: checkout, payment links, subscriptions, invoicing, marketplaces and payouts through one API</td><td>One app for selling: point of sale, invoices, estimates, contracts, booking, an online store, staff scheduling and payroll</td></tr>
+      <tr><td><strong>Who it fits</strong></td><td>Solo consultants, agencies and software businesses billing online or by invoice</td><td>Shops, salons, trades and service businesses that also take money face to face</td></tr>
+      <tr><td><strong>Free plan</strong></td><td>$0 monthly; you pay per transaction only</td><td>Square Free is $0 per location with the POS app, invoicing, booking and a basic site</td></tr>
+      <tr><td><strong>Invoicing</strong></td><td>Invoicing Starter 0.4% per paid invoice, hosted invoice page, customer portal, quotes on Plus</td><td>Unlimited invoices and estimates, automatic reminders, recurring invoices, deposits; no platform percentage</td></tr>
+      <tr><td><strong>Subscriptions</strong></td><td>Billing 0.7% of billing volume pay-as-you-go (or from $620/mo annual)</td><td>Recurring invoices on the invoice product; no separate subscription-billing percentage</td></tr>
+      <tr><td><strong>Hardware</strong></td><td>Readers from $59; Tap to Pay on a phone, +$0.10 per authorization</td><td>Terminal $299, Handheld $399, Stand $149, Register $899; Tap to Pay on iPhone and Android is listed as an in-person method with no separate rate</td></tr>
+      <tr><td><strong>Bank transfers</strong></td><td>0.8% capped $5.00 — the cheapest ACH rail here</td><td>1% with a $1 minimum; $10 cap on paid plans, none on Free</td></tr>
+      <tr><td><strong>Payouts</strong></td><td>Standard payouts free; instant 1.5% with a 50¢ minimum</td><td>Next-day transfers free; instant transfers for a fee; free Square Checking gives same-day access</td></tr>
+      <tr><td><strong>Payroll</strong></td><td>Not offered</td><td>Payroll appears in Square's own product pages; its price is not quoted here</td></tr>
+      <tr><td><strong>Support</strong></td><td>24/7 email, phone and chat on standard pricing</td><td>24/7 phone support on Premium; email and chat on lower plans</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Feature claims read from stripe.com/pricing and squareup.com/us/en/pricing plus squareup.com/us/en/payments/our-fees on 2026-11-29. Where a page did not state a price (Square's dispute fee, Square's international-card surcharge, Square's instant-transfer percentage) this table leaves it blank rather than filling it from a review site.</p>
+
+  <div class="card">
+    <h2>Calculator: your monthly card bill on each rate card</h2>
+    <p>Enter where your money comes from. The calculator applies the published rate and per-transaction cent figure to each channel, then compares Square Free, Square Plus, Square Premium and Stripe — including the $49 and $149 plan fees. All math runs in your browser; nothing is sent anywhere.</p>
+    <label for="ss-inperson">In-person card sales per month ($)</label>
+    <input type="number" id="ss-inperson" min="0" max="1000000" step="100" value="0">
+    <label for="ss-online">Online card sales per month ($) — checkout, payment links, website</label>
+    <input type="number" id="ss-online" min="0" max="1000000" step="100" value="2000">
+    <label for="ss-invcard">Invoices paid by card per month ($)</label>
+    <input type="number" id="ss-invcard" min="0" max="1000000" step="100" value="4000">
+    <label for="ss-invach">Invoices paid by bank transfer (ACH) per month ($)</label>
+    <input type="number" id="ss-invach" min="0" max="1000000" step="100" value="2000">
+    <label for="ss-ticket">Average payment size ($) — used for the per-transaction cents</label>
+    <input type="number" id="ss-ticket" min="1" max="100000" step="10" value="500">
+    <div class="result" id="ss-out" aria-live="polite"></div>
+    <p class="hint">Rates: Stripe 2.9% + 30¢ online and invoiced card, 2.7% + 5¢ in person, 0.4% invoicing fee on invoiced card amount, ACH 0.8% capped $5 per payment. Square Free 3.3% + 30¢ online, 2.6% + 15¢ in person, ACH 1% with a $1 minimum and no cap; Plus and Premium 2.9% + 30¢ online, 2.5% / 2.4% + 15¢ in person, ACH 1% with a $1 minimum and a $10 cap. Plan fees $0 / $49 / $149 per month. Prices checked 2026-11-29.</p>
+  </div>
+
+  <div class="disclosure"><strong>Disclosure:</strong> The links below may earn us a commission at no extra cost to you. We rank on the published rate cards and the break-evens above, not on commission rates.</div>
+  <p><a class="cta" data-aff-program="stripe" href="https://stripe.com/">Open a Stripe account</a>
+  <a class="cta secondary" data-aff-program="square" href="https://squareup.com/">See Square's plans</a></p>
+
+  <h2>Checklist: pick in 2 minutes</h2>
+  <ul class="checklist">
+    <li>All your money arrives as invoices or online checkout → <strong>Stripe</strong>. 0.4 points cheaper online than Square Free and $5 ACH on any invoice over $625.</li>
+    <li>Your clients pay by bank transfer and invoices run to thousands of dollars → <strong>Stripe</strong>, full stop. The $5 cap is the whole argument.</li>
+    <li>You take cards in person at a $100+ average ticket → <strong>Square Free</strong> at 2.6% + 15¢ beats Stripe's 2.7% + 5¢ from $100 up.</li>
+    <li>You want POS, invoices, estimates, contracts and booking in one $0 app → <strong>Square Free</strong>, and add Plus only if online card sales pass $12,250 a month.</li>
+    <li>You sell both online and in person → run both accounts. Neither charges a monthly fee to exist; Stripe online, Square in person is the cheapest mix at most solo volumes.</li>
+    <li>You are choosing a business structure before you pick a processor → <a href="https://nydds.github.io/smartcalc/en/?spec=EN-SC-001">our S-corp vs LLC calculator</a> shows whether the election pays for the payroll it requires.</li>
+    <li>You are a 1099 contractor working out what the profit costs in tax → <a href="https://nydds.github.io/smartcalc/en/?spec=EN-SE-001">self-employment tax calculator</a>, then <a href="https://nydds.github.io/smartcalc/en/?spec=EN-QE-001">the quarterly payment calculator</a>.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>Is Stripe or Square cheaper for a solo service business?</dt>
+    <dd>For online card payments and invoiced work, Stripe: 2.9% + 30¢ against Square Free's 3.3% + 30¢, with no monthly fee at either. Square's 2.9% + 30¢ online rate only arrives with Square Plus at $49 a month, which needs $12,250 a month of online card volume to pay for itself. Square is cheaper in person on larger tickets: its Free rate is 2.6% + 15¢ against Stripe's 2.7% + 5¢, and the two cross at an average ticket of $100.</dd>
+    <dt>Does Square charge a monthly fee?</dt>
+    <dd>Not necessarily. Square Free is $0 per location and includes the POS app, invoicing, booking and a basic online site. Square Plus is $49 per location per month and Square Premium is $149; both have a 30-day trial. Square Pro is custom pricing for businesses processing more than $250,000 a year. Stripe charges no monthly fee for card processing at all — its subscriptions start with products like Billing ($620/mo) and Tax Complete ($90/mo), which this page does not assume you need.</dd>
+    <dt>Which is cheaper for ACH bank payments?</dt>
+    <dd>Stripe, on any invoice over $625. Stripe's ACH Direct Debit is 0.8% with a $5.00 cap per payment, so a $3,000 invoice costs $5.00. Square's invoice ACH is 1% with a $1 minimum — $30 on the same invoice on Square Free (no cap listed), or $10 on Square Plus and Premium, which cap the fee at $10. Square's API ACH caps at $5 on every plan.</dd>
+    <dt>Does Stripe charge for invoicing?</dt>
+    <dd>Yes, on the Starter plan: 0.4% per paid invoice on top of Stripe's payment fee. The Plus invoicing plan is 0.5% per paid invoice. The 0.4% is exactly the gap between Stripe's 2.9% + 30¢ online rate and Square Free's 3.3% + 30¢, so a card-paid $3,000 invoice costs $99.30 on Stripe and $99.30 on Square Free. Square's own invoicing carries no platform percentage on any plan.</dd>
+    <dt>Can I use Stripe and Square at the same time?</dt>
+    <dd>Yes, and many solo operators do: Square for in-person and the retail POS, Stripe for online checkout and bank-debit invoices. Neither vendor requires exclusivity and neither charges a monthly fee to keep an account open. The cost is administrative — two dashboards, two payout schedules, two sets of 1099-K forms, and two reconciliation imports into your books.</dd>
+  </dl>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>Stripe pricing — stripe.com/pricing (online cards 2.9% + 30¢, +0.5% manually entered, +1.5% international, +1% currency conversion; Terminal 2.7% + 5¢, +$0.10 Tap to Pay, +$0.05 P2PE; readers M2 $59, S700/S710 $299, T600 $329; ACH Direct Debit 0.8% with $5.00 cap; disputes $15; instant payouts 1.5% with 50¢ minimum; Billing 0.7% or from $620/mo; Tax Complete from $90/mo; verified 2026-11-29)</li>
+    <li>Stripe Invoicing pricing — stripe.com/invoicing/pricing (Starter 0.4% per paid invoice, Plus 0.5% per paid invoice; Stripe Payments pricing applies on top; verified 2026-11-29)</li>
+    <li>Square pricing — squareup.com/us/en/pricing (Free $0, Plus $49, Premium $149 per location; 30-day trial on paid plans; Square Pro custom above $250,000/yr; verified 2026-11-29)</li>
+    <li>Square fees — squareup.com/us/en/payments/our-fees (in person 2.6% / 2.5% / 2.4% + 15¢; online 3.3% / 2.9% + 30¢; online API 2.9% + 30¢; invoice ACH 1% with $1 min and $10 cap on paid plans, no cap on Free; API ACH 1% with $5 cap; manual entry or card on file 3.5% + 15¢; verified 2026-11-29)</li>
+    <li>Square hardware — squareup.com/us/en/hardware (Handheld $399, Terminal $299, Stand $149, Register $899; verified 2026-11-29)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Rates verified 2026-11-29 on the vendors' own pages; confirm before you sign up. Affiliate disclosure: some links may earn us a commission at no extra cost to you. This page is general information, not financial, tax, or legal advice.</p>
+    <p><a href="./">← Back to the hub</a> · <a href="llms.txt">llms.txt</a> · <a href="quickbooks-vs-wave.html">QuickBooks vs Wave</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  function money(n) {
+    var s = (Math.round(n * 100) / 100).toFixed(2);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + parts[0] + "." + parts[1];
+  }
+  function num(v, fallback) {
+    var n = parseFloat(v);
+    return isFinite(n) && n >= 0 ? n : fallback;
+  }
+  function fees(volume, pct, cents, ticket) {
+    if (volume <= 0) return 0;
+    var n = Math.max(1, Math.round(volume / ticket));
+    return volume * pct / 100 + n * (cents / 100);
+  }
+  function achFees(volume, pct, minFee, cap, ticket) {
+    if (volume <= 0) return 0;
+    var n = Math.max(1, Math.round(volume / ticket));
+    var per = Math.max(volume / n * pct / 100, minFee);
+    if (cap !== null) per = Math.min(per, cap);
+    return per * n;
+  }
+  function total(o) { return o.plan + o.fees; }
+  function calc() {
+    var inPerson = num(document.getElementById("ss-inperson").value, 0);
+    var online = num(document.getElementById("ss-online").value, 0);
+    var invCard = num(document.getElementById("ss-invcard").value, 0);
+    var invAch = num(document.getElementById("ss-invach").value, 0);
+    var ticket = Math.max(1, num(document.getElementById("ss-ticket").value, 100));
+
+    var stripe = {
+      name: "Stripe", plan: 0,
+      fees: fees(inPerson, 2.7, 5, ticket) + fees(online, 2.9, 30, ticket) +
+            fees(invCard, 3.3, 30, ticket) + achFees(invAch, 0.8, 0, 5, ticket)
+    };
+    var free = {
+      name: "Square Free", plan: 0,
+      fees: fees(inPerson, 2.6, 15, ticket) + fees(online, 3.3, 30, ticket) +
+            fees(invCard, 3.3, 30, ticket) + achFees(invAch, 1, 1, null, ticket)
+    };
+    var plus = {
+      name: "Square Plus", plan: 49,
+      fees: fees(inPerson, 2.5, 15, ticket) + fees(online, 2.9, 30, ticket) +
+            fees(invCard, 2.9, 30, ticket) + achFees(invAch, 1, 1, 10, ticket)
+    };
+    var premium = {
+      name: "Square Premium", plan: 149,
+      fees: fees(inPerson, 2.4, 15, ticket) + fees(online, 2.9, 30, ticket) +
+            fees(invCard, 2.9, 30, ticket) + achFees(invAch, 1, 1, 10, ticket)
+    };
+    var opts = [stripe, free, plus, premium];
+    var best = opts[0];
+    for (var i = 1; i < opts.length; i++) {
+      if (total(opts[i]) < total(best)) best = opts[i];
+    }
+    var rows = "";
+    for (var j = 0; j < opts.length; j++) {
+      var o = opts[j];
+      var cls = (o === best) ? " best" : "";
+      rows += "<tr><td>" + o.name + "</td><td class=\"num\">" + money(o.plan) +
+        "</td><td class=\"num\">" + money(o.fees) + "</td><td class=\"num" + cls + "\">" +
+        money(total(o)) + "</td></tr>";
+    }
+    var second = null;
+    for (var k = 0; k < opts.length; k++) {
+      if (opts[k] !== best && (second === null || total(opts[k]) < total(second))) second = opts[k];
+    }
+    var gap = second ? total(second) - total(best) : 0;
+    var out = document.getElementById("ss-out");
+    out.innerHTML =
+      '<p class="k">Cheapest rate card for this mix, prices checked 2026-11-29</p>' +
+      '<p class="v">' + best.name + " — " + money(total(best)) + "/mo</p>" +
+      '<table><thead><tr><th>Option</th><th class="num">Plan</th><th class="num">Processing</th><th class="num">Monthly total</th></tr></thead><tbody>' +
+      rows + "</tbody></table>" +
+      "<ul><li>" + best.name + " is " + money(gap) + " a month cheaper than " + (second ? second.name : "the next option") + " on these numbers.</li>" +
+      "<li>Assumes an average payment of " + money(ticket) + ", so about " + Math.max(1, Math.round((inPerson + online + invCard) / ticket)) + " card payments and " + Math.max(1, Math.round(invAch / ticket)) + " ACH payments a month.</li>" +
+      "<li>Excludes hardware, international cards and disputes: Stripe adds 1.5% on international cards and charges $15 a dispute.</li></ul>";
+  }
+  ["ss-inperson", "ss-online", "ss-invcard", "ss-invach", "ss-ticket"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

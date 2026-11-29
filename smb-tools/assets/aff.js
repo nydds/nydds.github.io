@@ -5,7 +5,8 @@
  * replace its `url` here and every CTA on every page updates at once.
  * Until then, URLs point at the official site / free-trial page so a
  * reviewer clicking a CTA never hits a 404.
- * Verified 2026-11-26. No link is fabricated; all are official pages.
+ * Verified 2026-11-26, additions for Stripe / Square / Bonsai verified 2026-11-29.
+ * No link is fabricated; all are official pages.
  * Only programs with a verified affiliate program (or a verified
  * official site) are listed. Podium / Birdeye / AudioEye are NOT
  * listed: no commission was verifiable from a 1st-party source.
@@ -22,6 +23,11 @@
     "gusto":       { "url": "https://gusto.com/",                             "label": "Gusto — official site" },
     "onpay":       { "url": "https://onpay.com/",                              "label": "OnPay — official site" },
     "honeybook":   { "url": "https://www.honeybook.com/",                     "label": "HoneyBook — official site" },
+    "stripe":      { "url": "https://stripe.com/",                            "label": "Stripe — official site" },
+    "square":      { "url": "https://squareup.com/",                          "label": "Square — official site" },
+    /* Bonsai: affiliate application submitted, not approved yet (2026-11-29).
+     * Keeps the plain official URL until FirstPromoter issues a tracking link. */
+    "bonsai":      { "url": "https://www.hellobonsai.com/",                   "label": "Bonsai — official site (affiliate application pending)" },
     "nicejob":     { "url": "https://nicejob.com/",                           "label": "NiceJob — official site" },
     "accessibe":   { "url": "https://accessibe.com/",                         "label": "accessiBe — official site" },
     "userway":     { "url": "https://userway.org/",                           "label": "UserWay — official site" },
