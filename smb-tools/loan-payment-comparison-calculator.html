@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Payment Comparison 2026: Two Rates, One Formula (Not APR)</title>
+<meta name="description" content="The fixed monthly payment on the same loan at two annual interest rates: M = P x r / (1 - (1 + r)^-n), with a 0% rate paid as P / n and payments rounded to the cent. Principal and interest only, so this is not an APR comparison: origination fees, points and insurance are not in it.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Loan payment comparison: what a lower rate saves a month">
+<meta property="og:description" content="The amortisation formula, the CFPB's $100,000 worked example, and why the rate you compare is not the APR you are charged.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html",
+      "name": "Loan Payment Comparison 2026: Two Rates, One Formula (Not APR)",
+      "description": "The fixed monthly payment on the same loan at two annual interest rates: M = P x r / (1 - (1 + r)^-n), with a 0% rate paid as P / n and payments rounded to the cent. Principal and interest only, so this is not an APR comparison: origination fees, points and insurance are not in it.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What formula does this calculator use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "M = P x r / (1 - (1 + r)^-n), where P is the loan amount, r is the annual rate divided by 12 and by 100, and n is the term in months. A 0% rate is divided as P / n. Payments are rounded to the nearest cent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an APR comparison?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It compares the annual interest rate only, on principal and interest. An APR includes origination fees, points and other finance charges, so two loans with the same rate can have different APRs and a lower-rate loan can be the more expensive one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator reproduce the CFPB's example?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. $100,000 at 4% for 30 years comes out at $477.42; the Consumer Financial Protection Bureau publishes the same figure rounded to $477."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the total saving worked out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The monthly saving is multiplied by the number of months. It is a nominal figure: it ignores the time value of money, fees, and any early payoff or refinance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is more of the early payment interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interest is charged on the outstanding balance, which is highest at the start. On $25,000 at 7.50% the first payment carries $156.25 of interest; by the end almost all of each payment is principal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compare loans with different terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator needs the same term for both rates. To compare a 60-month loan with a 72-month one, run each term separately and compare total interest, not just the monthly payment."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html#app",
+      "name": "Loan monthly-payment comparison calculator",
+      "url": "https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the formula, the rule and the sources are in the HTML.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://nydds.github.io/smb-tools/loan-payment-comparison-calculator.html#webpage"
+      },
+      "description": "Computes the fixed monthly payment at two annual interest rates on the same loan with the standard amortisation formula, and the monthly and nominal total saving from the lower rate."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Borrowing</p>
+  <h1>Loan payment comparison: what two rates cost a month, and why this is not an APR</h1>
+  <p class="lede"><p>Two lenders quote the same loan at different rates. The monthly payment comes from one formula &mdash; <strong>M = P &times; r &divide; (1 &minus; (1 + r)<sup>&minus;n</sup>)</strong>, where r is the annual rate divided by 12 and by 100 and n is the term in months &mdash; and the difference between the two payments times the term is the saving. On <strong>$25,000 over 60 months</strong>, 7.50% costs <strong>$500.95</strong> a month against <strong>$482.16</strong> at 5.90%: <strong>$18.79</strong> a month, <strong>$1,127.40</strong> over the term. What the formula cannot tell you is which loan is actually cheaper, because the rate is not the APR.</p></p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The Consumer Financial Protection Bureau pages and the regulation behind the APR were read on November 30, 2026, and each is listed under Sources.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>The payment is <strong>P &times; r &divide; (1 &minus; (1 + r)<sup>&minus;n</sup>)</strong>, rounded to the nearest cent, with <strong>P &divide; n</strong> when the rate is 0%. On <strong>$300,000 over 360 months</strong>, 6.50% is <strong>$1,896.20</strong> a month and 5.50% is <strong>$1,703.37</strong>: <strong>$192.83</strong> a month and <strong>$69,418.80</strong> over thirty years. On a <strong>$10,000</strong> three-year loan, 9.00% against a 0% promotional rate is <strong>$318.00</strong> against <strong>$277.78</strong>, or <strong>$40.22</strong> a month.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> The arithmetic is the easy half. A rate comparison tells you which quote is cheaper per dollar borrowed; it does not tell you which loan is cheaper to own, because an APR folds origination fees, points and mortgage insurance into one number and a 0.5-point rate difference can be smaller than a $1,500 origination fee. Run the rate comparison to see whether the monthly payment fits, then compare the APRs and the total finance charge on the closing disclosure before choosing. On a three-year auto loan the fee is usually the smaller term; on a thirty-year mortgage it rarely is.</div>
+
+
+  <h2>The formula, and a worked check against the CFPB</h2>
+  <p>For a fixed-rate loan paid in equal monthly instalments, the payment is:</p>
+  <p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f6f7f9;padding:10px 12px;border-radius:6px">M = P &times; r &divide; (1 &minus; (1 + r)<sup>&minus;n</sup>)</p>
+  <p>where <strong>P</strong> is the amount borrowed, <strong>r</strong> is the monthly rate (annual rate &divide; 12 &divide; 100) and <strong>n</strong> is the number of monthly payments. When the rate is zero the denominator collapses and the payment is simply <strong>P &divide; n</strong>, which is why a 0% promotional loan is easy to price and easy to misprice: the fee moves to the front.</p>
+  <p>The Consumer Financial Protection Bureau's own example is $100,000 at 4% for 30 years, which it publishes as <strong>$477</strong> a month. The formula gives <strong>$477.42</strong>: the bureau rounds, and the calculator here does not. If a spreadsheet built on this page reproduces $477.42 for that loan, the implementation is right.</p>
+
+  <h2>Why the rate is not the APR</h2>
+  <p>The interest rate prices the money. The APR prices the loan, including the fees the lender charges to make it. Regulation Z requires the APR to be calculated from the finance charge &mdash; interest plus origination, points and most closing costs &mdash; expressed as an annual rate (12 CFR 1026.22). Two consequences follow for a comparison like this one:</p>
+  <ul class="checklist">
+    <li><strong>A lower rate can be the more expensive loan.</strong> $300,000 at 5.50% with a $4,000 origination fee costs more in year one than 6.50% with none, and the APR is the number that shows it.</li>
+    <li><strong>The gap widens with the term.</strong> A fee is spread over the life of the loan in the APR, so the same $2,000 of fees moves a 30-year APR by a few basis points and a 3-year APR by a lot.</li>
+  </ul>
+  <p>This page's result is therefore a <strong>rate comparison, not an APR comparison</strong>, and the label on the calculator says so. It is the right tool for the question "does the payment fit", and the wrong tool for "which loan is cheaper".</p>
+
+  <h2>What the monthly saving leaves out</h2>
+  <p>The saving is principal and interest only. It does not include origination fees, lender fees, points, appraisal and filing costs, taxes and insurance escrowed with a mortgage, private mortgage insurance above 80% loan-to-value, a prepayment penalty, or the reset on an adjustable-rate loan. Those items are exactly what an APR does include, which is why the two numbers can disagree about which offer is better. The CFPB's explainer on rate versus APR is the plain-language version of the same point.</p>
+
+  <h2>The total-saving column is nominal, not present value</h2>
+  <p>Multiplying the monthly saving by the term gives the dollars saved on paper: $18.79 &times; 60 = $1,127.40. It ignores the time value of money, and it assumes the loan runs to maturity &mdash; sell the asset or refinance in year three and the saving stops. It also ignores the fact that a shorter term at a lower rate can beat a longer term at a lower payment, because the interest is paid for fewer months. Compare total interest, not only the monthly figure, when the term differs.</p>
+
+  <h2>Amortisation: why the early payments are mostly interest</h2>
+  <p>Each payment is split between interest on the outstanding balance and principal. At 7.50% on $25,000, the first payment's interest is $156.25 and the principal $344.70; by the last year the split has reversed. That is why paying an extra $100 a month early saves more than the same $1,200 paid in year four &mdash; the interest is computed on a balance that the extra payment has already reduced. It is also why a refinance's break-even is a function of how far into the loan you are, not only of the rate.</p>
+
+  <div class="card">
+    <h2>Calculator: monthly payment at rate A against rate B</h2>
+    <p>Enter the loan amount, the two annual rates and the term in months. The result is the two payments, the monthly saving and the nominal saving over the term, all rounded to the cent.</p>
+    <label for="ln-amount">Loan amount ($)</label>
+    <input type="number" id="ln-amount" min="0" max="10000000" step="100" value="25000">
+    <label for="ln-ratea">Rate A &mdash; annual interest rate (%)</label>
+    <input type="number" id="ln-ratea" min="0" max="30" step="0.01" value="7.5">
+    <label for="ln-rateb">Rate B &mdash; annual interest rate (%)</label>
+    <input type="number" id="ln-rateb" min="0" max="30" step="0.01" value="5.9">
+    <label for="ln-term">Term (months)</label>
+    <input type="number" id="ln-term" min="1" max="480" step="1" value="60">
+    <div class="result" id="ln-out" aria-live="polite"></div>
+    <p class="hint">Principal and interest only, fixed rate, equal monthly payments, standard amortisation. Not an APR comparison: origination fees, points, taxes, insurance and variable-rate changes are not included.</p>
+  </div>
+
+  <h2>Worked examples</h2>
+  <ul class="checklist">
+    <li><strong>$25,000, 7.50% against 5.90%, 60 months.</strong> $500.95 against $482.16: <strong>$18.79</strong> a month, <strong>$1,127.40</strong> over the term.</li>
+    <li><strong>$300,000, 6.50% against 5.50%, 360 months.</strong> $1,896.20 against $1,703.37: <strong>$192.83</strong> a month, <strong>$69,418.80</strong> over thirty years &mdash; and the fees on either loan can outweigh it.</li>
+    <li><strong>$10,000, 9.00% against 0%, 36 months.</strong> $318.00 against $277.78: <strong>$40.22</strong> a month. The 0% offer is only cheaper if the dealer's cash price is not inflated to pay for it.</li>
+    <li><strong>$5,000, 12.00% against 8.00%, 24 months.</strong> $235.37 against $226.14: <strong>$9.23</strong> a month, <strong>$221.52</strong> over two years.</li>
+  </ul>
+  <p>The $25,000 example is the one to keep in mind when a lender advertises a rate: 1.6 points of rate over five years is $1,127.40, which is roughly what a 4% origination fee would cost on the same loan. The rate difference has to be measured against the fee, not admired on its own.</p>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>What formula does this calculator use?</dt>
+    <dd>M = P x r / (1 - (1 + r)^-n), where P is the loan amount, r is the annual rate divided by 12 and by 100, and n is the term in months. A 0% rate is divided as P / n. Payments are rounded to the nearest cent.</dd>
+    <dt>Is this an APR comparison?</dt>
+    <dd>No. It compares the annual interest rate only, on principal and interest. An APR includes origination fees, points and other finance charges, so two loans with the same rate can have different APRs and a lower-rate loan can be the more expensive one.</dd>
+    <dt>Does the calculator reproduce the CFPB's example?</dt>
+    <dd>Yes. $100,000 at 4% for 30 years comes out at $477.42; the Consumer Financial Protection Bureau publishes the same figure rounded to $477.</dd>
+    <dt>How is the total saving worked out?</dt>
+    <dd>The monthly saving is multiplied by the number of months. It is a nominal figure: it ignores the time value of money, fees, and any early payoff or refinance.</dd>
+    <dt>Why is more of the early payment interest?</dt>
+    <dd>Interest is charged on the outstanding balance, which is highest at the start. On $25,000 at 7.50% the first payment carries $156.25 of interest; by the end almost all of each payment is principal.</dd>
+    <dt>Can I compare loans with different terms?</dt>
+    <dd>The calculator needs the same term for both rates. To compare a 60-month loan with a 72-month one, run each term separately and compare total interest, not just the monthly payment.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the amortisation formula and the Consumer Financial Protection Bureau pages listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/">Consumer Financial Protection Bureau &mdash; How do mortgage lenders calculate monthly payments?</a> (the standard formula; $100,000 at 4% for 30 years is $477 a month; last reviewed 2024-12-11; read 2026-11-30)</li>
+    <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/">Consumer Financial Protection Bureau &mdash; What is the difference between a mortgage interest rate and an APR?</a> (the APR includes points and fees on top of the interest rate; read 2026-11-30)</li>
+    <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-auto-loan-en-771/">Consumer Financial Protection Bureau &mdash; What is amortization and how could it affect my auto loan?</a> (fixed monthly payment; more of each early payment goes to interest; read 2026-11-30)</li>
+    <li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1026/22/">12 CFR 1026.22 &mdash; Determination of annual percentage rate (Regulation Z)</a> (the APR is calculated from the finance charge; read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Principal and interest only, fixed rate, equal monthly payments. Read from the sources above on 2026-11-30. This page is general information, not financial advice: the lender's quote, its APR and its closing disclosure control.</p>
+    <p><p><a href="./">&larr; Back to the hub</a> &middot; <a href="savings-apy-comparison-calculator.html">Savings APY comparison</a> &middot; <a href="business-checking-net-yield-calculator.html">Business checking net yield</a> &middot; <a href="s-corp-vs-llc-tax-calculator.html">S-corp vs LLC</a> &middot; <a href="https://nydds.github.io/smartcalc/en/?spec=EN-LOAN-001">Run it in SmartCalc</a> &middot; <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+
+  function calc() {
+    var amount = num("ln-amount", 0);
+    var rateA = num("ln-ratea", 0);
+    var rateB = num("ln-rateb", 0);
+    var term = Math.max(1, Math.round(num("ln-term", 1)));
+
+    var ra = rateA / 1200;
+    var rb = rateB / 1200;
+    var payARaw = rateA === 0 ? amount / term : amount * ra / (1 - Math.pow(1 + ra, -term));
+    var payBRaw = rateB === 0 ? amount / term : amount * rb / (1 - Math.pow(1 + rb, -term));
+    var payA = Math.round(payARaw * 100) / 100;
+    var payB = Math.round(payBRaw * 100) / 100;
+    var saving = Math.round((payA - payB) * 100) / 100;
+    var total = Math.round(saving * term * 100) / 100;
+
+    var blocks = "";
+    if (amount <= 0) {
+      blocks += "<li>Enter a loan amount above $0.</li>";
+    }
+    if (rateB >= rateA) {
+      blocks += "<li>Rate B is not lower than rate A, so switching to rate B saves nothing per month. Enter a lower rate in the B field to compare.</li>";
+    }
+    if (rateA === 0 || rateB === 0) {
+      blocks += "<li>One of the rates is 0%, so that payment is the amount divided by the term; any fee on the 0% offer is not in this figure.</li>";
+    }
+    blocks += "<li>This is principal and interest on the rate only. Origination fees, points, taxes, insurance and mortgage insurance are outside it, so it is not an APR comparison.</li>";
+    blocks += "<li>The total saving is nominal: monthly saving times " + term + " months, before the time value of money and before any early payoff.</li>";
+
+    document.getElementById("ln-out").innerHTML =
+      '<p class="k">Monthly savings with rate B</p>' +
+      '<p class="v">' + money(saving) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' + money(payA) + ' at ' + rateA.toFixed(2) + '% against ' + money(payB) + ' at ' + rateB.toFixed(2) + '% over ' + term + ' months.</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Loan amount</td><td class="num">' + money(amount) + '</td></tr>' +
+      '<tr><td>Monthly payment at rate A</td><td class="num">' + money(payA) + '</td></tr>' +
+      '<tr><td>Monthly payment at rate B</td><td class="num">' + money(payB) + '</td></tr>' +
+      '<tr><td><strong>Monthly savings</strong></td><td class="num"><strong>' + money(saving) + '</strong></td></tr>' +
+      '<tr><td>Total savings over the term</td><td class="num">' + money(total) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul>' +
+      '<li>At rate A you pay ' + money(payA) + ' a month; at rate B you pay ' + money(payB) + ' a month.</li>' +
+      '<li>Choosing rate B saves ' + money(saving) + ' a month — ' + money(total) + ' over ' + term + ' months.</li>' +
+      blocks +
+      '</ul>';
+    if (typeof window !== "undefined") {
+      window.__last = { pay_a: payA, pay_b: payB, pay_a_raw: payARaw, pay_b_raw: payBRaw, monthly_saving: saving, total_saving: total };
+    }
+  }
+
+  ["ln-amount", "ln-ratea", "ln-rateb", "ln-term"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

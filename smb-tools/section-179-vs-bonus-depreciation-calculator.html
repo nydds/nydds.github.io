@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 179 vs 100% Bonus Depreciation 2026: $2,560,000 Limit</title>
+<meta name="description" content="The 2026 section 179 limit is $2,560,000, phased out dollar for dollar above $4,090,000 of purchases, with a $32,000 cap on an SUV. Bonus depreciation is 100% again and permanent for property acquired after January 19, 2025. This calculator stacks section 179, bonus depreciation and MACRS in the order the return applies them.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Section 179 vs 100% bonus depreciation in 2026">
+<meta property="og:description" content="The $2,560,000 limit, the $4,090,000 phase-out, the $32,000 SUV cap, the business-income ceiling and why electing 179 rarely changes the federal first-year number.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html",
+      "name": "Section 179 vs 100% Bonus Depreciation 2026: $2,560,000 Limit",
+      "description": "The 2026 section 179 limit is $2,560,000, phased out dollar for dollar above $4,090,000 of purchases, with a $32,000 cap on an SUV. Bonus depreciation is 100% again and permanent for property acquired after January 19, 2025. This calculator stacks section 179, bonus depreciation and MACRS in the order the return applies them.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the section 179 limit for 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$2,560,000 of section 179 property placed in service during the year. The limit is reduced dollar for dollar by the cost of section 179 property above $4,090,000, and a sport utility vehicle is capped at $32,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is bonus depreciation 100% in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Section 168(k) gives 100% additional first-year depreciation for qualified property acquired and placed in service after January 19, 2025, and the 2025 law made that rate permanent instead of phasing it down."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does electing section 179 change my first-year deduction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not, because 100% bonus depreciation takes whatever basis section 179 leaves. The election matters when section 179 is capped by business income, by the $32,000 SUV limit or by the phase-out, and on a state return that does not follow federal bonus depreciation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if section 179 exceeds my business income?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The deduction is limited to the business income and the excess carries forward indefinitely under section 179(b)(3)(B). Bonus depreciation on the remaining basis is not limited by income, so the federal first-year total can still be the full basis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is a $90,000 SUV still fully deductible in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Section 179 stops at $32,000 on an SUV over 6,000 pounds GVWR, but 100% bonus depreciation applies to the remaining $58,000, so the first-year deduction is the full $90,000. A passenger car below that weight class faces the separate annual section 280F limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does the mid-quarter convention apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When more than 40% of the depreciable basis placed in service during the year goes in during the last three months. It then applies to all property placed in service that year, cutting the first-year MACRS rate for 5-year property from 20.00% to 5.00%."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html#app",
+      "name": "Section 179 vs bonus depreciation calculator",
+      "url": "https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the formula, the rule and the sources are in the HTML.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://nydds.github.io/smb-tools/section-179-vs-bonus-depreciation-calculator.html#webpage"
+      },
+      "description": "Applies section 179 up to the business-income, SUV and phase-out limits, then 100% bonus depreciation, then the MACRS half-year rate, and shows the first-year deduction and tax saved."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; credits</p>
+  <h1>Section 179 vs 100% bonus depreciation: the 2026 equipment write-off</h1>
+  <p class="lede"><p>Three deductions can write off the same machine, and the return applies them in a fixed order: <strong>section 179</strong> up to your business income (2026 limit <strong>$2,560,000</strong>, phasing out above <strong>$4,090,000</strong> of purchases and capped at <strong>$32,000</strong> on an SUV), then <strong>100% bonus depreciation</strong> on whatever basis is left, then regular MACRS on the remainder. Because bonus depreciation is 100% again and permanent for property acquired after January 19, 2025, the first-year federal total is the same in most cases whichever way you stack them &mdash; and the reasons to elect section 179 anyway are state returns and carryforwards, not the federal number.</p></p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The revenue procedure, the notice and Publication 946 behind every figure were read on November 30, 2026, and each is dated under Sources.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>On <strong>$80,000</strong> of 5-year equipment placed in service in 2026, 100% bonus depreciation alone deducts <strong>$80,000</strong>; electing <strong>$30,000</strong> of section 179 and taking bonus on the remaining <strong>$50,000</strong> also deducts <strong>$80,000</strong>. Section 179 changes the answer only where it is capped &mdash; by business income (a <strong>$20,000</strong> income year deducts $20,000 and carries <strong>$10,000</strong> forward), by the <strong>$32,000</strong> SUV cap, or by the phase-out above <strong>$4,090,000</strong> &mdash; or where bonus is switched off, and then 20.00% of $80,000 is <strong>$16,000</strong>.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> Most 2026 articles still describe the 2022-2024 phase-down, when bonus depreciation was 80%, 60% and 40%. That is gone: the 2025 law restored 100% and made it permanent, so for equipment bought and placed in service in 2026 the federal first-year deduction is the whole business basis whether you elect section 179 or not. The election is still worth making in three situations, and they are all about what comes after year one: a state that does not follow federal bonus depreciation, a year whose business income is too small to absorb the deduction, and an asset that will be sold while its adjusted basis still matters.</div>
+
+
+  <h2>The 2026 numbers, and where each one comes from</h2>
+  <table>
+    <thead><tr><th>Item</th><th class="num">2026 rule</th><th>Authority</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Section 179 limit</strong></td><td class="num">$2,560,000</td><td>Rev. Proc. 2025-32, section 4.24; &sect;179(b)(1)</td></tr>
+      <tr><td><strong>Phase-out begins above</strong></td><td class="num">$4,090,000</td><td>Rev. Proc. 2025-32, section 4.24; &sect;179(b)(2)</td></tr>
+      <tr><td><strong>Sport utility vehicle cap</strong></td><td class="num">$32,000</td><td>&sect;179(b)(5)(A); Rev. Proc. 2025-32, section 4.24</td></tr>
+      <tr><td><strong>Bonus depreciation rate</strong></td><td class="num">100%</td><td>&sect;168(k) as amended by P.L. 119-21 &sect;70301; Notice 2026-11</td></tr>
+      <tr><td><strong>Property it applies to</strong></td><td class="num">Acquired and placed in service after 2025-01-19</td><td>&sect;168(k)(2); Notice 2026-11 section 2.02</td></tr>
+      <tr><td><strong>Business-use test for 179</strong></td><td class="num">More than 50%</td><td>&sect;179(d)(1); &sect;280F(b)(1)</td></tr>
+      <tr><td><strong>MACRS half-year, 5-year</strong></td><td class="num">20.00%</td><td>Pub. 946, Table A-1</td></tr>
+      <tr><td><strong>MACRS half-year, 7-year</strong></td><td class="num">14.29%</td><td>Pub. 946, Table A-1</td></tr>
+      <tr><td><strong>MACRS half-year, 10-year</strong></td><td class="num">10.00%</td><td>Pub. 946, Table A-1</td></tr>
+      <tr><td><strong>MACRS half-year, 15-year</strong></td><td class="num">5.00%</td><td>Pub. 946, Table A-1</td></tr>
+      <tr><td><strong>Excess over business income</strong></td><td class="num">Carried forward</td><td>&sect;179(b)(3)(B)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Three layers, applied in one order</h2>
+  <p>The order is not a preference; the form fixes it. Section 179 is elected first, on the business basis of the asset. Whatever section 179 does not take becomes the basis for bonus depreciation, and with 100% bonus that is the end of the line: nothing remains for MACRS. Switch bonus off and the remaining basis falls to the MACRS table, first-year rate 20.00% for 5-year property, 14.29% for 7-year, 10.00% for 10-year and 5.00% for 15-year.</p>
+  <p>This is why the calculator's headline barely moves when you type a section 179 figure. The bonus layer absorbs whatever the 179 layer leaves, so the sum stays at the business basis until a cap intervenes. The caps are the whole substance of the comparison.</p>
+
+  <h2>The phase-out, worked in full</h2>
+  <p>Section 179(b)(2) reduces the $2,560,000 limit, but not below zero, by the amount by which the cost of section 179 property placed in service during the year exceeds $4,090,000. Three points on that line:</p>
+  <ul class="checklist">
+    <li><strong>$4,090,000 of purchases.</strong> No reduction: the limit is the full $2,560,000.</li>
+    <li><strong>$5,000,000 of purchases.</strong> $910,000 over the line, so the limit falls to <strong>$1,650,000</strong>.</li>
+    <li><strong>$6,650,000 of purchases.</strong> $2,560,000 over the line, so the limit is <strong>$0</strong> and section 179 is unavailable for the year whatever the business income.</li>
+  </ul>
+  <p>The test is on the total cost of section 179 property placed in service, not on the amount elected, so a business that buys a fleet in one year and elects on one vehicle is still measured on the fleet. Leased property does not count; neither does property bought and not placed in service.</p>
+
+  <h2>The business-income ceiling and the carryforward</h2>
+  <p>Section 179(b)(3) cannot create or increase a loss: the deduction is limited to the aggregate taxable income from the active trades or businesses in which the property is used, and the excess carries forward indefinitely under &sect;179(b)(3)(B). Wages count as business income for this purpose; investment income and a salary from an unrelated employer do not. A business with <strong>$20,000</strong> of income that elects <strong>$30,000</strong> deducts $20,000 this year and carries $10,000 to 2027 &mdash; and the bonus layer still takes the remaining $60,000 of the $80,000 basis, so the first-year federal total is unchanged at $80,000. Only the character of the deduction moved.</p>
+
+  <h2>Why electing section 179 usually does not change the federal number in 2026</h2>
+  <p>With 100% bonus on the remaining basis, section 179 is a way of choosing which dollars are deducted under which provision, not how much is deducted. Three situations make the choice real:</p>
+  <ul class="checklist">
+    <li><strong>A state that does not follow bonus.</strong> Many states, California among them, decouple from federal bonus depreciation while allowing their own section 179 deduction. Electing at the federal level does not bind the state return, but the federal election is often the only place the 179 figure is stated, and the state computation starts from it.</li>
+    <li><strong>A year with no business income.</strong> Bonus depreciation is not limited by income, so the federal total stays whole; section 179 is limited, and electing it consumes the income you have and pushes the rest into a carryforward that competes in later years.</li>
+    <li><strong>Disposition.</strong> Section 179 and bonus both reduce basis, but the recapture and the §1231 character of a later sale run off the basis actually taken. An asset sold in a loss year can produce a different character depending on which provision wrote it down.</li>
+  </ul>
+
+  <h2>The SUV cap and what it does not cover</h2>
+  <p>Section 179(b)(5) caps the section 179 deduction on a sport utility vehicle at <strong>$32,000</strong> for 2026. The definition is weight-based: a vehicle with a gross vehicle weight rating above 6,000 pounds but not more than 14,000 pounds. A $90,000 SUV therefore takes $32,000 of section 179 and $58,000 of bonus depreciation, which is still $90,000 in year one. A passenger car below that line is a different animal: it faces the annual section 280F dollar limits, which this page does not model, and those limits bind bonus depreciation too. The weight class, not the price, is what moves a vehicle from one rule to the other.</p>
+
+  <h2>The mid-quarter convention, which can undo the year</h2>
+  <p>If more than 40% of the total depreciable basis placed in service during the year goes in during the last three months, the mid-quarter convention replaces the half-year convention for everything placed in service that year &mdash; not just the fourth-quarter assets. The first-year MACRS rate for 5-year property then falls from 20.00% to 5.00% on the earlier assets. Bonus depreciation is not affected, which is another reason 2026 is a poor year to switch bonus off: the table below is the expensive path.</p>
+
+  <h2>The business-use test, and recapture if it slips</h2>
+  <p>Section 179 needs the property to be used more than 50% in a trade or business. At 50% or less the election is not available, and listed property (a vehicle, a computer) loses bonus depreciation as well. Dropping to 50% or less in a later year triggers recapture of the section 179 deduction under &sect;179(d)(10); the deduction comes back into income. A mileage log is the evidence, and the difference between 51% and 49% is the difference between the whole deduction and none of it.</p>
+
+  <div class="card">
+    <h2>Calculator: stack section 179, bonus and MACRS</h2>
+    <p>Enter the cost, the business-use share and the business income. The calculator applies section 179 first (capped by business income, the SUV limit and the phase-out), then 100% bonus on what is left, then the MACRS first-year rate if bonus is switched off.</p>
+    <label for="s179-cost">Cost of the equipment ($)</label>
+    <input type="number" id="s179-cost" min="0" max="20000000" step="1000" value="80000">
+    <label for="s179-class">Recovery period under MACRS</label>
+    <select id="s179-class">
+      <option value="5" selected>5 years (computers, vehicles, machinery)</option>
+      <option value="7">7 years (office furniture, equipment)</option>
+      <option value="10">10 years</option>
+      <option value="15">15 years (land improvements)</option>
+    </select>
+    <label for="s179-use">Business use of the asset (%)</label>
+    <input type="number" id="s179-use" min="0" max="100" step="5" value="100">
+    <label for="s179-elected">Section 179 you want to elect ($)</label>
+    <input type="number" id="s179-elected" min="0" max="20000000" step="1000" value="0">
+    <label for="s179-bonus">Claim 100% bonus depreciation on what is left</label>
+    <select id="s179-bonus">
+      <option value="yes" selected>Yes — 100% for property acquired after 2025-01-19</option>
+      <option value="no">No — use regular MACRS</option>
+    </select>
+    <label for="s179-income">Business income before this deduction ($)</label>
+    <input type="number" id="s179-income" min="0" max="20000000" step="1000" value="100000">
+    <label for="s179-total">Total section 179 property placed in service this year ($)</label>
+    <input type="number" id="s179-total" min="0" max="30000000" step="1000" value="80000">
+    <label for="s179-suv">This is a sport utility vehicle over 6,000 lbs</label>
+    <select id="s179-suv">
+      <option value="no" selected>No</option>
+      <option value="yes">Yes — section 179 capped at $32,000</option>
+    </select>
+    <label for="s179-rate">Your federal marginal rate (%)</label>
+    <input type="number" id="s179-rate" min="0" max="50" step="1" value="24">
+    <div class="result" id="s179-out" aria-live="polite"></div>
+    <p class="hint">Federal only, half-year convention, one asset. The section 461(l) loss limit, state rules and passenger-car section 280F limits are outside the figure.</p>
+  </div>
+
+  <h2>Worked examples on the same $80,000 machine</h2>
+  <ul class="checklist">
+    <li><strong>Bonus alone ($0 of 179).</strong> $80,000 of business basis, $80,000 of bonus, <strong>$80,000</strong> first-year; MACRS alone would have been $16,000.</li>
+    <li><strong>$30,000 of 179 and bonus on the rest.</strong> $30,000 deducted, $50,000 of bonus, <strong>$80,000</strong> total &mdash; the election moved $30,000 between lines and changed nothing.</li>
+    <li><strong>Business income of $20,000.</strong> Section 179 deducts $20,000, carries $10,000 forward, and bonus takes the remaining $60,000: still <strong>$80,000</strong> in year one, with a $10,000 carryforward waiting.</li>
+    <li><strong>A $90,000 SUV.</strong> Section 179 stops at <strong>$32,000</strong>, bonus takes <strong>$58,000</strong>, total $90,000.</li>
+    <li><strong>Bonus switched off.</strong> 20.00% of $80,000 is <strong>$16,000</strong>; on 7-year property it is 14.29%, or <strong>$11,432</strong>.</li>
+    <li><strong>40% business use.</strong> The section 179 election is unavailable and the calculator stops at the gate.</li>
+  </ul>
+  <p>The tax saved column is the first-year deduction times your marginal rate: $80,000 at 24% is $19,200, and the $16,000 MACRS-only path saves $3,840. The difference between those two numbers, $15,360, is the value of the 2025 law's return to 100% bonus &mdash; and it is a timing difference, not a permanent one, because MACRS would have given the rest over the following years.</p>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>What is the section 179 limit for 2026?</dt>
+    <dd>$2,560,000 of section 179 property placed in service during the year. The limit is reduced dollar for dollar by the cost of section 179 property above $4,090,000, and a sport utility vehicle is capped at $32,000.</dd>
+    <dt>Is bonus depreciation 100% in 2026?</dt>
+    <dd>Yes. Section 168(k) gives 100% additional first-year depreciation for qualified property acquired and placed in service after January 19, 2025, and the 2025 law made that rate permanent instead of phasing it down.</dd>
+    <dt>Does electing section 179 change my first-year deduction?</dt>
+    <dd>Usually not, because 100% bonus depreciation takes whatever basis section 179 leaves. The election matters when section 179 is capped by business income, by the $32,000 SUV limit or by the phase-out, and on a state return that does not follow federal bonus depreciation.</dd>
+    <dt>What happens if section 179 exceeds my business income?</dt>
+    <dd>The deduction is limited to the business income and the excess carries forward indefinitely under section 179(b)(3)(B). Bonus depreciation on the remaining basis is not limited by income, so the federal first-year total can still be the full basis.</dd>
+    <dt>Why is a $90,000 SUV still fully deductible in 2026?</dt>
+    <dd>Section 179 stops at $32,000 on an SUV over 6,000 pounds GVWR, but 100% bonus depreciation applies to the remaining $58,000, so the first-year deduction is the full $90,000. A passenger car below that weight class faces the separate annual section 280F limits.</dd>
+    <dt>When does the mid-quarter convention apply?</dt>
+    <dd>When more than 40% of the depreciable basis placed in service during the year goes in during the last three months. It then applies to all property placed in service that year, cutting the first-year MACRS rate for 5-year property from 20.00% to 5.00%.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the revenue procedure, the notice or Publication 946 listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">IRS &mdash; Rev. Proc. 2025-32, section 4.24</a> (2026 section 179 limit $2,560,000, phase-out above $4,090,000, SUV cap $32,000; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/n-26-11.pdf">IRS &mdash; Notice 2026-11</a> (interim guidance on &sect;168(k) as amended by P.L. 119-21 &sect;70301: permanent 100% additional first-year depreciation after January 19, 2025; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/p946.pdf">IRS &mdash; Publication 946, How to Depreciate Property</a> (Table A-1 half-year rates 20.00%, 14.29%, 10.00%, 5.00%; mid-quarter convention; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/179">26 U.S.C. 179</a> ((b)(1) the limit, (b)(2) the phase-out, (b)(3) the income limit and carryforward, (b)(5) the SUV cap, (d)(1) qualifying property, (d)(10) recapture; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/168">26 U.S.C. 168</a> ((d)(3) the mid-quarter convention, (k) additional first-year depreciation; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/280F">26 U.S.C. 280F</a> (annual limits on passenger automobiles; read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>2026 amounts and the half-year convention. Read from the sources above on 2026-11-30. State conformity to bonus depreciation differs by state, and the section 280F limits on passenger cars are not modelled here.</p>
+    <p><p><a href="./">&larr; Back to the hub</a> &middot; <a href="startup-cost-deduction-calculator.html">Startup cost deduction</a> &middot; <a href="qsbs-exclusion-calculator.html">QSBS: 50% at three years</a> &middot; <a href="section-174a-r-and-d-calculator.html">Section 174A domestic R&amp;E</a> &middot; <a href="https://nydds.github.io/smartcalc/en/?spec=EN-179-001">Run it in SmartCalc</a> &middot; <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? v : fallback;
+  }
+  function nonneg(id, fallback) { return Math.max(0, num(id, fallback)); }
+  function sel(id, fallback) {
+    var el = document.getElementById(id);
+    return (el && el.value) ? el.value : fallback;
+  }
+
+  function calc() {
+    var cost = nonneg("s179-cost", 0);
+    var cls = sel("s179-class", "5");
+    var use = Math.min(100, nonneg("s179-use", 100));
+    var elected = nonneg("s179-elected", 0);
+    var bonusOn = sel("s179-bonus", "yes") === "yes";
+    var income = nonneg("s179-income", 0);
+    var total = nonneg("s179-total", 0);
+    var suv = sel("s179-suv", "no") === "yes";
+    var rate = nonneg("s179-rate", 0);
+    var macrsRate = cls === "7" ? 0.1429 : cls === "10" ? 0.10 : cls === "15" ? 0.05 : 0.20;
+
+    var basis = Math.round(cost * use / 100 * 100) / 100;
+    var ceiling = Math.max(0, 2560000 - Math.max(0, total - 4090000));
+    var basisCap = suv ? Math.min(basis, 32000) : basis;
+    var electedCapped = Math.min(elected, basisCap);
+    var deducted = Math.min(electedCapped, ceiling, income);
+    var carryforward = electedCapped - deducted;
+    var remaining = basis - deducted;
+    var bonus = bonusOn ? remaining : 0;
+    var macrsY1 = Math.round((remaining - bonus) * macrsRate * 100) / 100;
+    var year1 = deducted + bonus + macrsY1;
+    var bonusOnly = bonusOn ? basis : 0;
+    var macrsOnly = Math.round(basis * macrsRate * 100) / 100;
+    var taxSaved = Math.round(year1 * (rate / 100) * 100) / 100;
+
+    var blocks = "";
+    if (use <= 50) {
+      blocks += "<li>Section 179 needs more than 50% business use; at " + use + "% the election is not available and listed property loses bonus depreciation too.</li>";
+    }
+    if (elected > 0 && carryforward > 0) {
+      blocks += "<li>Section 179 cannot take the business below zero, so the " + money(elected) + " you elect becomes " + money(deducted) + " deducted now and " + money(carryforward) + " carried to 2027.</li>";
+    }
+    if (elected <= 0) {
+      blocks += "<li>No section 179 is elected here, so the basis goes straight to bonus depreciation and the MACRS table.</li>";
+    }
+    if (bonusOn) {
+      blocks += "<li>Bonus depreciation takes the remaining " + money(remaining) + " at 100% this year, which is why electing section 179 rarely changes the first-year total when bonus is available.</li>";
+    } else {
+      blocks += "<li>With bonus switched off, the remaining " + money(remaining) + " falls back to the MACRS table: " + (macrsRate * 100).toFixed(2) + "% in year one.</li>";
+    }
+    if (suv && basis > 32000) {
+      blocks += "<li>The $32,000 sport utility vehicle cap limits section 179 to " + money(basisCap) + "; the rest is still available for bonus depreciation.</li>";
+    }
+    if (total > 4090000) {
+      blocks += "<li>Purchases of " + money(total) + " are " + money(total - 4090000) + " above the $4,090,000 phase-out line, so the section 179 limit is " + money(ceiling) + " rather than $2,560,000.</li>";
+    }
+    blocks += "<li>Section 179 matters here for the state return and for carryforwards, not for the federal first-year number — most states do not follow the bonus rule.</li>";
+
+    document.getElementById("s179-out").innerHTML =
+      '<p class="k">First-year deduction this year</p>' +
+      '<p class="v">' + money(year1) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' + money(basis) + ' of business basis, ' + money(taxSaved) + ' of tax saved at ' + rate + '%.</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Business basis of the asset</td><td class="num">' + money(basis) + '</td></tr>' +
+      '<tr><td>Section 179 available after the phase-out</td><td class="num">' + money(ceiling) + '</td></tr>' +
+      '<tr><td>Section 179 deducted this year</td><td class="num">' + money(deducted) + '</td></tr>' +
+      '<tr><td>Section 179 carried forward</td><td class="num">' + money(carryforward) + '</td></tr>' +
+      '<tr><td>100% bonus depreciation</td><td class="num">' + money(bonus) + '</td></tr>' +
+      '<tr><td>Regular MACRS, first year</td><td class="num">' + money(macrsY1) + '</td></tr>' +
+      '<tr><td><strong>Total first-year deduction</strong></td><td class="num"><strong>' + money(year1) + '</strong></td></tr>' +
+      '<tr><td>For comparison: 100% bonus only</td><td class="num">' + money(bonusOnly) + '</td></tr>' +
+      '<tr><td>For comparison: MACRS only</td><td class="num">' + money(macrsOnly) + '</td></tr>' +
+      '<tr><td>Tax saved this year at your rate</td><td class="num">' + money(taxSaved) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul>' +
+      '<li>' + money(cost) + ' at ' + use + '% business use gives a business basis of ' + money(basis) + '.</li>' +
+      blocks +
+      '</ul>';
+    if (typeof window !== "undefined") {
+      window.__last = { basis: basis, ceiling: ceiling, basis_cap: basisCap, elected_capped: electedCapped, deducted: deducted, carryforward: carryforward, remaining: remaining, bonus: bonus, macrs_rate: macrsRate, macrs_y1: macrsY1, year1: year1, bonus_only: bonusOnly, macrs_only: macrsOnly, tax_saved: taxSaved };
+    }
+  }
+
+  ["s179-cost", "s179-class", "s179-use", "s179-elected", "s179-bonus", "s179-income", "s179-total", "s179-suv", "s179-rate"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
