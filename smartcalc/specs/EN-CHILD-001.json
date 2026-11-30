@@ -1,0 +1,933 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-CHILD-001",
+ "title": "Employer child care credit 2026: 40% back, 50% if you are small",
+ "tab_label": "Child care credit",
+ "description": "Section 45F pays back 40% of qualifying child-care spending as a credit, 50% for an eligible small business, with resource and referral spending at 10%. The caps are $500,000 and $600,000, and the rates took effect for amounts paid or incurred after December 31, 2025. Facility spending carries a ten-year recapture clock; contract and operating spending does not.",
+ "inputs": [
+  {
+   "key": "qcce",
+   "type": "number",
+   "label": "Qualifying child care expenditure ($)",
+   "default": 96000,
+   "min": 0,
+   "max": 100000000,
+   "step": 1000,
+   "hint": "What you paid for child care during the year: slots at a centre, a contract for guaranteed places, or care bought through an intermediary. Fair value is the ceiling."
+  },
+  {
+   "key": "qcrre",
+   "type": "number",
+   "label": "Resource and referral expenditure ($)",
+   "default": 4500,
+   "min": 0,
+   "max": 10000000,
+   "step": 500,
+   "hint": "Money spent on resource and referral services for employees. It earns 10%, has no recapture, and sits outside the facility test."
+  },
+  {
+   "key": "facility_qcce",
+   "type": "number",
+   "label": "Of that, spent on a facility ($)",
+   "default": 0,
+   "min": 0,
+   "max": 100000000,
+   "step": 1000,
+   "hint": "Acquisition, construction or rehabilitation of property used for child care. This is the only slice the ten-year recapture table reaches."
+  },
+  {
+   "key": "gross_receipts",
+   "type": "number",
+   "label": "Five-year average gross receipts ($)",
+   "default": 18000000,
+   "min": 0,
+   "max": 5000000000,
+   "step": 100000,
+   "hint": "Section 448(c) average over the five preceding tax years. The 2026 line is $32,000,000, and it is a test at or below, not below."
+  },
+  {
+   "key": "close_year",
+   "type": "number",
+   "label": "Year the facility stops being used (0 = still in use)",
+   "default": 0,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "hint": "The recapture period starts with the year the credit arises. Year 0 means the facility is still in use and nothing is recaptured."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your tax rate (%)",
+   "default": 21,
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "hint": "Used for one line only: the pre-tax profit that would generate the same tax as the credit."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "no_spending",
+   "reason": "There is no qualifying child care expenditure and no resource and referral expenditure, so there is nothing for section 45F to multiply.",
+   "alternative": "Enter what the business paid for child care in the year. A contract for guaranteed places, care bought through an intermediary and resource and referral services all qualify; only spending is creditable.",
+   "when": {
+    "op": "and",
+    "values": [
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "qcce"
+      },
+      "right": {
+       "op": "const",
+       "value": 0
+      }
+     },
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "qcrre"
+      },
+      "right": {
+       "op": "const",
+       "value": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "facility_gt_total",
+   "reason": "The facility slice is larger than the total child-care expenditure, so the split between facility and other spending cannot be right.",
+   "alternative": "Put the total child-care spend in the first box and only the acquisition, construction or rehabilitation part of it in the facility box. The facility figure is a subset, never an addition.",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "facility_qcce"
+    },
+    "right": {
+     "op": "var",
+     "name": "qcce"
+    }
+   }
+  },
+  {
+   "id": "close_year_out_of_range",
+   "reason": "The recapture table only runs for ten years after the credit year; a year past that cannot be read as a recapture year.",
+   "alternative": "Enter 0 for a facility still in use, or 1 through 10 for the year its use ends. Past year 10 the recapture percentage is zero and there is nothing to report.",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "close_year"
+    },
+    "right": {
+     "op": "const",
+     "value": 15
+    }
+   }
+  }
+ ],
+ "tables": {
+  "recap": {
+   "type": "map",
+   "rows": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 0.85,
+    "5": 0.7,
+    "6": 0.55,
+    "7": 0.4,
+    "8": 0.25,
+    "9": 0.1,
+    "10": 0.1,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0
+   }
+  }
+ },
+ "steps": {
+  "esb": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "gross_receipts"
+   },
+   "right": {
+    "op": "const",
+    "value": 32000000
+   }
+  },
+  "rate": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "esb"
+   },
+   "then": {
+    "op": "const",
+    "value": 0.5
+   },
+   "else": {
+    "op": "const",
+    "value": 0.4
+   }
+  },
+  "rate_pct": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "rate"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cap": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "esb"
+   },
+   "then": {
+    "op": "const",
+    "value": 600000
+   },
+   "else": {
+    "op": "const",
+    "value": 500000
+   }
+  },
+  "base": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "rate"
+       },
+       "right": {
+        "op": "var",
+        "name": "qcce"
+       }
+      },
+      "right": {
+       "op": "mul",
+       "left": {
+        "op": "const",
+        "value": 0.1
+       },
+       "right": {
+        "op": "var",
+        "name": "qcrre"
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "credit": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "base"
+    },
+    {
+     "op": "var",
+     "name": "cap"
+    }
+   ]
+  },
+  "lost": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "base"
+   },
+   "right": {
+    "op": "var",
+    "name": "credit"
+   }
+  },
+  "over_cap": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "base"
+   },
+   "right": {
+    "op": "var",
+    "name": "cap"
+   }
+  },
+  "at_cap": {
+   "op": "ge",
+   "left": {
+    "op": "var",
+    "name": "base"
+   },
+   "right": {
+    "op": "var",
+    "name": "cap"
+   }
+  },
+  "facility_share": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "qcce"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 0
+   },
+   "else": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "facility_qcce"
+    },
+    "right": {
+     "op": "var",
+     "name": "qcce"
+    }
+   }
+  },
+  "facility_credit": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "credit"
+      },
+      "right": {
+       "op": "var",
+       "name": "facility_share"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "recap_pct": {
+   "op": "lookup",
+   "table": "recap",
+   "key": {
+    "op": "var",
+    "name": "close_year"
+   }
+  },
+  "recapture": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "facility_credit"
+      },
+      "right": {
+       "op": "var",
+       "name": "recap_pct"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "net_credit": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "recapture"
+   }
+  },
+  "profit_equiv": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "var",
+       "name": "net_credit"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "esb_label": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "esb"
+   },
+   "then": {
+    "op": "const",
+    "value": "at or under"
+   },
+   "else": {
+    "op": "const",
+    "value": "over"
+   }
+  },
+  "has_facility": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "facility_qcce"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "recapture_open": {
+   "op": "and",
+   "values": [
+    {
+     "op": "ge",
+     "left": {
+      "op": "var",
+      "name": "close_year"
+     },
+     "right": {
+      "op": "const",
+      "value": 1
+     }
+    },
+    {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "close_year"
+     },
+     "right": {
+      "op": "const",
+      "value": 10
+     }
+    }
+   ]
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Section 45F credit after any recapture",
+   "value": {
+    "op": "var",
+    "name": "net_credit"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Qualifying child care expenditure",
+    "value": {
+     "op": "var",
+     "name": "qcce"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Resource and referral expenditure",
+    "value": {
+     "op": "var",
+     "name": "qcrre"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Rate on child-care spending (40%, or 50% if small)",
+    "value": {
+     "op": "var",
+     "name": "rate_pct"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Base credit before the cap",
+    "value": {
+     "op": "var",
+     "name": "base"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Annual cap for 2026",
+    "value": {
+     "op": "var",
+     "name": "cap"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit before recapture",
+    "value": {
+     "op": "var",
+     "name": "credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit above the cap, which is not carried forward",
+    "value": {
+     "op": "var",
+     "name": "lost"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Facility spending inside the total",
+    "value": {
+     "op": "var",
+     "name": "facility_qcce"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit that sits on facility spending",
+    "value": {
+     "op": "var",
+     "name": "facility_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Recapture percentage for the year entered",
+    "value": {
+     "op": "var",
+     "name": "recap_pct"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Recapture due",
+    "value": {
+     "op": "var",
+     "name": "recapture"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit kept",
+    "value": {
+     "op": "var",
+     "name": "net_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Pre-tax profit that owes the same tax as this credit",
+    "value": {
+     "op": "var",
+     "name": "profit_equiv"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "A five-year average of {gross_receipts|usd} puts this business {esb_label} the $32,000,000 eligible small business line, so child care is credited at {rate_pct|pct} and the 2026 cap is {cap|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "over_cap"
+    },
+    "text": "The base credit of {base|usd} runs {lost|usd} past the cap. Section 45F(b) has no carryforward: the excess is lost unless the spending is moved into another tax year, which is the only lever a December decision still has."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "has_facility"
+    },
+    "text": "{facility_qcce|usd} of the spending is acquisition, construction or rehabilitation, and {facility_credit|usd} of the credit sits on that slice: it is the only part the ten-year recapture table reaches."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "recapture_open"
+    },
+    "text": "Ending the use of that facility in year {close_year|raw} leaves {recap_pct|pct} of its credit to repay, or {recapture|usd}."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "var",
+       "name": "has_facility"
+      },
+      {
+       "op": "gt",
+       "left": {
+        "op": "var",
+        "name": "close_year"
+       },
+       "right": {
+        "op": "const",
+        "value": 10
+       }
+      }
+     ]
+    },
+    "text": "Past the tenth year the recapture percentage is zero, so a facility whose use ends in year {close_year|raw} repays nothing."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "has_facility"
+     }
+    },
+    "text": "None of the spending is facility spending, so none of it is exposed to the recapture table. Operating and contract spending, including care bought through an intermediary, is outside it."
+   },
+   {
+    "text": "The 40% and 50% rates, the 10% resource and referral rate and the $500,000 and $600,000 caps apply to amounts paid or incurred after December 31, 2025, so 2026 is the first full tax year they can be claimed."
+   }
+  ],
+  "caution": {
+   "text": "This follows section 45F as amended by Public Law 119-21 for amounts paid or incurred after December 31, 2025: 40% or 50% of qualifying child-care expenditure, 10% of resource and referral expenditure, the $500,000 or $600,000 cap, and the facility recapture table. The published Form 8882 is still the December 2017 revision, which prints 25% and a $150,000 limit; the stated-form draft for 2026 shows the new rates and a second line for the resource and referral amount, but a draft cannot be filed with. The credit is nonrefundable, it reduces the basis of facility property, and it cannot be taken on the same dollars as another credit or deduction. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 45F - employer-provided child care credit, as amended by Public Law 119-21 section 70401",
+   "url": "https://www.law.cornell.edu/uscode/text/26/45F"
+  },
+  {
+   "label": "IRS - employer-provided child care credit, tax year 2026 and later",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/employer-provided-child-care-credit-tax-year-2026-and-later"
+  },
+  {
+   "label": "IRS - employer-provided child care credit, tax year 2025 and earlier (the 25% and $150,000 rules)",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/employer-provided-child-care-credit-tax-year-2025-and-earlier"
+  },
+  {
+   "label": "Draft Form 8882, December 2026 revision - the 40%/50% split and the small-business item A",
+   "url": "https://www.irs.gov/pub/irs-dft/f8882--dft.pdf"
+  },
+  {
+   "label": "Published Form 8882, December 2017 revision - still 25% and $150,000",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8882.pdf"
+  },
+  {
+   "label": "Rev. Proc. 2025-32 - the $32,000,000 section 448(c) amount for 2026 and the 45F indexing rule",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "26 U.S.C. 448 - the gross receipts test behind eligible small business status",
+   "url": "https://www.law.cornell.edu/uscode/text/26/448"
+  },
+  {
+   "label": "Instructions for Form 3800 - line 1k, where Form 8882 lands",
+   "url": "https://www.irs.gov/pub/irs-pdf/i3800.pdf"
+  },
+  {
+   "label": "Public Law 119-21 - section 70401, the amendment and its effective date",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf"
+  }
+ ],
+ "footnote": "2026 figures: 40% of qualifying child care expenditure, 50% for an eligible small business under the section 448(c) test ($32,000,000 average for 2026), 10% for resource and referral expenditure, caps of $500,000 and $600,000, and a recapture table of 100% in years 1 to 3 falling to 10% in years 9 and 10. The published Form 8882 still carries the 2017 revision at 25% and $150,000; the 2026 draft is not for filing. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 A clinic paying $96,000 for contract slots, with $4,500 of referral work",
+   "inputs": {
+    "qcce": 96000,
+    "qcrre": 4500,
+    "facility_qcce": 0,
+    "gross_receipts": 18000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 48450,
+    "values": {
+     "rate": 0.5,
+     "base": 48450,
+     "cap": 600000,
+     "credit": 48450,
+     "lost": 0,
+     "net_credit": 48450
+    },
+    "tolerance": 0.005
+   },
+   "note": "Under $32,000,000, so 50%: $96,000 x 50% = $48,000, plus $4,500 x 10% = $450, for $48,450 - well under the $600,000 cap."
+  },
+  {
+   "name": "V2 Over the small-business line: $2,060,000 of spending and $34,000,000 of receipts",
+   "inputs": {
+    "qcce": 2060000,
+    "qcrre": 0,
+    "facility_qcce": 0,
+    "gross_receipts": 34000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 500000,
+    "values": {
+     "rate": 0.4,
+     "base": 824000,
+     "cap": 500000,
+     "credit": 500000,
+     "lost": 324000
+    },
+    "tolerance": 0.005
+   },
+   "note": "40% of $2,060,000 is $824,000 against a $500,000 cap: $324,000 of credit disappears because section 45F(b) has no carryforward."
+  },
+  {
+   "name": "V3 Exactly on the cap: $1,200,000 at 50%",
+   "inputs": {
+    "qcce": 1200000,
+    "qcrre": 0,
+    "facility_qcce": 0,
+    "gross_receipts": 10000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 600000,
+    "values": {
+     "rate": 0.5,
+     "base": 600000,
+     "cap": 600000,
+     "credit": 600000,
+     "lost": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "$1,200,000 x 50% = $600,000, exactly the small-business cap: nothing is lost and no credit is stranded above it."
+  },
+  {
+   "name": "V4 Referral spending only: $50,000 and no child care bought",
+   "inputs": {
+    "qcce": 0,
+    "qcrre": 50000,
+    "facility_qcce": 0,
+    "gross_receipts": 18000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 5000,
+    "values": {
+     "base": 5000,
+     "credit": 5000,
+     "lost": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Resource and referral expenditure is credited at 10% under section 45F(a)(2): $50,000 x 10% = $5,000."
+  },
+  {
+   "name": "V5 Exactly $32,000,000 of average receipts: still small",
+   "inputs": {
+    "qcce": 100000,
+    "qcrre": 0,
+    "facility_qcce": 0,
+    "gross_receipts": 32000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 50000,
+    "values": {
+     "rate": 0.5,
+     "base": 50000,
+     "cap": 600000
+    },
+    "tolerance": 0.005
+   },
+   "note": "The test is at or below $32,000,000, so the 50% rate and the $600,000 cap both apply at exactly the line."
+  },
+  {
+   "name": "V6 One dollar over the line: 40% and a $500,000 cap",
+   "inputs": {
+    "qcce": 100000,
+    "qcrre": 0,
+    "facility_qcce": 0,
+    "gross_receipts": 32000001,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 40000,
+    "values": {
+     "rate": 0.4,
+     "base": 40000,
+     "cap": 500000
+    },
+    "tolerance": 0.005
+   },
+   "note": "$32,000,001 is over the line: the rate falls to 40% and $100,000 of spending is worth $40,000, $10,000 less than the same spending a dollar below."
+  },
+  {
+   "name": "V7 A $1,200,000 facility closed in year 5",
+   "inputs": {
+    "qcce": 1200000,
+    "qcrre": 0,
+    "facility_qcce": 1200000,
+    "gross_receipts": 34000000,
+    "close_year": 5,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 144000,
+    "values": {
+     "rate": 0.4,
+     "credit": 480000,
+     "facility_credit": 480000,
+     "recap_pct": 0.7,
+     "recapture": 336000
+    },
+    "tolerance": 0.005
+   },
+   "note": "40% of $1,200,000 is $480,000, all of it on the facility. Closing in year 5 repays 70%: $336,000, leaving $144,000."
+  },
+  {
+   "name": "V8 Contract spending and a facility closed in year 5: nothing to recapture",
+   "inputs": {
+    "qcce": 96000,
+    "qcrre": 0,
+    "facility_qcce": 0,
+    "gross_receipts": 34000000,
+    "close_year": 5,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 38400,
+    "values": {
+     "rate": 0.4,
+     "credit": 38400,
+     "facility_credit": 0,
+     "recapture": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "The same closing year with no facility spending: 40% of $96,000 is $38,400 and the recapture table has nothing to reach."
+  },
+  {
+   "name": "V9 No expenditure at all: refused",
+   "inputs": {
+    "qcce": 0,
+    "qcrre": 0,
+    "facility_qcce": 0,
+    "gross_receipts": 18000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "no_spending"
+   },
+   "note": "Section 45F multiplies expenditure; with none there is no credit, whatever the size of the business."
+  },
+  {
+   "name": "V10 A facility figure larger than the total: refused",
+   "inputs": {
+    "qcce": 100000,
+    "qcrre": 0,
+    "facility_qcce": 150000,
+    "gross_receipts": 18000000,
+    "close_year": 0,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "facility_gt_total"
+   },
+   "note": "The facility slice is part of the child-care expenditure, so it can never be larger than it."
+  }
+ ]
+}

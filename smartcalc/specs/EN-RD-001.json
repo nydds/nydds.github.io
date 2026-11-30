@@ -1,0 +1,1034 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-RD-001",
+ "title": "Section 174A: 2026 software and R&E costs, deductible now or over 60 months",
+ "tab_label": "R&E 174A",
+ "description": "Section 174A, added by Public Law 119-21, puts domestic research and experimental spending back on the current deduction - and names software development as R&E. Foreign R&E stays on a 15-year schedule. A 60-month election is available, the section 41 credit still shrinks the deduction under section 280C, and the window to fix 2022 to 2024 closed on July 6, 2026.",
+ "inputs": [
+  {
+   "key": "domestic_re",
+   "type": "number",
+   "label": "US research and experimental spending ($)",
+   "default": 600000,
+   "min": 0,
+   "max": 100000000,
+   "step": 5000,
+   "hint": "Wages, supplies and contract research for R&E done in the United States, including software development. Section 174A(d)(3) names software."
+  },
+  {
+   "key": "foreign_re",
+   "type": "number",
+   "label": "Foreign research and experimental spending ($)",
+   "default": 120000,
+   "min": 0,
+   "max": 100000000,
+   "step": 5000,
+   "hint": "R&E done outside the United States stays under section 174: capitalised and recovered over 15 years, from the midpoint of the year."
+  },
+  {
+   "key": "months_elected",
+   "type": "number",
+   "label": "Amortisation period elected (0 = deduct it all now)",
+   "default": 0,
+   "min": 0,
+   "max": 120,
+   "step": 1,
+   "hint": "Section 174A(c) allows an election to capitalise and recover the spending over 60 months or more. Anything from 1 to 59 months is not an option."
+  },
+  {
+   "key": "months_in_year",
+   "type": "number",
+   "label": "Months of the elected period that fall in this tax year",
+   "default": 12,
+   "min": 0,
+   "max": 12,
+   "step": 1,
+   "hint": "12 for a full year under a January start, fewer for a short first year or a mid-year start."
+  },
+  {
+   "key": "research_credit",
+   "type": "number",
+   "label": "Section 41 research credit ($)",
+   "default": 0,
+   "min": 0,
+   "max": 5000000,
+   "step": 1000,
+   "hint": "The credit reduces the R&E deduction under section 280C(c) unless the reduced-credit election is made."
+  },
+  {
+   "key": "reduce_credit",
+   "type": "select",
+   "label": "Make the reduced-credit election",
+   "default": "no",
+   "options": [
+    {
+     "value": "no",
+     "label": "No - take the full section 41 credit and lose that much deduction"
+    },
+    {
+     "value": "yes",
+     "label": "Yes - claim 79% of the credit and keep the deduction"
+    }
+   ]
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your tax rate (%)",
+   "default": 24,
+   "min": 1,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "short_amortization",
+   "reason": "Section 174A(c)(1) allows an amortisation period of 60 months or more. A period of 1 to 59 months is not an election the statute offers.",
+   "alternative": "Enter 0 to deduct the domestic spending in the year, or a period of 60 months or more to spread it. The election is made on a timely filed return and applies to later years as well.",
+   "when": {
+    "op": "and",
+    "values": [
+     {
+      "op": "ge",
+      "left": {
+       "op": "var",
+       "name": "months_elected"
+      },
+      "right": {
+       "op": "const",
+       "value": 1
+      }
+     },
+     {
+      "op": "le",
+      "left": {
+       "op": "var",
+       "name": "months_elected"
+      },
+      "right": {
+       "op": "const",
+       "value": 59
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "nothing_to_deduct",
+   "reason": "There is no domestic and no foreign research or experimental spending, so section 174A has nothing to deduct or amortise.",
+   "alternative": "Enter the R&E the business paid for in the year - wages, supplies and contract research, including software development done in the United States.",
+   "when": {
+    "op": "and",
+    "values": [
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "domestic_re"
+      },
+      "right": {
+       "op": "const",
+       "value": 0
+      }
+     },
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "foreign_re"
+      },
+      "right": {
+       "op": "const",
+       "value": 0
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "tables": {},
+ "steps": {
+  "amortize": {
+   "op": "ge",
+   "left": {
+    "op": "var",
+    "name": "months_elected"
+   },
+   "right": {
+    "op": "const",
+    "value": 60
+   }
+  },
+  "monthly": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "amortize"
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "domestic_re"
+       },
+       "right": {
+        "op": "var",
+        "name": "months_elected"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "year1_dom": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "amortize"
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "monthly"
+       },
+       "right": {
+        "op": "var",
+        "name": "months_in_year"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "var",
+    "name": "domestic_re"
+   }
+  },
+  "old_year1": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "domestic_re"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "const",
+        "value": 6
+       },
+       "right": {
+        "op": "const",
+        "value": 60
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "deferral": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "sub",
+       "left": {
+        "op": "var",
+        "name": "domestic_re"
+       },
+       "right": {
+        "op": "var",
+        "name": "old_year1"
+       }
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "foreign_year1": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "foreign_re"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "const",
+        "value": 6
+       },
+       "right": {
+        "op": "const",
+        "value": 180
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "reduce_yes": {
+   "op": "eq",
+   "left": {
+    "op": "var",
+    "name": "reduce_credit"
+   },
+   "right": {
+    "op": "const",
+    "value": "yes"
+   }
+  },
+  "credit_used": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "reduce_yes"
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "research_credit"
+       },
+       "right": {
+        "op": "const",
+        "value": 0.79
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "var",
+    "name": "research_credit"
+   }
+  },
+  "credit_given_up": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "research_credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "credit_used"
+   }
+  },
+  "dom_after": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "reduce_yes"
+   },
+   "then": {
+    "op": "var",
+    "name": "year1_dom"
+   },
+   "else": {
+    "op": "max",
+    "values": [
+     {
+      "op": "const",
+      "value": 0
+     },
+     {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "year1_dom"
+      },
+      "right": {
+       "op": "var",
+       "name": "research_credit"
+      }
+     }
+    ]
+   }
+  },
+  "lost_deduction": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "year1_dom"
+   },
+   "right": {
+    "op": "var",
+    "name": "dom_after"
+   }
+  },
+  "credit_cost": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "lost_deduction"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "deduction_now": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "dom_after"
+   },
+   "right": {
+    "op": "var",
+    "name": "foreign_year1"
+   }
+  },
+  "tax_now": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "deduction_now"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "full_credit_cost": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "min",
+       "values": [
+        {
+         "op": "var",
+         "name": "research_credit"
+        },
+        {
+         "op": "var",
+         "name": "year1_dom"
+        }
+       ]
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "gain_from_reduce": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "full_credit_cost"
+   },
+   "right": {
+    "op": "var",
+    "name": "credit_given_up"
+   }
+  },
+  "has_credit": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "research_credit"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "has_foreign": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "foreign_re"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Tax saved on the 2026 return",
+   "value": {
+    "op": "var",
+    "name": "tax_now"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "US R&E deducted in the year",
+    "value": {
+     "op": "var",
+     "name": "year1_dom"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Monthly amount under the elected period",
+    "value": {
+     "op": "var",
+     "name": "monthly"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "First year under the old five-year rule",
+    "value": {
+     "op": "var",
+     "name": "old_year1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax the change moves into this year",
+    "value": {
+     "op": "var",
+     "name": "deferral"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Foreign R&E in the first year (15 years, mid-year)",
+    "value": {
+     "op": "var",
+     "name": "foreign_year1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Section 41 credit claimed",
+    "value": {
+     "op": "var",
+     "name": "research_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit kept after the reduced-credit election",
+    "value": {
+     "op": "var",
+     "name": "credit_used"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "US R&E deduction after section 280C",
+    "value": {
+     "op": "var",
+     "name": "dom_after"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Deduction claimed this year",
+    "value": {
+     "op": "var",
+     "name": "deduction_now"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax saved",
+    "value": {
+     "op": "var",
+     "name": "tax_now"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax given up to keep the full section 41 credit",
+    "value": {
+     "op": "var",
+     "name": "credit_cost"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Reduced election, compared with the full credit",
+    "value": {
+     "op": "var",
+     "name": "gain_from_reduce"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "when": {
+     "op": "var",
+     "name": "amortize"
+    },
+    "text": "{domestic_re|usd} spread over {months_elected|raw} months is {monthly|usd} a month, and {months_in_year|raw} months fall in this year: {year1_dom|usd} is deducted now and the rest carries into later years."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "amortize"
+     }
+    },
+    "text": "The whole {domestic_re|usd} of US R&E is deducted in the year it is paid or incurred under section 174A(a), and software development is R&E by section 174A(d)(3). Under the five-year rule that governed 2022 to 2024, year one would have been {old_year1|usd}."
+   },
+   {
+    "text": "That five-year rule would have given {old_year1|usd} in year one, so the change moves {deferral|usd} of tax into this year at {fed_rate|raw}%."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "has_foreign"
+    },
+    "text": "{foreign_re|usd} of foreign R&E stays under section 174 and is recovered over 15 years from the midpoint, which is {foreign_year1|usd} this year: where the engineers sit decides the timing."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "var",
+       "name": "has_credit"
+      },
+      {
+       "op": "not",
+       "value": {
+        "op": "var",
+        "name": "reduce_yes"
+       }
+      }
+     ]
+    },
+    "text": "The {research_credit|usd} section 41 credit cuts the R&E deduction by the same amount under section 280C(c), which takes {credit_cost|usd} off the tax saved. The reduced-credit election would claim 79% of the credit and keep the deduction."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "var",
+       "name": "has_credit"
+      },
+      {
+       "op": "var",
+       "name": "reduce_yes"
+      }
+     ]
+    },
+    "text": "The reduced-credit election claims {credit_used|usd} - 79% of {research_credit|usd} - and leaves the deduction whole. Against taking the full credit it is {gain_from_reduce|usd} better; a negative figure means the full credit wins."
+   },
+   {
+    "text": "The window to elect into section 174A for 2022 to 2024 closed on July 6, 2026, because July 4 fell on a Saturday and section 7503 moved the date, so 2026 spending is the first that needs no election to be deducted."
+   }
+  ],
+  "caution": {
+   "text": "This follows section 174A as added by Public Law 119-21 section 70302: a current deduction for US R&E, a 60-month-or-more amortisation election under section 174A(c), software development treated as R&E, 15 years for foreign R&E under section 174, and section 280C(c) reducing the deduction by the section 41 credit unless the reduced-credit election is made. The first year of an elected period is placed at the start of the tax year for want of the detailed rule on when the benefit is first realised. Method changes go on Form 3115 under the automatic procedures of Rev. Proc. 2026-32. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 174A - domestic research or experimental expenditures, added by Public Law 119-21 section 70302",
+   "url": "https://www.law.cornell.edu/uscode/text/26/174A"
+  },
+  {
+   "label": "26 U.S.C. 174 - foreign research expenditures, the 15-year schedule",
+   "url": "https://www.law.cornell.edu/uscode/text/26/174"
+  },
+  {
+   "label": "Rev. Proc. 2025-28 - the section 174A elections, the July 6, 2026 deadline and the $31,000,000 test",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-28.pdf"
+  },
+  {
+   "label": "Rev. Proc. 2026-32 - the revised automatic accounting method change procedures",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-26-32.pdf"
+  },
+  {
+   "label": "Taxpayer Advocate Service - the new research expense rules and the July 6 filing deadline",
+   "url": "https://www.taxpayeradvocate.irs.gov/news/tax-tips/small-businesses-understand-new-research-expense-rules-and-a-july-6-filing-deadline/2026/06/"
+  },
+  {
+   "label": "26 U.S.C. 280C - the deduction denied for the section 41 credit, and the reduced-credit election",
+   "url": "https://www.law.cornell.edu/uscode/text/26/280C"
+  },
+  {
+   "label": "26 U.S.C. 41 - the research credit, including the payroll tax offset under section 41(h)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/41"
+  },
+  {
+   "label": "Instructions for Form 4562 - where the amortisation of R&E goes",
+   "url": "https://www.irs.gov/pub/irs-pdf/i4562.pdf"
+  },
+  {
+   "label": "Rev. Proc. 2024-40 - the $31,000,000 section 448(c) amount for 2025",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+  }
+ ],
+ "footnote": "2026 rules: US R&E and software development deducted in the year, a 60-month or longer amortisation available by election, foreign R&E over 15 years, section 280C reducing the R&E deduction by the section 41 credit unless 79% of the credit is claimed instead. The retroactive election for 2022 to 2024 closed on July 6, 2026. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 $600,000 of US R&E, deducted in the year at 24%",
+   "inputs": {
+    "domestic_re": 600000,
+    "foreign_re": 0,
+    "months_elected": 0,
+    "months_in_year": 12,
+    "research_credit": 0,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 144000,
+    "values": {
+     "year1_dom": 600000,
+     "old_year1": 60000,
+     "deferral": 129600,
+     "tax_now": 144000
+    },
+    "tolerance": 0.005
+   },
+   "note": "$600,000 deducted at once saves $144,000 at 24%. The five-year rule would have given $60,000 in year one, a $129,600 timing difference."
+  },
+  {
+   "name": "V2 Add $120,000 of foreign R&E",
+   "inputs": {
+    "domestic_re": 600000,
+    "foreign_re": 120000,
+    "months_elected": 0,
+    "months_in_year": 12,
+    "research_credit": 0,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 144960,
+    "values": {
+     "foreign_year1": 4000,
+     "deduction_now": 604000,
+     "tax_now": 144960
+    },
+    "tolerance": 0.005
+   },
+   "note": "The foreign $120,000 is on 15 years from the midpoint: 6/180 x $120,000 = $4,000 this year, and the deduction is $604,000."
+  },
+  {
+   "name": "V3 The 60-month election at $600,000",
+   "inputs": {
+    "domestic_re": 600000,
+    "foreign_re": 0,
+    "months_elected": 60,
+    "months_in_year": 12,
+    "research_credit": 0,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 28800,
+    "values": {
+     "monthly": 10000,
+     "year1_dom": 120000,
+     "tax_now": 28800
+    },
+    "tolerance": 0.005
+   },
+   "note": "$600,000 over 60 months is $10,000 a month: $120,000 in a twelve-month year, $28,800 of tax, and the other $480,000 waits."
+  },
+  {
+   "name": "V4 A $50,000 section 41 credit, full credit taken",
+   "inputs": {
+    "domestic_re": 600000,
+    "foreign_re": 0,
+    "months_elected": 0,
+    "months_in_year": 12,
+    "research_credit": 50000,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 132000,
+    "values": {
+     "dom_after": 550000,
+     "credit_used": 50000,
+     "credit_cost": 12000,
+     "lost_deduction": 50000
+    },
+    "tolerance": 0.005
+   },
+   "note": "Section 280C cuts the deduction by the credit: $550,000 deductible, $132,000 saved instead of $144,000, so the credit costs $12,000 of tax."
+  },
+  {
+   "name": "V5 The reduced-credit election on the same facts",
+   "inputs": {
+    "domestic_re": 600000,
+    "foreign_re": 0,
+    "months_elected": 0,
+    "months_in_year": 12,
+    "research_credit": 50000,
+    "reduce_credit": "yes",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 144000,
+    "values": {
+     "credit_used": 39500,
+     "credit_given_up": 10500,
+     "dom_after": 600000,
+     "credit_cost": 0,
+     "gain_from_reduce": 1500
+    },
+    "tolerance": 0.005
+   },
+   "note": "79% of $50,000 is $39,500 and the deduction stays at $600,000: $1,500 better than the full credit at 24%, a wash at 21%."
+  },
+  {
+   "name": "V6 A 48-month period: refused",
+   "inputs": {
+    "domestic_re": 600000,
+    "foreign_re": 0,
+    "months_elected": 48,
+    "months_in_year": 12,
+    "research_credit": 0,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "short_amortization"
+   },
+   "note": "Section 174A(c)(1) permits 60 months or more; 48 months is not an election the statute offers."
+  },
+  {
+   "name": "V7 A mid-year start: 60 months with six months in the year",
+   "inputs": {
+    "domestic_re": 300000,
+    "foreign_re": 0,
+    "months_elected": 60,
+    "months_in_year": 6,
+    "research_credit": 0,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 7200,
+    "values": {
+     "monthly": 5000,
+     "year1_dom": 30000,
+     "tax_now": 7200
+    },
+    "tolerance": 0.005
+   },
+   "note": "$300,000 over 60 months is $5,000 a month, and only six months fall in the year: $30,000, or $7,200 of tax."
+  },
+  {
+   "name": "V8 A $50,000 credit with no domestic spending to absorb it",
+   "inputs": {
+    "domestic_re": 0,
+    "foreign_re": 120000,
+    "months_elected": 0,
+    "months_in_year": 12,
+    "research_credit": 50000,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 960,
+    "values": {
+     "dom_after": 0,
+     "deduction_now": 4000,
+     "credit_cost": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "The deduction cannot go below zero: with no US spending, section 280C has nothing left to reduce and the credit costs no deduction here."
+  },
+  {
+   "name": "V9 No R&E at all: refused",
+   "inputs": {
+    "domestic_re": 0,
+    "foreign_re": 0,
+    "months_elected": 0,
+    "months_in_year": 12,
+    "research_credit": 0,
+    "reduce_credit": "no",
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "nothing_to_deduct"
+   },
+   "note": "Section 174A deducts R&E; with none in the year there is nothing to compute."
+  }
+ ]
+}

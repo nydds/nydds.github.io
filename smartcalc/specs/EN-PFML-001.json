@@ -1,0 +1,905 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-PFML-001",
+ "title": "Paid family leave credit 2026: the 12.5% to 25% ladder, and the premium option",
+ "tab_label": "Paid leave credit",
+ "description": "Section 45S credits 12.5% of paid family and medical leave wages at half pay, rising a quarter point for every point of pay above 50% to 25% at full pay, on up to 12 weeks per employee. The 2026 law made it permanent and let the credit be claimed on the insurance premiums instead of the wages. Section 280C then takes the deduction away, so the credit is worth its face value less your tax rate.",
+ "inputs": [
+  {
+   "key": "rate_pct",
+   "type": "number",
+   "label": "What the policy pays, as a % of normal wages",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 5,
+   "hint": "The written policy's pay rate. Below 50% there is no credit at all; 50% earns 12.5%, and each point above adds a quarter point up to 25%."
+  },
+  {
+   "key": "hourly_wage",
+   "type": "number",
+   "label": "Normal hourly wage of the employee ($)",
+   "default": 28,
+   "min": 0,
+   "max": 500,
+   "step": 1,
+   "hint": "Section 45S(b)(1) caps the creditable leave wage at the normal hourly rate times the hours of leave."
+  },
+  {
+   "key": "weeks",
+   "type": "number",
+   "label": "Weeks of paid leave in the year",
+   "default": 6,
+   "min": 0,
+   "max": 52,
+   "step": 1,
+   "hint": "Per employee. The credit stops at 12 weeks a person, not 12 weeks for the company."
+  },
+  {
+   "key": "employees",
+   "type": "number",
+   "label": "Eligible employees taking leave",
+   "default": 1,
+   "min": 1,
+   "max": 5000,
+   "step": 1,
+   "hint": "One year of service (or six months if the policy says so), at least 20 hours a week on average, and prior-year compensation of $96,000 or less."
+  },
+  {
+   "key": "method",
+   "type": "select",
+   "label": "What the credit is claimed on",
+   "default": "wages",
+   "options": [
+    {
+     "value": "wages",
+     "label": "The leave wages paid - the wage method"
+    },
+    {
+     "value": "premiums",
+     "label": "The insurance premiums paid - the premium method"
+    }
+   ]
+  },
+  {
+   "key": "premium",
+   "type": "number",
+   "label": "Premiums paid for the leave ($)",
+   "default": 0,
+   "min": 0,
+   "max": 5000000,
+   "step": 500,
+   "hint": "Only used with the premium method: what the policy costs in insurance for the year, whether or not anyone takes leave."
+  },
+  {
+   "key": "prior_comp",
+   "type": "number",
+   "label": "Employee's prior-year compensation ($)",
+   "default": 55000,
+   "min": 0,
+   "max": 1000000,
+   "step": 1000,
+   "hint": "The 2026 ceiling is $96,000 - 60% of the $160,000 section 414(q)(1)(B)(i) amount for 2026. Above it the employee is not eligible that year."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your tax rate (%)",
+   "default": 21,
+   "min": 1,
+   "max": 50,
+   "step": 1,
+   "hint": "The deduction the credit removes is worth this much, so it is also the haircut on the credit."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "policy_below_50",
+   "reason": "Section 45S(a)(2) starts the credit at a policy that pays 50% of normal wages. A policy below 50% does not qualify at all.",
+   "alternative": "Raise the written policy to 50% or more of normal wages for the leave. Fixed the policy going forward, then the leave paid under it.",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "rate_pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 50
+    }
+   }
+  },
+  {
+   "id": "over_comp_limit",
+   "reason": "The employee's prior-year compensation is above the $96,000 eligible-employee ceiling for 2026, so no part of that employee's leave is creditable.",
+   "alternative": "Section 45S(d)(2) sets eligibility by compensation for the preceding year. A raise that crosses $96,000 removes the employee for the whole of the next year, so check each employee's prior-year W-2 box 1 before counting them.",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "prior_comp"
+    },
+    "right": {
+     "op": "const",
+     "value": 96000
+    }
+   }
+  },
+  {
+   "id": "no_premium",
+   "reason": "The premium method is selected but no premium was entered, so there is nothing for the credit rate to multiply.",
+   "alternative": "Enter what the policy cost in insurance premiums for the year, or switch to the wage method and credit the leave wages actually paid.",
+   "when": {
+    "op": "and",
+    "values": [
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "method"
+      },
+      "right": {
+       "op": "const",
+       "value": "premiums"
+      }
+     },
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "premium"
+      },
+      "right": {
+       "op": "const",
+       "value": 0
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "tables": {},
+ "steps": {
+  "app_raw": {
+   "op": "min",
+   "values": [
+    {
+     "op": "const",
+     "value": 0.25
+    },
+    {
+     "op": "add",
+     "left": {
+      "op": "const",
+      "value": 0.125
+     },
+     "right": {
+      "op": "mul",
+      "left": {
+       "op": "const",
+       "value": 0.0025
+      },
+      "right": {
+       "op": "max",
+       "values": [
+        {
+         "op": "const",
+         "value": 0
+        },
+        {
+         "op": "sub",
+         "left": {
+          "op": "var",
+          "name": "rate_pct"
+         },
+         "right": {
+          "op": "const",
+          "value": 50
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "app_pct": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "app_raw"
+     },
+     "right": {
+      "op": "const",
+      "value": 1000000
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 1000000
+   }
+  },
+  "weeks_capped": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "weeks"
+    },
+    {
+     "op": "const",
+     "value": 12
+    }
+   ]
+  },
+  "leave_hours": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "weeks_capped"
+   },
+   "right": {
+    "op": "const",
+    "value": 40
+   }
+  },
+  "wages_per_employee": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "hourly_wage"
+      },
+      "right": {
+       "op": "var",
+       "name": "leave_hours"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "total_leave_wages": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "wages_per_employee"
+      },
+      "right": {
+       "op": "var",
+       "name": "employees"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "credit_wage": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "wages_per_employee"
+       },
+       "right": {
+        "op": "var",
+        "name": "app_pct"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "employees"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "credit_prem": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "premium"
+      },
+      "right": {
+       "op": "var",
+       "name": "app_pct"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "credit": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "method"
+    },
+    "right": {
+     "op": "const",
+     "value": "premiums"
+    }
+   },
+   "then": {
+    "op": "var",
+    "name": "credit_prem"
+   },
+   "else": {
+    "op": "var",
+    "name": "credit_wage"
+   }
+  },
+  "net_rate": {
+   "op": "sub",
+   "left": {
+    "op": "const",
+    "value": 1
+   },
+   "right": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "fed_rate"
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "net_after": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "credit"
+      },
+      "right": {
+       "op": "var",
+       "name": "net_rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "haircut": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "net_after"
+   }
+  },
+  "per_employee": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "var",
+       "name": "credit"
+      },
+      "right": {
+       "op": "var",
+       "name": "employees"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "capped": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "weeks"
+   },
+   "right": {
+    "op": "const",
+    "value": 12
+   }
+  },
+  "premium_mode": {
+   "op": "eq",
+   "left": {
+    "op": "var",
+    "name": "method"
+   },
+   "right": {
+    "op": "const",
+    "value": "premiums"
+   }
+  },
+  "wage_mode": {
+   "op": "not",
+   "value": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "method"
+    },
+    "right": {
+     "op": "const",
+     "value": "premiums"
+    }
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Section 45S credit for the year",
+   "value": {
+    "op": "var",
+    "name": "credit"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Policy pay rate",
+    "value": {
+     "op": "var",
+     "name": "rate_pct"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Credit rate on the paid leave",
+    "value": {
+     "op": "var",
+     "name": "app_pct"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Weeks credited, after the 12-week limit",
+    "value": {
+     "op": "var",
+     "name": "weeks_capped"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Leave hours per employee",
+    "value": {
+     "op": "var",
+     "name": "leave_hours"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Leave wages per employee",
+    "value": {
+     "op": "var",
+     "name": "wages_per_employee"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Leave wages for all of them",
+    "value": {
+     "op": "var",
+     "name": "total_leave_wages"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit on wages",
+    "value": {
+     "op": "var",
+     "name": "credit_wage"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit on premiums",
+    "value": {
+     "op": "var",
+     "name": "credit_prem"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit claimed",
+    "value": {
+     "op": "var",
+     "name": "credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Deduction the credit takes away (section 280C)",
+    "value": {
+     "op": "var",
+     "name": "haircut"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "What the credit is worth after that",
+    "value": {
+     "op": "var",
+     "name": "net_after"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit per employee",
+    "value": {
+     "op": "var",
+     "name": "per_employee"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "A policy that pays {rate_pct|pct} of normal wages earns {app_pct|pct} of the leave it pays for: 12.5% at half pay, a quarter point for each point above 50%, and 25% at full pay."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "capped"
+    },
+    "text": "The policy pays {weeks|raw} weeks, but section 45S(b)(3) credits no more than 12 weeks per employee in a year, so {leave_hours|raw} hours a head is the ceiling and the rest is not creditable."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "premium_mode"
+    },
+    "text": "The premium method credits {app_pct|pct} of the premiums paid for the leave - {premium|usd} here - and needs no one to take leave for the credit to exist (section 45S(a)(3)). The same leave cannot be claimed under both methods (Notice 2026-28, Q-7)."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "wage_mode"
+    },
+    "text": "The wage method credits {app_pct|pct} of the leave wages, capped at the employee's normal hourly rate times the hours of leave."
+   },
+   {
+    "text": "Section 280C, as amended, denies the deduction for the wages or premiums the credit is computed on, so at {fed_rate|raw}% the {credit|usd} credit costs {haircut|usd} of deduction and is worth {net_after|usd}."
+   },
+   {
+    "text": "Eligibility for 2026 is prior-year compensation of $96,000 or less (60% of the $160,000 section 414(q)(1)(B)(i) amount for 2026), one year of service - six months if the policy says so - and at least 20 hours a week on average."
+   },
+   {
+    "text": "A state paid family leave programme, New York's among them, can satisfy the policy test but contributes nothing to the credit amount (section 45S(c)(4)): the credit is federal and is computed on what the employer paid."
+   }
+  ],
+  "caution": {
+   "text": "This follows section 45S as amended by Public Law 119-21 section 70304 (permanent for tax years beginning after December 31, 2025, and the premium method added), with the premium guidance of Notice 2026-28 and the 2026 thresholds in the draft Form 8994 instructions. The published Form 8994 is the January 2021 revision and has no premium line; the 2026 draft does, at line 1b, and is not for filing. The IRS section 45S FAQ page still describes the law for wages paid before January 1, 2026 and should not be used for a 2026 claim. Notice 2026-28 is guidance until proposed regulations issue, and the blended-premium rules were still open for comment. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 45S - employer credit for paid family and medical leave, as amended by Public Law 119-21 section 70304",
+   "url": "https://www.law.cornell.edu/uscode/text/26/45S"
+  },
+  {
+   "label": "Notice 2026-28 - guidance on the premium method for section 45S",
+   "url": "https://www.irs.gov/pub/irs-drop/n-26-28.pdf"
+  },
+  {
+   "label": "Draft Form 8994 instructions, December 2026 - the $93,000 / $96,000 / $102,000 compensation table and line 1b",
+   "url": "https://www.irs.gov/pub/irs-dft/i8994--dft.pdf"
+  },
+  {
+   "label": "Draft Form 8994, December 2026 revision - paid leave and/or premiums, lines 1a and 1b",
+   "url": "https://www.irs.gov/pub/irs-dft/f8994--dft.pdf"
+  },
+  {
+   "label": "Published Form 8994, January 2021 revision - the form without a premium line",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8994.pdf"
+  },
+  {
+   "label": "IRS - section 45S employer credit for paid family and medical leave FAQs (pre-2026 rules; the page says so itself)",
+   "url": "https://www.irs.gov/newsroom/section-45s-employer-credit-for-paid-family-and-medical-leave-faqs"
+  },
+  {
+   "label": "Notice 2025-67 - the 2026 section 414(q)(1)(B) amount of $160,000 behind the $96,000 ceiling",
+   "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+  },
+  {
+   "label": "26 U.S.C. 280C - the deduction denied for the amount of the credit",
+   "url": "https://www.law.cornell.edu/uscode/text/26/280C"
+  }
+ ],
+ "footnote": "2026 figures: 12.5% of paid leave wages at a 50% pay rate, rising 0.25 points per point of pay to 25% at 100%, up to 12 weeks per employee, an eligible-employee ceiling of $96,000 of prior-year compensation, and section 280C reducing the deduction by the credit. The published Form 8994 predates the premium method and the IRS FAQ still describes the pre-2026 law. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 Full pay, 12 weeks, $30 an hour, one employee",
+   "inputs": {
+    "rate_pct": 100,
+    "hourly_wage": 30,
+    "weeks": 12,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 3600,
+    "values": {
+     "app_pct": 0.25,
+     "leave_hours": 480,
+     "wages_per_employee": 14400,
+     "credit": 3600,
+     "net_after": 2844
+    },
+    "tolerance": 0.005
+   },
+   "note": "100% pay earns the top rate of 25%: 480 hours x $30 = $14,400, and 25% of that is $3,600, worth $2,844 after the 21% deduction haircut."
+  },
+  {
+   "name": "V2 Three-quarters pay, nine weeks at $30",
+   "inputs": {
+    "rate_pct": 75,
+    "hourly_wage": 30,
+    "weeks": 9,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 2025,
+    "values": {
+     "app_pct": 0.1875,
+     "leave_hours": 360,
+     "wages_per_employee": 10800,
+     "net_after": 1599.75
+    },
+    "tolerance": 0.005
+   },
+   "note": "12.5% + 25 points x 0.25 = 18.75%. Nine weeks is 360 hours, $10,800 of leave wages, and 18.75% of that is $2,025."
+  },
+  {
+   "name": "V3 The premium method: $40,000 of premiums at 60% pay",
+   "inputs": {
+    "rate_pct": 60,
+    "hourly_wage": 30,
+    "weeks": 0,
+    "employees": 1,
+    "method": "premiums",
+    "premium": 40000,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 6000,
+    "values": {
+     "app_pct": 0.15,
+     "credit": 6000,
+     "credit_prem": 6000,
+     "credit_wage": 0,
+     "net_after": 4740
+    },
+    "tolerance": 0.005
+   },
+   "note": "A 60% policy earns 15%, and the premium method credits 15% of $40,000 = $6,000 even though no leave was taken in the year."
+  },
+  {
+   "name": "V4 The floor of the ladder: 50% pay, two weeks at $25",
+   "inputs": {
+    "rate_pct": 50,
+    "hourly_wage": 25,
+    "weeks": 2,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 250,
+    "values": {
+     "app_pct": 0.125,
+     "leave_hours": 80,
+     "wages_per_employee": 2000,
+     "net_after": 197.5
+    },
+    "tolerance": 0.005
+   },
+   "note": "At exactly 50% the rate is the 12.5% base: 80 hours x $25 = $2,000, and 12.5% of $2,000 is $250."
+  },
+  {
+   "name": "V5 Thirteen weeks: the 12-week ceiling",
+   "inputs": {
+    "rate_pct": 100,
+    "hourly_wage": 30,
+    "weeks": 13,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 3600,
+    "values": {
+     "weeks_capped": 12,
+     "leave_hours": 480,
+     "credit": 3600
+    },
+    "tolerance": 0.005
+   },
+   "note": "The thirteenth week is paid leave but not creditable: section 45S(b)(3) stops at 12 weeks, so the credit is the same $3,600 as V1."
+  },
+  {
+   "name": "V6 Ten employees, six weeks at full pay on $28 an hour",
+   "inputs": {
+    "rate_pct": 100,
+    "hourly_wage": 28,
+    "weeks": 6,
+    "employees": 10,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 60000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 16800,
+    "values": {
+     "leave_hours": 240,
+     "wages_per_employee": 6720,
+     "total_leave_wages": 67200,
+     "credit": 16800,
+     "per_employee": 1680,
+     "net_after": 13272
+    },
+    "tolerance": 0.005
+   },
+   "note": "240 hours x $28 = $6,720 each, $67,200 for the ten, 25% of which is $16,800 - $13,272 after the 21% haircut."
+  },
+  {
+   "name": "V7 Prior-year compensation above $96,000: refused",
+   "inputs": {
+    "rate_pct": 100,
+    "hourly_wage": 30,
+    "weeks": 12,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 97000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "over_comp_limit"
+   },
+   "note": "The 2026 eligible-employee ceiling is $96,000 of prior-year compensation; $97,000 takes the employee out for the whole year."
+  },
+  {
+   "name": "V8 A policy paying 49%: refused",
+   "inputs": {
+    "rate_pct": 49,
+    "hourly_wage": 30,
+    "weeks": 12,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "policy_below_50"
+   },
+   "note": "A point below 50% is outside section 45S(a)(2) entirely: the ladder starts at 12.5% and 50% of pay."
+  },
+  {
+   "name": "V9 Premium method with no premium entered: refused",
+   "inputs": {
+    "rate_pct": 100,
+    "hourly_wage": 30,
+    "weeks": 12,
+    "employees": 1,
+    "method": "premiums",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "no_premium"
+   },
+   "note": "The premium method multiplies premiums; with none entered there is nothing to credit, and the wage method is the fallback."
+  }
+ ]
+}
