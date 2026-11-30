@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099 Penalties in 2027: $340 a Form and the 24% Withholding Clock</title>
+<meta name="description" content="The 2026 information returns are filed in 2027 at $60, $130 or $340 a form under sections 6721 and 6722 — charged twice if the payee copy is also late — with caps that halve at $5 million of receipts. A missing TIN starts 24% backup withholding; the B-notice deadlines decide whether it moves.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a late 1099 costs in 2027: $340, twice, and then 24% withholding">
+<meta property="og:description" content="Forty late forms are $13,600 if unfurnished too, $2,400 if filed inside 30 days. Plus the CP2100 clock: 15 business days to the notice, 30 to the withholding.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/1099-penalty-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/1099-penalty-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/1099-penalty-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/1099-penalty-calculator.html",
+      "name": "1099 Penalties in 2027: $340 a Form and the 24% Withholding Clock",
+      "description": "Sections 6721 and 6722 penalties for 2026 information returns filed in 2027 — $60, $130 and $340 a form, the $244,500 to $4,191,500 annual caps, the de minimis rule, intentional disregard — with the 24% backup withholding and B-notice sequence that follows a missing or mismatched TIN.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/1099-penalty-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is the penalty for a late 1099 in 2027?",
+          "acceptedAnswer": { "@type": "Answer", "text": "$60 a form if it is filed within 30 days of the due date, $130 if it is filed after 30 days but corrected by August 1 of the year it was due, and $340 if it is later than that or never filed. The amounts are in Revenue Procedure 2025-32 for returns required to be filed in 2027. There are annual caps: for a business with average gross receipts of $5 million or less, $244,500, $698,500 and $1,397,000; above $5 million, $698,500, $2,095,500 and $4,191,500." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does one late 1099 cost two penalties?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because there are two duties. Section 6721 penalizes the failure to file the return with the IRS, and section 6722 penalizes the failure to furnish the statement to the payee. Each is charged at the same tier and each has its own annual cap, so forty forms that are neither filed nor furnished are $13,600 under section 6721 and another $13,600 under section 6722 — $27,200." }
+        },
+        {
+          "@type": "Question",
+          "name": "When does 24% backup withholding start after a CP2100 notice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "From payments made after 30 business days from the later of the notice date or the date it was received. In the same period the payer must send the payee a first B notice with a blank Form W-9 within 15 business days. If the payee returns a signed W-9, withholding stops within 30 calendar days and the matter is closed. If not, withholding has to begin at the 30-business-day mark and continue until a TIN is validated." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I owe backup withholding if I never withheld it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Publication 1099 says a payer that does not collect and pay over backup withholding may become liable for any uncollected amount. In practice that means the 24% comes out of the payer's own pocket, reported on Form 945 with the rest of the nonpayroll withholding, rather than out of the contractor's check. On $8,000 a month without a TIN that is $1,920 a month — $23,040 a year." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is every 1099 threshold $2,000 now?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, and this is the most common error of the 2027 filing season. The $2,000 threshold from Publication 1099 applies to 1099-NEC and to most 1099-MISC boxes, for tax years beginning after 2025, and it is indexed from 2027. Royalties stay at $10, gross proceeds paid to an attorney and fish purchased for cash stay at $600, and 1099-K remains $20,000 and more than 200 transactions." }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/1099-penalty-calculator.html#app",
+      "name": "1099 penalty and backup withholding calculator",
+      "url": "https://nydds.github.io/smb-tools/1099-penalty-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the tiers, the caps and the sources are in the HTML.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "https://nydds.github.io/smb-tools/1099-penalty-calculator.html#webpage" },
+      "description": "Prices the section 6721 and 6722 penalties on late 2026 information returns filed in 2027, applies the small- and large-business caps and the intentional-disregard rule, and adds the 24% backup withholding on payments made without a TIN."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; 1099</p>
+  <h1>A late 1099 costs $340 — and then it costs it again</h1>
+  <p class="lede">The 2026 information returns are filed in 2027, and Revenue Procedure 2025-32 has fixed the price: <strong>$60</strong> a form inside 30 days, <strong>$130</strong> after that and by August 1, <strong>$340</strong> after it. What most summaries leave out is that sections 6721 and 6722 are two separate penalties for the same form, that the caps depend on $5 million of gross receipts, and that a missing TIN runs a completely different clock — 24% backup withholding, a B notice, and two business-day deadlines that start the day the CP2100 arrives.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The penalty amounts, the withholding rate and the notice deadlines were read on the IRS publication, form and revenue procedure pages listed at the bottom on November 30, 2026.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>File within 30 days and the penalty is <strong>$60</strong> a form; correct it after that but by August 1 and it is <strong>$130</strong>; later than that, or never, <strong>$340</strong>. The annual ceiling is <strong>$244,500 / $698,500 / $1,397,000</strong> if average gross receipts for the last three years are $5 million or less, and roughly triple that above it. <strong>Section 6722 charges the same amounts again</strong> if the payee statement is also late, so 40 forgotten forms are $13,600 — or $27,200 if nobody ever received the copy. Separately, a payment made without a validated TIN carries <strong>24%</strong> backup withholding, and after a CP2100 notice the payer has <strong>15 business days</strong> to send a B notice and <strong>30 business days</strong> before withholding must begin.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> The penalty arithmetic is brutal but it is also forgiving in a narrow way: the difference between $340 and $130 is a single act, filing by August 1, and the difference between $130 and $60 is thirty days of calendar discipline in January. What is not forgiving is the pair of them — people file the 1099-NEC with the IRS and never send the payee copy, or the reverse, and pay twice for the same form. Treat filing and furnishing as two checklists. Then keep a separate list of contractors without a validated W-9: that is the only place where 24% of real money can leave the business, and the CP2100 notice is the moment the deadline becomes concrete.</div>
+
+  <h2>The three tiers, and the caps that halve</h2>
+  <table>
+    <thead><tr><th>Tier</th><th class="num">Per form</th><th class="num">Cap, receipts $5M or less</th><th class="num">Cap, receipts over $5M</th></tr></thead>
+    <tbody>
+      <tr><td>Filed or corrected within 30 days</td><td class="num">$60</td><td class="num">$244,500</td><td class="num">$698,500</td></tr>
+      <tr><td>After 30 days, corrected by August 1</td><td class="num">$130</td><td class="num">$698,500</td><td class="num">$2,095,500</td></tr>
+      <tr><td>Not corrected by August 1, or never filed</td><td class="num">$340</td><td class="num">$1,397,000</td><td class="num">$4,191,500</td></tr>
+      <tr><td>Intentional disregard</td><td class="num">max($690, 10%)</td><td class="num">no cap</td><td class="num">no cap</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">The 10% in the last row is 10% of the amount that should have been reported — but 5% and no cap for forms under sections 6045, 6050K and 6050L, which are the broker and partnership-proceeds forms. The $5 million test is section 448(c): average annual gross receipts for the three tax years ending before the calendar year the returns are due.</p>
+  <p>One warning about the middle row. Revenue Procedure 2025-32's table prints "on or before August 1, 2026" against returns required to be filed in 2027, while section 6721(b)(2) reads "August 1 of the calendar year in which the required filing date occurs." The mismatch is in the source, not in this page, which is why it says "by August 1 of the year the return is due" rather than quoting a date.</p>
+
+  <h2>Two penalties, one form</h2>
+  <p>Section 6721 is the failure to file with the IRS. Section 6722 is the failure to furnish a statement to the payee. They use the same counts and the same tiers, they are assessed independently, and each has its own annual cap. The practical consequence is easy to state and easy to forget: a business that files forty 1099-NECs with the IRS in August and never mails the recipient copies owes $13,600 under one section and $13,600 under the other.</p>
+  <p>The de minimis rule softens this a little. Section 6721(c)(1) forgives up to the greater of 10 forms or 0.5% of the total if the failure is corrected by August 1, so a small count can disappear entirely. Section 6721(c)(3) separately excuses an amount error of no more than $100 when the related withholding is no more than $25. Neither rule rescues a systemic omission, and neither applies to intentional disregard.</p>
+
+  <div class="card">
+    <h2>Calculator: the penalty tier, the cap, and the 24%</h2>
+    <p>Enter the count and how late the returns are. The calculator applies the tier, the cap for your size, the second penalty for the payee statements, and the withholding a missing TIN starts.</p>
+    <label for="p1099-returns">Returns filed late or not filed</label>
+    <input type="number" id="p1099-returns" min="0" max="200000" step="1" value="40">
+    <label for="p1099-statements">Payee statements furnished late</label>
+    <input type="number" id="p1099-statements" min="0" max="200000" step="1" value="40">
+    <label for="p1099-receipts">Average annual gross receipts, last three years ($)</label>
+    <input type="number" id="p1099-receipts" min="0" max="500000000" step="50000" value="2000000">
+    <label for="p1099-days">Days past the due date</label>
+    <input type="number" id="p1099-days" min="0" max="365" step="1" value="200">
+    <label for="p1099-tin">Payments made in the year without a validated TIN ($)</label>
+    <input type="number" id="p1099-tin" min="0" max="100000000" step="1000" value="0">
+    <label for="p1099-amount">Amounts that should have been reported ($) — for the intentional test</label>
+    <input type="number" id="p1099-amount" min="0" max="500000000" step="1000" value="0">
+    <div class="check"><input type="checkbox" id="p1099-aug1" checked><label for="p1099-aug1" style="margin:0;font-weight:400">Corrected after 30 days but by August 1 of the year the return is due</label></div>
+    <div class="check"><input type="checkbox" id="p1099-furnish"><label for="p1099-furnish" style="margin:0;font-weight:400">The statements to payees were late too (section 6722)</label></div>
+    <div class="check"><input type="checkbox" id="p1099-intentional"><label for="p1099-intentional" style="margin:0;font-weight:400">The failure was an intentional disregard of the requirement</label></div>
+    <div class="check"><input type="checkbox" id="p1099-notice"><label for="p1099-notice" style="margin:0;font-weight:400">A CP2100 or CP2100A notice arrived this year</label></div>
+    <div class="result" id="p1099-out" aria-live="polite"></div>
+    <p class="hint">Business-day deadlines are shown as three-week and six-week approximations from the notice date: 15 business days is 21 calendar days and 30 business days is 42. The 24% is not a penalty — it is the payee's tax, held by the payer — but if it was never withheld the payer can be liable for it.</p>
+  </div>
+
+  <h2>Forty forms, five ways</h2>
+  <p>Forty 1099-NECs due January 31, 2027, filed on February 9 — nine days late — are $60 each: <strong>$2,400</strong>. The same forty filed on April 1 are $130 each: <strong>$5,200</strong>. Filed on August 20, or never: $340 each, <strong>$13,600</strong>. Add the payee copies and the last case becomes <strong>$27,200</strong>, because nothing about the count changes between the two sections.</p>
+  <p>Now scale it. Five thousand unfiled returns for a business with $2 million of receipts is 5,000 × $340 = $1,700,000, cut to the small-business cap of <strong>$1,397,000</strong> — the cap is not a technicality for large counts, it is the whole number. A business with $6 million of receipts in the same position faces a cap of $4,191,500 and pays the full $1,700,000.</p>
+  <p>The withholding is a different kind of money. A consultant paid $8,000 a month with no W-9 on file is $1,920 a month of backup withholding, <strong>$23,040</strong> for the year. It is not the payer's tax and it is not a penalty, but it has to be withheld from the next payment, held, and deposited and reported on Form 945. A payer that skipped it and cannot recover it from the contractor wears it.</p>
+
+  <h2>CP2100 in the mailbox: 15 days, then 30 business days</h2>
+  <p>A CP2100 or CP2100A is the IRS telling the payer that a name and TIN on a return did not match. It is not a bill, and it does not by itself create a penalty. It starts a sequence:</p>
+  <ul class="checklist">
+    <li><strong>Day 0</strong> — the later of the notice date and the date it was received.</li>
+    <li><strong>15 business days</strong> — the first B notice must go out, with a blank Form W-9 enclosed and "IMPORTANT TAX INFORMATION ENCLOSED" on the envelope.</li>
+    <li><strong>30 business days</strong> — withholding at 24% must begin on payments made after that point, whether or not the payee has answered. Starting earlier is permitted.</li>
+    <li><strong>Signed W-9 back</strong> — withholding stops within 30 calendar days of receiving it.</li>
+    <li><strong>Second notice within three calendar years</strong> — a 15-business-day deadline again, but this time no W-9 is enclosed. What is required is verification: the Social Security card for an individual, IRS Letter 147C for an EIN, 685C for an ITIN, 096C for an ATIN. No verification within 30 business days means withholding begins; it stops within 30 days of receiving it.</li>
+  </ul>
+  <p>Three things trip people up here. The IRS does not tell a payer whether a given notice is the first or the second for that account, so the payer has to track it. A payment for a nonemployee service has no 60-day grace for an "applied for" TIN — that grace is for interest, dividends and similar payments, so a 1099-NEC payment without a TIN is withheld from the first dollar. And a contractor with no TIN at all is not a B-notice case yet: that is the annual solicitation, due by December 31, or January 31 for an account opened in December.</p>
+
+  <h2>The $2,000 threshold, precisely</h2>
+  <p>Publication 1099 for 2026 says the minimum threshold for certain information returns — and for backup withholding on those payments — rose to <strong>$2,000</strong> for tax years beginning after 2025, indexed from calendar year 2027. It was $600. What changed and what did not:</p>
+  <table>
+    <thead><tr><th>Form and box</th><th class="num">2026 threshold</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>1099-NEC</td><td class="num">$2,000</td><td>Nonemployee compensation; was $600</td></tr>
+      <tr><td>1099-MISC box 1, rents</td><td class="num">$2,000</td><td>Royalties in the same box stay at $10</td></tr>
+      <tr><td>1099-MISC, other boxes</td><td class="num">$2,000</td><td>Medical and health care payments, crop insurance, taxable grants</td></tr>
+      <tr><td>Gross proceeds paid to an attorney</td><td class="num">$600</td><td>Unchanged</td></tr>
+      <tr><td>Fish purchased for cash</td><td class="num">$600</td><td>Unchanged</td></tr>
+      <tr><td>1099-K</td><td class="num">$20,000 / 200</td><td>Unchanged: more than $20,000 and more than 200 transactions</td></tr>
+    </tbody>
+  </table>
+
+  <h2>IRIS only in 2027, and the 45-day application nobody has made</h2>
+  <p>Publication 1099 states that from tax year 2026 — filing season 2027 — the Information Returns Intake System is the only intake system for information returns; the older FIRE system is gone for these forms. A Transmitter Control Code is needed to file, and the publication says a typical TCC application takes about 45 business days. An application started in January therefore lands in March. Electronic filing is not optional at volume: returns submitted on or after January 1, 2024 must be filed electronically when the filer has ten or more information returns, and paper filing of those carries its own penalty.</p>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>How much is the penalty for a late 1099 in 2027?</dt>
+    <dd>$60 a form within 30 days, $130 after 30 days and by August 1, $340 after that or never — capped at $244,500, $698,500 or $1,397,000 for a business with gross receipts of $5 million or less, and $698,500, $2,095,500 or $4,191,500 above it.</dd>
+    <dt>Why does one late form cost two penalties?</dt>
+    <dd>Section 6721 covers filing with the IRS and section 6722 covers furnishing the payee copy. Same tier, same count, separate cap. Forty forms that were neither filed nor furnished are $27,200, not $13,600.</dd>
+    <dt>When does 24% withholding start after a CP2100?</dt>
+    <dd>On payments made after 30 business days from the later of the notice date or the date received. The first B notice with a W-9 goes out within 15 business days; a signed W-9 back stops withholding within 30 calendar days.</dd>
+    <dt>Who pays the 24% if nobody withheld it?</dt>
+    <dd>The payer can be liable for the uncollected amount. It is the payee's tax, reported on Form 945, but a payer that failed to withhold and cannot recover it from the contractor ends up funding it.</dd>
+    <dt>Is the threshold $2,000 for everything now?</dt>
+    <dd>No. 1099-NEC and most 1099-MISC boxes moved to $2,000; royalties stay at $10, attorney gross proceeds and fish bought for cash at $600, and 1099-K at $20,000 and more than 200 transactions.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the revenue procedure, publication or statute listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a> ($60, $130 and $340 a form for returns required to be filed in 2027; the four sets of caps; the $5,000,000 gross-receipts line; the intentional-disregard amount; read 2026-11-30 — including its "August 1, 2026" table entry, which conflicts with section 6721(b)(2), so this page names no date)</li>
+    <li><a href="https://www.irs.gov/publications/p1099">Publication 1099 (2026) — General Instructions</a> (the $2,000 threshold from tax year 2026 and its indexation; IRIS as the only intake system from filing season 2027; the 45-business-day TCC; the ten-return electronic filing rule; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/p1281.pdf">Publication 1281 — Backup withholding</a> (24%; the 15-business-day first notice and 30-business-day withholding start; the second notice without a W-9; the SSN card, Letter 147C, 685C and 096C; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6721">26 U.S.C. 6721</a> (the tiers; (b)(2) "August 1 of the calendar year"; (c) the de minimis rule and the $100/$25 amount exception; (d) the $5,000,000 test; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/individuals/understanding-your-cp2100-or-cp2100a-notice">IRS — Understanding your CP2100 or CP2100A notice</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/taxtopics/tc307">Tax Topic 307 — Backup withholding</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/instructions/iw9">Instructions for the Requester of Form W-9</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/f945.pdf">Form 945 (2026)</a> (the annual return for withheld nonpayroll income tax, including backup withholding; read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Verified 2026-11-30 against the revenue procedure, Publication 1099, Publication 1281 and the statute. Affiliate disclosure: this page carries no affiliate links and no sponsored placements. General information, not tax advice — the counts, the year of the return and the size test decide the number, and a penalty can be abated on a reasonable-cause statement this page does not draft.</p>
+    <p><a href="./">← Back to the hub</a> · <a href="1099-nec-threshold-2026.html">1099-NEC and the $2,000 threshold</a> · <a href="fica-tip-credit-calculator.html">The FICA tip credit and the $5.15 floor</a> · <a href="late-s-corp-election-calculator.html">Late S-corp elections and the 3-year window</a> · <a href="https://nydds.github.io/smartcalc/en/?spec=EN-1099-001">Run it in SmartCalc</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  var CAPS = {
+    small: { none: 0, d30: 244500, aug1: 698500, general: 1397000 },
+    large: { none: 0, d30: 698500, aug1: 2095500, general: 4191500 }
+  };
+
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+  function flag(id) {
+    var el = document.getElementById(id);
+    return !!(el && el.checked);
+  }
+
+  function calc() {
+    var returns = Math.round(num("p1099-returns", 40));
+    var statements = Math.round(num("p1099-statements", 40));
+    var receipts = num("p1099-receipts", 2000000);
+    var days = Math.round(num("p1099-days", 200));
+    var tin = num("p1099-tin", 0);
+    var amount = num("p1099-amount", 0);
+    var aug1 = flag("p1099-aug1");
+    var furn = flag("p1099-furnish");
+    var intent = flag("p1099-intentional");
+    var notice = flag("p1099-notice");
+
+    var small = receipts <= 5000000;
+    var caps = small ? CAPS.small : CAPS.large;
+    var tier = 0;
+    if (days > 0) { tier = days <= 30 ? 60 : (aug1 ? 130 : 340); }
+    var key = tier === 0 ? "none" : (tier === 60 ? "d30" : (tier === 130 ? "aug1" : "general"));
+    var cap = caps[key];
+    var rawReturn = returns * tier;
+    var intentionalPerForm = returns * 690;
+    var intentionalPct = amount * 0.10;
+    var penReturn = intent ? Math.max(intentionalPerForm, intentionalPct) : Math.min(rawReturn, cap);
+    var penStatement = 0;
+    if (furn) {
+      penStatement = intent
+        ? Math.max(statements * 690, intentionalPct)
+        : Math.min(statements * tier, cap);
+    }
+    var total = penReturn + penStatement;
+    var wh = Math.round(tin * 0.24 * 100) / 100;
+    var cash = total + wh;
+    var deMinimis = Math.max(10, Math.floor(returns * 0.005));
+
+    var notes = "";
+    notes += "<li>Tier: " + (tier === 0 ? "on time — nothing running"
+      : tier === 60 ? "within 30 days at $60 a form"
+      : tier === 130 ? "after 30 days, corrected by August 1, at $130 a form"
+      : "not corrected by August 1, at $340 a form") + ".</li>";
+    notes += "<li>" + (small
+      ? money(receipts) + " of average gross receipts keeps the small-business caps: " + money(cap) + " for this tier."
+      : money(receipts) + " of receipts is over $5,000,000, so the large-business cap of " + money(cap) + " applies.") + "</li>";
+    if (!intent && rawReturn > cap) {
+      notes += "<li>The cap bites: " + money(rawReturn) + " of penalty is cut to " + money(penReturn) + ".</li>";
+    }
+    if (intent) {
+      notes += "<li>Intentional disregard has no cap: the greater of " + money(intentionalPerForm) + " ($690 a form) or " + money(intentionalPct) + " (10% of the unreported amount).</li>";
+    }
+    if (furn) {
+      notes += "<li>Section 6722 charges the payee statements separately: " + money(penStatement) + ".</li>";
+    }
+    if (wh > 0) {
+      notes += "<li>24% of " + money(tin) + " is " + money(wh) + " to withhold and report on Form 945 — the payee's tax, not a penalty, but the payer is liable if it was never taken.</li>";
+    }
+    if (notice) {
+      notes += "<li>From the CP2100: 15 business days (about 21 calendar days) to send the first B notice with a W-9, and 30 business days (about 42) before 24% withholding must begin.</li>";
+    }
+    notes += "<li>The de minimis rule forgives up to " + deMinimis + " forms if they are corrected by August 1.</li>";
+
+    document.getElementById("p1099-out").innerHTML =
+      '<p class="k">Sections 6721 and 6722 together</p>' +
+      '<p class="v">' + money(total) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' +
+        (tier === 0 ? "Nothing is past due." : money(tier) + ' a form on ' + returns + ' returns.') +
+        (wh > 0 ? ' Add the withholding and ' + money(cash) + ' is the cash to find.' : '') +
+      '</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Penalty tier a form</td><td class="num">' + money(tier) + '</td></tr>' +
+      '<tr><td>Returns × tier, before the cap</td><td class="num">' + money(rawReturn) + '</td></tr>' +
+      '<tr><td>Annual cap for this tier and size</td><td class="num">' + money(cap) + '</td></tr>' +
+      '<tr><td>Section 6721 penalty</td><td class="num">' + money(penReturn) + '</td></tr>' +
+      '<tr><td>Section 6722 penalty</td><td class="num">' + money(penStatement) + '</td></tr>' +
+      '<tr><td><strong>Total penalty</strong></td><td class="num"><strong>' + money(total) + '</strong></td></tr>' +
+      '<tr><td>24% backup withholding</td><td class="num">' + money(wh) + '</td></tr>' +
+      '<tr><td>Cash to find</td><td class="num">' + money(cash) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul>' + notes + '</ul>';
+  }
+
+  ["p1099-returns", "p1099-statements", "p1099-receipts", "p1099-days", "p1099-tin", "p1099-amount",
+   "p1099-aug1", "p1099-furnish", "p1099-intentional", "p1099-notice"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

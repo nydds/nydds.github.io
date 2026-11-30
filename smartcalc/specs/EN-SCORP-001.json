@@ -1,0 +1,1094 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-SCORP-001",
+ "title": "Missed the S-corp election? The 3-year-75-day window against a $14,500 letter ruling",
+ "tab_label": "Late S election",
+ "description": "Form 2553 is due two months and 15 days into the tax year - March 15 for a calendar-year corporation - or any time in the year before it takes effect. After that, Rev. Proc. 2013-30 gives free relief until three years and 75 days from the intended effective date have passed. Past that line the only route is a private letter ruling priced by gross income, measured here against what the election is worth a year.",
+ "inputs": [
+  {
+   "key": "effective_date",
+   "type": "date",
+   "label": "Date the S election was meant to take effect",
+   "default": "2024-01-01",
+   "hint": "The date on the Form 2553 line I, not the day the form was signed or the day the mistake was found."
+  },
+  {
+   "key": "check_date",
+   "type": "date",
+   "label": "Date to count from (today)",
+   "default": "2026-11-30"
+  },
+  {
+   "key": "leap_day",
+   "type": "toggle",
+   "label": "A February 29 falls between that date and its third anniversary",
+   "default": false,
+   "hint": "It makes the window 1,171 days instead of 1,170. True for a January 2023 or 2024 effective date, and for any date from 2027-01-01 to 2028-02-29."
+  },
+  {
+   "key": "entity_type",
+   "type": "select",
+   "label": "What the entity is",
+   "default": "llc",
+   "options": [
+    {
+     "value": "llc",
+     "label": "Single-member or multi-member LLC"
+    },
+    {
+     "value": "corporation",
+     "label": "Corporation"
+    }
+   ]
+  },
+  {
+   "key": "consistent_filing",
+   "type": "toggle",
+   "label": "The company and every shareholder have filed consistently as an S corporation since that date",
+   "default": true,
+   "hint": "Rev. Proc. 2013-30 section 4.02(3). A year reported on a partnership return or a Schedule C breaks it."
+  },
+  {
+   "key": "reasonable_cause",
+   "type": "toggle",
+   "label": "There is a reasonable cause for the late filing and it was fixed as soon as it was found",
+   "default": true
+  },
+  {
+   "key": "first_1120s_over_6mo",
+   "type": "toggle",
+   "label": "The first Form 1120-S was filed more than six months ago, with no IRS or shareholder objection",
+   "default": false,
+   "hint": "This is the section 5.04 exception, which waives the three-year-75-day limit entirely."
+  },
+  {
+   "key": "notice_from_irs",
+   "type": "toggle",
+   "label": "The IRS has already told the company the election was invalid",
+   "default": false
+  },
+  {
+   "key": "gross_income",
+   "type": "number",
+   "label": "Gross income for the year the ruling is requested ($)",
+   "default": 300000,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "It sets the user fee: under $400,000 is $3,450, under $10 million is $9,775, otherwise $14,500."
+  },
+  {
+   "key": "net_profit",
+   "type": "number",
+   "label": "Net profit before any salary ($)",
+   "default": 120000,
+   "min": 0,
+   "max": 20000000,
+   "step": 1000
+  },
+  {
+   "key": "reasonable_wage",
+   "type": "number",
+   "label": "Reasonable salary the S corporation would pay ($)",
+   "default": 60000,
+   "min": 0,
+   "max": 20000000,
+   "step": 1000
+  },
+  {
+   "key": "marginal_rate_pct",
+   "type": "number",
+   "label": "Your marginal tax rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [],
+ "tables": {
+  "entity_label": {
+   "type": "map",
+   "rows": {
+    "llc": "an LLC electing to be taxed as a corporation and then as an S corporation",
+    "corporation": "a corporation"
+   }
+  },
+  "path_label": {
+   "type": "map",
+   "rows": {
+    "rp2013_30": "Rev. Proc. 2013-30 relief - no user fee",
+    "six_month_exception": "Rev. Proc. 2013-30 section 5.04 - the six-month exception, no user fee",
+    "plr": "a private letter ruling under section 1362(b)(5)"
+   }
+  },
+  "se_base_cap": {
+   "type": "map",
+   "rows": {
+    "2026": 184500
+   }
+  }
+ },
+ "steps": {
+  "entity_label": {
+   "op": "lookup",
+   "table": "entity_label",
+   "key": {
+    "op": "var",
+    "name": "entity_type"
+   }
+  },
+  "leap_num": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "leap_day"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "window_days": {
+   "op": "add",
+   "left": {
+    "op": "const",
+    "value": 1170
+   },
+   "right": {
+    "op": "var",
+    "name": "leap_num"
+   }
+  },
+  "elapsed": {
+   "op": "days_between",
+   "from": {
+    "op": "var",
+    "name": "effective_date"
+   },
+   "to": {
+    "op": "var",
+    "name": "check_date"
+   }
+  },
+  "left": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "window_days"
+   },
+   "right": {
+    "op": "var",
+    "name": "elapsed"
+   }
+  },
+  "closed_by": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "elapsed"
+     },
+     "right": {
+      "op": "var",
+      "name": "window_days"
+     }
+    }
+   ]
+  },
+  "in_window": {
+   "op": "ge",
+   "left": {
+    "op": "var",
+    "name": "left"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "rp_ok": {
+   "op": "and",
+   "values": [
+    {
+     "op": "var",
+     "name": "in_window"
+    },
+    {
+     "op": "var",
+     "name": "consistent_filing"
+    },
+    {
+     "op": "var",
+     "name": "reasonable_cause"
+    }
+   ]
+  },
+  "six_mo_ok": {
+   "op": "and",
+   "values": [
+    {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "in_window"
+     }
+    },
+    {
+     "op": "var",
+     "name": "first_1120s_over_6mo"
+    },
+    {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "notice_from_irs"
+     }
+    },
+    {
+     "op": "var",
+     "name": "consistent_filing"
+    },
+    {
+     "op": "var",
+     "name": "reasonable_cause"
+    }
+   ]
+  },
+  "path": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "rp_ok"
+   },
+   "then": {
+    "op": "const",
+    "value": "rp2013_30"
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "var",
+     "name": "six_mo_ok"
+    },
+    "then": {
+     "op": "const",
+     "value": "six_month_exception"
+    },
+    "else": {
+     "op": "const",
+     "value": "plr"
+    }
+   }
+  },
+  "path_label": {
+   "op": "lookup",
+   "table": "path_label",
+   "key": {
+    "op": "var",
+    "name": "path"
+   }
+  },
+  "plr_fee": {
+   "op": "if",
+   "cond": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "gross_income"
+    },
+    "right": {
+     "op": "const",
+     "value": 400000
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 3450
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "lt",
+     "left": {
+      "op": "var",
+      "name": "gross_income"
+     },
+     "right": {
+      "op": "const",
+      "value": 10000000
+     }
+    },
+    "then": {
+     "op": "const",
+     "value": 9775
+    },
+    "else": {
+     "op": "const",
+     "value": 14500
+    }
+   }
+  },
+  "fee": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "path"
+    },
+    "right": {
+     "op": "const",
+     "value": "plr"
+    }
+   },
+   "then": {
+    "op": "var",
+    "name": "plr_fee"
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "se_base_raw": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "net_profit"
+   },
+   "right": {
+    "op": "const",
+    "value": 0.9235
+   }
+  },
+  "se_base": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "se_base_raw"
+    },
+    {
+     "op": "const",
+     "value": 184500
+    }
+   ]
+  },
+  "se_tax": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "se_base"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.153
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "wage_base": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "reasonable_wage"
+    },
+    {
+     "op": "const",
+     "value": 184500
+    }
+   ]
+  },
+  "fica": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "wage_base"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.153
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "saving": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "se_tax"
+   },
+   "right": {
+    "op": "var",
+    "name": "fica"
+   }
+  },
+  "saving_positive": {
+   "op": "max",
+   "values": [
+    {
+     "op": "var",
+     "name": "saving"
+    },
+    {
+     "op": "const",
+     "value": 0.01
+    }
+   ]
+  },
+  "payback_years_cents": {
+   "op": "round",
+   "value": {
+    "op": "div",
+    "left": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "fee"
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    },
+    "right": {
+     "op": "var",
+     "name": "saving_positive"
+    }
+   }
+  },
+  "payback_years": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "payback_years_cents"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "net_rate": {
+   "op": "sub",
+   "left": {
+    "op": "const",
+    "value": 1
+   },
+   "right": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "marginal_rate_pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "after_tax_saving": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "saving"
+      },
+      "right": {
+       "op": "var",
+       "name": "net_rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "five_year": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "saving"
+      },
+      "right": {
+       "op": "const",
+       "value": 5
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "plr_case": {
+   "op": "eq",
+   "left": {
+    "op": "var",
+    "name": "path"
+   },
+   "right": {
+    "op": "const",
+    "value": "plr"
+   }
+  },
+  "free_case": {
+   "op": "eq",
+   "left": {
+    "op": "var",
+    "name": "fee"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "is_llc": {
+   "op": "eq",
+   "left": {
+    "op": "var",
+    "name": "entity_type"
+   },
+   "right": {
+    "op": "const",
+    "value": "llc"
+   }
+  },
+  "no_consistent": {
+   "op": "not",
+   "value": {
+    "op": "var",
+    "name": "consistent_filing"
+   }
+  },
+  "no_cause": {
+   "op": "not",
+   "value": {
+    "op": "var",
+    "name": "reasonable_cause"
+   }
+  },
+  "saving_negative": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "saving"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "is_leap": {
+   "op": "var",
+   "name": "leap_day"
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "What fixing the election costs on this path",
+   "value": {
+    "op": "var",
+    "name": "fee"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Days in the relief window",
+    "value": {
+     "op": "var",
+     "name": "window_days"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Days since the intended effective date",
+    "value": {
+     "op": "var",
+     "name": "elapsed"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Days of the window left (negative is closed)",
+    "value": {
+     "op": "var",
+     "name": "left"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "User fee on this path",
+    "value": {
+     "op": "var",
+     "name": "fee"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Private letter ruling fee at this gross income",
+    "value": {
+     "op": "var",
+     "name": "plr_fee"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Self-employment tax as a partnership today",
+    "value": {
+     "op": "var",
+     "name": "se_tax"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Payroll tax as an S corporation on the salary",
+    "value": {
+     "op": "var",
+     "name": "fica"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Saving a year, before the state and payroll costs",
+    "value": {
+     "op": "var",
+     "name": "saving"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "After tax at your marginal rate",
+    "value": {
+     "op": "var",
+     "name": "after_tax_saving"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Years of saving to repay the fee",
+    "value": {
+     "op": "var",
+     "name": "payback_years"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Five years of saving",
+    "value": {
+     "op": "var",
+     "name": "five_year"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "when": {
+     "op": "var",
+     "name": "is_leap"
+    },
+    "text": "The window is {window_days|raw} days from {effective_date}: 1,095 for three years, 75 more, and one for the February 29 inside the span."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "is_leap"
+     }
+    },
+    "text": "The window is {window_days|raw} days from {effective_date}: 1,095 for three years plus 75, with no February 29 inside the span. If a leap day does fall inside it, tick the box above: the deadline moves one day later."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "rp_ok"
+    },
+    "text": "Rev. Proc. 2013-30 is still open with {left|raw} days to spare, and it costs nothing: no user fee is charged for relief under the revenue procedure (Rev. Proc. 2026-1, section 15.03)."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "plr_case"
+    },
+    "text": "The window closed {closed_by|raw} days ago, so the route is a private letter ruling under section 1362(b)(5): {plr_fee|usd} on gross income of {gross_income|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "six_mo_ok"
+    },
+    "text": "The three-year window is gone, but the section 5.04 exception can still apply: the first Form 1120-S is more than six months old, nobody objected, and no election under section 8832 is being requested with it."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "no_consistent"
+    },
+    "text": "Consistent filing breaks the free relief: a year reported on a partnership return, a Schedule C or a C-corporation return ends the Rev. Proc. 2013-30 route whatever the calendar says."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "no_cause"
+    },
+    "text": "Reasonable cause is a condition of the relief, not a formality: the late filing has to be explained and corrected as soon as it was found."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "is_llc"
+    },
+    "text": "{entity_label} needs Form 8832 filed for the same effective date, or the election has nothing to attach to. Both forms go in together."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "saving_negative"
+    },
+    "text": "The salary here is as large as the profit, so the election saves nothing: payroll tax on the whole profit is the same bill as self-employment tax, plus the payroll and 1120-S costs."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "plr_case"
+    },
+    "text": "The fee against the yearly saving: {payback_years|raw} years to break even, before the state franchise tax, the payroll service and the 1120-S."
+   }
+  ],
+  "caution": {
+   "text": "The 3-year-75-day window is counted as calendar days from the intended effective date, with one extra day when a February 29 falls inside; Rev. Proc. 2013-30 does not say whether the 75 days are calendar or business days, so this tool does not assume weekends or holidays. The saving compares 15.3% self-employment tax on 92.35% of profit with 15.3% payroll tax on a reasonable salary and leaves out the extra deduction the self-employed get for half their tax, the qualified business income deduction, state franchise and unemployment tax, and payroll service cost. It is an estimate, not a tax opinion: the election, the salary and the ruling are decisions for a tax preparer."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS - late election relief for Form 2553 and Form 8832",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/late-election-relief"
+  },
+  {
+   "label": "Rev. Proc. 2013-30 - the four requirements, the 3-years-75-days limit and the section 5.04 exception",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-13-30.pdf"
+  },
+  {
+   "label": "Instructions for Form 2553 - two months and 15 days, the late-election rules and the six-month exception",
+   "url": "https://www.irs.gov/instructions/i2553"
+  },
+  {
+   "label": "Rev. Proc. 2026-1, Appendix A - user fees, $14,500 / $9,775 / $3,450 for letter rulings, and no fee for this relief",
+   "url": "https://www.irs.gov/irb/2026-01_IRB"
+  },
+  {
+   "label": "26 U.S.C. 1362(b)(5) - late elections and the reasonable cause standard for a ruling",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1362"
+  },
+  {
+   "label": "IRS - S corporations (100 shareholders, one class of stock, eligible shareholders)",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations"
+  },
+  {
+   "label": "Rev. Proc. 2022-19 - inadvertent invalid elections under section 1362(f), a different fix",
+   "url": "https://www.irs.gov/irb/2022-41_IRB"
+  },
+  {
+   "label": "Form 2553 - election by a small business corporation",
+   "url": "https://www.irs.gov/forms-pubs/about-form-2553"
+  }
+ ],
+ "footnote": "2026 figures: Form 2553 due two months and 15 days after the start of the tax year, or any time in the prior tax year; Rev. Proc. 2013-30 relief for three years and 75 days from the intended effective date at no fee; a letter ruling at $14,500, $9,775 below $10 million of gross income or $3,450 below $400,000. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 A 2024 effective date, checked on 2026-11-30 - still inside",
+   "inputs": {
+    "effective_date": "2024-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "llc",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 300000,
+    "net_profit": 120000,
+    "reasonable_wage": 60000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "window_days": 1171,
+     "elapsed": 1064,
+     "left": 107,
+     "plr_fee": 3450,
+     "fee": 0,
+     "se_tax": 16955.46,
+     "fica": 9180,
+     "saving": 7775.46
+    },
+    "tolerance": 0.02
+   },
+   "note": "January 1, 2024 plus three years plus 75 days is March 17, 2027, which is 107 days after November 30, 2026. The free route is open, and the election is worth $16,955.46 - $9,180 = $7,775.46 a year."
+  },
+  {
+   "name": "V2 A 2023 effective date - the window has closed",
+   "inputs": {
+    "effective_date": "2023-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "corporation",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 300000,
+    "net_profit": 120000,
+    "reasonable_wage": 60000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 3450,
+    "values": {
+     "elapsed": 1429,
+     "left": -258,
+     "closed_by": 258,
+     "plr_fee": 3450,
+     "fee": 3450
+    },
+    "tolerance": 0.02
+   },
+   "note": "January 1, 2023 plus three years plus 75 days was March 17, 2026; 258 days later the only route is a ruling at $3,450 on $300,000 of gross income."
+  },
+  {
+   "name": "V3 Gross income of $2 million raises the ruling fee",
+   "inputs": {
+    "effective_date": "2023-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "corporation",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 2000000,
+    "net_profit": 300000,
+    "reasonable_wage": 120000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 9775,
+    "values": {
+     "plr_fee": 9775,
+     "fee": 9775
+    },
+    "tolerance": 0.02
+   },
+   "note": "Between $400,000 and $10 million the fee is $9,775."
+  },
+  {
+   "name": "V4 Gross income of $15 million is the top fee",
+   "inputs": {
+    "effective_date": "2023-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "corporation",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 15000000,
+    "net_profit": 1000000,
+    "reasonable_wage": 200000,
+    "marginal_rate_pct": 37
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 14500,
+    "values": {
+     "plr_fee": 14500,
+     "fee": 14500
+    },
+    "tolerance": 0.02
+   },
+   "note": "Above $10 million the fee is $14,500, whatever the profit."
+  },
+  {
+   "name": "V5 Inside the window but the years were not filed as an S corporation",
+   "inputs": {
+    "effective_date": "2024-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "llc",
+    "consistent_filing": false,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 300000,
+    "net_profit": 120000,
+    "reasonable_wage": 60000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 3450,
+    "values": {
+     "left": 107,
+     "fee": 3450
+    },
+    "tolerance": 0.02
+   },
+   "note": "107 days remain, but a year filed on a partnership return or a Schedule C ends the free relief: the ruling is the route."
+  },
+  {
+   "name": "V6 The window has closed and the first 1120-S is over six months old",
+   "inputs": {
+    "effective_date": "2023-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "corporation",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": true,
+    "notice_from_irs": false,
+    "gross_income": 300000,
+    "net_profit": 120000,
+    "reasonable_wage": 60000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "left": -258,
+     "fee": 0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Section 5.04 waives the three-year limit when the first 1120-S is more than six months old and nobody has objected, so the relief is free again."
+  },
+  {
+   "name": "V7 A 2025 effective date: 1,170 days, no leap day in the span",
+   "inputs": {
+    "effective_date": "2025-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": false,
+    "entity_type": "llc",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 300000,
+    "net_profit": 120000,
+    "reasonable_wage": 60000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "window_days": 1170,
+     "elapsed": 698,
+     "left": 472,
+     "fee": 0
+    },
+    "tolerance": 0.02
+   },
+   "note": "January 1, 2025 plus three years plus 75 days is March 16, 2028: 472 days after November 30, 2026."
+  },
+  {
+   "name": "V8 A salary as large as the profit: the election saves nothing",
+   "inputs": {
+    "effective_date": "2024-01-01",
+    "check_date": "2026-11-30",
+    "leap_day": true,
+    "entity_type": "llc",
+    "consistent_filing": true,
+    "reasonable_cause": true,
+    "first_1120s_over_6mo": false,
+    "notice_from_irs": false,
+    "gross_income": 300000,
+    "net_profit": 60000,
+    "reasonable_wage": 60000,
+    "marginal_rate_pct": 24
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "se_tax": 8477.73,
+     "fica": 9180,
+     "saving": -702.27
+    },
+    "tolerance": 0.02
+   },
+   "note": "$60,000 x 92.35% = $55,410, x 15.3% = $8,477.73 of self-employment tax against $60,000 x 15.3% = $9,180 of payroll tax: the S corporation is $702.27 worse before its own costs."
+  }
+ ]
+}

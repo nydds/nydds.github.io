@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small-business tax &amp; cost calculators (2026) — free, no sign-up</title>
-<meta name="description" content="21 free 2026 calculators for US small businesses: self-employment tax, estimated tax and penalty, S-corp vs LLC, LLC fees, home office, mileage, QBI, HSA, sales-tax nexus, the Form 8881 retirement credits, the overtime salary level.">
+<meta name="description" content="24 free 2026 calculators for US small businesses: self-employment tax, estimated tax and penalty, S-corp vs LLC, LLC fees, home office, mileage, QBI, HSA, sales-tax nexus, the Form 8881 retirement credits, the overtime salary level, the FICA tip credit, 1099 penalties and the late S-corp election.">
 <link rel="canonical" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="en" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="ko" href="https://nydds.github.io/smartcalc/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartCalc">
 <meta property="og:title" content="Small-business tax &amp; cost calculators (2026)">
-<meta property="og:description" content="Twenty-one free calculators that answer one money question each — self-employment tax, estimated tax, the underpayment penalty on a missed quarter, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179, startup costs, sales-tax nexus, Form 8881 credits and the overtime salary level.">
+<meta property="og:description" content="Twenty-four free calculators that answer one money question each — self-employment tax, estimated tax, the underpayment penalty on a missed quarter, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179, startup costs, sales-tax nexus, Form 8881 credits, the overtime salary level, the FICA tip credit, 1099 penalties with backup withholding, and the late S-corp election window.">
 <meta property="og:url" content="https://nydds.github.io/smartcalc/en/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -82,7 +82,7 @@
   <!-- ==================== directory ==================== -->
   <section class="panel" id="directory">
     <h2>Pick a question</h2>
-    <p class="desc">Twenty-one calculators, 2026 rules. Open one and the numbers update as you type.</p>
+    <p class="desc">Twenty-four calculators, 2026 rules. Open one and the numbers update as you type.</p>
     <ul class="dir">
       <li><a href="?spec=EN-SE-001">
         <span class="badge">Self-employed</span>
@@ -189,6 +189,21 @@
         <span class="t">Is this salary exempt — and what does a mistake cost?</span>
         <span class="d">$684 a week federally, $70,304 in California, two ways to price the same overtime hour, and liquidated damages on top.</span>
       </a></li>
+      <li><a href="?spec=EN-TIP-001">
+        <span class="badge">Tip credit</span>
+        <span class="t">What does the FICA tip credit pay back?</span>
+        <span class="d">7.65% of creditable tips above a $5.15 floor for restaurants and $7.25 for salons, 1.45% above the $184,500 wage base, service charges excluded.</span>
+      </a></li>
+      <li><a href="?spec=EN-1099-001">
+        <span class="badge">1099</span>
+        <span class="t">What does a late 1099 cost in 2027?</span>
+        <span class="d">$60, $130 or $340 a form, charged twice when the payee copy is late, caps that halve at $5 million, and 24% backup withholding.</span>
+      </a></li>
+      <li><a href="?spec=EN-SCORP-001">
+        <span class="badge">S election</span>
+        <span class="t">Is the free late S-corp election still open?</span>
+        <span class="d">Three years and 75 days from the intended effective date, the six-month exception, and the $14,500 ruling that replaces it.</span>
+      </a></li>
     </ul>
   </section>
 
@@ -218,7 +233,7 @@
       "browserRequirements": "Requires JavaScript for live results; the formulas and sources are in the HTML.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "isAccessibleForFree": true,
-      "description": "Twenty-one 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, the Form 2210 underpayment penalty on a missed quarter, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation, the startup-cost deduction, economic sales-tax nexus in nine states, the Form 8881 small-employer retirement credit stack and the 2026 FLSA salary level with its California and New York overlays.",
+      "description": "Twenty-four 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, the Form 2210 underpayment penalty on a missed quarter, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation, the startup-cost deduction, economic sales-tax nexus in nine states, the Form 8881 small-employer retirement credit stack, the 2026 FLSA salary level with its California and New York overlays, the section 45B FICA tip credit with its two wage floors, the section 6721 and 6722 penalties with 24% backup withholding, and the late S-corp election window under Rev. Proc. 2013-30.",
       "featureList": [
         "Self-employment tax estimator (2026 wage base $184,500)",
         "Q4 estimated tax safe harbor check",
@@ -267,7 +282,10 @@
         { "@type": "ListItem", "position": 18, "name": "Startup cost deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-START-001" },
         { "@type": "ListItem", "position": 19, "name": "Sales tax economic nexus", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-NEX-001" },
         { "@type": "ListItem", "position": 20, "name": "Form 8881 retirement plan credits", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-8881-001" },
-        { "@type": "ListItem", "position": 21, "name": "Overtime exemption salary level", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-OT-001" }
+        { "@type": "ListItem", "position": 21, "name": "Overtime exemption salary level", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-OT-001" },
+        { "@type": "ListItem", "position": 22, "name": "FICA tip credit", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-TIP-001" },
+        { "@type": "ListItem", "position": 23, "name": "1099 penalties and backup withholding", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-1099-001" },
+        { "@type": "ListItem", "position": 24, "name": "Late S-corp election", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-SCORP-001" }
       ]
     },
     {
@@ -299,7 +317,10 @@
     "EN-APY-001": "Savings APY comparison calculator",
     "EN-NEX-001": "Sales tax economic nexus: do I have to collect in this state?",
     "EN-8881-001": "Form 8881 small-employer retirement credits (2026)",
-    "EN-OT-001": "Overtime exemption salary level and exposure (2026)"
+    "EN-OT-001": "Overtime exemption salary level and exposure (2026)",
+    "EN-TIP-001": "FICA tip credit: section 45B with the $5.15 and $7.25 floors (2026)",
+    "EN-1099-001": "1099 penalties and backup withholding for 2026 returns filed in 2027",
+    "EN-SCORP-001": "Late S-corp election: the 3-year-75-day window and the ruling fee"
   };
 
   function el(tag, cls, text) {

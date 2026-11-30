@@ -1,0 +1,1118 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-TIP-001",
+ "title": "What does the FICA tip credit pay back in 2026, and what is the $5.15 floor worth?",
+ "tab_label": "FICA tip credit",
+ "description": "Section 45B pays an employer back 7.65% of the Social Security and Medicare tax it paid on creditable tips, but only on tips above a floor wage: $5.15 an hour for food and beverage (frozen at January 1, 2007) and $7.25 for beauty services, which joined the credit for tax years starting in 2025. Above the $184,500 wage base the credit drops to 1.45%.",
+ "inputs": [
+  {
+   "key": "business_type",
+   "type": "select",
+   "label": "What the business does",
+   "default": "food_beverage",
+   "options": [
+    {
+     "value": "food_beverage",
+     "label": "Restaurant, bar or caterer - the $5.15 floor"
+    },
+    {
+     "value": "beauty",
+     "label": "Barber, hair, nail, esthetic or body/spa - the $7.25 floor"
+    }
+   ]
+  },
+  {
+   "key": "tax_year",
+   "type": "select",
+   "label": "Tax year the credit is claimed for",
+   "default": "2026",
+   "options": [
+    {
+     "value": "2026",
+     "label": "2026"
+    },
+    {
+     "value": "2025",
+     "label": "2025 - the first year salons qualify"
+    },
+    {
+     "value": "2024",
+     "label": "2024"
+    },
+    {
+     "value": "2023",
+     "label": "2023"
+    }
+   ]
+  },
+  {
+   "key": "employees",
+   "type": "number",
+   "label": "Tipped employees in the total",
+   "default": 8,
+   "min": 1,
+   "max": 500,
+   "step": 1,
+   "hint": "Form 8846 is worked out employee by employee; these are the totals for all of them."
+  },
+  {
+   "key": "total_hours",
+   "type": "number",
+   "label": "Hours worked by all of them in the year",
+   "default": 2000,
+   "min": 0,
+   "max": 200000,
+   "step": 10
+  },
+  {
+   "key": "cash_wages",
+   "type": "number",
+   "label": "Cash wages paid, tips excluded ($)",
+   "default": 10000,
+   "min": 0,
+   "max": 5000000,
+   "step": 100,
+   "hint": "Hourly wages and any non-tip pay. Reported tips are not part of this line."
+  },
+  {
+   "key": "tips",
+   "type": "number",
+   "label": "Reported tips ($)",
+   "default": 12000,
+   "min": 0,
+   "max": 5000000,
+   "step": 100,
+   "hint": "Only what the employee reported on Form 4070 or the POS recorded as a tip. A mandatory service charge belongs in the next box."
+  },
+  {
+   "key": "service_charges",
+   "type": "number",
+   "label": "Service charges and automatic gratuities ($) - excluded",
+   "default": 0,
+   "min": 0,
+   "max": 5000000,
+   "step": 100,
+   "hint": "A mandatory 18% on a large party, a contracted gratuity, or a prompt the customer must clear: wages, never tips."
+  },
+  {
+   "key": "marginal_rate_pct",
+   "type": "number",
+   "label": "Your marginal tax rate (%)",
+   "default": 21,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "hint": "21% is the corporate rate. The credit is not refundable and it shrinks the deduction for the same wages, so this is what the credit is really worth."
+  },
+  {
+   "key": "return_year",
+   "type": "select",
+   "label": "Return year you are claiming on",
+   "default": "2025",
+   "options": [
+    {
+     "value": "2026",
+     "label": "2026 calendar return (due 2027)"
+    },
+    {
+     "value": "2025",
+     "label": "2025 calendar return (due 2026)"
+    },
+    {
+     "value": "2024",
+     "label": "2024 calendar return (due 2025)"
+    },
+    {
+     "value": "2023",
+     "label": "2023 calendar return (due 2024)"
+    }
+   ]
+  },
+  {
+   "key": "check_date",
+   "type": "date",
+   "label": "Date to count the three-year claim window from",
+   "default": "2026-11-30"
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "beauty_before_2025",
+   "reason": "Beauty services were not in section 45B for a tax year that began before 2025. The credit cannot be claimed on a 2023 or 2024 return for a barber, nail, esthetic or body/spa business.",
+   "alternative": "Public Law 119-21 section 70201(e) applies to tax years beginning after December 31, 2024, so the first claim is on a 2025 return. Check the three-year window for that year instead.",
+   "when": {
+    "op": "and",
+    "values": [
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "business_type"
+      },
+      "right": {
+       "op": "const",
+       "value": "beauty"
+      }
+     },
+     {
+      "op": "not",
+      "value": {
+       "op": "lookup",
+       "table": "beauty_year_ok",
+       "key": {
+        "op": "var",
+        "name": "tax_year"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "tables": {
+  "floor_rate": {
+   "type": "map",
+   "rows": {
+    "food_beverage": 5.15,
+    "beauty": 7.25
+   }
+  },
+  "floor_if_misread": {
+   "type": "map",
+   "rows": {
+    "food_beverage": 7.25,
+    "beauty": 7.25
+   }
+  },
+  "type_label": {
+   "type": "map",
+   "rows": {
+    "food_beverage": "food and beverage",
+    "beauty": "beauty services"
+   }
+  },
+  "beauty_year_ok": {
+   "type": "map",
+   "rows": {
+    "2026": true,
+    "2025": true,
+    "2024": false,
+    "2023": false
+   }
+  },
+  "ss_base": {
+   "type": "map",
+   "rows": {
+    "2026": 184500,
+    "2025": 176100,
+    "2024": 168600,
+    "2023": 160200
+   }
+  },
+  "claim_deadline": {
+   "type": "map",
+   "rows": {
+    "2026": "2030-04-15",
+    "2025": "2029-04-15",
+    "2024": "2028-04-15",
+    "2023": "2027-04-15"
+   }
+  }
+ },
+ "steps": {
+  "type_label": {
+   "op": "lookup",
+   "table": "type_label",
+   "key": {
+    "op": "var",
+    "name": "business_type"
+   }
+  },
+  "floor": {
+   "op": "lookup",
+   "table": "floor_rate",
+   "key": {
+    "op": "var",
+    "name": "business_type"
+   }
+  },
+  "floor_misread": {
+   "op": "lookup",
+   "table": "floor_if_misread",
+   "key": {
+    "op": "var",
+    "name": "business_type"
+   }
+  },
+  "ss_base": {
+   "op": "lookup",
+   "table": "ss_base",
+   "key": {
+    "op": "var",
+    "name": "tax_year"
+   }
+  },
+  "floor_wages": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "total_hours"
+   },
+   "right": {
+    "op": "var",
+    "name": "floor"
+   }
+  },
+  "shortfall": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "floor_wages"
+     },
+     "right": {
+      "op": "var",
+      "name": "cash_wages"
+     }
+    }
+   ]
+  },
+  "creditable": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "tips"
+     },
+     "right": {
+      "op": "var",
+      "name": "shortfall"
+     }
+    }
+   ]
+  },
+  "comp": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "cash_wages"
+   },
+   "right": {
+    "op": "var",
+    "name": "creditable"
+   }
+  },
+  "over_base": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "comp"
+     },
+     "right": {
+      "op": "var",
+      "name": "ss_base"
+     }
+    }
+   ]
+  },
+  "excess": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "creditable"
+    },
+    {
+     "op": "var",
+     "name": "over_base"
+    }
+   ]
+  },
+  "at_765": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "creditable"
+   },
+   "right": {
+    "op": "var",
+    "name": "excess"
+   }
+  },
+  "raw_credit": {
+   "op": "add",
+   "left": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "at_765"
+    },
+    "right": {
+     "op": "const",
+     "value": 0.0765
+    }
+   },
+   "right": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "excess"
+    },
+    "right": {
+     "op": "const",
+     "value": 0.0145
+    }
+   }
+  },
+  "credit_cents": {
+   "op": "round",
+   "value": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "raw_credit"
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "credit": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "credit_cents"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "wrong_floor_wages": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "total_hours"
+   },
+   "right": {
+    "op": "var",
+    "name": "floor_misread"
+   }
+  },
+  "wrong_shortfall": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "wrong_floor_wages"
+     },
+     "right": {
+      "op": "var",
+      "name": "cash_wages"
+     }
+    }
+   ]
+  },
+  "wrong_creditable": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "tips"
+     },
+     "right": {
+      "op": "var",
+      "name": "wrong_shortfall"
+     }
+    }
+   ]
+  },
+  "wrong_cents": {
+   "op": "round",
+   "value": {
+    "op": "mul",
+    "left": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "wrong_creditable"
+     },
+     "right": {
+      "op": "const",
+      "value": 0.0765
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "wrong_credit": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "wrong_cents"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "misread_delta_cents": {
+   "op": "round",
+   "value": {
+    "op": "mul",
+    "left": {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "wrong_credit"
+     },
+     "right": {
+      "op": "var",
+      "name": "credit"
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "misread_delta": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "misread_delta_cents"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "deduction_lost": {
+   "op": "var",
+   "name": "credit"
+  },
+  "net_rate": {
+   "op": "sub",
+   "left": {
+    "op": "const",
+    "value": 1
+   },
+   "right": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "marginal_rate_pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "net_cents": {
+   "op": "round",
+   "value": {
+    "op": "mul",
+    "left": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "credit"
+     },
+     "right": {
+      "op": "var",
+      "name": "net_rate"
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "net_benefit": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "net_cents"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "per_emp_cents": {
+   "op": "round",
+   "value": {
+    "op": "div",
+    "left": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "credit"
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    },
+    "right": {
+     "op": "var",
+     "name": "employees"
+    }
+   }
+  },
+  "per_employee": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "per_emp_cents"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "claim_deadline": {
+   "op": "lookup",
+   "table": "claim_deadline",
+   "key": {
+    "op": "var",
+    "name": "return_year"
+   }
+  },
+  "claim_days_left": {
+   "op": "days_between",
+   "from": {
+    "op": "var",
+    "name": "claim_deadline"
+   },
+   "to": {
+    "op": "var",
+    "name": "check_date"
+   }
+  },
+  "claim_open": {
+   "op": "ge",
+   "left": {
+    "op": "var",
+    "name": "claim_days_left"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "has_charges": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "service_charges"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "beauty_2025": {
+   "op": "and",
+   "values": [
+    {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "business_type"
+     },
+     "right": {
+      "op": "const",
+      "value": "beauty"
+     }
+    },
+    {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "tax_year"
+     },
+     "right": {
+      "op": "const",
+      "value": "2025"
+     }
+    }
+   ]
+  },
+  "above_base": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "excess"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "misread": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "wrong_credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "credit"
+   }
+  },
+  "no_tips": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "tips"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Section 45B credit for the year",
+   "value": {
+    "op": "var",
+    "name": "credit"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Floor wage for this industry",
+    "value": {
+     "op": "var",
+     "name": "floor"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Wages at the floor (hours x floor rate)",
+    "value": {
+     "op": "var",
+     "name": "floor_wages"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cash wages paid, tips excluded",
+    "value": {
+     "op": "var",
+     "name": "cash_wages"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Shortfall below the floor that tips must cover",
+    "value": {
+     "op": "var",
+     "name": "shortfall"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Creditable tips",
+    "value": {
+     "op": "var",
+     "name": "creditable"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Of those, tips still under the Social Security base",
+    "value": {
+     "op": "var",
+     "name": "at_765"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Of those, tips above the wage base (1.45% only)",
+    "value": {
+     "op": "var",
+     "name": "excess"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit",
+    "value": {
+     "op": "var",
+     "name": "credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Deduction given up for the same wages",
+    "value": {
+     "op": "var",
+     "name": "deduction_lost"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "After-tax value at your marginal rate",
+    "value": {
+     "op": "var",
+     "name": "net_benefit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit per employee",
+    "value": {
+     "op": "var",
+     "name": "per_employee"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "What a $7.25 floor would have paid",
+    "value": {
+     "op": "var",
+     "name": "wrong_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Difference from the right floor (negative is money lost)",
+    "value": {
+     "op": "var",
+     "name": "misread_delta"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Days left in the three-year claim window",
+    "value": {
+     "op": "var",
+     "name": "claim_days_left"
+    },
+    "format": "raw"
+   }
+  ],
+  "applied": [
+   {
+    "text": "{type_label} use a floor of {floor|usd} an hour: {total_hours|raw} hours need {floor_wages|usd} of cash wages before any tip counts, and {cash_wages|usd} was paid, leaving {shortfall|usd} for the tips to cover."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "above_base"
+    },
+    "text": "The Social Security wage base for {tax_year} is {ss_base|usd}. {excess|usd} of these tips sits above it and earns only the 1.45% Medicare half of the credit."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "has_charges"
+    },
+    "text": "The {service_charges|usd} of service charges is left out. A mandatory charge on the bill, a contracted gratuity, or a payment screen that will not accept a zero tip is a wage, not a tip, and section 45B does not reach it."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "claim_open"
+    },
+    "text": "The three-year claim window runs to {claim_deadline}, which is {claim_days_left|raw} days from the date entered. Section 45B(d) also allows you to forgo the credit for a year."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "claim_open"
+     }
+    },
+    "text": "The three-year window for this return year looks closed ({claim_days_left|raw} days past {claim_deadline}). The deadline shown assumes a calendar-year return due April 15 and is not adjusted for weekends or holidays."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "beauty_2025"
+    },
+    "text": "2025 is the first year a barbershop, nail salon, esthetician or spa can claim it: Public Law 119-21 added those businesses to section 45B(b)(2)(B) for tax years beginning after December 31, 2024."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "misread"
+    },
+    "text": "Using the current $7.25 minimum wage where the $5.15 floor applies would report {wrong_credit|usd} instead of {credit|usd} - a difference of {misread_delta|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "no_tips"
+    },
+    "text": "No reported tips means nothing to credit, whatever the wage floor: the credit is 7.65% of creditable tips, not of wages."
+   }
+  ],
+  "caution": {
+   "text": "This follows Form 8846 for the year entered: 7.65% of creditable tips, 1.45% above the wage base, the industry floor, and the rule that the credit reduces the deduction for the wages it is computed on. It is not the employee-side tips deduction under section 224, which is deducted on the employee's own return. Service charges, tip-pool shares and allocated tips on Form 8027 have their own treatment and are not modelled here. Confirm the year's form and instructions before filing."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 45B - employer Social Security credit, including the 2025 amendment adding beauty services",
+   "url": "https://www.law.cornell.edu/uscode/text/26/45B"
+  },
+  {
+   "label": "Form 8846 (2025) - credit for employer Social Security and Medicare taxes paid on certain employee tips",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8846.pdf"
+  },
+  {
+   "label": "IRS - tip recordkeeping and reporting (what counts as a tip, service charges, the $20 monthly rule)",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/tip-recordkeeping-and-reporting"
+  },
+  {
+   "label": "Rev. Rul. 2012-18 - section 3121(q) and the reporting of tips",
+   "url": "https://www.irs.gov/pub/irs-drop/rr-12-18.pdf"
+  },
+  {
+   "label": "Instructions for Form 8027 - the 8% allocation for large food and beverage establishments",
+   "url": "https://www.irs.gov/instructions/i8027"
+  },
+  {
+   "label": "SSA - contribution and benefit base ($184,500 for 2026, $176,100 for 2025)",
+   "url": "https://www.ssa.gov/oact/cola/cbb.html"
+  },
+  {
+   "label": "U.S. Department of Labor - minimum wage ($7.25 an hour since July 24, 2009)",
+   "url": "https://www.dol.gov/agencies/whd/minimum-wage"
+  },
+  {
+   "label": "IRS - what the no tax on tips deduction means for you (section 224, a different provision)",
+   "url": "https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you"
+  }
+ ],
+ "footnote": "2026 figures: 7.65% on creditable tips (6.2% Social Security plus 1.45% Medicare), 1.45% only above the $184,500 wage base, a $5.15 floor for food and beverage fixed at January 1, 2007 and $7.25 for beauty services. The credit is claimed on Form 8846 and flows to Form 3800 line 4f, or to shareholders and partners on Schedule K. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 The IRS example: 100 hours, $375 of wages, $450 of tips",
+   "inputs": {
+    "business_type": "food_beverage",
+    "tax_year": "2026",
+    "employees": 1,
+    "total_hours": 100,
+    "cash_wages": 375,
+    "tips": 450,
+    "service_charges": 0,
+    "marginal_rate_pct": 21,
+    "return_year": "2025",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 23.72,
+    "values": {
+     "floor_wages": 515,
+     "shortfall": 140,
+     "creditable": 310,
+     "credit": 23.72
+    },
+    "tolerance": 0.005
+   },
+   "note": "The Form 8846 worksheet: $5.15 x 100 = $515 against $375 paid leaves a $140 shortfall, so $450 - $140 = $310 of tips is creditable, and $310 x 7.65% = $23.715, or $23.72."
+  },
+  {
+   "name": "V2 A restaurant paying $5.00 an hour with $600 of tips",
+   "inputs": {
+    "business_type": "food_beverage",
+    "tax_year": "2026",
+    "employees": 1,
+    "total_hours": 100,
+    "cash_wages": 500,
+    "tips": 600,
+    "service_charges": 0,
+    "marginal_rate_pct": 21,
+    "return_year": "2025",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 44.75,
+    "values": {
+     "shortfall": 15,
+     "creditable": 585,
+     "credit": 44.75
+    },
+    "tolerance": 0.005
+   },
+   "note": "$515 - $500 = $15 of the tips is not creditable, so $585 x 7.65% = $44.7525."
+  },
+  {
+   "name": "V3 A salon in 2025: $7.00 an hour, $500 of tips",
+   "inputs": {
+    "business_type": "beauty",
+    "tax_year": "2025",
+    "employees": 1,
+    "total_hours": 100,
+    "cash_wages": 700,
+    "tips": 500,
+    "service_charges": 0,
+    "marginal_rate_pct": 21,
+    "return_year": "2025",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 36.34,
+    "values": {
+     "floor_wages": 725,
+     "shortfall": 25,
+     "creditable": 475,
+     "credit": 36.34
+    },
+    "tolerance": 0.005
+   },
+   "note": "Beauty uses the current $7.25 minimum wage: $725 - $700 = $25, so $475 x 7.65% = $36.3375."
+  },
+  {
+   "name": "V4 Eight employees, 2,000 hours, $10,000 of wages, $12,000 of tips",
+   "inputs": {
+    "business_type": "food_beverage",
+    "tax_year": "2026",
+    "employees": 8,
+    "total_hours": 2000,
+    "cash_wages": 10000,
+    "tips": 12000,
+    "service_charges": 0,
+    "marginal_rate_pct": 21,
+    "return_year": "2025",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 895.05,
+    "values": {
+     "shortfall": 300,
+     "creditable": 11700,
+     "credit": 895.05,
+     "wrong_credit": 573.75,
+     "misread_delta": -321.3,
+     "per_employee": 111.88
+    },
+    "tolerance": 0.02
+   },
+   "note": "$5.15 x 2,000 = $10,300 - $10,000 = $300 short, so $11,700 x 7.65% = $895.05. On the $7.25 floor the credit would be $573.75, $321.30 less."
+  },
+  {
+   "name": "V5 Pay above the Social Security base: $190,000 of wages and $20,000 of tips",
+   "inputs": {
+    "business_type": "food_beverage",
+    "tax_year": "2026",
+    "employees": 1,
+    "total_hours": 2000,
+    "cash_wages": 190000,
+    "tips": 20000,
+    "service_charges": 0,
+    "marginal_rate_pct": 21,
+    "return_year": "2025",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 290,
+    "values": {
+     "shortfall": 0,
+     "creditable": 20000,
+     "excess": 20000,
+     "credit": 290
+    },
+    "tolerance": 0.005
+   },
+   "note": "Wages alone exceed the $184,500 base, so every creditable tip is above it and earns 1.45%: $20,000 x 1.45% = $290, not $1,530."
+  },
+  {
+   "name": "V6 A salon on a 2024 return: refused",
+   "inputs": {
+    "business_type": "beauty",
+    "tax_year": "2024",
+    "employees": 1,
+    "total_hours": 100,
+    "cash_wages": 700,
+    "tips": 500,
+    "service_charges": 0,
+    "marginal_rate_pct": 21,
+    "return_year": "2024",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "beauty_before_2025"
+   },
+   "note": "Public Law 119-21 applies to tax years beginning after December 31, 2024, so a 2024 salon return has no section 45B credit."
+  },
+  {
+   "name": "V7 No reported tips",
+   "inputs": {
+    "business_type": "food_beverage",
+    "tax_year": "2026",
+    "employees": 4,
+    "total_hours": 8000,
+    "cash_wages": 80000,
+    "tips": 0,
+    "service_charges": 2500,
+    "marginal_rate_pct": 21,
+    "return_year": "2025",
+    "check_date": "2026-11-30"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "creditable": 0,
+     "credit": 0,
+     "shortfall": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Wages at $5.15 x 8,000 hours are $41,200 against $80,000 paid, so nothing is short; with no tips there is nothing to credit and the $2,500 of service charges is wages."
+  }
+ ]
+}

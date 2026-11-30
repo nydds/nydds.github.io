@@ -1,0 +1,1018 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-1099-001",
+ "title": "What a late 1099 costs in 2027: $60, $130 or $340 a form, and the 24% withholding clock",
+ "tab_label": "1099 penalties",
+ "description": "Sections 6721 and 6722 charge the same penalty twice - once for not filing and once for not furnishing - at $60, $130 or $340 a form for 2026 information returns filed in 2027, under caps that halve at $5 million of gross receipts. Separately, a missing or mismatched TIN starts 24% backup withholding, with the B-notice deadlines that decide whether the money moves at all.",
+ "inputs": [
+  {
+   "key": "returns_count",
+   "type": "number",
+   "label": "Returns filed late or not filed at all",
+   "default": 40,
+   "min": 0,
+   "max": 200000,
+   "step": 1
+  },
+  {
+   "key": "statements_count",
+   "type": "number",
+   "label": "Payee statements furnished late",
+   "default": 40,
+   "min": 0,
+   "max": 200000,
+   "step": 1
+  },
+  {
+   "key": "gross_receipts",
+   "type": "number",
+   "label": "Average annual gross receipts, last three years ($)",
+   "default": 2000000,
+   "min": 0,
+   "max": 500000000,
+   "step": 50000,
+   "hint": "Over $5,000,000 the annual caps roughly triple. The test is section 448(c): the three years ending before the calendar year the returns are due."
+  },
+  {
+   "key": "days_late",
+   "type": "number",
+   "label": "Days past the due date",
+   "default": 200,
+   "min": 0,
+   "max": 365,
+   "step": 1,
+   "hint": "0 means filed on time. Up to 30 days is the $60 tier; later is $130 if corrected by August 1, otherwise $340."
+  },
+  {
+   "key": "corrected_by_aug1",
+   "type": "toggle",
+   "label": "Corrected after the 30-day window but by August 1 of the year the return is due",
+   "default": true
+  },
+  {
+   "key": "furnished_late",
+   "type": "toggle",
+   "label": "The statements to payees were also late (section 6722)",
+   "default": false,
+   "hint": "The same counts and the same tier, charged a second time under its own cap."
+  },
+  {
+   "key": "intentional",
+   "type": "toggle",
+   "label": "The failure was an intentional disregard of the filing requirement",
+   "default": false,
+   "hint": "Then no cap applies: the penalty is the greater of $690 a form or 10% of the amount that should have been reported (5% for 1099-B, 1099-S and 1099-MISC gross proceeds)."
+  },
+  {
+   "key": "reportable_amount",
+   "type": "number",
+   "label": "Amounts that should have been reported ($) - for the intentional test",
+   "default": 0,
+   "min": 0,
+   "max": 500000000,
+   "step": 1000
+  },
+  {
+   "key": "payments_without_tin",
+   "type": "number",
+   "label": "Payments made in the year without a validated TIN ($)",
+   "default": 0,
+   "min": 0,
+   "max": 100000000,
+   "step": 1000,
+   "hint": "Backup withholding is 24% of these payments. A nonemployee-paid 1099-NEC gets no 60-day grace for an applied-for TIN."
+  },
+  {
+   "key": "notice_received",
+   "type": "toggle",
+   "label": "A CP2100 or CP2100A notice arrived this year",
+   "default": false,
+   "hint": "Two B-notice clocks start from the later of the notice date or the day it was received: 15 business days to send the notice, 30 business days to start withholding."
+  }
+ ],
+ "eligibility_gates": [],
+ "tables": {
+  "cap_small": {
+   "type": "map",
+   "rows": {
+    "none": 0,
+    "d30": 244500,
+    "aug1": 698500,
+    "general": 1397000
+   }
+  },
+  "cap_large": {
+   "type": "map",
+   "rows": {
+    "none": 0,
+    "d30": 698500,
+    "aug1": 2095500,
+    "general": 4191500
+   }
+  },
+  "tier_label": {
+   "type": "map",
+   "rows": {
+    "none": "on time",
+    "d30": "within 30 days - $60 a form",
+    "aug1": "after 30 days, corrected by August 1 - $130 a form",
+    "general": "not corrected by August 1 - $340 a form"
+   }
+  }
+ },
+ "steps": {
+  "small": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "gross_receipts"
+   },
+   "right": {
+    "op": "const",
+    "value": 5000000
+   }
+  },
+  "tier": {
+   "op": "if",
+   "cond": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "days_late"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 0
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "days_late"
+     },
+     "right": {
+      "op": "const",
+      "value": 30
+     }
+    },
+    "then": {
+     "op": "const",
+     "value": 60
+    },
+    "else": {
+     "op": "if",
+     "cond": {
+      "op": "var",
+      "name": "corrected_by_aug1"
+     },
+     "then": {
+      "op": "const",
+      "value": 130
+     },
+     "else": {
+      "op": "const",
+      "value": 340
+     }
+    }
+   }
+  },
+  "tier_key": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "tier"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": "none"
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "tier"
+     },
+     "right": {
+      "op": "const",
+      "value": 60
+     }
+    },
+    "then": {
+     "op": "const",
+     "value": "d30"
+    },
+    "else": {
+     "op": "if",
+     "cond": {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "tier"
+      },
+      "right": {
+       "op": "const",
+       "value": 130
+      }
+     },
+     "then": {
+      "op": "const",
+      "value": "aug1"
+     },
+     "else": {
+      "op": "const",
+      "value": "general"
+     }
+    }
+   }
+  },
+  "tier_label": {
+   "op": "lookup",
+   "table": "tier_label",
+   "key": {
+    "op": "var",
+    "name": "tier_key"
+   }
+  },
+  "cap_r": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "small"
+   },
+   "then": {
+    "op": "lookup",
+    "table": "cap_small",
+    "key": {
+     "op": "var",
+     "name": "tier_key"
+    }
+   },
+   "else": {
+    "op": "lookup",
+    "table": "cap_large",
+    "key": {
+     "op": "var",
+     "name": "tier_key"
+    }
+   }
+  },
+  "return_raw": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "returns_count"
+   },
+   "right": {
+    "op": "var",
+    "name": "tier"
+   }
+  },
+  "return_capped": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "return_raw"
+    },
+    {
+     "op": "var",
+     "name": "cap_r"
+    }
+   ]
+  },
+  "intentional_per_form": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "returns_count"
+   },
+   "right": {
+    "op": "const",
+    "value": 690
+   }
+  },
+  "intentional_pct": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "reportable_amount"
+   },
+   "right": {
+    "op": "const",
+    "value": 0.1
+   }
+  },
+  "return_intentional": {
+   "op": "max",
+   "values": [
+    {
+     "op": "var",
+     "name": "intentional_per_form"
+    },
+    {
+     "op": "var",
+     "name": "intentional_pct"
+    }
+   ]
+  },
+  "pen_return": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "intentional"
+   },
+   "then": {
+    "op": "var",
+    "name": "return_intentional"
+   },
+   "else": {
+    "op": "var",
+    "name": "return_capped"
+   }
+  },
+  "cap_s": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "small"
+   },
+   "then": {
+    "op": "lookup",
+    "table": "cap_small",
+    "key": {
+     "op": "var",
+     "name": "tier_key"
+    }
+   },
+   "else": {
+    "op": "lookup",
+    "table": "cap_large",
+    "key": {
+     "op": "var",
+     "name": "tier_key"
+    }
+   }
+  },
+  "statement_raw": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "statements_count"
+   },
+   "right": {
+    "op": "var",
+    "name": "tier"
+   }
+  },
+  "statement_capped": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "statement_raw"
+    },
+    {
+     "op": "var",
+     "name": "cap_s"
+    }
+   ]
+  },
+  "statement_intentional": {
+   "op": "max",
+   "values": [
+    {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "statements_count"
+     },
+     "right": {
+      "op": "const",
+      "value": 690
+     }
+    },
+    {
+     "op": "var",
+     "name": "intentional_pct"
+    }
+   ]
+  },
+  "pen_statement": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "furnished_late"
+   },
+   "then": {
+    "op": "if",
+    "cond": {
+     "op": "var",
+     "name": "intentional"
+    },
+    "then": {
+     "op": "var",
+     "name": "statement_intentional"
+    },
+    "else": {
+     "op": "var",
+     "name": "statement_capped"
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "pen_total": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "pen_return"
+   },
+   "right": {
+    "op": "var",
+    "name": "pen_statement"
+   }
+  },
+  "wh": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "payments_without_tin"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.24
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cash_at_risk": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "pen_total"
+   },
+   "right": {
+    "op": "var",
+    "name": "wh"
+   }
+  },
+  "de_minimis_floor": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 10
+    },
+    {
+     "op": "floor",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "returns_count"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.005
+      }
+     }
+    }
+   ]
+  },
+  "cap_hit": {
+   "op": "and",
+   "values": [
+    {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "intentional"
+     }
+    },
+    {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "return_raw"
+     },
+     "right": {
+      "op": "var",
+      "name": "cap_r"
+     }
+    },
+    {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "return_capped"
+     },
+     "right": {
+      "op": "var",
+      "name": "cap_r"
+     }
+    }
+   ]
+  },
+  "has_tier": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "tier"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "intentional_wins": {
+   "op": "and",
+   "values": [
+    {
+     "op": "var",
+     "name": "intentional"
+    },
+    {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "return_intentional"
+     },
+     "right": {
+      "op": "var",
+      "name": "return_capped"
+     }
+    }
+   ]
+  },
+  "has_wh": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "payments_without_tin"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "no_failure": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "tier"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "tiny": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "returns_count"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "cap_note_r": {
+   "op": "var",
+   "name": "cap_r"
+  },
+  "notice": {
+   "op": "var",
+   "name": "notice_received"
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Penalties under sections 6721 and 6722",
+   "value": {
+    "op": "var",
+    "name": "pen_total"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Penalty tier",
+    "value": {
+     "op": "var",
+     "name": "tier"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Raw penalty on the returns (count x tier)",
+    "value": {
+     "op": "var",
+     "name": "return_raw"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Annual cap that applies",
+    "value": {
+     "op": "var",
+     "name": "cap_note_r"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Section 6721 penalty on returns",
+    "value": {
+     "op": "var",
+     "name": "pen_return"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Section 6722 penalty on statements",
+    "value": {
+     "op": "var",
+     "name": "pen_statement"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Total penalty",
+    "value": {
+     "op": "var",
+     "name": "pen_total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "24% backup withholding on payments without a TIN",
+    "value": {
+     "op": "var",
+     "name": "wh"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cash to find - penalty plus withheld tax",
+    "value": {
+     "op": "var",
+     "name": "cash_at_risk"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Errors the de minimis rule can forgive",
+    "value": {
+     "op": "var",
+     "name": "de_minimis_floor"
+    },
+    "format": "raw"
+   }
+  ],
+  "applied": [
+   {
+    "text": "This is {tier_label}, with {returns_count|raw} returns in the count."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "small"
+    },
+    "text": "Gross receipts of {gross_receipts|usd} keep this a small business under section 6721(d)(2), so the annual caps are {cap_r|usd}."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "small"
+     }
+    },
+    "text": "Gross receipts of {gross_receipts|usd} are over $5,000,000, so the large-business caps apply and the ceiling is {cap_r|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "cap_hit"
+    },
+    "text": "The cap bites: {return_raw|usd} of penalty is reduced to {pen_return|usd}. No more than that can be charged for the year on the returns."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "intentional_wins"
+    },
+    "text": "Intentional disregard has no cap: the greater of $690 a form ({intentional_per_form|usd}) or 10% of the unreported amount ({intentional_pct|usd}) applies, and the amount read here is {reportable_amount|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "furnished_late"
+    },
+    "text": "The statements are priced a second time under section 6722: {pen_statement|usd}. A return that is filed late and never furnished to the payee is charged twice for the same form."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "has_wh"
+    },
+    "text": "The 24% is not a penalty and it is not the taxpayer's money: {wh|usd} has to be withheld from the payee, held, and reported on Form 945. If it was never withheld, the payer can be liable for the uncollected amount."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "notice"
+    },
+    "text": "From a CP2100 or CP2100A, count 15 business days to send the first B-notice with a blank Form W-9 (about three weeks) and 30 business days to begin withholding (about six weeks). A second notice inside three years forbids sending a W-9 at all - ask for the SSN card or IRS Letter 147C instead."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "no_failure"
+    },
+    "text": "Nothing is past due, so no section 6721 or 6722 penalty is running. The one exception is intentional disregard, which is priced without a cap even on one form."
+   }
+  ],
+  "caution": {
+   "text": "Amounts follow Rev. Proc. 2025-32 for returns required to be filed in 2027, with the de minimis rule of section 6721(c) and the 24% backup withholding rate of section 3406. The middle tier is described as 'after 30 days and by August 1' rather than as a specific date, because the revenue procedure's table prints August 1, 2026 against returns due in 2027 while section 6721(b)(2) reads August 1 of the year the return is due. Business-day deadlines are counted as three-week and six-week approximations from the notice date. Not modelled: the 5% rate for broker and real-estate proceeds, penalty abatement requests, and state penalties."
+  }
+ },
+ "sources": [
+  {
+   "label": "Publication 1099 (2026) - general instructions, the $2,000 threshold, IRIS as the only intake system",
+   "url": "https://www.irs.gov/publications/p1099"
+  },
+  {
+   "label": "Publication 1281 - backup withholding at 24%, first and second B notices, the 15 and 30 business days",
+   "url": "https://www.irs.gov/pub/irs-pdf/p1281.pdf"
+  },
+  {
+   "label": "Revenue Procedure 2025-32 - section 6721 and 6722 amounts for returns required to be filed in 2027",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "26 U.S.C. 6721 - failure to file, the tiers, the caps and the de minimis exception",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6721"
+  },
+  {
+   "label": "IRS - understanding your CP2100 or CP2100A notice",
+   "url": "https://www.irs.gov/individuals/understanding-your-cp2100-or-cp2100a-notice"
+  },
+  {
+   "label": "Tax Topic 307 - backup withholding",
+   "url": "https://www.irs.gov/taxtopics/tc307"
+  },
+  {
+   "label": "Instructions for the Requester of Form W-9",
+   "url": "https://www.irs.gov/instructions/iw9"
+  },
+  {
+   "label": "Form 945 (2026) - annual return of withheld federal income tax",
+   "url": "https://www.irs.gov/pub/irs-pdf/f945.pdf"
+  }
+ ],
+ "footnote": "2027 filing amounts for 2026 information returns: $60 a form within 30 days, $130 after 30 days and by August 1, $340 after that, capped at $244,500 / $698,500 / $1,397,000 for a business with gross receipts of $5,000,000 or less and $698,500 / $2,095,500 / $4,191,500 above it. Backup withholding is 24%. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 40 returns, 9 days late",
+   "inputs": {
+    "returns_count": 40,
+    "statements_count": 40,
+    "gross_receipts": 2000000,
+    "days_late": 9,
+    "corrected_by_aug1": true,
+    "furnished_late": false,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 2400,
+    "values": {
+     "tier": 60,
+     "pen_return": 2400,
+     "pen_statement": 0,
+     "pen_total": 2400
+    },
+    "tolerance": 0.005
+   },
+   "note": "Inside the 30-day window: 40 x $60 = $2,400."
+  },
+  {
+   "name": "V2 40 returns, 61 days late, corrected by August 1",
+   "inputs": {
+    "returns_count": 40,
+    "statements_count": 40,
+    "gross_receipts": 2000000,
+    "days_late": 61,
+    "corrected_by_aug1": true,
+    "furnished_late": false,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 5200,
+    "values": {
+     "tier": 130,
+     "pen_total": 5200
+    },
+    "tolerance": 0.005
+   },
+   "note": "Past 30 days but corrected in time: 40 x $130 = $5,200."
+  },
+  {
+   "name": "V3 40 returns, 200 days late, never corrected",
+   "inputs": {
+    "returns_count": 40,
+    "statements_count": 40,
+    "gross_receipts": 2000000,
+    "days_late": 200,
+    "corrected_by_aug1": false,
+    "furnished_late": false,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 13600,
+    "values": {
+     "tier": 340,
+     "pen_total": 13600
+    },
+    "tolerance": 0.005
+   },
+   "note": "Past August 1: 40 x $340 = $13,600."
+  },
+  {
+   "name": "V4 The same 40 forms, filed late and never furnished to the payees",
+   "inputs": {
+    "returns_count": 40,
+    "statements_count": 40,
+    "gross_receipts": 2000000,
+    "days_late": 200,
+    "corrected_by_aug1": false,
+    "furnished_late": true,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 27200,
+    "values": {
+     "pen_return": 13600,
+     "pen_statement": 13600,
+     "pen_total": 27200
+    },
+    "tolerance": 0.005
+   },
+   "note": "Section 6721 and section 6722 are separate penalties: $13,600 twice."
+  },
+  {
+   "name": "V5 5,000 unfiled returns at a $2,000,000 business",
+   "inputs": {
+    "returns_count": 5000,
+    "statements_count": 5000,
+    "gross_receipts": 2000000,
+    "days_late": 200,
+    "corrected_by_aug1": false,
+    "furnished_late": false,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1397000,
+    "values": {
+     "return_raw": 1700000,
+     "pen_return": 1397000,
+     "cap_note_r": 1397000
+    },
+    "tolerance": 0.005
+   },
+   "note": "5,000 x $340 = $1,700,000, cut to the small-business annual cap of $1,397,000."
+  },
+  {
+   "name": "V6 $96,000 paid without a TIN",
+   "inputs": {
+    "returns_count": 0,
+    "statements_count": 0,
+    "gross_receipts": 2000000,
+    "days_late": 0,
+    "corrected_by_aug1": true,
+    "furnished_late": false,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 96000,
+    "notice_received": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "pen_total": 0,
+     "wh": 23040,
+     "cash_at_risk": 23040
+    },
+    "tolerance": 0.005
+   },
+   "note": "No penalty, but 24% of $96,000 is $23,040 that has to be withheld and paid over on Form 945."
+  },
+  {
+   "name": "V7 Intentional disregard on 40 forms covering $500,000",
+   "inputs": {
+    "returns_count": 40,
+    "statements_count": 40,
+    "gross_receipts": 2000000,
+    "days_late": 200,
+    "corrected_by_aug1": false,
+    "furnished_late": false,
+    "intentional": true,
+    "reportable_amount": 500000,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 50000,
+    "values": {
+     "intentional_per_form": 27600,
+     "intentional_pct": 50000,
+     "pen_total": 50000
+    },
+    "tolerance": 0.005
+   },
+   "note": "The greater of $690 x 40 = $27,600 and 10% of $500,000 = $50,000, uncapped."
+  },
+  {
+   "name": "V8 Everything on time",
+   "inputs": {
+    "returns_count": 40,
+    "statements_count": 40,
+    "gross_receipts": 2000000,
+    "days_late": 0,
+    "corrected_by_aug1": true,
+    "furnished_late": true,
+    "intentional": false,
+    "reportable_amount": 0,
+    "payments_without_tin": 0,
+    "notice_received": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "tier": 0,
+     "pen_total": 0,
+     "de_minimis_floor": 10
+    },
+    "tolerance": 0.005
+   },
+   "note": "Zero days late means the zero tier, even with the furnish box ticked. The de minimis forgiveness is 10 forms on a count this small."
+  }
+ ]
+}
