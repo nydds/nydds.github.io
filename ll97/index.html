@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LL97 Penalty Exposure Estimator — NYC Local Law 97 limit and fine, in one screen</title>
+<meta name="description" content="Enter gross floor area, property use and current emissions from your LL84 filing. Get the Local Law 97 emissions limit and the estimated annual civil penalty for 2024–2029 and 2030–2034, at the statutory $268 per tCO2e. Planning estimate screening, not a filing.">
+<link rel="canonical" href="https://nydds.github.io/ll97/">
+<!--
+  DRAFT BRANCH GATE (nina/ll97-landing-draft, 2026-11-30)
+  noindex,nofollow is deliberate: this page is not approved for search indexing until Jeff
+  confirms (1) the intake email address, (2) the public price list, (3) the merge of this
+  branch into main. To open indexing after that sign-off, change the content below to
+  "index,follow,max-image-preview:large" in the same commit that removes this comment.
+-->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b2b45">
+<meta name="author" content="LL97 Screening Desk">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LL97 Screening Desk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="LL97 Penalty Exposure Estimator — NYC Local Law 97 limit and fine, in one screen">
+<meta property="og:description" content="Three figures from your LL84 filing, and you see the 2024–2029 and 2030–2034 emissions limit plus the estimated annual penalty at $268 per tCO2e over the limit. Planning estimates only — not a filing, not a certification.">
+<meta property="og:url" content="https://nydds.github.io/ll97/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LL97 Penalty Exposure Estimator — NYC Local Law 97">
+<meta name="twitter:description" content="Gross floor area, property use, reported emissions: see the LL97 limit and estimated annual penalty for 2024–2029 and 2030–2034.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b2b45'/%3E%3Cpath d='M18 46V28h7v18zm11 0V18h7v28zm11 0V34h7v12z' fill='%23e8b33c'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nydds.github.io/ll97/#organization",
+      "name": "LL97 Screening Desk",
+      "url": "https://nydds.github.io/ll97/",
+      "description": "Planning-estimate screening of New York City Local Law 97 emissions-limit exposure, calculated from public LL84 energy-disclosure data and the emissions factors in 1 RCNY 103-14. Not a filing service, not a registered design professional, not legal or engineering advice.",
+      "email": "intake@example-ll97-desk.invalid",
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "New York City, NY" },
+        { "@type": "AdministrativeArea", "name": "Queens, New York, NY" }
+      ],
+      "knowsLanguage": ["en", "ko", "zh"],
+      "knowsAbout": ["Local Law 97", "LL84 benchmarking", "1 RCNY 103-14", "1 RCNY 103-14 emissions factors", "building emissions limits", "ENERGY STAR Portfolio Manager property types"]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/ll97/#webpage",
+      "url": "https://nydds.github.io/ll97/",
+      "name": "LL97 Penalty Exposure Estimator",
+      "description": "Free screening calculator for Local Law 97 emissions-limit exposure: 2024–2029 and 2030–2034 limits, excess emissions and the estimated annual civil penalty at $268 per tCO2e.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://nydds.github.io/ll97/#organization" },
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nydds.github.io/ll97/#service",
+      "serviceType": "Local Law 97 emissions-limit exposure screening",
+      "name": "LL97 exposure screening and diagnostic",
+      "provider": { "@id": "https://nydds.github.io/ll97/#organization" },
+      "areaServed": { "@type": "City", "name": "New York" },
+      "description": "A one-page planning estimate of a single building's LL97 emissions limit, excess emissions and annual penalty exposure, built from public LL84 data and the 1 RCNY 103-14 factors, plus an optional multi-page diagnostic.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free 1-Page Building Screen",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "One building, one page: gross floor area, property use, reported emissions, limit, excess and estimated annual exposure, with the exemption checklist."
+        },
+        {
+          "@type": "Offer",
+          "name": "Single-Building Exposure Diagnostic",
+          "price": "295",
+          "priceCurrency": "USD",
+          "description": "Four to six pages for one building: exposure breakdown, three reduction options with tonnage and cost bands, 2024–2029 versus 2030–2034 comparison, LL84/LL97 calendar."
+        },
+        {
+          "@type": "Offer",
+          "name": "Multi-Building Rate (3 or more buildings)",
+          "price": "195",
+          "priceCurrency": "USD",
+          "description": "Per building, for three or more buildings in one engagement."
+        },
+        {
+          "@type": "Offer",
+          "name": "Portfolio 5-Building Pack",
+          "price": "499",
+          "priceCurrency": "USD",
+          "description": "Five buildings in one prioritized pack, with one annual recalculation and deadline reminders."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/ll97/#faq",
+      "isPartOf": { "@id": "https://nydds.github.io/ll97/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are you filing my LL97 report, or certifying it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A NYC Local Law 97 annual emissions report must be prepared by a registered design professional (PE or RA), and we are neither. Everything on this page is a planning estimate built from public data. We do not file with DOB, we do not certify, and we do not represent you before the Department."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the limit factors and the penalty number come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The emissions factors are the tables in 1 RCNY 103-14(c)(3): 2024–2029 in subparagraph (i), 2030–2034 in (iii), 2035–2039 in (iv). The civil penalty is the difference between the building emissions limit and reported emissions, multiplied by $268, as set out in the Administrative Code and restated in DOB's February 2026 enforcement presentation. The calculator applies those numbers exactly; it does not model offsets, deductions, adjustments or penalty mitigation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which numbers do I type in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three: gross floor area in square feet, the ENERGY STAR Portfolio Manager property type that best describes the building, and total location-based emissions in tCO2e for the reported year. All three are on your LL84 benchmarking submission, which you filed by May 1. If you only have intensity in kg CO2e per square foot, multiply it by the floor area and divide by 1,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How accurate is the estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The arithmetic is exact; the inputs decide the rest. LL84 is self-reported and covers the prior calendar year, so a 2026 screen usually uses CY2024 or CY2025 data. A building's real limit also depends on how floor area is split between uses, on any DOB adjustments, and on whether the building is exempt. Treat the number as the size of the problem, not as a bill you have received."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My building is rent-regulated, NYCHA, HDFC or a house of worship. Does this apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not the Article 320 annual limit. DOB's enforcement material lists exemptions and separate pathways: rent-regulated buildings above 35 percent regulated units, houses of worship, NYCHA, city buildings, HDFC and project-based federal housing follow other tracks, and buildings under 35 percent rent-regulated have a later first report. LL84 in particular carries no rent-regulation flag, so the exemption check has to be done by hand. That check is the first thing we do in the paid screen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the penalty if I simply do not file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gross floor area multiplied by $0.50, for each month the report is not submitted within the 12 months following May 1, including the 60 days after the deadline. On a 25,000 square foot building that is $12,500 a month, up to $150,000 for a full year. This penalty runs separately from the over-limit penalty and does not require anyone to look at your energy use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changes in 2030?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 2030–2034 factors are much tighter than the 2024–2029 ones: an office falls from 0.00758 to 0.002690852 tCO2e per square foot, multifamily from 0.00675 to 0.003346640. A building that is comfortably under today's limit can be over the 2030 limit without changing anything. The calculator shows both periods so you can see the gap rather than discover it in a filing year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I send you, and what do I get back?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your address or borough-block-lot, and the year you want screened. We pull the public LL84 record, check whether the building is covered and whether an exemption is likely, and return one page with the limit, the excess, the annual exposure for each compliance period and a short list of what to verify before spending money. The first page is free."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --navy:#0b2b45; --navy-2:#123c5e; --ink:#101a22; --muted:#55636f;
+    --line:#d8dee5; --paper:#f6f7f9; --white:#fff;
+    --gold:#e8b33c; --gold-dark:#8a6410;
+    --red:#8a1c1c; --red-soft:#fbeceb;
+    --green:#1d5c3a; --green-soft:#e8f2ec;
+    --shadow:0 1px 2px rgba(11,43,69,.06), 0 8px 24px rgba(11,43,69,.07);
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink); background:var(--paper);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+    font-size:17px; line-height:1.6;
+  }
+  a{color:var(--navy-2); text-underline-offset:2px}
+  a:hover{color:var(--red)}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* header */
+  header.site{background:var(--navy); color:#fff}
+  .bar{display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding:14px 0}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; color:#fff; text-decoration:none}
+  .brand .mark{width:26px;height:26px;border-radius:6px;background:var(--gold); color:var(--navy); display:grid;place-items:center;font-size:14px;font-weight:800}
+  .brand small{display:block;font-weight:400;font-size:12px;letter-spacing:.4px;color:#bcd0e0;text-transform:uppercase}
+  nav.site{margin-left:auto; display:flex; gap:18px; flex-wrap:wrap; font-size:15px}
+  nav.site a{color:#dfe9f2; text-decoration:none}
+  nav.site a:hover{color:var(--gold)}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%); color:#fff; padding:34px 0 40px}
+  .hero h1{margin:0 0 12px; font-size:clamp(26px,4.4vw,40px); line-height:1.18; letter-spacing:-.4px}
+  .hero p.lede{margin:0 0 18px; font-size:clamp(16px,2.1vw,19px); color:#dae6ef; max-width:60ch}
+  .kicker{display:inline-block;margin-bottom:12px;padding:4px 10px;border:1px solid rgba(232,179,60,.55);border-radius:999px;color:var(--gold);font-size:12.5px;letter-spacing:.8px;text-transform:uppercase}
+  .boundary{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-left:4px solid var(--gold); border-radius:8px; padding:13px 15px; max-width:760px; font-size:15px; color:#e8f0f6}
+  .boundary strong{color:#fff}
+  .boundary .tag{flex:none;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,179,60,.5);border-radius:4px;padding:2px 6px;margin-top:2px}
+
+  /* cards */
+  main{padding:30px 0 10px}
+  section{margin:0 0 40px}
+  h2{margin:0 0 8px; font-size:clamp(21px,2.8vw,27px); line-height:1.25; color:var(--navy); letter-spacing:-.2px}
+  h3{margin:22px 0 6px; font-size:18px; color:var(--navy)}
+  .sub{margin:0 0 18px; color:var(--muted); max-width:70ch}
+  .card{background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+
+  /* calculator */
+  .calc{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0; overflow:hidden}
+  .calc .pane{padding:22px 22px 26px}
+  .calc .pane.form{border-right:1px solid var(--line); background:var(--white)}
+  .calc .pane.out{background:#fbfcfd}
+  @media (max-width:820px){
+    .calc{grid-template-columns:1fr}
+    .calc .pane.form{border-right:0; border-bottom:1px solid var(--line)}
+  }
+  .pane h3.pane-title{margin:0 0 4px; font-size:15px; letter-spacing:.9px; text-transform:uppercase; color:var(--muted)}
+  .field{margin:14px 0}
+  .field label{display:block; font-weight:600; font-size:15px; margin-bottom:5px}
+  .field .hint{display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:4px}
+  input[type=number], input[type=text], select{
+    width:100%; padding:10px 12px; font-size:16px; color:var(--ink);
+    background:#fff; border:1px solid #b9c4cf; border-radius:8px; font-family:inherit;
+  }
+  select{appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2355636f' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:34px}
+  input:focus, select:focus{outline:3px solid rgba(232,179,60,.45); outline-offset:1px; border-color:var(--navy-2)}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:520px){ .two{grid-template-columns:1fr} }
+  .presets{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 0}
+  .presets button{
+    font:inherit; font-size:13.5px; padding:6px 11px; cursor:pointer;
+    background:#eef2f6; color:var(--navy); border:1px solid #cfd8e1; border-radius:999px;
+  }
+  .presets button:hover{background:#e2e9f0}
+  .err{margin:10px 0 0; color:var(--red); font-size:14.5px; display:none}
+  .err.on{display:block}
+
+  .verdict{border-radius:8px; padding:14px 16px; margin:0 0 16px; border:1px solid}
+  .verdict.bad{background:var(--red-soft); border-color:#e6c3c0}
+  .verdict.good{background:var(--green-soft); border-color:#bfd9c9}
+  .verdict .big{display:block; font-size:clamp(26px,5vw,34px); font-weight:800; letter-spacing:-.6px; line-height:1.15; color:var(--red)}
+  .verdict.good .big{color:var(--green)}
+  .verdict .cap{display:block; font-size:14px; color:var(--muted); margin-top:3px}
+
+  table.result{width:100%; border-collapse:collapse; font-size:14.5px; margin:0 0 8px}
+  table.result caption{text-align:left; font-size:13px; color:var(--muted); padding-bottom:6px}
+  table.result th, table.result td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap}
+  table.result th:first-child, table.result td:first-child{text-align:left; white-space:normal}
+  table.result thead th{font-size:12.5px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--line)}
+  table.result td.pen{font-weight:700; color:var(--red)}
+  table.result tr.zero td.pen{color:var(--green); font-weight:600}
+  table.result tr.now{background:#fff8e8}
+  .scroll{overflow-x:auto}
+  .calc-note{font-size:13.5px; color:var(--muted); margin:10px 0 0}
+  .unfile{margin-top:16px; padding:12px 14px; border:1px dashed #c3ced9; border-radius:8px; background:#fff; font-size:14.5px}
+  .unfile strong{color:var(--navy)}
+
+  /* pricing */
+  .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+  .grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+  @media (max-width:900px){ .grid3,.grid4{grid-template-columns:1fr 1fr} }
+  @media (max-width:600px){ .grid3,.grid4{grid-template-columns:1fr} }
+  .price{padding:18px; display:flex; flex-direction:column; gap:8px}
+  .price .amt{font-size:30px; font-weight:800; letter-spacing:-.8px; color:var(--navy); line-height:1.1}
+  .price .amt small{font-size:14px; font-weight:600; color:var(--muted); letter-spacing:0}
+  .price h3{margin:0; font-size:16.5px}
+  .price p{margin:0; font-size:14.5px; color:var(--muted)}
+  .price ul{margin:2px 0 0; padding-left:18px; font-size:14.5px; color:#2c3a46}
+  .price li{margin:3px 0}
+  .price.feature{border-color:var(--navy); box-shadow:0 2px 4px rgba(11,43,69,.08),0 12px 30px rgba(11,43,69,.12)}
+  .badge{align-self:flex-start; font-size:11.5px; letter-spacing:.7px; text-transform:uppercase; background:var(--navy); color:#fff; border-radius:999px; padding:3px 9px}
+
+  /* steps */
+  ol.steps{list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:14px}
+  ol.steps li{counter-increment:s; background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px 16px 54px; position:relative}
+  ol.steps li::before{content:counter(s); position:absolute; left:16px; top:15px; width:26px; height:26px; border-radius:50%; background:var(--navy); color:#fff; font-size:14px; font-weight:700; display:grid; place-items:center}
+  ol.steps strong{color:var(--navy)}
+
+  /* deadlines */
+  table.cal{width:100%; border-collapse:collapse; font-size:15px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  table.cal th, table.cal td{padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  table.cal thead th{background:#eef2f6; color:var(--navy); font-size:13px; letter-spacing:.5px; text-transform:uppercase}
+  table.cal tr:last-child td{border-bottom:0}
+  table.cal td.date{font-weight:700; color:var(--navy); white-space:nowrap}
+
+  /* two-column split */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){ .split{grid-template-columns:1fr} }
+  .panel{padding:18px 20px}
+  .panel h3{margin-top:0}
+  .panel ul{margin:0; padding-left:20px}
+  .panel li{margin:5px 0}
+  .panel.yes{border-top:4px solid var(--green)}
+  .panel.no{border-top:4px solid var(--red)}
+
+  /* faq */
+  details{border:1px solid var(--line); border-radius:8px; background:#fff; padding:0; margin:0 0 10px}
+  details summary{cursor:pointer; padding:14px 16px; font-weight:650; color:var(--navy); list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; float:right; color:var(--muted); font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 16px 15px; font-size:15.5px; color:#2c3a46}
+  details .body p{margin:0 0 8px}
+
+  /* sources + footer */
+  .sources{font-size:14px; color:#33424e}
+  .sources li{margin:6px 0}
+  footer.site{background:var(--navy); color:#c9d8e4; margin-top:20px; padding:26px 0 34px; font-size:14px}
+  footer.site a{color:#dfe9f2}
+  footer.site .disc{margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.16); color:#a9bdcd; font-size:13px; max-width:80ch}
+  .footnav{display:flex; gap:16px; flex-wrap:wrap; margin:12px 0}
+  .cta{background:var(--white); border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow)}
+  .cta h2{margin-top:0}
+  .cta .addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; background:#eef2f6; padding:2px 6px; border-radius:4px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; background:#eef2f6; padding:1px 4px; border-radius:3px}
+  .muted{color:var(--muted)}
+  .nowrap{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">97</span>
+      <span>LL97 Screening Desk<small>a unit of Ops Cost Desk</small></span>
+    </a>
+    <nav class="site" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#deadlines">Deadlines</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker">NYC Local Law 97 · planning estimate</span>
+    <h1>Is your building over the LL97 limit — and by how many dollars a year?</h1>
+    <p class="lede">Three figures from your LL84 filing give you the answer: the emissions limit for 2024–2029 and 2030–2034, the tons you are over, and the annual civil penalty at the statutory $268 per tCO2e. No account, no card, no upload.</p>
+    <div class="boundary">
+      <span class="tag">Boundary</span>
+      <div><strong>Planning Estimate Screening.</strong> We are not a registered design professional, we do not certify or file LL97 reports with DOB, and this is not legal, engineering or compliance advice. Every number here is an estimate built from NYC Open Data's public LL84 disclosure and the emissions factors in 1 RCNY §103-14 — the size of the problem, not a bill.</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= CALCULATOR ================= -->
+    <section id="calculator" aria-labelledby="calc-h">
+      <h2 id="calc-h">Penalty exposure estimator</h2>
+      <p class="sub">Limits follow the ENERGY STAR property-type tables in 1 RCNY 103-14(c)(3). The penalty is (reported emissions − limit) × $268. Emissions that come in under the limit are floored at zero, because the law charges nothing for headroom.</p>
+
+      <div class="card calc">
+        <div class="pane form">
+          <h3 class="pane-title">Inputs</h3>
+
+          <div class="field">
+            <label for="gfa">Gross floor area (sq ft)</label>
+            <input id="gfa" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 100000" autocomplete="off">
+            <span class="hint">Your LL84 benchmarked floor area, not the lot size. LL97 covers buildings over 25,000 gross sq ft.</span>
+          </div>
+
+          <div class="field">
+            <label for="use1">Property use (ENERGY STAR property type)</label>
+            <select id="use1"></select>
+            <span class="hint">The type that covers most of the floor area. <em>Mixed Use</em> and <em>Other</em> cannot be assigned under the rule — split the area instead, below.</span>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="use2">Second use <span class="muted" style="font-weight:400">(optional)</span></label>
+              <select id="use2"></select>
+            </div>
+            <div class="field">
+              <label for="gfa2">Its floor area (sq ft)</label>
+              <input id="gfa2" type="number" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="emissions">Reported annual emissions (tCO2e)</label>
+            <input id="emissions" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1011.6" autocomplete="off">
+            <span class="hint">Total location-based GHG for the report year. Have only intensity (kg CO2e per sq ft)? Multiply it by floor area, then divide by 1,000.</span>
+          </div>
+
+          <div class="presets" role="group" aria-label="Load an example">
+            <button type="button" data-gfa="99558" data-use="Multifamily Housing" data-em="1011.6">Example: 100k sq ft multifamily</button>
+            <button type="button" data-gfa="144508" data-use="Office" data-em="1883.5">Example: office, high intensity</button>
+            <button type="button" data-gfa="60000" data-use="Retail Store" data-em="300">Example: retail, near limit</button>
+          </div>
+
+          <p class="err" id="calc-error" role="alert"></p>
+        </div>
+
+        <div class="pane out" id="results" aria-live="polite">
+          <h3 class="pane-title">Estimate</h3>
+          <div id="result-body">
+            <p class="calc-note" style="margin-top:12px">Enter floor area, use and reported emissions to see the limit, the excess in tons, and the estimated annual penalty for each compliance period.</p>
+          </div>
+        </div>
+      </div>
+      <p class="calc-note">The estimator applies the rule's factors and the penalty rate exactly, and nothing else. It does <strong>not</strong> model offsets, deductions, the adjustment programs under §28-320.8/320.9, good-faith mitigation, penalty settlements or any change in the rate. Your building's actual obligation depends on a report prepared by a registered design professional.</p>
+    </section>
+
+    <!-- ================= HOW ================= -->
+    <section id="how">
+      <h2>What the free screen actually contains</h2>
+      <p class="sub">The calculator above is the arithmetic. The free screen is the same arithmetic run on your building's public record, with the checks that arithmetic cannot do.</p>
+      <ol class="steps">
+        <li><strong>We pull the public record.</strong> NYC Open Data's LL84 energy-disclosure dataset (property ID, address, borough-block-lot, property type, gross floor area, reported emissions, ENERGY STAR score, year built) — the same submission you filed, read back to you with its data year on the page.</li>
+        <li><strong>We check the edges the dataset cannot see.</strong> Is the building on the covered list at all? Is rent-regulation, HUD, HDFC, NYCHA, a house of worship or another pathway likely to apply? LL84 carries no flag for any of these, and getting it wrong is the most common way an owner wastes a quarter chasing a penalty that does not exist.</li>
+        <li><strong>You get one page.</strong> Floor area, use, intensity, limit, excess tons, annual exposure for 2024–2029 and 2030–2034, the deadline calendar, and three things to verify before you spend money on an engineer. Dated, sourced, no signup to read it.</li>
+      </ol>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+      <h2>Pricing</h2>
+      <p class="sub">Small, fixed, and quoted before anything starts. One building is one price; there is no hourly meter and no success fee.</p>
+      <div class="grid4">
+        <div class="card price">
+          <span class="badge">Start here</span>
+          <h3>Free 1-Page Building Screen</h3>
+          <div class="amt">$0</div>
+          <p>One building, one page, no card.</p>
+          <ul>
+            <li>Limit and excess for both periods</li>
+            <li>Annual exposure estimate</li>
+            <li>Exemption checklist</li>
+            <li>Deadline calendar</li>
+          </ul>
+        </div>
+        <div class="card price feature">
+          <span class="badge">Most requested</span>
+          <h3>Single-Building Exposure Diagnostic</h3>
+          <div class="amt">$295</div>
+          <p>One building, 4–6 pages.</p>
+          <ul>
+            <li>Exposure split by fuel and use</li>
+            <li>Three reduction options with tonnage and cost bands</li>
+            <li>2024–2029 vs 2030–2034 plan</li>
+            <li>LL84 / LL97 filing calendar</li>
+          </ul>
+        </div>
+        <div class="card price">
+          <h3>Multi-Building Rate</h3>
+          <div class="amt">$195 <small>/ building</small></div>
+          <p>Three or more buildings, one engagement.</p>
+          <ul>
+            <li>Same diagnostic, one document set</li>
+            <li>Ranked by exposure per dollar of work</li>
+            <li>Shared owner and manager index</li>
+          </ul>
+        </div>
+        <div class="card price">
+          <h3>Portfolio 5-Building Pack</h3>
+          <div class="amt">$499</div>
+          <p>Five buildings, prioritized.</p>
+          <ul>
+            <li>Five screens plus one diagnostic</li>
+            <li>One annual recalculation</li>
+            <li>May 1 / June 30 / August deadline reminders</li>
+          </ul>
+        </div>
+      </div>
+      <p class="calc-note">Prices are for planning estimates and advisory documents. They do not include an engineer's stamp, a DOB filing fee, or design work — and no fee we charge gets your report filed. If you need the filing itself, we will tell you what to ask a PE/RA for and introduce you at no charge.</p>
+    </section>
+
+    <!-- ================= DEADLINES ================= -->
+    <section id="deadlines">
+      <h2>The dates that create the penalty</h2>
+      <p class="sub">Two penalties run on two different clocks. The over-limit penalty is assessed from the numbers in a filed report; the failure-to-file penalty starts running whether or not anyone looks at your energy use.</p>
+      <div class="scroll">
+        <table class="cal">
+          <caption class="sr-only">Local Law 97 filing dates and penalties for the 2026 filing year</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">What happens</th><th scope="col">What it costs</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="date">May 1</td><td>LL84 benchmarking report and LL97 annual emissions report are due.</td><td>Nothing, if filed.</td></tr>
+            <tr><td class="date">June 30</td><td>End of the 60-day grace period after May 1 — and the last day to apply to extend the LL97 report to August 29. No professional attestation is required to apply for the extension.</td><td>Nothing, if filed or extended inside the grace period.</td></tr>
+            <tr><td class="date">August 29</td><td>Extended LL97 reporting deadline for the 2026 filing year, once an extension has been granted.</td><td>Nothing, if filed by then.</td></tr>
+            <tr><td class="date">Each month unfiled</td><td>Failure to file an annual emissions report.</td><td>Gross floor area × $0.50 per month, for up to 12 months following May 1 — $12,500 a month on a 25,000 sq ft building.</td></tr>
+            <tr><td class="date">At review</td><td>Reported emissions above the annual limit.</td><td>(Reported emissions − limit) × $268. A notice of deficiency follows, with 30 days to correct, pay, buy offsets or challenge.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="calc-note">Dates above are the 2026 filing-year schedule as published by DOB. Filing fees, extension fees and adjustment payments go through DOB NOW: Safety; we do not handle them.</p>
+    </section>
+
+    <!-- ================= BOUNDARY ================= -->
+    <section id="boundary">
+      <h2>What we are, and what we are not</h2>
+      <div class="split">
+        <div class="card panel yes">
+          <h3>What you get from us</h3>
+          <ul>
+            <li>A planning estimate of limit, excess and annual exposure, with the data year and the source fields named.</li>
+            <li>The exemption and pathway check that public data cannot make for you.</li>
+            <li>A prioritized list: which building, which year, which option first.</li>
+            <li>Plain English, and Korean or Chinese if that is easier for you or your manager.</li>
+            <li>No sales call to read the free page.</li>
+          </ul>
+        </div>
+        <div class="card panel no">
+          <h3>What we never do</h3>
+          <ul>
+            <li>Prepare, certify or file an LL97 report. That requires a registered design professional — a PE or RA — and we are neither.</li>
+            <li>Guarantee a penalty amount, a filing outcome or an exemption.</li>
+            <li>Claim to be your engineer, your lawyer, or your representative before DOB.</li>
+            <li>Sell your building's data to anyone. The screen runs on data that is public; the analysis is yours.</li>
+            <li>Take a success fee on a penalty we helped you avoid calculating.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section id="request" aria-labelledby="req-h">
+      <div class="cta">
+        <h2 id="req-h">Request the free one-page screen</h2>
+        <p>Send the building address or borough-block-lot and the year you want screened (for example “CY2025, filed May 2026”). If you already have the LL84 figures, paste gross floor area, property type and total tCO2e and we will check our arithmetic against yours.</p>
+        <p>Intake: <span class="addr">intake@example-ll97-desk.invalid</span></p>
+        <p class="muted" style="font-size:14px">Two buildings or twenty, the first screen is free. We reply with the page, not with a meeting invitation.</p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq">
+      <h2>Questions owners actually ask</h2>
+
+      <details>
+        <summary>Are you filing my LL97 report, or certifying it?</summary>
+        <div class="body"><p>No. A NYC Local Law 97 annual emissions report must be prepared by a registered design professional (PE or RA), and we are neither. Everything on this page is a planning estimate built from public data. We do not file with DOB, we do not certify, and we do not represent you before the Department.</p></div>
+      </details>
+
+      <details>
+        <summary>Where do the limit factors and the penalty number come from?</summary>
+        <div class="body"><p>The emissions factors are the tables in 1 RCNY 103-14(c)(3): 2024–2029 in subparagraph (i), 2030–2034 in (iii), 2035–2039 in (iv). The civil penalty is the difference between the building emissions limit and reported emissions, multiplied by $268, as set out in the Administrative Code and restated in DOB's February 2026 enforcement presentation. The calculator applies those numbers exactly; it does not model offsets, deductions, adjustments or penalty mitigation.</p></div>
+      </details>
+
+      <details>
+        <summary>Which numbers do I type in?</summary>
+        <div class="body"><p>Three: gross floor area in square feet, the ENERGY STAR Portfolio Manager property type that best describes the building, and total location-based emissions in tCO2e for the reported year. All three are on your LL84 benchmarking submission, which you filed by May 1. If you only have intensity in kg CO2e per square foot, multiply it by the floor area and divide by 1,000.</p></div>
+      </details>
+
+      <details>
+        <summary>How accurate is the estimate?</summary>
+        <div class="body"><p>The arithmetic is exact; the inputs decide the rest. LL84 is self-reported and covers the prior calendar year, so a 2026 screen usually uses CY2024 or CY2025 data. A building's real limit also depends on how floor area is split between uses, on any DOB adjustments, and on whether the building is exempt. Treat the number as the size of the problem, not as a bill you have received.</p></div>
+      </details>
+
+      <details>
+        <summary>My building is rent-regulated, NYCHA, HDFC or a house of worship. Does this apply?</summary>
+        <div class="body"><p>Usually not the Article 320 annual limit. DOB's enforcement material lists exemptions and separate pathways: rent-regulated buildings above 35 percent regulated units, houses of worship, NYCHA, city buildings, HDFC and project-based federal housing follow other tracks, and buildings under 35 percent rent-regulated have a later first report. LL84 in particular carries no rent-regulation flag, so the exemption check has to be done by hand. That check is the first thing we do in the paid screen.</p></div>
+      </details>
+
+      <details>
+        <summary>What is the penalty if I simply do not file?</summary>
+        <div class="body"><p>Gross floor area multiplied by $0.50, for each month the report is not submitted within the 12 months following May 1, including the 60 days after the deadline. On a 25,000 square foot building that is $12,500 a month, up to $150,000 for a full year. This penalty runs separately from the over-limit penalty and does not require anyone to look at your energy use.</p></div>
+      </details>
+
+      <details>
+        <summary>What changes in 2030?</summary>
+        <div class="body"><p>The 2030–2034 factors are much tighter than the 2024–2029 ones: an office falls from 0.00758 to 0.002690852 tCO2e per square foot, multifamily from 0.00675 to 0.003346640. A building that is comfortably under today's limit can be over the 2030 limit without changing anything. The calculator shows both periods so you can see the gap rather than discover it in a filing year.</p></div>
+      </details>
+
+      <details>
+        <summary>What do I send you, and what do I get back?</summary>
+        <div class="body"><p>Your address or borough-block-lot, and the year you want screened. We pull the public LL84 record, check whether the building is covered and whether an exemption is likely, and return one page with the limit, the excess, the annual exposure for each compliance period and a short list of what to verify before spending money. The first page is free.</p></div>
+      </details>
+    </section>
+
+    <!-- ================= SOURCES ================= -->
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>Emissions factors, 2024–2029 / 2030–2034 / 2035–2039, and the multi-use limit formula: <a href="https://www.nyc.gov/assets/buildings/rules/1_RCNY_103-14.pdf" rel="noopener">1 RCNY §103-14(c)(3), (d)(2)</a>, NYC Department of Buildings.</li>
+        <li>Penalty formulas ($268 per tCO2e over the limit; $0.50 per sq ft per month for an unfiled report), covered-building definition, exemptions and pathways: <a href="https://www.nyc.gov/assets/buildings/pdf/ll97_enforce-web.pdf" rel="noopener">DOB, “Enforcement of Article 320 of LL97,” February 2026</a>.</li>
+        <li>2026 filing calendar — May 1, June 30 grace, August 29 extended deadline on application: <a href="https://www.nyc.gov/assets/buildings/pdf/sustain_dead-sn.pdf" rel="noopener">DOB Service Notice, February 27, 2026</a>.</li>
+        <li>Building-level floor area, use type and reported emissions: <a href="https://data.cityofnewyork.us/d/5zyy-y8am" rel="noopener">NYC Open Data, LL84 Energy and Water Data Disclosure (dataset 5zyy-y8am)</a>.</li>
+        <li>Official limits and building list: <a href="https://www.nyc.gov/site/buildings/codes/ll97-buildings-emissions-limits.page" rel="noopener">DOB, LL97 Buildings Emissions Limits</a>. Free city technical help: <a href="https://accelerator.nyc/" rel="noopener">NYC Accelerator</a>.</li>
+      </ul>
+      <p class="calc-note">Other free tools on this site: <a href="/smartcalc/">smartcalc</a> · <a href="/smb-tools/">small-business guides</a> · <a href="/fixproof/">FixProof accessibility checks</a>.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <strong style="color:#fff">LL97 Screening Desk</strong> — a unit of Ops Cost Desk
+    <div class="footnav">
+      <a href="#calculator">Calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#deadlines">Deadlines</a>
+      <a href="#sources">Method and sources</a>
+      <a href="/">nydds.github.io</a>
+    </div>
+    <div class="disc">
+      Estimates only. LL97 Screening Desk is not a registered design professional, does not prepare, certify or file building emissions reports, and provides no legal, engineering or compliance advice. Figures are built from public LL84 disclosure data and the emissions factors in 1 RCNY §103-14; they exclude offsets, deductions, adjustments, penalty mitigation and any change in the penalty rate. Confirm your obligation with a PE or RA and with the NYC Department of Buildings.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* @calc:begin — pure functions, no DOM. Verified in QuickJS by tests/ll97_calc_test.js. */
+var LL97 = (function () {
+  "use strict";
+
+  // 1 RCNY 103-14(c)(3): [2024-2029 (i), 2030-2034 (iii), 2035-2039 (iv)] tCO2e per sq ft per year.
+  var FACTORS = {
+    "Adult Education": [0.00758, 0.003565528, 0.002674146],
+    "Ambulatory Surgical Center": [0.01181, 0.008980612, 0.006735459],
+    "Automobile Dealership": [0.00675, 0.002824097, 0.002118072],
+    "Bank Branch": [0.00987, 0.004036172, 0.003027129],
+    "Bowling Alley": [0.00574, 0.003103815, 0.002327861],
+    "College/University": [0.00987, 0.002099748, 0.001236322],
+    "Convenience Store without Gas Station": [0.00675, 0.003540032, 0.002655024],
+    "Courthouse": [0.00426, 0.001480533, 0.0011104],
+    "Data Center": [0.02381, 0.014791131, 0.011093348],
+    "Distribution Center": [0.00574, 0.0009916, 0.000549637],
+    "Enclosed Mall": [0.01074, 0.003983803, 0.002987852],
+    "Financial Office": [0.00846, 0.003697004, 0.002772753],
+    "Fitness Center/Health Club/Gym": [0.00987, 0.003946728, 0.002960046],
+    "Food Sales": [0.01181, 0.00520888, 0.00390666],
+    "Food Service": [0.01181, 0.007749414, 0.00581206],
+    "Hospital (General Medical & Surgical)": [0.02381, 0.007335204, 0.004654044],
+    "Hotel": [0.00987, 0.003850668, 0.002640017],
+    "K-12 School": [0.00675, 0.002230588, 0.001488109],
+    "Laboratory": [0.02381, 0.026029868, 0.019522401],
+    "Library": [0.00675, 0.002218412, 0.001663809],
+    "Lifestyle Center": [0.00846, 0.00470585, 0.003529387],
+    "Mailing Center/Post Office": [0.00426, 0.00198044, 0.00148533],
+    "Manufacturing/Industrial Plant": [0.00758, 0.00141703, 0.000975993],
+    "Medical Office": [0.01074, 0.002912778, 0.001683565],
+    "Movie Theater": [0.01181, 0.005395268, 0.004046451],
+    "Multifamily Housing": [0.00675, 0.00334664, 0.002692183],
+    "Museum": [0.01181, 0.0053958, 0.00404685],
+    "Non-Refrigerated Warehouse": [0.00426, 0.000883187, 0.000568051],
+    "Office": [0.00758, 0.002690852, 0.00165234],
+    "Other - Education": [0.00846, 0.002934006, 0.001867699],
+    "Other - Entertainment/Public Assembly": [0.00987, 0.002956738, 0.002250122],
+    "Other - Lodging/Residential": [0.00758, 0.001901982, 0.001329089],
+    "Other - Mall": [0.01074, 0.001928226, 0.001006426],
+    "Other - Public Services": [0.00758, 0.003808033, 0.002856025],
+    "Other - Recreation": [0.00987, 0.00447957, 0.003359678],
+    "Other - Restaurant/Bar": [0.02381, 0.008505075, 0.006378806],
+    "Other - Services": [0.01074, 0.001823381, 0.001367536],
+    "Other - Specialty Hospital": [0.02381, 0.006321819, 0.004741365],
+    "Other - Technology/Science": [0.02381, 0.010446456, 0.007834842],
+    "Outpatient Rehabilitation/Physical Therapy": [0.01181, 0.006018323, 0.004513742],
+    "Parking": [0.00426, 0.000214421, 0.000104943],
+    "Performing Arts": [0.00846, 0.002472539, 0.001399345],
+    "Personal Services (Health/Beauty, Dry Cleaning, etc.)": [0.00574, 0.004843037, 0.003632278],
+    "Pre-school/Daycare": [0.00675, 0.002362874, 0.001772155],
+    "Refrigerated Warehouse": [0.00987, 0.002852131, 0.002139098],
+    "Repair Services (Vehicle, Shoe, Locksmith, etc.)": [0.00426, 0.002210699, 0.001658024],
+    "Residence Hall/Dormitory": [0.00758, 0.002464089, 0.001332459],
+    "Residential Care Facility": [0.01138, 0.004893124, 0.004027812],
+    "Restaurant": [0.01181, 0.004038374, 0.00302878],
+    "Retail Store": [0.00758, 0.00210449, 0.00121605],
+    "Self-Storage Facility": [0.00426, 0.00061183, 0.000404901],
+    "Senior Care Community": [0.01138, 0.004410123, 0.003336443],
+    "Social/Meeting Hall": [0.00987, 0.003833108, 0.002874831],
+    "Strip Mall": [0.01181, 0.001361842, 0.000600493],
+    "Supermarket/Grocery Store": [0.02381, 0.00675519, 0.004256103],
+    "Transportation Terminal/Station": [0.00426, 0.000571669, 0.000428752],
+    "Urgent Care/Clinic/Other Outpatient": [0.01181, 0.005772375, 0.004329281],
+    "Vocational School": [0.00574, 0.004613122, 0.003459842],
+    "Wholesale Club/Supercenter": [0.01138, 0.004264962, 0.003198721],
+    "Worship Facility": [0.00574, 0.001230602, 0.000866921]
+  };
+
+  var PERIODS = [
+    { label: "2024\u20132029", index: 0, rule: "1 RCNY 103-14(c)(3)(i)" },
+    { label: "2030\u20132034", index: 1, rule: "1 RCNY 103-14(c)(3)(iii)" },
+    { label: "2035\u20132039", index: 2, rule: "1 RCNY 103-14(c)(3)(iv)" }
+  ];
+
+  var PENALTY_PER_TON = 268;      // N.Y.C. Admin. Code; DOB enforcement deck, Feb 2026
+  var UNFILED_PER_SQFT_MONTH = 0.5;
+  var UNFILED_MAX_MONTHS = 12;
+  var COVERAGE_THRESHOLD = 25000;
+  var EPS = 1e-6;                 // 0.000001 tCO2e, far below anything that bills
+
+  function types() {
+    return Object.keys(FACTORS).sort();
+  }
+
+  function factor(type, periodIndex) {
+    var row = FACTORS[type];
+    if (!row) { return null; }
+    return row[periodIndex];
+  }
+
+  // Building emissions limit. Single use: GFA x factor. Two uses: (GFA - area2) x f1 + area2 x f2,
+  // which is the rule's Equation 103-14.1 for a two-occupancy building.
+  function limitFor(gfa, type1, area2, type2, periodIndex) {
+    var f1 = factor(type1, periodIndex);
+    if (f1 === null) { return null; }
+    var secondArea = area2 > 0 ? area2 : 0;
+    var secondFactor = secondArea > 0 ? factor(type2, periodIndex) : 0;
+    if (secondArea > 0 && secondFactor === null) { return null; }
+    return (gfa - secondArea) * f1 + secondArea * secondFactor;
+  }
+
+  function validate(input) {
+    var errors = [];
+    var gfa = Number(input.gfa);
+    var emissions = Number(input.emissions);
+    var area2 = input.area2 === "" || input.area2 === null || input.area2 === undefined ? 0 : Number(input.area2);
+
+    if (!isFinite(gfa) || gfa <= 0) { errors.push("Gross floor area must be a number greater than 0."); }
+    if (!FACTORS[input.type1]) { errors.push("Choose a property use."); }
+    if (!isFinite(emissions) || emissions < 0) { errors.push("Reported emissions must be 0 or more."); }
+    if (area2 < 0 || !isFinite(area2)) { errors.push("The second use's floor area must be 0 or more."); }
+    if (area2 > 0 && !FACTORS[input.type2]) { errors.push("Choose a second property use, or clear its floor area."); }
+    if (area2 > gfa) { errors.push("The second use cannot be larger than the building's gross floor area."); }
+    if (errors.length) { return { ok: false, errors: errors }; }
+
+    return {
+      ok: true,
+      gfa: gfa,
+      emissions: emissions,
+      area2: area2,
+      type1: input.type1,
+      type2: area2 > 0 ? input.type2 : null
+    };
+  }
+
+  function compute(input) {
+    var v = validate(input);
+    if (!v.ok) { return v; }
+
+    var periods = PERIODS.map(function (p) {
+      var limit = limitFor(v.gfa, v.type1, v.area2, v.type2, p.index);
+      var excess = v.emissions - limit;
+      if (Math.abs(excess) <= EPS) { excess = 0; }   // float noise at the exact limit is not a violation
+      var penalty = excess > 0 ? excess * PENALTY_PER_TON : 0;
+      return {
+        label: p.label,
+        rule: p.rule,
+        factor: limit / v.gfa,
+        limit: limit,
+        excess: excess,
+        over: excess > 0,
+        penalty: penalty
+      };
+    });
+
+    return {
+      ok: true,
+      gfa: v.gfa,
+      emissions: v.emissions,
+      intensity: v.emissions * 1000 / v.gfa,            // kg CO2e / sq ft
+      covered: v.gfa > COVERAGE_THRESHOLD,
+      periods: periods,
+      unfiledPerMonth: v.gfa * UNFILED_PER_SQFT_MONTH,
+      unfiledMax: v.gfa * UNFILED_PER_SQFT_MONTH * UNFILED_MAX_MONTHS,
+      worstPenalty: Math.max.apply(null, periods.map(function (p) { return p.penalty; }))
+    };
+  }
+
+  return {
+    FACTORS: FACTORS,
+    PERIODS: PERIODS,
+    PENALTY_PER_TON: PENALTY_PER_TON,
+    COVERAGE_THRESHOLD: COVERAGE_THRESHOLD,
+    types: types,
+    factor: factor,
+    limitFor: limitFor,
+    validate: validate,
+    compute: compute
+  };
+})();
+if (typeof module !== "undefined" && module.exports) { module.exports = LL97; }
+/* @calc:end */
+
+(function () {
+  "use strict";
+  if (typeof document === "undefined") { return; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var gfaEl = $("gfa"), use1El = $("use1"), use2El = $("use2"), gfa2El = $("gfa2"),
+      emEl = $("emissions"), errEl = $("calc-error"), bodyEl = $("result-body");
+
+  var money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  var oneDecimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  function fillSelect(sel, placeholder) {
+    var groups = {
+      "Common in the outer boroughs": ["Multifamily Housing", "Office", "Retail Store", "Restaurant", "Food Service", "Medical Office", "Hotel", "Supermarket/Grocery Store", "Strip Mall", "Enclosed Mall", "Non-Refrigerated Warehouse", "Distribution Center", "Self-Storage Facility", "Parking", "Worship Facility", "Senior Care Community", "Residential Care Facility", "Bank Branch", "Financial Office", "K-12 School", "Other - Services", "Other - Education", "Other - Lodging/Residential"],
+      "Institutional and specialty": ["Adult Education", "Ambulatory Surgical Center", "Bowling Alley", "College/University", "Courthouse", "Data Center", "Fitness Center/Health Club/Gym", "Hospital (General Medical & Surgical)", "Laboratory", "Library", "Lifestyle Center", "Mailing Center/Post Office", "Manufacturing/Industrial Plant", "Movie Theater", "Museum", "Other - Entertainment/Public Assembly", "Other - Mall", "Other - Public Services", "Other - Recreation", "Other - Restaurant/Bar", "Other - Specialty Hospital", "Other - Technology/Science", "Outpatient Rehabilitation/Physical Therapy", "Performing Arts", "Pre-school/Daycare", "Refrigerated Warehouse", "Repair Services (Vehicle, Shoe, Locksmith, etc.)", "Residence Hall/Dormitory", "Social/Meeting Hall", "Transportation Terminal/Station", "Urgent Care/Clinic/Other Outpatient", "Vocational School", "Wholesale Club/Supercenter", "Automobile Dealership", "Convenience Store without Gas Station", "Food Sales", "Personal Services (Health/Beauty, Dry Cleaning, etc.)"]
+    };
+    var all = LL97.types();
+    var used = {};
+    var html = placeholder ? '<option value="">' + placeholder + '</option>' : "";
+    Object.keys(groups).forEach(function (g) {
+      var members = groups[g].filter(function (t) { return all.indexOf(t) !== -1; });
+      if (!members.length) { return; }
+      html += '<optgroup label="' + g + '">';
+      members.forEach(function (t) { used[t] = 1; html += '<option value="' + t.replace(/"/g, "&quot;") + '">' + t + '</option>'; });
+      html += "</optgroup>";
+    });
+    var rest = all.filter(function (t) { return !used[t]; });
+    if (rest.length) {
+      html += '<optgroup label="Other property types">';
+      rest.forEach(function (t) { html += '<option value="' + t.replace(/"/g, "&quot;") + '">' + t + '</option>'; });
+      html += "</optgroup>";
+    }
+    sel.innerHTML = html;
+  }
+
+  fillSelect(use1El, "");
+  use1El.value = "Multifamily Housing";
+  fillSelect(use2El, "None \u2014 single use");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function readInput() {
+    return {
+      gfa: gfaEl.value.trim(),
+      type1: use1El.value,
+      area2: gfa2El.value.trim(),
+      type2: use2El.value,
+      emissions: emEl.value.trim()
+    };
+  }
+
+  function render() {
+    var input = readInput();
+    if (input.gfa === "" && input.emissions === "") {
+      errEl.className = "err";
+      bodyEl.innerHTML = '<p class="calc-note" style="margin-top:12px">Enter floor area, use and reported emissions to see the limit, the excess in tons, and the estimated annual penalty for each compliance period.</p>';
+      return;
+    }
+    if (input.emissions === "" || input.gfa === "") {
+      // partial input: stay quiet rather than shout while the user is still typing
+      errEl.className = "err";
+      bodyEl.innerHTML = '<p class="calc-note" style="margin-top:12px">' +
+        (input.gfa === "" ? "Add the gross floor area to finish the estimate." : "Add the reported annual emissions in tCO2e to finish the estimate.") +
+        "</p>";
+      return;
+    }
+
+    var r = LL97.compute(input);
+    if (!r.ok) {
+      errEl.textContent = r.errors.join(" ");
+      errEl.className = "err on";
+      return;
+    }
+    errEl.className = "err";
+
+    var now = r.periods[0], next = r.periods[1];
+    var headline, cap, cls;
+    if (now.over) {
+      cls = "bad";
+      headline = money.format(now.penalty) + " / year";
+      cap = "Estimated 2024\u20132029 penalty at today's $268 per tCO2e: " + oneDecimal.format(now.excess) +
+            " tCO2e over the limit (" + Math.round(now.excess / now.limit * 100) + "% over).";
+    } else {
+      cls = "good";
+      headline = "Under the 2024\u20132029 limit";
+      cap = "Headroom of " + oneDecimal.format(-now.excess) + " tCO2e. The 2030\u20132034 limit is " +
+            oneDecimal.format(now.limit - next.limit) + " tCO2e lower" +
+            (next.over ? " \u2014 which puts you " + oneDecimal.format(next.excess) + " tCO2e over in 2030 with no change." : ".");
+    }
+
+    var rows = r.periods.map(function (p, i) {
+      return '<tr class="' + (p.penalty > 0 ? "" : "zero") + (i === 0 ? " now" : "") + '">' +
+        "<td>" + p.label + "</td>" +
+        "<td>" + p.factor.toFixed(7) + "</td>" +
+        "<td>" + oneDecimal.format(p.limit) + "</td>" +
+        "<td>" + (p.excess > 0 ? "+" : "") + oneDecimal.format(p.excess) + "</td>" +
+        '<td class="pen">' + (p.penalty > 0 ? money.format(p.penalty) : "$0") + "</td>" +
+        "</tr>";
+    }).join("");
+
+    var caption = r.periods && input.area2 > 0
+      ? "Limit = sum of each use's factor \u00d7 floor area (1 RCNY 103-14, Eq. 103-14.1). Penalty = excess \u00d7 $268."
+      : "Limit = floor area \u00d7 1 RCNY 103-14 factor. Penalty = excess \u00d7 $268.";
+
+    bodyEl.innerHTML =
+      '<div class="verdict ' + cls + '">' +
+        '<span class="big">' + esc(headline) + "</span>" +
+        '<span class="cap">' + esc(cap) + "</span>" +
+      "</div>" +
+      '<div class="scroll"><table class="result">' +
+        "<caption>" + esc(caption) + "</caption>" +
+        "<thead><tr><th scope=\"col\">Period</th><th scope=\"col\">Factor <br>tCO2e/sq ft</th><th scope=\"col\">Limit <br>tCO2e</th><th scope=\"col\">Over / under <br>tCO2e</th><th scope=\"col\">Penalty <br>/ year</th></tr></thead>" +
+        "<tbody>" + rows + "</tbody></table></div>" +
+      '<p class="calc-note">' + oneDecimal.format(r.gfa) + " sq ft \u00b7 " + oneDecimal.format(r.emissions) +
+        " tCO2e reported \u00b7 " + oneDecimal.format(r.intensity) + " kg CO2e/sq ft" +
+        (r.covered ? "" : " \u00b7 <strong>at or below 25,000 sq ft</strong>, so coverage depends on the other buildings on the tax lot") +
+      "</p>" +
+      '<div class="unfile"><strong>If the report is never filed:</strong> ' +
+        money.format(r.unfiledPerMonth) + " per month (floor area \u00d7 $0.50), up to " +
+        money.format(r.unfiledMax) + " over 12 months. This runs separately from the penalty above." +
+      "</div>";
+  }
+
+  [gfaEl, gfa2El, emEl].forEach(function (el) { el.addEventListener("input", render); });
+  [use1El, use2El].forEach(function (el) { el.addEventListener("change", render); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function (btn) {
+    btn.addEventListener("click", function () {
+      gfaEl.value = btn.getAttribute("data-gfa");
+      use1El.value = btn.getAttribute("data-use");
+      gfa2El.value = "";
+      use2El.value = "";
+      emEl.value = btn.getAttribute("data-em");
+      render();
+      $("results").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  if (gfaEl.value === "" && emEl.value === "") { render(); }
+})();
+</script>
+</body>
+</html>
