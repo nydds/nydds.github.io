@@ -120,8 +120,8 @@
     <input type="number" id="rs-profit" min="0" max="5000000" step="1000" value="100000">
     <label for="rs-age">Your age at the end of 2026</label>
     <select id="rs-age">
-      <option value="under50">Under 50</option>
-      <option value="50plus" selected>50 to 59, or 64 and over</option>
+      <option value="under50" selected>Under 50</option>
+      <option value="50plus">50 to 59, or 64 and over</option>
       <option value="6063">60, 61, 62 or 63</option>
     </select>
     <label for="rs-other">Deferral already made to another employer's 401(k) this year ($)</label>
@@ -211,7 +211,7 @@
   function calc() {
     var profit = Math.max(0, +document.getElementById("rs-profit").value || 0);
     var age = document.getElementById("rs-age").value;
-    if (age !== "under50" && age !== "50plus" && age !== "6063") { age = "50plus"; }
+    if (age !== "under50" && age !== "50plus" && age !== "6063") { age = "under50"; }
     var other = Math.min(DEFER, Math.max(0, +document.getElementById("rs-other").value || 0));
 
     var netSE = profit * 0.9235;
