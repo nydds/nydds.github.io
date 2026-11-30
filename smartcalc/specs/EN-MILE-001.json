@@ -1,0 +1,783 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-MILE-001",
+ "title": "Mileage deduction for 2026: 72.5 cents before July 1, 76 cents after",
+ "tab_label": "Mileage",
+ "description": "2026 is a split-rate year: the business standard mileage rate is 72.5 cents a mile for January 1 - June 30 and 76 cents for July 1 - December 31 (IR-2025-128 and Announcement 2026-11). Enter each half separately, then compare the standard deduction with the actual-expense method on the same car.",
+ "inputs": [
+  {
+   "key": "miles_h1",
+   "type": "number",
+   "label": "Business miles, January 1 - June 30",
+   "default": 8000,
+   "min": 0,
+   "max": 200000,
+   "step": 100,
+   "hint": "2026 is a two-rate year: 72.5 cents until June 30."
+  },
+  {
+   "key": "miles_h2",
+   "type": "number",
+   "label": "Business miles, July 1 - December 31",
+   "default": 7000,
+   "min": 0,
+   "max": 200000,
+   "step": 100,
+   "hint": "76 cents from July 1, 2026."
+  },
+  {
+   "key": "parking",
+   "type": "number",
+   "label": "Parking for business trips ($)",
+   "default": 120,
+   "min": 0,
+   "max": 100000,
+   "step": 10,
+   "hint": "Parking and tolls are added on top of the mileage rate, on either method."
+  },
+  {
+   "key": "tolls",
+   "type": "number",
+   "label": "Tolls for business trips ($)",
+   "default": 180,
+   "min": 0,
+   "max": 100000,
+   "step": 10
+  },
+  {
+   "key": "total_miles",
+   "type": "number",
+   "label": "Total miles driven this year, business and personal",
+   "default": 15000,
+   "min": 0,
+   "max": 500000,
+   "step": 500,
+   "hint": "Needed for the business-use share the actual-expense method uses."
+  },
+  {
+   "key": "actual_costs",
+   "type": "number",
+   "label": "Actual car costs for the whole year ($)",
+   "default": 9000,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Gas, insurance, repairs, registration, lease payments or depreciation."
+  },
+  {
+   "key": "vehicle_count",
+   "type": "number",
+   "label": "Vehicles used for business at the same time",
+   "default": 1,
+   "min": 0,
+   "max": 20,
+   "step": 1,
+   "hint": "Five or more at the same time rules out the standard mileage rate (Publication 463)."
+  },
+  {
+   "key": "used_actual_first_year",
+   "type": "toggle",
+   "label": "This car's first business year used actual expenses, not mileage",
+   "default": false,
+   "hint": "Once you use actual expenses (or bonus depreciation) in the first year, the standard rate is closed for that car."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "miles",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "var",
+      "name": "miles_h1"
+     },
+     "right": {
+      "op": "var",
+      "name": "miles_h2"
+     }
+    },
+    "right": {
+     "op": "max",
+     "values": [
+      {
+       "op": "var",
+       "name": "total_miles"
+      },
+      {
+       "op": "const",
+       "value": 1
+      }
+     ]
+    }
+   },
+   "reason": "Business miles are higher than total miles, so the business-use share cannot be computed.",
+   "alternative": "Total miles has to be at least the business miles you entered."
+  }
+ ],
+ "steps": {
+  "h1_deduction": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "miles_h1"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.725
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "h2_deduction": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "miles_h2"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.76
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "business_miles": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "miles_h1"
+   },
+   "right": {
+    "op": "var",
+    "name": "miles_h2"
+   }
+  },
+  "standard_total": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "h1_deduction"
+       },
+       "right": {
+        "op": "var",
+        "name": "h2_deduction"
+       }
+      },
+      "right": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "parking"
+       },
+       "right": {
+        "op": "var",
+        "name": "tolls"
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "split_effect": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "miles_h2"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.035
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "use_pct": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "total_miles"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "clamp",
+    "value": {
+     "op": "div",
+     "left": {
+      "op": "var",
+      "name": "business_miles"
+     },
+     "right": {
+      "op": "var",
+      "name": "total_miles"
+     }
+    },
+    "min": {
+     "op": "const",
+     "value": 0
+    },
+    "max": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "actual_total": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "use_pct"
+       },
+       "right": {
+        "op": "var",
+        "name": "actual_costs"
+       }
+      },
+      "right": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "parking"
+       },
+       "right": {
+        "op": "var",
+        "name": "tolls"
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "standard_ok": {
+   "op": "lt",
+   "left": {
+    "op": "var",
+    "name": "vehicle_count"
+   },
+   "right": {
+    "op": "const",
+    "value": 5
+   }
+  },
+  "best": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "standard_ok"
+   },
+   "then": {
+    "op": "max",
+    "values": [
+     {
+      "op": "var",
+      "name": "standard_total"
+     },
+     {
+      "op": "var",
+      "name": "actual_total"
+     }
+    ]
+   },
+   "else": {
+    "op": "var",
+    "name": "actual_total"
+   }
+  },
+  "advantage": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "standard_ok"
+   },
+   "then": {
+    "op": "sub",
+    "left": {
+     "op": "max",
+     "values": [
+      {
+       "op": "var",
+       "name": "standard_total"
+      },
+      {
+       "op": "var",
+       "name": "actual_total"
+      }
+     ]
+    },
+    "right": {
+     "op": "min",
+     "values": [
+      {
+       "op": "var",
+       "name": "standard_total"
+      },
+      {
+       "op": "var",
+       "name": "actual_total"
+      }
+     ]
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "cost_per_mile": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "total_miles"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "actual_costs"
+       },
+       "right": {
+        "op": "var",
+        "name": "total_miles"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "break_even": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "use_pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "sub",
+        "left": {
+         "op": "var",
+         "name": "standard_total"
+        },
+        "right": {
+         "op": "add",
+         "left": {
+          "op": "var",
+          "name": "parking"
+         },
+         "right": {
+          "op": "var",
+          "name": "tolls"
+         }
+        }
+       },
+       "right": {
+        "op": "var",
+        "name": "use_pct"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Vehicle deduction for 2026",
+   "value": {
+    "op": "var",
+    "name": "best"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "First half at 72.5 cents a mile",
+    "value": {
+     "op": "var",
+     "name": "h1_deduction"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Second half at 76 cents a mile",
+    "value": {
+     "op": "var",
+     "name": "h2_deduction"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Parking and tolls (added on either method)",
+    "value": {
+     "op": "add",
+     "left": {
+      "op": "var",
+      "name": "parking"
+     },
+     "right": {
+      "op": "var",
+      "name": "tolls"
+     }
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Standard mileage deduction",
+    "value": {
+     "op": "var",
+     "name": "standard_total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Business-use share of total miles",
+    "value": {
+     "op": "var",
+     "name": "use_pct"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Actual-expense deduction",
+    "value": {
+     "op": "var",
+     "name": "actual_total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Actual cost per mile driven",
+    "value": {
+     "op": "var",
+     "name": "cost_per_mile"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Actual cost at which the two methods tie",
+    "value": {
+     "op": "var",
+     "name": "break_even"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "{miles_h1|raw} business miles x $0.725 = {h1_deduction|usd}, and {miles_h2|raw} miles x $0.76 = {h2_deduction|usd}. Charging 72.5 cents for the whole year would have left {split_effect|usd} on the table."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "standard_ok"
+    },
+    "text": "The standard rate totals {standard_total|usd} including parking and tolls; the actual-expense method gives {actual_total|usd} on a {use_pct|pct}% business share."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "standard_total"
+     },
+     "right": {
+      "op": "var",
+      "name": "actual_total"
+     }
+    },
+    "text": "The standard rate is ahead. Actual expenses would only win once the whole-year cost passed about {break_even|usd}, before parking and tolls."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "actual_total"
+     },
+     "right": {
+      "op": "var",
+      "name": "standard_total"
+     }
+    },
+    "text": "Actual expenses are ahead here, by about {advantage|usd}."
+   },
+   {
+    "when": {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "vehicle_count"
+     },
+     "right": {
+      "op": "const",
+      "value": 4
+     }
+    },
+    "text": "Parking and tolls are deducted in full on top of the mileage rate; they are not part of the 72.5 or 76 cents."
+   }
+  ],
+  "caution": {
+   "text": "The first year you use a car for business fixes the method: use the standard rate that year and you may switch to actual later, but use actual expenses (or claim bonus depreciation) and the standard rate is closed for that car. Five or more vehicles used at the same time rules out the standard rate for all of them (Publication 463). Moving expenses count only for active-duty military. A lease must use the standard rate for the whole lease under the lease-value rules. Mileage claimed here is a Schedule C deduction for a sole proprietor; employees cannot deduct it after 2017."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Standard mileage rates: 2026 72.5 cents (Jan 1 - Jun 30) and 76 cents (Jul 1 - Dec 31), charity 14 cents, medical and military moving 23.5 cents (read 2026-11-30)",
+   "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+  },
+  {
+   "label": "IRS \u2014 IR-2025-128: 2026 business rate set at 72.5 cents for January 1",
+   "url": "https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents"
+  },
+  {
+   "label": "IRS \u2014 Internal Revenue Bulletin 2026-29 (Announcement 2026-11): business rate raised to 76 cents from July 1, 2026",
+   "url": "https://www.irs.gov/irb/2026-29_irb"
+  },
+  {
+   "label": "IRS \u2014 Publication 463, Travel, Gift, and Car Expenses (who may use the standard rate)",
+   "url": "https://www.irs.gov/pub/irs-pdf/p463.pdf"
+  }
+ ],
+ "footnote": "Two rates in one year, so the halves are entered separately. Read from the IRS pages above on 2026-11-30; the 2027 rate has not been published yet.",
+ "test_vectors": [
+  {
+   "name": "V1 8,000 first-half and 7,000 second-half miles",
+   "inputs": {
+    "miles_h1": 8000,
+    "miles_h2": 7000,
+    "parking": 120,
+    "tolls": 180,
+    "total_miles": 15000,
+    "actual_costs": 9000,
+    "vehicle_count": 1,
+    "used_actual_first_year": false
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "h1_deduction": 5800.0,
+     "h2_deduction": 5320.0,
+     "standard_total": 11420.0,
+     "use_pct": 1.0,
+     "best": 11420.0,
+     "break_even": 11120.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "8,000 x 0.725 = 5,800.00; 7,000 x 0.76 = 5,320.00; plus 120 + 180 = 11,420.00."
+  },
+  {
+   "name": "V2 actual expenses beat the standard rate",
+   "inputs": {
+    "miles_h1": 8000,
+    "miles_h2": 7000,
+    "parking": 120,
+    "tolls": 180,
+    "total_miles": 15000,
+    "actual_costs": 20000,
+    "vehicle_count": 1,
+    "used_actual_first_year": false
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "standard_total": 11420.0,
+     "use_pct": 1.0,
+     "actual_total": 20300.0,
+     "best": 20300.0,
+     "advantage": 8880.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "15,000 of 15,000 miles is 100%, so 20,000 + 300 = 20,300 actual."
+  },
+  {
+   "name": "V3 five vehicles at once rules out the standard rate",
+   "inputs": {
+    "miles_h1": 8000,
+    "miles_h2": 7000,
+    "parking": 120,
+    "tolls": 180,
+    "total_miles": 20000,
+    "actual_costs": 6000,
+    "vehicle_count": 5,
+    "used_actual_first_year": false
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "standard_total": 11420.0,
+     "use_pct": 0.75,
+     "actual_total": 4800.0,
+     "best": 4800.0,
+     "advantage": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "75% of 6,000 = 4,500 plus 300 = 4,800; the standard 11,420 cannot be used."
+  },
+  {
+   "name": "V4 60% business use with a partial actual cost",
+   "inputs": {
+    "miles_h1": 8000,
+    "miles_h2": 7000,
+    "parking": 120,
+    "tolls": 180,
+    "total_miles": 25000,
+    "actual_costs": 12000,
+    "vehicle_count": 1,
+    "used_actual_first_year": false
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "use_pct": 0.6,
+     "actual_total": 7500.0,
+     "break_even": 18533.33,
+     "best": 11420.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "60% of 12,000 = 7,200 plus 300 = 7,500; break-even 11,120 / 0.60 = 18,533.33."
+  }
+ ]
+}

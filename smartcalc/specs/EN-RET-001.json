@@ -1,0 +1,901 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-RET-001",
+ "title": "SEP-IRA vs solo 401(k): the 2026 contribution limit, Pub 560 steps 1-21",
+ "tab_label": "SEP vs solo 401k",
+ "description": "Run the Internal Revenue Service worksheet for the self-employed: net profit less half the self-employment tax, the 20% equivalent of a 25% plan rate, the $360,000 compensation cap, the $72,000 section 415(c) limit, the $24,500 elective deferral, the age 50 catch-up of $8,000 ($11,250 at ages 60-63) and step 12's 'one-half of what is left' rule.",
+ "inputs": [
+  {
+   "key": "net_profit",
+   "type": "number",
+   "label": "Net profit from self-employment ($)",
+   "default": 100000,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Schedule C line 31."
+  },
+  {
+   "key": "age",
+   "type": "number",
+   "label": "Your age at the end of 2026",
+   "default": 45,
+   "min": 16,
+   "max": 100,
+   "step": 1,
+   "hint": "Catch-up starts at 50; ages 60-63 have a larger one."
+  },
+  {
+   "key": "other_deferrals",
+   "type": "number",
+   "label": "Elective deferrals already made at another job ($)",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "step": 500,
+   "hint": "A 401(k) or 403(b) at an employer shares the same $24,500 limit."
+  },
+  {
+   "key": "plan_rate",
+   "type": "number",
+   "label": "Plan contribution rate (%)",
+   "default": 25,
+   "min": 1,
+   "max": 25,
+   "step": 1,
+   "hint": "25% is the usual profit-sharing or SEP rate; the plan document sets it."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your federal marginal rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [],
+ "steps": {
+  "se_base": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "net_profit"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.9235
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "ss_base": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "se_base"
+    },
+    {
+     "op": "const",
+     "value": 184500
+    }
+   ]
+  },
+  "ss_tax": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "ss_base"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.124
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "medicare_tax": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "se_base"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.029
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "half_se": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "ss_tax"
+       },
+       "right": {
+        "op": "var",
+        "name": "medicare_tax"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 0.5
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "rate": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "plan_rate"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "se_rate": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "rate"
+   },
+   "right": {
+    "op": "add",
+    "left": {
+     "op": "const",
+     "value": 1
+    },
+    "right": {
+     "op": "var",
+     "name": "rate"
+    }
+   }
+  },
+  "step3": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "net_profit"
+      },
+      "right": {
+       "op": "var",
+       "name": "half_se"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "step5": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "step3"
+      },
+      "right": {
+       "op": "var",
+       "name": "se_rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "step6": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "const",
+       "value": 360000
+      },
+      "right": {
+       "op": "var",
+       "name": "rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "step7": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "step5"
+    },
+    {
+     "op": "var",
+     "name": "step6"
+    }
+   ]
+  },
+  "step8": {
+   "op": "const",
+   "value": 72000
+  },
+  "deferral_room": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "const",
+      "value": 24500
+     },
+     "right": {
+      "op": "var",
+      "name": "other_deferrals"
+     }
+    }
+   ]
+  },
+  "step9": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "deferral_room"
+    },
+    {
+     "op": "var",
+     "name": "step3"
+    }
+   ]
+  },
+  "step10": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "step8"
+   },
+   "right": {
+    "op": "var",
+    "name": "step9"
+   }
+  },
+  "step11": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "step3"
+   },
+   "right": {
+    "op": "var",
+    "name": "step9"
+   }
+  },
+  "step12": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "step11"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.5
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "step13": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "step7"
+    },
+    {
+     "op": "var",
+     "name": "step10"
+    },
+    {
+     "op": "var",
+     "name": "step12"
+    }
+   ]
+  },
+  "step14": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "step3"
+   },
+   "right": {
+    "op": "var",
+    "name": "step13"
+   }
+  },
+  "step15": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "step9"
+    },
+    {
+     "op": "var",
+     "name": "step14"
+    }
+   ]
+  },
+  "catch_up": {
+   "op": "if",
+   "cond": {
+    "op": "and",
+    "values": [
+     {
+      "op": "ge",
+      "left": {
+       "op": "var",
+       "name": "age"
+      },
+      "right": {
+       "op": "const",
+       "value": 60
+      }
+     },
+     {
+      "op": "le",
+      "left": {
+       "op": "var",
+       "name": "age"
+      },
+      "right": {
+       "op": "const",
+       "value": 63
+      }
+     }
+    ]
+   },
+   "then": {
+    "op": "const",
+    "value": 11250
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "ge",
+     "left": {
+      "op": "var",
+      "name": "age"
+     },
+     "right": {
+      "op": "const",
+      "value": 50
+     }
+    },
+    "then": {
+     "op": "const",
+     "value": 8000
+    },
+    "else": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  },
+  "step16": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "step14"
+   },
+   "right": {
+    "op": "var",
+    "name": "step15"
+   }
+  },
+  "step18": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "step16"
+    },
+    {
+     "op": "var",
+     "name": "catch_up"
+    }
+   ]
+  },
+  "solo_total": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "step13"
+    },
+    "right": {
+     "op": "var",
+     "name": "step15"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "step18"
+   }
+  },
+  "sep_total": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "step7"
+    },
+    {
+     "op": "var",
+     "name": "step8"
+    }
+   ]
+  },
+  "gap": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "solo_total"
+   },
+   "right": {
+    "op": "var",
+    "name": "sep_total"
+   }
+  },
+  "tax_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "solo_total"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "sep_tax_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "sep_total"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "half_bound": {
+   "op": "lt",
+   "left": {
+    "op": "var",
+    "name": "step12"
+   },
+   "right": {
+    "op": "var",
+    "name": "step7"
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Most you can put in a solo 401(k) this year",
+   "value": {
+    "op": "var",
+    "name": "solo_total"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Net earnings after half the SE tax (step 3)",
+    "value": {
+     "op": "var",
+     "name": "step3"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Employer profit-sharing limit at 25% (step 7)",
+    "value": {
+     "op": "var",
+     "name": "step7"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Employer contribution allowed (step 13)",
+    "value": {
+     "op": "var",
+     "name": "step13"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Elective deferral allowed (step 15)",
+    "value": {
+     "op": "var",
+     "name": "step15"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Catch-up allowed (step 18)",
+    "value": {
+     "op": "var",
+     "name": "step18"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Solo 401(k) total",
+    "value": {
+     "op": "var",
+     "name": "solo_total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "SEP-IRA total",
+    "value": {
+     "op": "var",
+     "name": "sep_total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Solo 401(k) advantage",
+    "value": {
+     "op": "var",
+     "name": "gap"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax saved on the solo 401(k) contribution",
+    "value": {
+     "op": "var",
+     "name": "tax_saved"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax saved on the SEP contribution",
+    "value": {
+     "op": "var",
+     "name": "sep_tax_saved"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "Net profit {net_profit|usd} less {half_se|usd} of self-employment tax leaves {step3|usd} of net earnings for step 3."
+   },
+   {
+    "text": "A {plan_rate|raw}% plan rate becomes {se_rate|pct}% of those net earnings for a self-employed person: {step5|usd}. The $360,000 compensation limit allows at most {step6|usd}, so the employer part is {step7|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "half_bound"
+    },
+    "text": "The employer part is held to step 12 here: one-half of what is left after the deferral ({step12|usd}) is smaller than the 25% figure, which is the rule people miss when profit is modest."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "catch_up"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "At age {age|raw} the catch-up adds {catch_up|usd} on top of the deferral, and the section 415(c) limit rises with it."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "gap"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "A solo 401(k) allows {gap|usd} more than a SEP at the same profit, because a SEP has no elective deferral and no catch-up."
+   }
+  ],
+  "caution": {
+   "text": "The $72,000 section 415(c) limit counts every contribution for you in one year, so employer contributions plus deferrals plus catch-up cannot pass $72,000 plus the catch-up. A deferral election must be in place by December 31, 2026 while the employer contribution can be made up to the return due date with extensions. A business with employees, a spouse on payroll, an S-corp owner's W-2 wages, and a defined-benefit plan are outside this page. Not tax advice \u2014 Publication 560 and your plan document control."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Publication 560, Retirement Plans for Small Business: Deduction Worksheet for Self-Employed, steps 1-21",
+   "url": "https://www.irs.gov/pub/irs-pdf/p560.pdf"
+  },
+  {
+   "label": "IRS \u2014 Notice 2025-67: 2026 section 415(c) $72,000, 402(g) $24,500, catch-up $8,000, ages 60-63 $11,250, compensation limit $360,000",
+   "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+  },
+  {
+   "label": "IRS \u2014 IR-2025-111: 401(k) limit rises to $24,500 for 2026",
+   "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500"
+  }
+ ],
+ "footnote": "2026 limits: $72,000 section 415(c), $24,500 elective deferral, $8,000 catch-up at 50-59 and 64+, $11,250 at 60-63, $360,000 compensation cap, Social Security wage base $184,500. Read from the sources above on 2026-11-30.",
+ "test_vectors": [
+  {
+   "name": "V1 $100,000 profit at 45: deferral plus profit sharing",
+   "inputs": {
+    "net_profit": 100000,
+    "age": 45,
+    "other_deferrals": 0,
+    "plan_rate": 25,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "half_se": 7064.78,
+     "step3": 92935.22,
+     "step5": 18587.04,
+     "step7": 18587.04,
+     "step13": 18587.04,
+     "step15": 24500,
+     "solo_total": 43087.04,
+     "sep_total": 18587.04,
+     "gap": 24500.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "92,935.22 net earnings, 25% -> 18,587.04 employer plus 24,500 deferral: 43,087.04 against 18,587.04."
+  },
+  {
+   "name": "V2 age 61 adds the $11,250 catch-up",
+   "inputs": {
+    "net_profit": 100000,
+    "age": 61,
+    "other_deferrals": 0,
+    "plan_rate": 25,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "catch_up": 11250,
+     "step18": 11250,
+     "solo_total": 54337.04,
+     "gap": 35750.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "43,087.04 + 11,250 = 54,337.04 against 18,587.04 for the SEP."
+  },
+  {
+   "name": "V3 $40,000 profit: step 12, one-half of what is left, binds the employer part",
+   "inputs": {
+    "net_profit": 40000,
+    "age": 45,
+    "other_deferrals": 0,
+    "plan_rate": 25,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "step3": 37174.09,
+     "step7": 7434.82,
+     "step12": 6337.04,
+     "step13": 6337.04,
+     "step14": 30837.049999999996,
+     "step15": 24500,
+     "solo_total": 30837.04,
+     "sep_total": 7434.82
+    },
+    "tolerance": 0.005
+   },
+   "note": "12,674.09 left after the 24,500 deferral, half is 6,337.05 against a 7,434.82 step 7."
+  },
+  {
+   "name": "V4 deferrals already used at another job leave the SEP and the 401(k) equal",
+   "inputs": {
+    "net_profit": 100000,
+    "age": 45,
+    "other_deferrals": 24500,
+    "plan_rate": 25,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "step9": 0,
+     "step13": 18587.04,
+     "step15": 0,
+     "solo_total": 18587.04,
+     "sep_total": 18587.04,
+     "gap": 0.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "No deferral room left, so the solo 401(k) is the 18,587.04 employer part, same as the SEP."
+  }
+ ]
+}

@@ -1,0 +1,786 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-179-001",
+ "title": "Section 179 vs 100% bonus depreciation: 2026 equipment write-off",
+ "tab_label": "Equipment",
+ "description": "Three ways to write off equipment bought in 2026 and the order they stack in: section 179 up to your business income (2026 limit $2,560,000, phasing out above $4,090,000 of purchases, $32,000 cap on an SUV) with the excess carried forward, then permanent 100% bonus depreciation on the remaining basis, then regular MACRS on whatever is left.",
+ "inputs": [
+  {
+   "key": "cost",
+   "type": "number",
+   "label": "Cost of the equipment ($)",
+   "default": 80000,
+   "min": 0,
+   "max": 20000000,
+   "step": 1000
+  },
+  {
+   "key": "asset_class",
+   "type": "select",
+   "label": "Recovery period under MACRS",
+   "default": "5",
+   "options": [
+    {
+     "value": "5",
+     "label": "5 years (computers, vehicles, machinery)"
+    },
+    {
+     "value": "7",
+     "label": "7 years (office furniture, equipment)"
+    },
+    {
+     "value": "10",
+     "label": "10 years"
+    },
+    {
+     "value": "15",
+     "label": "15 years (land improvements)"
+    }
+   ]
+  },
+  {
+   "key": "business_use_pct",
+   "type": "number",
+   "label": "Business use of the asset (%)",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 5
+  },
+  {
+   "key": "elected_179",
+   "type": "number",
+   "label": "Section 179 you want to elect ($)",
+   "default": 0,
+   "min": 0,
+   "max": 20000000,
+   "step": 1000,
+   "hint": "Leave at 0 to keep 179 in reserve and take bonus depreciation."
+  },
+  {
+   "key": "bonus_on",
+   "type": "toggle",
+   "label": "Claim 100% bonus depreciation on what is left",
+   "default": true,
+   "hint": "Permanent 100% for property acquired and placed in service after January 19, 2025."
+  },
+  {
+   "key": "business_income",
+   "type": "number",
+   "label": "Business income before this deduction ($)",
+   "default": 100000,
+   "min": 0,
+   "max": 20000000,
+   "step": 1000,
+   "hint": "Section 179 cannot create a loss; the excess carries forward."
+  },
+  {
+   "key": "total_179_purchases",
+   "type": "number",
+   "label": "Total section 179 property placed in service this year ($)",
+   "default": 80000,
+   "min": 0,
+   "max": 30000000,
+   "step": 1000,
+   "hint": "Drives the $2,560,000 limit and the $4,090,000 phase-out."
+  },
+  {
+   "key": "is_suv",
+   "type": "toggle",
+   "label": "This is a sport utility vehicle over 6,000 lbs",
+   "default": false,
+   "hint": "Section 179 on an SUV is capped at $32,000 for 2026."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your federal marginal rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "tables": {
+  "macrs": {
+   "type": "map",
+   "rows": {
+    "5": 0.2,
+    "7": 0.1429,
+    "10": 0.1,
+    "15": 0.05
+   }
+  }
+ },
+ "eligibility_gates": [
+  {
+   "id": "use",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "business_use_pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 50
+    }
+   },
+   "reason": "Section 179 needs the property to be used more than 50% for business; at 50% or less the election is not available and bonus depreciation on listed property is restricted too.",
+   "alternative": "Enter the business-use share you can support with a log; most equipment is all business."
+  }
+ ],
+ "steps": {
+  "basis": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "cost"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "business_use_pct"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "ceiling": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "const",
+      "value": 2560000
+     },
+     "right": {
+      "op": "max",
+      "values": [
+       {
+        "op": "const",
+        "value": 0
+       },
+       {
+        "op": "sub",
+        "left": {
+         "op": "var",
+         "name": "total_179_purchases"
+        },
+        "right": {
+         "op": "const",
+         "value": 4090000
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "basis_cap": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "is_suv"
+   },
+   "then": {
+    "op": "min",
+    "values": [
+     {
+      "op": "var",
+      "name": "basis"
+     },
+     {
+      "op": "const",
+      "value": 32000
+     }
+    ]
+   },
+   "else": {
+    "op": "var",
+    "name": "basis"
+   }
+  },
+  "elected_capped": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "elected_179"
+    },
+    {
+     "op": "var",
+     "name": "basis_cap"
+    }
+   ]
+  },
+  "income_left": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "var",
+     "name": "business_income"
+    }
+   ]
+  },
+  "deducted": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "elected_capped"
+    },
+    {
+     "op": "var",
+     "name": "ceiling"
+    },
+    {
+     "op": "var",
+     "name": "income_left"
+    }
+   ]
+  },
+  "carryforward": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "elected_capped"
+   },
+   "right": {
+    "op": "var",
+    "name": "deducted"
+   }
+  },
+  "remaining": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "basis"
+   },
+   "right": {
+    "op": "var",
+    "name": "deducted"
+   }
+  },
+  "bonus": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "bonus_on"
+   },
+   "then": {
+    "op": "var",
+    "name": "remaining"
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "macrs_rate": {
+   "op": "lookup",
+   "table": "macrs",
+   "key": {
+    "op": "var",
+    "name": "asset_class"
+   }
+  },
+  "macrs_y1": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "sub",
+       "left": {
+        "op": "var",
+        "name": "remaining"
+       },
+       "right": {
+        "op": "var",
+        "name": "bonus"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "macrs_rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "year1": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "deducted"
+    },
+    "right": {
+     "op": "var",
+     "name": "bonus"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "macrs_y1"
+   }
+  },
+  "bonus_only": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "bonus_on"
+   },
+   "then": {
+    "op": "var",
+    "name": "basis"
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "macrs_only": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "basis"
+      },
+      "right": {
+       "op": "var",
+       "name": "macrs_rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "tax_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "year1"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "First-year deduction this year",
+   "value": {
+    "op": "var",
+    "name": "year1"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Business basis of the asset",
+    "value": {
+     "op": "var",
+     "name": "basis"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Section 179 available after the phase-out",
+    "value": {
+     "op": "var",
+     "name": "ceiling"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Section 179 deducted this year",
+    "value": {
+     "op": "var",
+     "name": "deducted"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Section 179 carried forward",
+    "value": {
+     "op": "var",
+     "name": "carryforward"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "100% bonus depreciation",
+    "value": {
+     "op": "var",
+     "name": "bonus"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Regular MACRS, first year",
+    "value": {
+     "op": "var",
+     "name": "macrs_y1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Total first-year deduction",
+    "value": {
+     "op": "var",
+     "name": "year1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "For comparison: 100% bonus only",
+    "value": {
+     "op": "var",
+     "name": "bonus_only"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "For comparison: MACRS only",
+    "value": {
+     "op": "var",
+     "name": "macrs_only"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax saved this year at your rate",
+    "value": {
+     "op": "var",
+     "name": "tax_saved"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "{cost|usd} at {business_use_pct|raw}% business use gives a business basis of {basis|usd}."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "elected_179"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "Section 179 cannot take the business below zero, so the {elected_179|usd} you elect becomes {deducted|usd} deducted now and {carryforward|usd} carried to 2027."
+   },
+   {
+    "when": {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "elected_179"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "No section 179 is elected here, so the basis goes straight to bonus depreciation and the MACRS table."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "bonus_on"
+    },
+    "text": "Bonus depreciation takes the remaining {remaining|usd} at 100% this year, which is why electing section 179 rarely changes the first-year total when bonus is available."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "bonus_on"
+     }
+    },
+    "text": "With bonus switched off, the remaining {remaining|usd} falls back to the MACRS table: {macrs_rate|pct}% in year one."
+   },
+   {
+    "text": "Section 179 matters here for the state return and for carryforwards, not for the federal first-year number \u2014 most states do not follow the bonus rule."
+   }
+  ],
+  "caution": {
+   "text": "Four or more assets placed in service in the last quarter can force the mid-quarter convention, which cuts the first-year MACRS badly; this page assumes the half-year convention. A passenger car (not an SUV over 6,000 lbs) also faces the annual section 280F limit, which is not modelled here. Section 179 cannot take a business below zero, and the amount over income carries forward subject to later-year limits. The asset must be used more than 50% for business, and dropping to 50% or less later triggers recapture. Not tax advice \u2014 Publication 946 and Rev. Proc. 2025-32 control."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Rev. Proc. 2025-32, section 4.24: 2026 section 179 limit $2,560,000, phase-out above $4,090,000, SUV cap $32,000",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "IRS \u2014 Notice 2026-11: permanent 100% additional first-year depreciation for property acquired and placed in service after January 19, 2025 (OBBBA section 70301)",
+   "url": "https://www.irs.gov/pub/irs-drop/n-26-11.pdf"
+  },
+  {
+   "label": "IRS \u2014 Publication 946, How to Depreciate Property: Table A-1 half-year rates (20.00%, 14.29%, 10.00%, 5.00%)",
+   "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf"
+  }
+ ],
+ "footnote": "2026 amounts and the half-year convention. Read from the sources above on 2026-11-30. State conformity to bonus depreciation differs by state.",
+ "test_vectors": [
+  {
+   "name": "V1 $80,000 of 5-year equipment on bonus alone",
+   "inputs": {
+    "cost": 80000,
+    "asset_class": "5",
+    "business_use_pct": 100,
+    "elected_179": 0,
+    "bonus_on": true,
+    "business_income": 100000,
+    "total_179_purchases": 80000,
+    "is_suv": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "basis": 80000.0,
+     "deducted": 0,
+     "bonus": 80000.0,
+     "macrs_y1": 0.0,
+     "year1": 80000.0,
+     "macrs_only": 16000.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "100% bonus writes the whole 80,000 off; MACRS alone would give 16,000."
+  },
+  {
+   "name": "V2 electing $30,000 of section 179 changes nothing while bonus is available",
+   "inputs": {
+    "cost": 80000,
+    "asset_class": "5",
+    "business_use_pct": 100,
+    "elected_179": 30000,
+    "bonus_on": true,
+    "business_income": 100000,
+    "total_179_purchases": 80000,
+    "is_suv": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "deducted": 30000,
+     "remaining": 50000.0,
+     "bonus": 50000.0,
+     "year1": 80000.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "30,000 under 179 plus 50,000 of bonus is still 80,000."
+  },
+  {
+   "name": "V3 business income of $20,000 caps the section 179 election",
+   "inputs": {
+    "cost": 80000,
+    "asset_class": "5",
+    "business_use_pct": 100,
+    "elected_179": 30000,
+    "bonus_on": true,
+    "business_income": 20000,
+    "total_179_purchases": 80000,
+    "is_suv": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "deducted": 20000,
+     "carryforward": 10000,
+     "remaining": 60000.0,
+     "bonus": 60000.0,
+     "year1": 80000.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "20,000 deducted, 10,000 carries forward, and bonus takes the remaining 60,000."
+  },
+  {
+   "name": "V4 SUV over 6,000 lbs: section 179 stops at $32,000",
+   "inputs": {
+    "cost": 90000,
+    "asset_class": "5",
+    "business_use_pct": 100,
+    "elected_179": 90000,
+    "bonus_on": true,
+    "business_income": 100000,
+    "total_179_purchases": 90000,
+    "is_suv": true,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "basis": 90000.0,
+     "basis_cap": 32000,
+     "deducted": 32000,
+     "remaining": 58000.0,
+     "bonus": 58000.0,
+     "year1": 90000.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "32,000 of 179 and 58,000 of bonus on a 90,000 SUV."
+  },
+  {
+   "name": "V5 bonus off: only MACRS remains",
+   "inputs": {
+    "cost": 80000,
+    "asset_class": "5",
+    "business_use_pct": 100,
+    "elected_179": 0,
+    "bonus_on": false,
+    "business_income": 100000,
+    "total_179_purchases": 80000,
+    "is_suv": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "bonus": 0,
+     "macrs_y1": 16000.0,
+     "year1": 16000.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "No 179 elected and no bonus, so 20.00% of 80,000."
+  },
+  {
+   "name": "V6 seven-year property with bonus off",
+   "inputs": {
+    "cost": 80000,
+    "asset_class": "7",
+    "business_use_pct": 100,
+    "elected_179": 0,
+    "bonus_on": false,
+    "business_income": 100000,
+    "total_179_purchases": 80000,
+    "is_suv": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "macrs_rate": 0.1429,
+     "macrs_y1": 11432.0,
+     "year1": 11432.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "14.29% of 80,000 = 11,432.00."
+  },
+  {
+   "name": "V7 40% business use blocks section 179",
+   "inputs": {
+    "cost": 80000,
+    "asset_class": "5",
+    "business_use_pct": 40,
+    "elected_179": 0,
+    "bonus_on": true,
+    "business_income": 100000,
+    "total_179_purchases": 80000,
+    "is_suv": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "use"
+   }
+  }
+ ]
+}

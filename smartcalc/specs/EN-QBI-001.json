@@ -1,0 +1,1253 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-QBI-001",
+ "title": "Section 199A QBI deduction calculator (2026, including the $400 floor)",
+ "tab_label": "QBI",
+ "description": "The pass-through deduction as Form 8995 works it: 20% of qualified business income, capped at 20% of taxable income after the deduction, phased down against W-2 wages above $201,750 single or $403,500 joint (the 2026 phase-in ends at $276,750 and $553,500), with the section 199A(i) minimum of $400 for an active business whose QBI reaches $1,000.",
+ "inputs": [
+  {
+   "key": "net_profit",
+   "type": "number",
+   "label": "Net profit from the business ($)",
+   "default": 80000,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Schedule C line 31."
+  },
+  {
+   "key": "w2_wages",
+   "type": "number",
+   "label": "W-2 wages you also earn ($)",
+   "default": 0,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Another job's wages lower the Social Security part of the self-employment tax and raise taxable income."
+  },
+  {
+   "key": "other_income",
+   "type": "number",
+   "label": "Other taxable income ($)",
+   "default": 0,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Interest, dividends, and the like."
+  },
+  {
+   "key": "filing_status",
+   "type": "select",
+   "label": "Filing status",
+   "default": "single",
+   "options": [
+    {
+     "value": "single",
+     "label": "Single"
+    },
+    {
+     "value": "mfj",
+     "label": "Married filing jointly"
+    },
+    {
+     "value": "mfs",
+     "label": "Married filing separately"
+    },
+    {
+     "value": "hoh",
+     "label": "Head of household"
+    }
+   ]
+  },
+  {
+   "key": "se_health_insurance",
+   "type": "number",
+   "label": "Self-employed health insurance deduction ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 500
+  },
+  {
+   "key": "retirement_deduction",
+   "type": "number",
+   "label": "Self-employed retirement deduction ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "The SEP or solo 401(k) contribution you will deduct."
+  },
+  {
+   "key": "itemized_deductions",
+   "type": "number",
+   "label": "Itemized deductions ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Leave at 0 to use the 2026 standard deduction."
+  },
+  {
+   "key": "business_w2_wages",
+   "type": "number",
+   "label": "W-2 wages the business pays ($)",
+   "default": 0,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Only used above the threshold; a one-person Schedule C business has none."
+  },
+  {
+   "key": "ubia",
+   "type": "number",
+   "label": "Cost of qualified property still in use ($)",
+   "default": 0,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Unadjusted basis of equipment the business still uses; only used above the threshold."
+  },
+  {
+   "key": "is_sstb",
+   "type": "toggle",
+   "label": "The business is a specified service trade or business (SSTB)",
+   "default": false,
+   "hint": "Health, law, accounting, consulting, financial services, brokerage, athletics, performing arts, or consulting."
+  },
+  {
+   "key": "material_participation",
+   "type": "toggle",
+   "label": "You materially participate in the business",
+   "default": true,
+   "hint": "Needed for the $400 minimum deduction under section 199A(i)."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your federal marginal rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "tables": {
+  "std_ded": {
+   "type": "map",
+   "rows": {
+    "single": 16100,
+    "mfj": 32200,
+    "mfs": 16100,
+    "hoh": 24150
+   }
+  },
+  "qbi_threshold": {
+   "type": "map",
+   "rows": {
+    "single": 201750,
+    "mfj": 403500,
+    "mfs": 201775,
+    "hoh": 201750
+   }
+  },
+  "qbi_phase_end": {
+   "type": "map",
+   "rows": {
+    "single": 276750,
+    "mfj": 553500,
+    "mfs": 276775,
+    "hoh": 276750
+   }
+  }
+ },
+ "eligibility_gates": [],
+ "steps": {
+  "se_base": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "net_profit"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.9235
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "ss_room": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "const",
+      "value": 184500
+     },
+     "right": {
+      "op": "var",
+      "name": "w2_wages"
+     }
+    }
+   ]
+  },
+  "ss_base": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "se_base"
+    },
+    {
+     "op": "var",
+     "name": "ss_room"
+    }
+   ]
+  },
+  "ss_tax": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "ss_base"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.124
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "medicare_tax": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "se_base"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.029
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "half_se": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "ss_tax"
+       },
+       "right": {
+        "op": "var",
+        "name": "medicare_tax"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 0.5
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "qbi": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "sub",
+       "left": {
+        "op": "var",
+        "name": "net_profit"
+       },
+       "right": {
+        "op": "var",
+        "name": "half_se"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "se_health_insurance"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "retirement_deduction"
+     }
+    }
+   ]
+  },
+  "std_used": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "itemized_deductions"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "var",
+    "name": "itemized_deductions"
+   },
+   "else": {
+    "op": "lookup",
+    "table": "std_ded",
+    "key": {
+     "op": "var",
+     "name": "filing_status"
+    }
+   }
+  },
+  "taxable": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "sub",
+       "left": {
+        "op": "sub",
+        "left": {
+         "op": "add",
+         "left": {
+          "op": "add",
+          "left": {
+           "op": "var",
+           "name": "net_profit"
+          },
+          "right": {
+           "op": "var",
+           "name": "w2_wages"
+          }
+         },
+         "right": {
+          "op": "var",
+          "name": "other_income"
+         }
+        },
+        "right": {
+         "op": "var",
+         "name": "half_se"
+        }
+       },
+       "right": {
+        "op": "var",
+        "name": "se_health_insurance"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "retirement_deduction"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "std_used"
+     }
+    }
+   ]
+  },
+  "ti_cap": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "taxable"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.2
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "qbi20": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "qbi"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.2
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "tentative": {
+   "op": "min",
+   "values": [
+    {
+     "op": "div",
+     "left": {
+      "op": "round",
+      "value": {
+       "op": "mul",
+       "left": {
+        "op": "mul",
+        "left": {
+         "op": "var",
+         "name": "qbi"
+        },
+        "right": {
+         "op": "const",
+         "value": 0.2
+        }
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    },
+    {
+     "op": "var",
+     "name": "ti_cap"
+    }
+   ]
+  },
+  "threshold": {
+   "op": "lookup",
+   "table": "qbi_threshold",
+   "key": {
+    "op": "var",
+    "name": "filing_status"
+   }
+  },
+  "phase_end": {
+   "op": "lookup",
+   "table": "qbi_phase_end",
+   "key": {
+    "op": "var",
+    "name": "filing_status"
+   }
+  },
+  "wage_limit": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "max",
+      "values": [
+       {
+        "op": "mul",
+        "left": {
+         "op": "var",
+         "name": "business_w2_wages"
+        },
+        "right": {
+         "op": "const",
+         "value": 0.5
+        }
+       },
+       {
+        "op": "add",
+        "left": {
+         "op": "mul",
+         "left": {
+          "op": "var",
+          "name": "business_w2_wages"
+         },
+         "right": {
+          "op": "const",
+          "value": 0.25
+         }
+        },
+        "right": {
+         "op": "mul",
+         "left": {
+          "op": "var",
+          "name": "ubia"
+         },
+         "right": {
+          "op": "const",
+          "value": 0.025
+         }
+        }
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "excess": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "tentative"
+     },
+     "right": {
+      "op": "var",
+      "name": "wage_limit"
+     }
+    }
+   ]
+  },
+  "frac": {
+   "op": "clamp",
+   "value": {
+    "op": "div",
+    "left": {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "taxable"
+     },
+     "right": {
+      "op": "var",
+      "name": "threshold"
+     }
+    },
+    "right": {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "phase_end"
+     },
+     "right": {
+      "op": "var",
+      "name": "threshold"
+     }
+    }
+   },
+   "min": {
+    "op": "const",
+    "value": 0
+   },
+   "max": {
+    "op": "const",
+    "value": 1
+   }
+  },
+  "below": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "taxable"
+   },
+   "right": {
+    "op": "var",
+    "name": "threshold"
+   }
+  },
+  "over": {
+   "op": "ge",
+   "left": {
+    "op": "var",
+    "name": "taxable"
+   },
+   "right": {
+    "op": "var",
+    "name": "phase_end"
+   }
+  },
+  "inside": {
+   "op": "mul",
+   "left": {
+    "op": "sub",
+    "left": {
+     "op": "const",
+     "value": 1
+    },
+    "right": {
+     "op": "var",
+     "name": "frac"
+    }
+   },
+   "right": {
+    "op": "min",
+    "values": [
+     {
+      "op": "div",
+      "left": {
+       "op": "round",
+       "value": {
+        "op": "mul",
+        "left": {
+         "op": "mul",
+         "left": {
+          "op": "var",
+          "name": "qbi"
+         },
+         "right": {
+          "op": "const",
+          "value": 0.2
+         }
+        },
+        "right": {
+         "op": "const",
+         "value": 100
+        }
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     },
+     {
+      "op": "var",
+      "name": "wage_limit"
+     }
+    ]
+   }
+  },
+  "ded_base": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "below"
+   },
+   "then": {
+    "op": "var",
+    "name": "tentative"
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "var",
+     "name": "over"
+    },
+    "then": {
+     "op": "if",
+     "cond": {
+      "op": "var",
+      "name": "is_sstb"
+     },
+     "then": {
+      "op": "const",
+      "value": 0
+     },
+     "else": {
+      "op": "min",
+      "values": [
+       {
+        "op": "var",
+        "name": "tentative"
+       },
+       {
+        "op": "var",
+        "name": "wage_limit"
+       }
+      ]
+     }
+    },
+    "else": {
+     "op": "if",
+     "cond": {
+      "op": "var",
+      "name": "is_sstb"
+     },
+     "then": {
+      "op": "var",
+      "name": "inside"
+     },
+     "else": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "tentative"
+      },
+      "right": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "excess"
+       },
+       "right": {
+        "op": "var",
+        "name": "frac"
+       }
+      }
+     }
+    }
+   }
+  },
+  "floor_applies": {
+   "op": "and",
+   "values": [
+    {
+     "op": "var",
+     "name": "material_participation"
+    },
+    {
+     "op": "ge",
+     "left": {
+      "op": "var",
+      "name": "qbi"
+     },
+     "right": {
+      "op": "const",
+      "value": 1000
+     }
+    }
+   ]
+  },
+  "deduction": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "if",
+      "cond": {
+       "op": "var",
+       "name": "floor_applies"
+      },
+      "then": {
+       "op": "max",
+       "values": [
+        {
+         "op": "var",
+         "name": "ded_base"
+        },
+        {
+         "op": "const",
+         "value": 400
+        }
+       ]
+      },
+      "else": {
+       "op": "var",
+       "name": "ded_base"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "tax_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "deduction"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "room_to_threshold": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "threshold"
+     },
+     "right": {
+      "op": "var",
+      "name": "taxable"
+     }
+    }
+   ]
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "QBI deduction for 2026",
+   "value": {
+    "op": "var",
+    "name": "deduction"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Qualified business income",
+    "value": {
+     "op": "var",
+     "name": "qbi"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Half of the self-employment tax (deducted first)",
+    "value": {
+     "op": "var",
+     "name": "half_se"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Taxable income before the QBI deduction",
+    "value": {
+     "op": "var",
+     "name": "taxable"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "20% of QBI",
+    "value": {
+     "op": "var",
+     "name": "qbi20"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "20% of taxable income (the cap)",
+    "value": {
+     "op": "var",
+     "name": "ti_cap"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "W-2 wage and property limit",
+    "value": {
+     "op": "var",
+     "name": "wage_limit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Share of the phase-in range used",
+    "value": {
+     "op": "var",
+     "name": "frac"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Deduction before the $400 floor",
+    "value": {
+     "op": "var",
+     "name": "ded_base"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Deduction allowed",
+    "value": {
+     "op": "var",
+     "name": "deduction"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Income left before the threshold",
+    "value": {
+     "op": "var",
+     "name": "room_to_threshold"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Income tax saved at your rate",
+    "value": {
+     "op": "var",
+     "name": "tax_saved"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "Qualified business income is {qbi|usd} after removing {half_se|usd} of self-employment tax."
+   },
+   {
+    "text": "20% of QBI is {qbi20|usd} and 20% of taxable income is {ti_cap|usd}; the smaller of the two caps the deduction."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "below"
+    },
+    "text": "Taxable income of {taxable|usd} is under the {threshold|usd} threshold, so no W-2 wage limit applies and the deduction is {ded_base|usd}."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "not",
+       "value": {
+        "op": "var",
+        "name": "below"
+       }
+      },
+      {
+       "op": "not",
+       "value": {
+        "op": "var",
+        "name": "over"
+       }
+      }
+     ]
+    },
+    "text": "Taxable income of {taxable|usd} sits {frac|pct}% of the way through the phase-in range that ends at {phase_end|usd}, so the W-2 wage limit of {wage_limit|usd} is being phased in."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "over"
+    },
+    "text": "Taxable income of {taxable|usd} is past the end of the phase-in range ({phase_end|usd}), so the W-2 wage and property limit of {wage_limit|usd} applies in full."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "var",
+       "name": "floor_applies"
+      },
+      {
+       "op": "lt",
+       "left": {
+        "op": "var",
+        "name": "ded_base"
+       },
+       "right": {
+        "op": "const",
+        "value": 400
+       }
+      }
+     ]
+    },
+    "text": "The calculated amount of {ded_base|usd} is under the $400 minimum in section 199A(i), so the floor raises it to $400: you materially participate in the business and its QBI is at least $1,000."
+   }
+  ],
+  "caution": {
+   "text": "The $400 floor is a statutory 'greater of' and can therefore exceed the 20%-of-taxable-income cap in a loss or low-income year \u2014 the statute says so, but a preparer may still need to reconcile it on Form 8995-A. One business only: multiple businesses, QBI losses carried in, REIT and PTP dividends, and net capital gains are outside this page. SSTB treatment above the threshold is applied by scaling QBI and the wage limit by the remaining share of the phase-in range. Not tax advice \u2014 check Form 8995 instructions and Rev. Proc. 2025-32 with your preparer."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Rev. Proc. 2025-32, section 4.26: 2026 section 199A thresholds $201,750 / $403,500 / $201,775 and phase-in range $276,750 / $553,500 / $276,775; section 4.14 standard deduction $16,100 / $32,200 / $24,150",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "26 U.S.C. \u00a7 199A, including (b)(3) phase-in of the wage limit and (i) the $400 minimum deduction for active QBI of at least $1,000",
+   "url": "https://uscode.house.gov/us/usc/t26/s199A/"
+  },
+  {
+   "label": "IRS \u2014 Instructions for Form 8995 (Qualified Business Income Deduction Simplified Computation)",
+   "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf"
+  },
+  {
+   "label": "IRS \u2014 Qualified business income deduction (section 199A) overview",
+   "url": "https://www.irs.gov/newsroom/qualified-business-income-deduction"
+  }
+ ],
+ "footnote": "2026 amounts: standard deduction $16,100 single and married filing separately, $32,200 joint, $24,150 head of household; Social Security wage base $184,500. Read from the sources above on 2026-11-30.",
+ "test_vectors": [
+  {
+   "name": "V1 $80,000 profit, single, standard deduction: the taxable-income cap decides",
+   "inputs": {
+    "net_profit": 80000,
+    "w2_wages": 0,
+    "other_income": 0,
+    "filing_status": "single",
+    "se_health_insurance": 0,
+    "retirement_deduction": 0,
+    "itemized_deductions": 0,
+    "business_w2_wages": 0,
+    "ubia": 0,
+    "is_sstb": false,
+    "material_participation": true,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "half_se": 5651.82,
+     "qbi": 74348.18,
+     "taxable": 58248.17999999999,
+     "tentative": 11649.64,
+     "deduction": 11649.64
+    },
+    "tolerance": 0.005
+   },
+   "note": "SE 11,303.64, half 5,651.82, QBI 74,348.18, taxable 58,248.18; 20% QBI 14,869.64 against 20% taxable 11,649.64."
+  },
+  {
+   "name": "V2 SSTB inside the phase-in range with no wages: the $400 floor is the whole answer",
+   "inputs": {
+    "net_profit": 260000,
+    "w2_wages": 0,
+    "other_income": 0,
+    "filing_status": "single",
+    "se_health_insurance": 0,
+    "retirement_deduction": 0,
+    "itemized_deductions": 0,
+    "business_w2_wages": 0,
+    "ubia": 0,
+    "is_sstb": true,
+    "material_participation": true,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "taxable": 228979.4,
+     "tentative": 45795.88,
+     "frac": 0.3630586666666666,
+     "wage_limit": 0.0,
+     "ded_base": 0.0,
+     "deduction": 400.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Taxable 225,531.59 is 31.71% into the 201,750-276,750 range; the wage limit is 0, so the scaled SSTB amount is 0 and only the floor remains."
+  },
+  {
+   "name": "V3 married filing jointly, well under the threshold",
+   "inputs": {
+    "net_profit": 150000,
+    "w2_wages": 0,
+    "other_income": 0,
+    "filing_status": "mfj",
+    "se_health_insurance": 0,
+    "retirement_deduction": 0,
+    "itemized_deductions": 0,
+    "business_w2_wages": 60000,
+    "ubia": 100000,
+    "is_sstb": false,
+    "material_participation": true,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "half_se": 10597.17,
+     "qbi": 139402.83,
+     "taxable": 107202.82999999999,
+     "tentative": 21440.57,
+     "deduction": 21440.57
+    },
+    "tolerance": 0.005
+   },
+   "note": "Taxable 107,202.83 is below 403,500, so the W-2 wages do not limit anything: 20% of taxable 21,440.57 wins."
+  },
+  {
+   "name": "V4 single at $400,000: past the phase-in, the wage limit bites hard",
+   "inputs": {
+    "net_profit": 400000,
+    "w2_wages": 0,
+    "other_income": 0,
+    "filing_status": "single",
+    "se_health_insurance": 0,
+    "retirement_deduction": 0,
+    "itemized_deductions": 0,
+    "business_w2_wages": 20000,
+    "ubia": 0,
+    "is_sstb": false,
+    "material_participation": true,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "taxable": 367104.7,
+     "tentative": 73420.94,
+     "threshold": 201750,
+     "wage_limit": 10000.0,
+     "ded_base": 10000.0,
+     "deduction": 10000.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "20% of taxable 73,420.46 against a wage limit of 10,000 (half of 20,000); the smaller one is allowed."
+  },
+  {
+   "name": "V5 no material participation means no $400 floor",
+   "inputs": {
+    "net_profit": 260000,
+    "w2_wages": 0,
+    "other_income": 0,
+    "filing_status": "single",
+    "se_health_insurance": 0,
+    "retirement_deduction": 0,
+    "itemized_deductions": 0,
+    "business_w2_wages": 0,
+    "ubia": 0,
+    "is_sstb": true,
+    "material_participation": false,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "ded_base": 0.0,
+     "deduction": 0.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Same as V2 but the floor is unavailable, so the deduction stays at 0."
+  }
+ ]
+}

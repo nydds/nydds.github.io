@@ -1,0 +1,809 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-HOME-001",
+ "title": "Home office deduction: the $5 simplified option against Form 8829 (2026)",
+ "tab_label": "Home office",
+ "description": "Work out both home-office methods for 2026 and see which gives the bigger deduction. The simplified option is $5 a square foot up to 300 sq ft ($1,500) with no depreciation and no carryover; the regular method runs the Form 8829 lines \u2014 mortgage interest and taxes first, then operating expenses limited by business profit, then depreciation, with whatever is left carried to next year.",
+ "inputs": [
+  {
+   "key": "office_sqft",
+   "type": "number",
+   "label": "Area used for the business (sq ft)",
+   "default": 150,
+   "min": 1,
+   "max": 4000,
+   "step": 10,
+   "hint": "Measured area used exclusively and regularly for the business."
+  },
+  {
+   "key": "home_sqft",
+   "type": "number",
+   "label": "Total area of the home (sq ft)",
+   "default": 1200,
+   "min": 1,
+   "max": 50000,
+   "step": 50,
+   "hint": "Finished living area, the way Form 8829 line 2 counts it."
+  },
+  {
+   "key": "rent",
+   "type": "number",
+   "label": "Rent paid for the home this year ($)",
+   "default": 14400,
+   "min": 0,
+   "max": 1000000,
+   "step": 100,
+   "hint": "Leave at 0 if you own the home."
+  },
+  {
+   "key": "mortgage_interest",
+   "type": "number",
+   "label": "Deductible mortgage interest ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 100,
+   "hint": "Form 8829 line 10. Homeowners only."
+  },
+  {
+   "key": "property_tax",
+   "type": "number",
+   "label": "Real estate taxes ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 100,
+   "hint": "Form 8829 line 11. Homeowners only."
+  },
+  {
+   "key": "utilities",
+   "type": "number",
+   "label": "Utilities for the whole home ($)",
+   "default": 2400,
+   "min": 0,
+   "max": 1000000,
+   "step": 100
+  },
+  {
+   "key": "insurance",
+   "type": "number",
+   "label": "Homeowner or renter insurance ($)",
+   "default": 1200,
+   "min": 0,
+   "max": 1000000,
+   "step": 100
+  },
+  {
+   "key": "repairs",
+   "type": "number",
+   "label": "Repairs and maintenance for the whole home ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 100
+  },
+  {
+   "key": "hoa",
+   "type": "number",
+   "label": "HOA or condo fees ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 100
+  },
+  {
+   "key": "other_expenses",
+   "type": "number",
+   "label": "Other indirect home expenses ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 100,
+   "hint": "Form 8829 line 22, applied by the business percentage."
+  },
+  {
+   "key": "depreciation",
+   "type": "number",
+   "label": "Depreciation of the whole home ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 100,
+   "hint": "Form 8829 Part III line 42. Regular method only \u2014 the simplified option allows none."
+  },
+  {
+   "key": "business_income",
+   "type": "number",
+   "label": "Profit before the home-office line ($)",
+   "default": 90000,
+   "min": 0,
+   "max": 10000000,
+   "step": 500,
+   "hint": "Schedule C line 29: gross income minus every business expense except the home office."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your federal marginal rate (%)",
+   "default": 22,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "area",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "office_sqft"
+    },
+    "right": {
+     "op": "var",
+     "name": "home_sqft"
+    }
+   },
+   "reason": "The business area is larger than the home area, so the business-use percentage cannot be computed.",
+   "alternative": "Enter the area actually used for business; it has to be smaller than the home."
+  }
+ ],
+ "steps": {
+  "pct": {
+   "op": "div",
+   "left": {
+    "op": "min",
+    "values": [
+     {
+      "op": "var",
+      "name": "office_sqft"
+     },
+     {
+      "op": "var",
+      "name": "home_sqft"
+     }
+    ]
+   },
+   "right": {
+    "op": "var",
+    "name": "home_sqft"
+   }
+  },
+  "simplified": {
+   "op": "mul",
+   "left": {
+    "op": "min",
+    "values": [
+     {
+      "op": "var",
+      "name": "office_sqft"
+     },
+     {
+      "op": "const",
+      "value": 300
+     }
+    ]
+   },
+   "right": {
+    "op": "const",
+    "value": 5
+   }
+  },
+  "line14": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "pct"
+      },
+      "right": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "mortgage_interest"
+       },
+       "right": {
+        "op": "var",
+        "name": "property_tax"
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line15": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "business_income"
+     },
+     "right": {
+      "op": "var",
+      "name": "line14"
+     }
+    }
+   ]
+  },
+  "operating": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "rent"
+       },
+       "right": {
+        "op": "var",
+        "name": "utilities"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "insurance"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "repairs"
+     }
+    },
+    "right": {
+     "op": "var",
+     "name": "hoa"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "other_expenses"
+   }
+  },
+  "line26": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "pct"
+      },
+      "right": {
+       "op": "var",
+       "name": "operating"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line27": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "line15"
+    },
+    {
+     "op": "var",
+     "name": "line26"
+    }
+   ]
+  },
+  "line28": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "line15"
+   },
+   "right": {
+    "op": "var",
+    "name": "line27"
+   }
+  },
+  "dep_business": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "pct"
+   },
+   "right": {
+    "op": "var",
+    "name": "depreciation"
+   }
+  },
+  "dep_allowed": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "line28"
+    },
+    {
+     "op": "var",
+     "name": "dep_business"
+    }
+   ]
+  },
+  "carryover": {
+   "op": "add",
+   "left": {
+    "op": "sub",
+    "left": {
+     "op": "var",
+     "name": "line26"
+    },
+    "right": {
+     "op": "var",
+     "name": "line27"
+    }
+   },
+   "right": {
+    "op": "sub",
+    "left": {
+     "op": "var",
+     "name": "dep_business"
+    },
+    "right": {
+     "op": "var",
+     "name": "dep_allowed"
+    }
+   }
+  },
+  "regular": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "line14"
+    },
+    "right": {
+     "op": "var",
+     "name": "line27"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "dep_allowed"
+   }
+  },
+  "best": {
+   "op": "max",
+   "values": [
+    {
+     "op": "var",
+     "name": "simplified"
+    },
+    {
+     "op": "var",
+     "name": "regular"
+    }
+   ]
+  },
+  "advantage": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "best"
+   },
+   "right": {
+    "op": "min",
+    "values": [
+     {
+      "op": "var",
+      "name": "simplified"
+     },
+     {
+      "op": "var",
+      "name": "regular"
+     }
+    ]
+   }
+  },
+  "income_tax_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "best"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "se_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "best"
+       },
+       "right": {
+        "op": "const",
+        "value": 0.9235
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 0.153
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "total_saved": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "income_tax_saved"
+   },
+   "right": {
+    "op": "var",
+    "name": "se_saved"
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Home-office deduction this year",
+   "value": {
+    "op": "var",
+    "name": "best"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Business-use percentage",
+    "value": {
+     "op": "var",
+     "name": "pct"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Simplified option: min(area, 300 sq ft) x $5",
+    "value": {
+     "op": "var",
+     "name": "simplified"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Regular method: interest and taxes moved to Schedule C (line 14)",
+    "value": {
+     "op": "var",
+     "name": "line14"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Regular method: operating expenses allowed (line 27)",
+    "value": {
+     "op": "var",
+     "name": "line27"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Regular method: depreciation allowed (line 33)",
+    "value": {
+     "op": "var",
+     "name": "dep_allowed"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Regular method total (line 34)",
+    "value": {
+     "op": "var",
+     "name": "regular"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Income limit still unused (line 15)",
+    "value": {
+     "op": "var",
+     "name": "line15"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Carried to next year (lines 43 and 44)",
+    "value": {
+     "op": "var",
+     "name": "carryover"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Income tax saved at your rate",
+    "value": {
+     "op": "var",
+     "name": "income_tax_saved"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Self-employment tax saved (15.3% x 92.35%)",
+    "value": {
+     "op": "var",
+     "name": "se_saved"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "{office_sqft|raw} of {home_sqft|raw} sq ft is {pct|pct}% of the home, so the regular method applies that share of each house cost."
+   },
+   {
+    "text": "Simplified option: {simplified|usd}. It is capped at 300 sq ft ($1,500), allows no depreciation and no recapture, and nothing can be carried over."
+   },
+   {
+    "when": {
+     "op": "ge",
+     "left": {
+      "op": "var",
+      "name": "regular"
+     },
+     "right": {
+      "op": "var",
+      "name": "simplified"
+     }
+    },
+    "text": "The regular method wins by {advantage|usd}: {regular|usd} against {simplified|usd}, and needs Form 8829 filed with the return."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "simplified"
+     },
+     "right": {
+      "op": "var",
+      "name": "regular"
+     }
+    },
+    "text": "The simplified option wins by {advantage|usd}: {simplified|usd} against {regular|usd}."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "carryover"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{carryover|usd} of house expense is over the profit limit this year. The regular method carries it to 2027 on line 43; the simplified option would simply lose it."
+   },
+   {
+    "text": "Both methods also cut self-employment tax on the same deduction, worth about {se_saved|usd} here on top of the {income_tax_saved|usd} of income tax."
+   }
+  ],
+  "caution": {
+   "text": "Under the regular method only the business share of mortgage interest and real estate taxes moves to Schedule C; the rest stays on Schedule A, so if you already itemize, the interest-and-taxes part is not a brand-new deduction, only the self-employment-tax saving on it is. A part-year home office, a daycare calculation, direct expenses, and a carryover carried in from 2025 are outside this page. Depreciation taken under the regular method is recaptured when you sell. Not tax advice \u2014 check Form 8829 instructions and Publication 587 with your preparer."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Simplified option for home office deduction: $5 per square foot, 300 sq ft maximum, no depreciation, no carryover (read 2026-11-30)",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction"
+  },
+  {
+   "label": "IRS \u2014 Form 8829 (2026), Expenses for Business Use of Your Home: lines 8-36 and the Part IV carryover",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8829.pdf"
+  },
+  {
+   "label": "IRS \u2014 Publication 587, Business Use of Your Home",
+   "url": "https://www.irs.gov/forms-pubs/about-publication-587"
+  }
+ ],
+ "footnote": "2026 form structure. Business use must be exclusive and regular; employees cannot claim it for years after 2017. Read from the IRS pages above on 2026-11-30.",
+ "test_vectors": [
+  {
+   "name": "V1 150 of 1,200 sq ft, renter: regular beats simplified by $1,500",
+   "inputs": {
+    "office_sqft": 150,
+    "home_sqft": 1200,
+    "rent": 14400,
+    "mortgage_interest": 0,
+    "property_tax": 0,
+    "utilities": 2400,
+    "insurance": 1200,
+    "repairs": 0,
+    "hoa": 0,
+    "other_expenses": 0,
+    "depreciation": 0,
+    "business_income": 90000,
+    "fed_rate": 22
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "pct": 0.125,
+     "simplified": 750,
+     "line14": 0.0,
+     "line26": 2250.0,
+     "line27": 2250.0,
+     "regular": 2250.0,
+     "best": 2250.0,
+     "advantage": 1500.0,
+     "se_saved": 317.91
+    },
+    "tolerance": 0.005
+   },
+   "note": "12.5% x $18,000 = $2,250 regular against $750 simplified; SE saving 2,250 x 0.9235 x 0.153 = 317.91."
+  },
+  {
+   "name": "V2 400 sq ft over the 300 sq ft cap, owner with interest, taxes and depreciation",
+   "inputs": {
+    "office_sqft": 400,
+    "home_sqft": 2000,
+    "rent": 0,
+    "mortgage_interest": 12000,
+    "property_tax": 6000,
+    "utilities": 3000,
+    "insurance": 1000,
+    "repairs": 2000,
+    "hoa": 0,
+    "other_expenses": 0,
+    "depreciation": 4000,
+    "business_income": 30000,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "pct": 0.2,
+     "simplified": 1500,
+     "line14": 3600.0,
+     "line27": 1200.0,
+     "dep_allowed": 800.0,
+     "regular": 5600.0,
+     "best": 5600.0,
+     "advantage": 4100.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "20% of 18,000 = 3,600 interest and tax; 20% of 6,000 = 1,200 operating; 20% of 4,000 = 800 depreciation; total 5,600."
+  },
+  {
+   "name": "V3 profit limit binds: operating expenses carry over and the simplified option wins",
+   "inputs": {
+    "office_sqft": 300,
+    "home_sqft": 1500,
+    "rent": 12000,
+    "mortgage_interest": 0,
+    "property_tax": 0,
+    "utilities": 0,
+    "insurance": 0,
+    "repairs": 0,
+    "hoa": 0,
+    "other_expenses": 0,
+    "depreciation": 0,
+    "business_income": 1000,
+    "fed_rate": 22
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "pct": 0.2,
+     "simplified": 1500,
+     "line15": 1000.0,
+     "line26": 2400.0,
+     "line27": 1000.0,
+     "carryover": 1400.0,
+     "regular": 1000.0,
+     "best": 1500
+    },
+    "tolerance": 0.005
+   },
+   "note": "20% of 12,000 = 2,400 but profit allows only 1,000; 1,400 carries; simplified 1,500 wins."
+  },
+  {
+   "name": "V4 area larger than the home stops the calculation",
+   "inputs": {
+    "office_sqft": 300,
+    "home_sqft": 200,
+    "rent": 14400,
+    "mortgage_interest": 0,
+    "property_tax": 0,
+    "utilities": 2400,
+    "insurance": 1200,
+    "repairs": 0,
+    "hoa": 0,
+    "other_expenses": 0,
+    "depreciation": 0,
+    "business_income": 90000,
+    "fed_rate": 22
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "area"
+   }
+  }
+ ]
+}

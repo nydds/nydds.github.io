@@ -1,0 +1,655 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-START-001",
+ "title": "Startup cost deduction: $5,000 now, 180 months after (2026)",
+ "tab_label": "Startup costs",
+ "description": "What the first year of a new business can deduct: the first $5,000 of start-up costs (reduced dollar for dollar once they pass $50,000), and the rest spread evenly over 180 months from the month the business opened. Organisation costs for a partnership or corporation get their own $5,000 and $50,000 \u2014 a separate test that most pages wrongly merge into one.",
+ "inputs": [
+  {
+   "key": "startup_costs",
+   "type": "number",
+   "label": "Start-up costs paid before opening ($)",
+   "default": 52000,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Investigation and pre-opening costs that would be deductible if the business were already running."
+  },
+  {
+   "key": "org_costs",
+   "type": "number",
+   "label": "Organisation costs for a partnership or corporation ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Legal and filing fees to create the entity; these get their own $5,000 and $50,000."
+  },
+  {
+   "key": "start_month",
+   "type": "number",
+   "label": "Month the business opened (1-12)",
+   "default": 5,
+   "min": 1,
+   "max": 12,
+   "step": 1
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your federal marginal rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "month",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "start_month"
+    },
+    "right": {
+     "op": "const",
+     "value": 12
+    }
+   },
+   "reason": "The opening month has to be between 1 and 12.",
+   "alternative": "Enter the month the business started, 1 for January."
+  }
+ ],
+ "steps": {
+  "phaseout": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "startup_costs"
+     },
+     "right": {
+      "op": "const",
+      "value": 50000
+     }
+    }
+   ]
+  },
+  "immediate": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "startup_costs"
+    },
+    {
+     "op": "max",
+     "values": [
+      {
+       "op": "const",
+       "value": 0
+      },
+      {
+       "op": "sub",
+       "left": {
+        "op": "const",
+        "value": 5000
+       },
+       "right": {
+        "op": "var",
+        "name": "phaseout"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "amortizable": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "startup_costs"
+   },
+   "right": {
+    "op": "var",
+    "name": "immediate"
+   }
+  },
+  "monthly": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "amortizable"
+   },
+   "right": {
+    "op": "const",
+    "value": 180
+   }
+  },
+  "months_active": {
+   "op": "sub",
+   "left": {
+    "op": "const",
+    "value": 13
+   },
+   "right": {
+    "op": "var",
+    "name": "start_month"
+   }
+  },
+  "monthly_round": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "monthly"
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "year1": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "immediate"
+      },
+      "right": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "monthly"
+       },
+       "right": {
+        "op": "var",
+        "name": "months_active"
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "org_phaseout": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "org_costs"
+     },
+     "right": {
+      "op": "const",
+      "value": 50000
+     }
+    }
+   ]
+  },
+  "org_immediate": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "org_costs"
+    },
+    {
+     "op": "max",
+     "values": [
+      {
+       "op": "const",
+       "value": 0
+      },
+      {
+       "op": "sub",
+       "left": {
+        "op": "const",
+        "value": 5000
+       },
+       "right": {
+        "op": "var",
+        "name": "org_phaseout"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "org_amortizable": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "org_costs"
+   },
+   "right": {
+    "op": "var",
+    "name": "org_immediate"
+   }
+  },
+  "org_monthly": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "org_amortizable"
+   },
+   "right": {
+    "op": "const",
+    "value": 180
+   }
+  },
+  "org_year1": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "org_immediate"
+      },
+      "right": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "org_monthly"
+       },
+       "right": {
+        "op": "var",
+        "name": "months_active"
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "total_year1": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "year1"
+   },
+   "right": {
+    "op": "var",
+    "name": "org_year1"
+   }
+  },
+  "annual_after": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "monthly"
+       },
+       "right": {
+        "op": "var",
+        "name": "org_monthly"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 12
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "remaining": {
+   "op": "sub",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "startup_costs"
+    },
+    "right": {
+     "op": "var",
+     "name": "org_costs"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "total_year1"
+   }
+  },
+  "tax_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "total_year1"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "First-year deduction",
+   "value": {
+    "op": "var",
+    "name": "total_year1"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Start-up costs deductible immediately",
+    "value": {
+     "op": "var",
+     "name": "immediate"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Amount spread over 180 months",
+    "value": {
+     "op": "var",
+     "name": "amortizable"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Monthly amortisation",
+    "value": {
+     "op": "var",
+     "name": "monthly_round"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Months counted in the opening year",
+    "value": {
+     "op": "var",
+     "name": "months_active"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Start-up part of the first-year deduction",
+    "value": {
+     "op": "var",
+     "name": "year1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Organisation costs deductible immediately",
+    "value": {
+     "op": "var",
+     "name": "org_immediate"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Organisation part of the first-year deduction",
+    "value": {
+     "op": "var",
+     "name": "org_year1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "First-year deduction",
+    "value": {
+     "op": "var",
+     "name": "total_year1"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Annual deduction after the first year",
+    "value": {
+     "op": "var",
+     "name": "annual_after"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Still to be deducted in later years",
+    "value": {
+     "op": "var",
+     "name": "remaining"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax saved this year at your rate",
+    "value": {
+     "op": "var",
+     "name": "tax_saved"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "The first $5,000 of {startup_costs|usd} is available at once: {immediate|usd} after the dollar-for-dollar reduction above $50,000."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "phaseout"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{startup_costs|usd} is past $50,000 by {phaseout|usd}, which cuts the immediate deduction by the same amount."
+   },
+   {
+    "text": "{amortizable|usd} is spread over 180 months at {monthly_round|usd} a month; opening in month {start_month|raw} counts {months_active|raw} months this year, so {year1|usd}."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "org_costs"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "Organisation costs of {org_costs|usd} have their own $5,000 and $50,000 test, adding {org_year1|usd} this year rather than sharing one limit."
+   },
+   {
+    "text": "The limit is not $50,000 of immediate deduction: section 195 has never been raised from $5,000, and the $50,000 in the statute is only the point where that $5,000 starts to disappear."
+   }
+  ],
+  "caution": {
+   "text": "The covered election has to be made on a timely filed return for the year the business opened, including extensions. Only costs that would be deductible if the business were already running qualify; land, vehicles and equipment are depreciated instead. A business that never opens leaves the costs to a loss on final disposition. Entering mid-month is ignored: the count runs from the first day of the opening month. Not tax advice \u2014 26 USC 195 and 26 CFR 1.195-1 control."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. \u00a7 195 \u2014 start-up expenditures: lesser of the costs or $5,000 reduced by the excess over $50,000, remainder over 180 months",
+   "url": "https://uscode.house.gov/us/usc/t26/s195/"
+  },
+  {
+   "label": "26 CFR 1.195-1 \u2014 election and the 180-month period",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8b3b2e0c2b2bd/section-1.195-1"
+  },
+  {
+   "label": "IRS \u2014 Internal Revenue Bulletin 2011-39, T.D. 9542 (start-up and organisational cost regulations)",
+   "url": "https://www.irs.gov/irb/2011-39_IRB"
+  }
+ ],
+ "footnote": "2026 law: section 195 was not changed by the OBBBA beyond a cross-reference to section 174A, so the $5,000 and $50,000 figures stand. Read from the sources above on 2026-11-30.",
+ "test_vectors": [
+  {
+   "name": "V1 $52,000 opening in May: the $5,000 shrinks to $3,000",
+   "inputs": {
+    "startup_costs": 52000,
+    "org_costs": 0,
+    "start_month": 5,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "phaseout": 2000,
+     "immediate": 3000,
+     "amortizable": 49000,
+     "monthly": 272.22222222222223,
+     "months_active": 8,
+     "year1": 5177.78,
+     "total_year1": 5177.78
+    },
+    "tolerance": 0.005
+   },
+   "note": "49,000 / 180 = 272.22 a month, eight months = 2,177.78, plus 3,000."
+  },
+  {
+   "name": "V2 $30,000 under the phase-out, opening in January",
+   "inputs": {
+    "startup_costs": 30000,
+    "org_costs": 0,
+    "start_month": 1,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "phaseout": 0,
+     "immediate": 5000,
+     "amortizable": 25000,
+     "year1": 6666.67,
+     "annual_after": 1666.67
+    },
+    "tolerance": 0.005
+   },
+   "note": "5,000 immediately plus 25,000 / 180 x 12 = 1,666.67."
+  },
+  {
+   "name": "V3 $60,000 opening in December: the immediate deduction is gone",
+   "inputs": {
+    "startup_costs": 60000,
+    "org_costs": 0,
+    "start_month": 12,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "phaseout": 10000,
+     "immediate": 0,
+     "amortizable": 60000,
+     "months_active": 1,
+     "year1": 333.33
+    },
+    "tolerance": 0.005
+   },
+   "note": "10,000 over the threshold wipes out the 5,000; one month of 333.33 remains."
+  },
+  {
+   "name": "V4 organisation costs keep their own $5,000",
+   "inputs": {
+    "startup_costs": 52000,
+    "org_costs": 10000,
+    "start_month": 1,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "year1": 6266.67,
+     "org_immediate": 5000,
+     "org_year1": 5333.33,
+     "total_year1": 11600.0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Start-up 6,266.67 plus organisation 5,333.33 = 11,600.00."
+  }
+ ]
+}

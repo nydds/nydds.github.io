@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small-business tax &amp; cost calculators (2026) — free, no sign-up</title>
-<meta name="description" content="Free 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, LLC state fees, New York publication cost, business checking net yield, loan payments and savings APY. Every figure links to its first-party source.">
+<meta name="description" content="Free 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, LLC state fees, New York publication cost, business checking net yield, loan payments, savings APY, home office, mileage, QBI, SEP vs solo 401(k), HSA, cost to hire, 1099 vs W-2, section 179 and startup costs. Every figure links to its first-party source.">
 <link rel="canonical" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="en" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="ko" href="https://nydds.github.io/smartcalc/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartCalc">
 <meta property="og:title" content="Small-business tax &amp; cost calculators (2026)">
-<meta property="og:description" content="Eight free calculators that answer one money question each — self-employment tax, estimated tax, S-corp vs LLC, state LLC fees, NY publication, business checking yield.">
+<meta property="og:description" content="Seventeen free calculators that answer one money question each — self-employment tax, estimated tax, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179 and startup costs.">
 <meta property="og:url" content="https://nydds.github.io/smartcalc/en/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -71,7 +71,7 @@
 <div class="wrap">
   <header class="site">
     <a class="home" href="https://nydds.github.io/smartcalc/en/">SmartCalc</a>
-    <span style="color:var(--muted);font-size:12.5px">Free calculators for US small-business owners · updated 2026-11-28</span>
+    <span style="color:var(--muted);font-size:12.5px">Free calculators for US small-business owners · updated 2026-11-30</span>
   </header>
 
   <p class="back" id="backline" hidden><a href="./" id="backlink">← All calculators</a></p>
@@ -82,7 +82,7 @@
   <!-- ==================== directory ==================== -->
   <section class="panel" id="directory">
     <h2>Pick a question</h2>
-    <p class="desc">Eight calculators, 2026 rules. Open one and the numbers update as you type.</p>
+    <p class="desc">Seventeen calculators, 2026 rules. Open one and the numbers update as you type.</p>
     <ul class="dir">
       <li><a href="?spec=EN-SE-001">
         <span class="badge">Self-employed</span>
@@ -124,6 +124,51 @@
         <span class="t">What does moving my savings earn?</span>
         <span class="d">Interest at your current APY against a higher one over the months you choose.</span>
       </a></li>
+      <li><a href="?spec=EN-HOME-001">
+        <span class="badge">Home office</span>
+        <span class="t">How much of my home can I deduct?</span>
+        <span class="d">$5 a square foot up to 300 sq ft against Form 8829, with the profit limit and the carryover.</span>
+      </a></li>
+      <li><a href="?spec=EN-MILE-001">
+        <span class="badge">Vehicle</span>
+        <span class="t">What is my driving worth in 2026?</span>
+        <span class="d">72.5 cents a mile to June 30 and 76 cents after, against actual car costs.</span>
+      </a></li>
+      <li><a href="?spec=EN-QBI-001">
+        <span class="badge">Pass-through</span>
+        <span class="t">How big is my section 199A deduction?</span>
+        <span class="d">20% of QBI capped by taxable income, the 2026 phase-in, and the $400 floor most calculators miss.</span>
+      </a></li>
+      <li><a href="?spec=EN-RET-001">
+        <span class="badge">Retirement</span>
+        <span class="t">SEP or solo 401(k) — and how much can I put in?</span>
+        <span class="d">The IRS worksheet: 20% of net earnings, $24,500 deferral, $72,000 limit, age catch-up.</span>
+      </a></li>
+      <li><a href="?spec=EN-HSA-001">
+        <span class="badge">Health</span>
+        <span class="t">How much can I put in an HSA?</span>
+        <span class="d">The 2026 limit prorated by months — and why it saves no self-employment tax.</span>
+      </a></li>
+      <li><a href="?spec=EN-HIRE-001">
+        <span class="badge">Hiring</span>
+        <span class="t">What will my first employee really cost?</span>
+        <span class="d">6.2% and 1.45%, federal and state unemployment, workers' comp and benefits on top of salary.</span>
+      </a></li>
+      <li><a href="?spec=EN-NEC-001">
+        <span class="badge">Contract or job</span>
+        <span class="t">What contract rate matches a $100,000 salary?</span>
+        <span class="d">Salary, benefits and payroll tax turned into a billable hourly rate.</span>
+      </a></li>
+      <li><a href="?spec=EN-179-001">
+        <span class="badge">Equipment</span>
+        <span class="t">Section 179 or 100% bonus?</span>
+        <span class="d">The $2,560,000 limit, the $32,000 SUV cap, the business-income limit and the carryforward.</span>
+      </a></li>
+      <li><a href="?spec=EN-START-001">
+        <span class="badge">Starting up</span>
+        <span class="t">What can I deduct before I open?</span>
+        <span class="d">$5,000 at once and 180 months of amortisation — and why the limit is not $50,000.</span>
+      </a></li>
     </ul>
   </section>
 
@@ -131,7 +176,7 @@
   <div id="calc-root"></div>
 
   <p class="foot" id="site-foot">
-    Figures and rules were read from the sources listed under each calculator on 2026-11-28. These are
+    Figures and rules were read from the sources listed under each calculator on 2026-11-30. These are
     estimators, not tax, legal or financial advice, and no page here accepts a payment or an account.
   </p>
   <p class="foot">Picking software too? Our <a href="https://nydds.github.io/smb-tools/">small-business software guides</a> compare 2026 list prices read from each vendor's own page.</p>
@@ -152,7 +197,7 @@
       "browserRequirements": "Requires JavaScript for live results; the formulas and sources are in the HTML.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "isAccessibleForFree": true,
-      "description": "Eight 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate comparison and savings APY comparison.",
+      "description": "Seventeen 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation and the startup-cost deduction.",
       "featureList": [
         "Self-employment tax estimator (2026 wage base $184,500)",
         "Q4 estimated tax safe harbor check",
@@ -161,7 +206,16 @@
         "New York LLC formation and publication cost",
         "Business checking net yield after fees",
         "Loan monthly payment comparison",
-        "Savings APY comparison"
+        "Savings APY comparison",
+        "Home office deduction: simplified $5 option against Form 8829",
+        "2026 standard mileage at 72.5 cents then 76 cents, against actual expenses",
+        "Section 199A QBI deduction with the 2026 phase-in and the $400 floor",
+        "SEP-IRA against a solo 401(k): Pub 560 worksheet steps 1-21",
+        "Self-employed HSA limit, proration and the missing self-employment tax saving",
+        "Cost of a first employee: employer payroll taxes, FUTA and SUTA",
+        "1099 against W-2: the contract rate that matches a salary",
+        "Section 179 against 100% bonus depreciation",
+        "Startup cost deduction: $5,000 now and 180 months of amortisation"
       ]
     },
     {
@@ -175,7 +229,16 @@
         { "@type": "ListItem", "position": 5, "name": "New York LLC publication cost", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-PUB-001" },
         { "@type": "ListItem", "position": 6, "name": "Business checking net yield", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-BK-001" },
         { "@type": "ListItem", "position": 7, "name": "Loan payment comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-LOAN-001" },
-        { "@type": "ListItem", "position": 8, "name": "Savings APY comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-APY-001" }
+        { "@type": "ListItem", "position": 8, "name": "Savings APY comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-APY-001" },
+        { "@type": "ListItem", "position": 9, "name": "Home office deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HOME-001" },
+        { "@type": "ListItem", "position": 10, "name": "Mileage deduction at both 2026 rates", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-MILE-001" },
+        { "@type": "ListItem", "position": 11, "name": "QBI deduction with the $400 floor", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-QBI-001" },
+        { "@type": "ListItem", "position": 12, "name": "SEP-IRA vs solo 401(k)", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-RET-001" },
+        { "@type": "ListItem", "position": 13, "name": "Self-employed HSA", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HSA-001" },
+        { "@type": "ListItem", "position": 14, "name": "Cost of a first employee", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HIRE-001" },
+        { "@type": "ListItem", "position": 15, "name": "1099 vs W-2 rate", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-NEC-001" },
+        { "@type": "ListItem", "position": 16, "name": "Section 179 vs bonus depreciation", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-179-001" },
+        { "@type": "ListItem", "position": 17, "name": "Startup cost deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-START-001" }
       ]
     },
     {

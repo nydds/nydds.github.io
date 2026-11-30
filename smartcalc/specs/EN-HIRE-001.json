@@ -1,0 +1,693 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-HIRE-001",
+ "title": "What a first employee really costs: 2026 employer taxes on top of salary",
+ "tab_label": "Hiring cost",
+ "description": "Budget the first hire: the employer's 6.2% Social Security up to the $184,500 wage base, 1.45% Medicare with no cap, federal unemployment of 0.6% on the first $7,000 after the maximum credit, the 2026 final credit reduction for California of 1.5%, your state's unemployment rate and wage base, workers' compensation, and the benefits you choose to offer.",
+ "inputs": [
+  {
+   "key": "salary",
+   "type": "number",
+   "label": "Annual salary you will pay ($)",
+   "default": 60000,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000
+  },
+  {
+   "key": "state_credit",
+   "type": "select",
+   "label": "State with a 2026 FUTA credit reduction",
+   "default": "none",
+   "options": [
+    {
+     "value": "none",
+     "label": "None (0%)"
+    },
+    {
+     "value": "ca",
+     "label": "California (1.5%)"
+    }
+   ],
+   "hint": "The Department of Labor's final 2026 list: California 1.5% after a benefit-cost-rate waiver; the Virgin Islands repaid its advance and is back to 0%."
+  },
+  {
+   "key": "suta_rate",
+   "type": "number",
+   "label": "State unemployment (SUTA) rate (%)",
+   "default": 2.7,
+   "min": 0,
+   "max": 15,
+   "step": 0.1,
+   "hint": "Your state's new-employer rate; it is set per employer, so enter the rate from your state's notice."
+  },
+  {
+   "key": "suta_wage_base",
+   "type": "number",
+   "label": "SUTA taxable wage base ($)",
+   "default": 9000,
+   "min": 0,
+   "max": 100000,
+   "step": 500,
+   "hint": "From your state's unemployment insurance agency; most states use $7,000 to $15,000."
+  },
+  {
+   "key": "benefits_annual",
+   "type": "number",
+   "label": "Benefits you will pay for this employee ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Health insurance, retirement match, paid leave beyond what the state requires."
+  },
+  {
+   "key": "wc_per_100",
+   "type": "number",
+   "label": "Workers' compensation rate ($ per $100 of payroll)",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 0.05,
+   "hint": "From the carrier's quote; office staff are often under $0.50."
+  }
+ ],
+ "tables": {
+  "credit": {
+   "type": "map",
+   "rows": {
+    "none": 0,
+    "ca": 0.015
+   }
+  }
+ },
+ "eligibility_gates": [
+  {
+   "id": "salary",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "salary"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "reason": "Enter the annual salary so the employer taxes can be computed.",
+   "alternative": "Any salary above zero works; the wage caps handle the rest."
+  }
+ ],
+ "steps": {
+  "ss": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "const",
+       "value": 0.062
+      },
+      "right": {
+       "op": "min",
+       "values": [
+        {
+         "op": "var",
+         "name": "salary"
+        },
+        {
+         "op": "const",
+         "value": 184500
+        }
+       ]
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "medicare": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "salary"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.0145
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "credit": {
+   "op": "lookup",
+   "table": "credit",
+   "key": {
+    "op": "var",
+    "name": "state_credit"
+   }
+  },
+  "futa": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "const",
+        "value": 0.006
+       },
+       "right": {
+        "op": "var",
+        "name": "credit"
+       }
+      },
+      "right": {
+       "op": "min",
+       "values": [
+        {
+         "op": "var",
+         "name": "salary"
+        },
+        {
+         "op": "const",
+         "value": 7000
+        }
+       ]
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "suta": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "suta_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      },
+      "right": {
+       "op": "min",
+       "values": [
+        {
+         "op": "var",
+         "name": "salary"
+        },
+        {
+         "op": "var",
+         "name": "suta_wage_base"
+        }
+       ]
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "wc": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "salary"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "wc_per_100"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "payroll_tax": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "ss"
+      },
+      "right": {
+       "op": "var",
+       "name": "medicare"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "futa"
+     }
+    },
+    "right": {
+     "op": "var",
+     "name": "suta"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "wc"
+   }
+  },
+  "total": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "payroll_tax"
+   },
+   "right": {
+    "op": "var",
+    "name": "benefits_annual"
+   }
+  },
+  "markup": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "total"
+   },
+   "right": {
+    "op": "var",
+    "name": "salary"
+   }
+  },
+  "monthly": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "var",
+       "name": "total"
+      },
+      "right": {
+       "op": "const",
+       "value": 12
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "hourly": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "var",
+       "name": "total"
+      },
+      "right": {
+       "op": "const",
+       "value": 2080
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "employee_fica": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "min",
+       "values": [
+        {
+         "op": "var",
+         "name": "salary"
+        },
+        {
+         "op": "const",
+         "value": 184500
+        }
+       ]
+      },
+      "right": {
+       "op": "const",
+       "value": 0.0765
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Total yearly cost of this employee",
+   "value": {
+    "op": "var",
+    "name": "total"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Employer Social Security (6.2%)",
+    "value": {
+     "op": "var",
+     "name": "ss"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Employer Medicare (1.45%)",
+    "value": {
+     "op": "var",
+     "name": "medicare"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Federal unemployment (0.6% plus any credit reduction)",
+    "value": {
+     "op": "var",
+     "name": "futa"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "State unemployment",
+    "value": {
+     "op": "var",
+     "name": "suta"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Workers' compensation",
+    "value": {
+     "op": "var",
+     "name": "wc"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Benefits",
+    "value": {
+     "op": "var",
+     "name": "benefits_annual"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Employer taxes and benefits",
+    "value": {
+     "op": "var",
+     "name": "total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cost as a share of salary",
+    "value": {
+     "op": "var",
+     "name": "markup"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Monthly budget",
+    "value": {
+     "op": "var",
+     "name": "monthly"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cost per hour at 2,080 hours",
+    "value": {
+     "op": "var",
+     "name": "hourly"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "The employee's own FICA withholding",
+    "value": {
+     "op": "var",
+     "name": "employee_fica"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "Social Security is 6.2% of the first $184,500 of wages, so {ss|usd} here; Medicare is 1.45% of all of it, {medicare|usd}."
+   },
+   {
+    "text": "Federal unemployment is 6.0% on the first $7,000 less the 5.4% maximum credit, which leaves 0.6% and {futa|usd} here."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "credit"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "Your state is on the Department of Labor's final 2026 credit-reduction list at {credit|pct}%, so federal unemployment is charged at 2.1% of the first $7,000 instead of 0.6%, giving {futa|usd}."
+   },
+   {
+    "text": "State unemployment uses the rate and wage base you entered, so {suta|usd}; a first-year rate is almost never the same as the rate on your state's website headline."
+   },
+   {
+    "text": "The employee also pays {employee_fica|usd} of Social Security and Medicare out of the same salary \u2014 that part is not your cost."
+   }
+  ],
+  "caution": {
+   "text": "State unemployment rates are experience-rated per employer, so the rate you enter should come from your state agency's notice; the tax base varies too. The additional 0.9% Medicare tax is withheld from the employee and is not an employer cost. State disability, paid family leave, and local taxes are not included; neither is the cost of recruiting, onboarding, or payroll software. Not tax or legal advice \u2014 Publication 15, the Department of Labor credit-reduction table and your state's new-employer packet control."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Publication 15 (2026), Employer's Tax Guide: Social Security 6.2% to a $184,500 wage base, Medicare 1.45% with no limit",
+   "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf"
+  },
+  {
+   "label": "U.S. Department of Labor \u2014 FUTA credit reductions: 6.0% on the first $7,000 less a 5.4% maximum credit, plus any state credit reduction",
+   "url": "https://oui.doleta.gov/unemploy/futa_credit.asp"
+  },
+  {
+   "label": "U.S. Department of Labor \u2014 Final 2026 FUTA credit reductions (updated 2026-11-10): California 1.5% after a BCR waiver; the Virgin Islands repaid before November 10 and is 0%",
+   "url": "https://oui.doleta.gov/unemploy/docs/final_credit_states_2026.xlsx"
+  },
+  {
+   "label": "Social Security Administration \u2014 contribution and benefit base: $184,500 for 2026",
+   "url": "https://www.ssa.gov/oact/COLA/cbb.html"
+  }
+ ],
+ "footnote": "2026 rates. Federal figures read from the sources above on 2026-11-30; every state rate in the tool is your input, because no single table of new-employer rates is published by the states.",
+ "test_vectors": [
+  {
+   "name": "V1 $60,000 in a state with no credit reduction",
+   "inputs": {
+    "salary": 60000,
+    "state_credit": "none",
+    "suta_rate": 2.7,
+    "suta_wage_base": 9000,
+    "benefits_annual": 0,
+    "wc_per_100": 0
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "ss": 3720.0,
+     "medicare": 870.0,
+     "futa": 42.0,
+     "suta": 243.0,
+     "total": 4875.0,
+     "markup": 0.08125,
+     "monthly": 406.25
+    },
+    "tolerance": 0.005
+   },
+   "note": "3,720 + 870 + 42 + 243 = 4,875, which is 8.125% of salary."
+  },
+  {
+   "name": "V2 California: the 1.5% credit reduction adds $105 on the first $7,000",
+   "inputs": {
+    "salary": 60000,
+    "state_credit": "ca",
+    "suta_rate": 3.5,
+    "suta_wage_base": 7000,
+    "benefits_annual": 0,
+    "wc_per_100": 0
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "futa": 147.0,
+     "suta": 245.0,
+     "total": 4982.0,
+     "markup": 0.08303333333333333
+    },
+    "tolerance": 0.005
+   },
+   "note": "2.1% x 7,000 = 147 FUTA and 3.5% x 7,000 = 245 SUTA; total 4,982."
+  },
+  {
+   "name": "V3 $200,000 salary: Social Security stops at the wage base",
+   "inputs": {
+    "salary": 200000,
+    "state_credit": "none",
+    "suta_rate": 2.7,
+    "suta_wage_base": 9000,
+    "benefits_annual": 0,
+    "wc_per_100": 0
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "ss": 11439.0,
+     "medicare": 2900.0,
+     "futa": 42.0,
+     "suta": 243.0,
+     "total": 14624.0,
+     "markup": 0.07312
+    },
+    "tolerance": 0.005
+   },
+   "note": "6.2% of 184,500 = 11,439.00 while Medicare runs on the whole 200,000."
+  },
+  {
+   "name": "V4 benefits and workers' compensation added",
+   "inputs": {
+    "salary": 60000,
+    "state_credit": "none",
+    "suta_rate": 2.7,
+    "suta_wage_base": 9000,
+    "benefits_annual": 7200,
+    "wc_per_100": 0.45
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "wc": 270.0,
+     "payroll_tax": 5145.0,
+     "total": 12345.0,
+     "hourly": 5.94
+    },
+    "tolerance": 0.005
+   },
+   "note": "0.45 per 100 of 60,000 = 270; 4,875 + 270 + 7,200 = 12,345."
+  }
+ ]
+}

@@ -1,0 +1,708 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-HSA-001",
+ "title": "Self-employed HSA: the 2026 limit and what it really saves",
+ "tab_label": "HSA",
+ "description": "The 2026 health savings account limit for a high-deductible plan \u2014 $4,400 self only or $8,750 family, plus $1,000 from age 55 \u2014 prorated for the months you were eligible, net of any employer contribution. It also shows the part most calculators get wrong for the self-employed: an HSA deduction is already excluded from income, so it saves income tax but saves nothing at all in self-employment tax.",
+ "inputs": [
+  {
+   "key": "coverage",
+   "type": "select",
+   "label": "Health plan coverage",
+   "default": "self",
+   "options": [
+    {
+     "value": "self",
+     "label": "Self only"
+    },
+    {
+     "value": "family",
+     "label": "Family"
+    }
+   ]
+  },
+  {
+   "key": "age",
+   "type": "number",
+   "label": "Your age at the end of 2026",
+   "default": 45,
+   "min": 16,
+   "max": 100,
+   "step": 1,
+   "hint": "The $1,000 catch-up starts at 55."
+  },
+  {
+   "key": "months_eligible",
+   "type": "number",
+   "label": "Months in 2026 you were covered by an eligible HDHP",
+   "default": 12,
+   "min": 1,
+   "max": 12,
+   "step": 1,
+   "hint": "Count a month if you were eligible on its first day."
+  },
+  {
+   "key": "last_month_rule",
+   "type": "toggle",
+   "label": "I was eligible on December 1 and will stay eligible through 2027",
+   "default": false,
+   "hint": "The last-month rule lets a full-year contribution stand if you remain HSA-eligible for the whole of 2027."
+  },
+  {
+   "key": "employer_contrib",
+   "type": "number",
+   "label": "Employer contributions to your HSA ($)",
+   "default": 0,
+   "min": 0,
+   "max": 100000,
+   "step": 100,
+   "hint": "A one-person business has none; count any an outside employer made."
+  },
+  {
+   "key": "planned_contrib",
+   "type": "number",
+   "label": "What you plan to contribute ($)",
+   "default": 4400,
+   "min": 0,
+   "max": 100000,
+   "step": 100
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your federal marginal rate (%)",
+   "default": 22,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "key": "state_rate",
+   "type": "number",
+   "label": "Your state marginal rate (%)",
+   "default": 5,
+   "min": 0,
+   "max": 20,
+   "step": 1
+  }
+ ],
+ "tables": {
+  "hsa_base": {
+   "type": "map",
+   "rows": {
+    "self": 4400,
+    "family": 8750
+   }
+  }
+ },
+ "eligibility_gates": [
+  {
+   "id": "months",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "months_eligible"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "reason": "At least one month of eligible coverage is needed for any contribution.",
+   "alternative": "Count the months you were covered by a qualifying high-deductible plan on the first day of the month."
+  }
+ ],
+ "steps": {
+  "base": {
+   "op": "lookup",
+   "table": "hsa_base",
+   "key": {
+    "op": "var",
+    "name": "coverage"
+   }
+  },
+  "catch_up": {
+   "op": "if",
+   "cond": {
+    "op": "ge",
+    "left": {
+     "op": "var",
+     "name": "age"
+    },
+    "right": {
+     "op": "const",
+     "value": 55
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 1000
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "limit": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "base"
+   },
+   "right": {
+    "op": "var",
+    "name": "catch_up"
+   }
+  },
+  "months": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "last_month_rule"
+   },
+   "then": {
+    "op": "const",
+    "value": 12
+   },
+   "else": {
+    "op": "var",
+    "name": "months_eligible"
+   }
+  },
+  "prorated": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "limit"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "months"
+       },
+       "right": {
+        "op": "const",
+        "value": 12
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "room": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "prorated"
+     },
+     "right": {
+      "op": "var",
+      "name": "employer_contrib"
+     }
+    }
+   ]
+  },
+  "contribution": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "planned_contrib"
+    },
+    {
+     "op": "var",
+     "name": "room"
+    }
+   ]
+  },
+  "excess": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "planned_contrib"
+     },
+     "right": {
+      "op": "var",
+      "name": "room"
+     }
+    }
+   ]
+  },
+  "income_saved": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "contribution"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "add",
+        "left": {
+         "op": "var",
+         "name": "fed_rate"
+        },
+        "right": {
+         "op": "var",
+         "name": "state_rate"
+        }
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "se_saved": {
+   "op": "const",
+   "value": 0
+  },
+  "w2_fica": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "contribution"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.0765
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "business_equiv": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "contribution"
+       },
+       "right": {
+        "op": "const",
+        "value": 0.9235
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 0.153
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "penalty": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "excess"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.06
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "room_left": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "room"
+   },
+   "right": {
+    "op": "var",
+    "name": "contribution"
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "HSA contribution allowed for 2026",
+   "value": {
+    "op": "var",
+    "name": "contribution"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Contribution limit for this coverage",
+    "value": {
+     "op": "var",
+     "name": "limit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Prorated for months of eligible coverage",
+    "value": {
+     "op": "var",
+     "name": "prorated"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Less employer contributions already made",
+    "value": {
+     "op": "var",
+     "name": "employer_contrib"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Room left for your own contribution",
+    "value": {
+     "op": "var",
+     "name": "room"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Income tax saved (federal plus state)",
+    "value": {
+     "op": "var",
+     "name": "income_saved"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Self-employment tax saved",
+    "value": {
+     "op": "var",
+     "name": "se_saved"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "What the same contribution saves a W-2 employee in FICA",
+    "value": {
+     "op": "var",
+     "name": "w2_fica"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "What the same money would save as a Schedule C expense",
+    "value": {
+     "op": "var",
+     "name": "business_equiv"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Room still unused",
+    "value": {
+     "op": "var",
+     "name": "room_left"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "6% excise tax if you contribute the excess",
+    "value": {
+     "op": "var",
+     "name": "penalty"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "catch_up"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "The 2026 limit is {base|usd} for this coverage plus the {catch_up|usd} catch-up from age 55, so {limit|usd}."
+   },
+   {
+    "when": {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "catch_up"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "The 2026 limit is {limit|usd} for this coverage. The $1,000 catch-up starts at age 55."
+   },
+   {
+    "when": {
+     "op": "lt",
+     "left": {
+      "op": "var",
+      "name": "months"
+     },
+     "right": {
+      "op": "const",
+      "value": 12
+     }
+    },
+    "text": "{months|raw} of 12 months of eligibility prorates the limit to {prorated|usd}."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "employer_contrib"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{employer_contrib|usd} of employer contributions shares the same limit, leaving {room|usd} for you."
+   },
+   {
+    "text": "Contributing {contribution|usd} saves {income_saved|usd} of income tax at {fed_rate|raw}% federal and {state_rate|raw}% state."
+   },
+   {
+    "text": "It saves nothing in self-employment tax: an HSA contribution is an adjustment on Schedule 1, not a Schedule C expense, so the 15.3% is unaffected."
+   },
+   {
+    "text": "A W-2 employee contributing the same {contribution|usd} through payroll also avoids {w2_fica|usd} of FICA \u2014 that is the gap this account cannot close for you."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "excess"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{excess|usd} is over the limit and would carry a 6% excise tax of {penalty|usd} unless it is withdrawn by the due date."
+   }
+  ],
+  "caution": {
+   "text": "An HSA needs a qualifying high-deductible plan and no disqualifying coverage; bronze and catastrophic exchange plans now count as high deductible (Notice 2026-5), marketplace silver and gold plans do not. Money spent on non-medical costs before 65 is taxed and carries a 20% penalty. If you claim the last-month rule you must keep eligible coverage through the whole of 2027 or the extra contribution becomes taxable. Some states tax HSA contributions. Not tax advice \u2014 Publication 969 and the plan documents control."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS \u2014 Rev. Proc. 2025-19: 2026 HSA limits $4,400 self-only and $8,750 family; HDHP minimum deductible $1,700 / $3,400; out-of-pocket maximum $8,500 / $17,000",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf"
+  },
+  {
+   "label": "IRS \u2014 Publication 969, Health Savings Accounts and Other Tax-Favored Health Plans (proration, last-month rule, $1,000 catch-up)",
+   "url": "https://www.irs.gov/publications/p969"
+  },
+  {
+   "label": "IRS \u2014 Notice 2026-5: bronze and catastrophic exchange plans treated as high-deductible plans (OBBBA section 71307)",
+   "url": "https://www.irs.gov/pub/irs-drop/n-26-05.pdf"
+  }
+ ],
+ "footnote": "2026 amounts and the Schedule 1 / Schedule SE split. Read from the sources above on 2026-11-30; HSA limits are set by the IRS each spring, so this page will change before the 2027 tax year.",
+ "test_vectors": [
+  {
+   "name": "V1 Self only at 45, full year, $4,400",
+   "inputs": {
+    "coverage": "self",
+    "age": 45,
+    "months_eligible": 12,
+    "last_month_rule": false,
+    "employer_contrib": 0,
+    "planned_contrib": 4400,
+    "fed_rate": 22,
+    "state_rate": 5
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "limit": 4400,
+     "prorated": 4400.0,
+     "contribution": 4400,
+     "income_saved": 1188.0,
+     "se_saved": 0,
+     "w2_fica": 336.6,
+     "business_equiv": 621.7
+    },
+    "tolerance": 0.005
+   },
+   "note": "4,400 x 27% = 1,188.00 income tax; 4,400 x 0.9235 x 0.153 = 621.70 if it had been a business expense."
+  },
+  {
+   "name": "V2 Family at 57: the catch-up makes the limit $9,750",
+   "inputs": {
+    "coverage": "family",
+    "age": 57,
+    "months_eligible": 12,
+    "last_month_rule": false,
+    "employer_contrib": 0,
+    "planned_contrib": 9750,
+    "fed_rate": 24,
+    "state_rate": 6
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "base": 8750,
+     "catch_up": 1000,
+     "limit": 9750,
+     "contribution": 9750,
+     "income_saved": 2925.0,
+     "w2_fica": 745.88
+    },
+    "tolerance": 0.005
+   },
+   "note": "9,750 x 30% = 2,925.00."
+  },
+  {
+   "name": "V3 Seven months of eligibility prorates the family limit",
+   "inputs": {
+    "coverage": "family",
+    "age": 57,
+    "months_eligible": 7,
+    "last_month_rule": false,
+    "employer_contrib": 0,
+    "planned_contrib": 9750,
+    "fed_rate": 24,
+    "state_rate": 6
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "months": 7,
+     "prorated": 5687.5,
+     "room": 5687.5,
+     "contribution": 5687.5,
+     "excess": 4062.5,
+     "penalty": 243.75,
+     "income_saved": 1706.25
+    },
+    "tolerance": 0.005
+   },
+   "note": "9,750 x 7/12 = 5,687.50 allowed; 4,062.50 over and 6% of it is 243.75."
+  },
+  {
+   "name": "V4 The last-month rule restores the full-year limit",
+   "inputs": {
+    "coverage": "family",
+    "age": 57,
+    "months_eligible": 7,
+    "last_month_rule": true,
+    "employer_contrib": 0,
+    "planned_contrib": 9750,
+    "fed_rate": 24,
+    "state_rate": 6
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "months": 12,
+     "prorated": 9750.0,
+     "contribution": 9750,
+     "excess": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Eligible on December 1 means the full 9,750 can be contributed if 2027 stays eligible."
+  }
+ ]
+}

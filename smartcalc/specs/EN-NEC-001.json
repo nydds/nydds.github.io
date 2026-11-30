@@ -1,0 +1,598 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-NEC-001",
+ "title": "1099 vs W-2: the contract rate that matches a salary (2026)",
+ "tab_label": "1099 vs W-2",
+ "description": "Work out the contract revenue that leaves you where a salary would have: the salary, the employee half of Social Security and Medicare you no longer have paid for you, the benefits you now buy yourself (42.87% of wages in the Bureau of Labor Statistics' June 2026 private-industry data), the business expenses the contract must carry, and the 15.3% self-employment tax on 92.35% of profit.",
+ "inputs": [
+  {
+   "key": "w2_salary",
+   "type": "number",
+   "label": "The W-2 salary you are comparing against ($)",
+   "default": 100000,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000
+  },
+  {
+   "key": "benefits_value",
+   "type": "number",
+   "label": "Value of the benefits that salary comes with ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Leave at 0 to use the BLS private-industry average of 42.87% of wages."
+  },
+  {
+   "key": "billable_hours",
+   "type": "number",
+   "label": "Hours you can bill in a year",
+   "default": 1800,
+   "min": 1,
+   "max": 5000,
+   "step": 50,
+   "hint": "A 2,080-hour year less vacation, holidays, admin and sales time."
+  },
+  {
+   "key": "contractor_expenses",
+   "type": "number",
+   "label": "Business expenses the contract must cover ($)",
+   "default": 5000,
+   "min": 0,
+   "max": 1000000,
+   "step": 500,
+   "hint": "Software, insurance, equipment, accounting \u2014 costs a W-2 job absorbs."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "salary",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "w2_salary"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "reason": "Enter the salary you are comparing against.",
+   "alternative": "Any salary above zero works."
+  },
+  {
+   "id": "hours",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "billable_hours"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "reason": "Billable hours are needed to turn revenue into an hourly rate.",
+   "alternative": "Use something like 1,600 to 1,800 hours for a full-time freelancer."
+  }
+ ],
+ "steps": {
+  "benefits": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "benefits_value"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "var",
+    "name": "benefits_value"
+   },
+   "else": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "w2_salary"
+       },
+       "right": {
+        "op": "const",
+        "value": 0.4287
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "employee_fica": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "min",
+       "values": [
+        {
+         "op": "var",
+         "name": "w2_salary"
+        },
+        {
+         "op": "const",
+         "value": 184500
+        }
+       ]
+      },
+      "right": {
+       "op": "const",
+       "value": 0.0765
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cash_target": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "w2_salary"
+       },
+       "right": {
+        "op": "var",
+        "name": "benefits"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "employee_fica"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "p1": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "cash_target"
+   },
+   "right": {
+    "op": "const",
+    "value": 0.8587045
+   }
+  },
+  "p2": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "cash_target"
+    },
+    "right": {
+     "op": "const",
+     "value": 22878
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 0.9732185
+   }
+  },
+  "profit_needed": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "if",
+      "cond": {
+       "op": "le",
+       "left": {
+        "op": "mul",
+        "left": {
+         "op": "var",
+         "name": "p1"
+        },
+        "right": {
+         "op": "const",
+         "value": 0.9235
+        }
+       },
+       "right": {
+        "op": "const",
+        "value": 184500
+       }
+      },
+      "then": {
+       "op": "var",
+       "name": "p1"
+      },
+      "else": {
+       "op": "var",
+       "name": "p2"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "revenue": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "profit_needed"
+   },
+   "right": {
+    "op": "var",
+    "name": "contractor_expenses"
+   }
+  },
+  "rate": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "revenue"
+   },
+   "right": {
+    "op": "var",
+    "name": "billable_hours"
+   }
+  },
+  "w2_hourly": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "w2_salary"
+   },
+   "right": {
+    "op": "const",
+    "value": 2080
+   }
+  },
+  "multiplier": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "rate"
+   },
+   "right": {
+    "op": "var",
+    "name": "w2_hourly"
+   }
+  },
+  "mult_pct": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "multiplier"
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "rate_hours_down": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "revenue"
+   },
+   "right": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "billable_hours"
+    },
+    "right": {
+     "op": "const",
+     "value": 0.9
+    }
+   }
+  },
+  "capped": {
+   "op": "gt",
+   "left": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "p1"
+    },
+    "right": {
+     "op": "const",
+     "value": 0.9235
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 184500
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Contract rate per billable hour",
+   "value": {
+    "op": "var",
+    "name": "rate"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Benefits assumed (BLS average unless entered)",
+    "value": {
+     "op": "var",
+     "name": "benefits"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Employee FICA the salary already covers",
+    "value": {
+     "op": "var",
+     "name": "employee_fica"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cash the contract has to replace",
+    "value": {
+     "op": "var",
+     "name": "cash_target"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Business profit needed before self-employment tax",
+    "value": {
+     "op": "var",
+     "name": "profit_needed"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Contract revenue including expenses",
+    "value": {
+     "op": "var",
+     "name": "revenue"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Rate per billable hour",
+    "value": {
+     "op": "var",
+     "name": "rate"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "W-2 hourly equivalent at 2,080 hours",
+    "value": {
+     "op": "var",
+     "name": "w2_hourly"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Contract rate as a share of the salary rate (%)",
+    "value": {
+     "op": "var",
+     "name": "mult_pct"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Rate if billable hours fall 10%",
+    "value": {
+     "op": "var",
+     "name": "rate_hours_down"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "{w2_salary|usd} a year is {w2_hourly|usd} an hour over 2,080 hours."
+   },
+   {
+    "text": "The contract has to replace {cash_target|usd} of cash and benefits, and self-employment tax takes its cut before that, so profit needs to reach {profit_needed|usd}."
+   },
+   {
+    "text": "Adding {contractor_expenses|usd} of business expenses means {revenue|usd} of revenue across {billable_hours|raw} billable hours: {rate|usd} an hour, {mult_pct|raw}% of the salary rate."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "capped"
+    },
+    "text": "Above the $184,500 Social Security wage base the Social Security part stops growing while Medicare keeps going, and this figure takes that into account."
+   },
+   {
+    "text": "Lose 10% of billable hours and the same revenue needs {rate_hours_down|usd} an hour \u2014 that sensitivity, not the multiplier, is what usually breaks a freelance budget."
+   }
+  ],
+  "caution": {
+   "text": "This is a before-income-tax comparison: it equalises cash and payroll tax, not brackets, the QBI deduction, retirement contributions or health insurance bought through the business. The 42.87% benefits average is private industry as a whole; a specific offer may be worth more or less, so enter the real number when you have it. Contract work also carries the risk of unpaid invoices, gaps between contracts and no unemployment insurance. An employer that misclassifies an employee as a 1099 contractor faces back taxes and penalties \u2014 the label is set by the facts, not the contract. Not tax or legal advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "BLS \u2014 Employer Costs for Employee Compensation, June 2026 (USDL-26-1494): private industry $46.89 an hour, wages $32.82 (70.0%), benefits $14.07 (30.0%)",
+   "url": "https://www.bls.gov/news.release/ecec.htm"
+  },
+  {
+   "label": "IRS \u2014 Publication 15 (2026): the 7.65% employee share of Social Security and Medicare and the $184,500 wage base",
+   "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf"
+  },
+  {
+   "label": "IRS \u2014 Self-employment tax: 15.3% (12.4% plus 2.9%) on 92.35% of net earnings",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes"
+  },
+  {
+   "label": "Social Security Administration \u2014 contribution and benefit base: $184,500 for 2026",
+   "url": "https://www.ssa.gov/oact/COLA/cbb.html"
+  }
+ ],
+ "footnote": "Pre-income-tax equivalence for one person, 2026 rates. The 42.87% benefits default is 14.07 / 32.82 from the BLS release above. Read on 2026-11-30.",
+ "test_vectors": [
+  {
+   "name": "V1 $100,000 salary with the BLS average benefits",
+   "inputs": {
+    "w2_salary": 100000,
+    "benefits_value": 0,
+    "billable_hours": 1800,
+    "contractor_expenses": 5000
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "benefits": 42870.0,
+     "employee_fica": 7650.0,
+     "cash_target": 135220.0,
+     "profit_needed": 157469.77,
+     "revenue": 162469.77,
+     "rate": 90.26098333333333,
+     "multiplier": 1.8774284533333332
+    },
+    "tolerance": 0.005
+   },
+   "note": "Benefits 42,870 (42.87% of 100,000); cash target 135,220; profit 157,470; 162,470 over 1,800 hours."
+  },
+  {
+   "name": "V2 $15,000 of actual benefits, the worked example in the research note",
+   "inputs": {
+    "w2_salary": 100000,
+    "benefits_value": 15000,
+    "billable_hours": 1800,
+    "contractor_expenses": 5000
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "cash_target": 107350.0,
+     "profit_needed": 125013.9,
+     "revenue": 130013.9,
+     "rate": 72.22994444444444,
+     "multiplier": 1.5023828444444443
+    },
+    "tolerance": 0.005
+   },
+   "note": "107,350 / 0.8587045 = 125,013.90, plus 5,000 expenses over 1,800 hours = 72.23."
+  },
+  {
+   "name": "V3 $150,000 salary, 1,500 billable hours",
+   "inputs": {
+    "w2_salary": 150000,
+    "benefits_value": 30000,
+    "billable_hours": 1500,
+    "contractor_expenses": 0
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "employee_fica": 11475.0,
+     "cash_target": 168525.0,
+     "profit_needed": 196254.94,
+     "rate": 130.83662666666666
+    },
+    "tolerance": 0.005
+   },
+   "note": "Employee FICA 11,475; cash target 168,525."
+  },
+  {
+   "name": "V4 $250,000 salary: the Social Security cap branch",
+   "inputs": {
+    "w2_salary": 250000,
+    "benefits_value": 0,
+    "billable_hours": 2000,
+    "contractor_expenses": 0
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "employee_fica": 14114.25,
+     "profit_needed": 376008.83,
+     "rate": 188.004415
+    },
+    "tolerance": 0.005
+   },
+   "note": "Employee FICA stops at 14,114.25 on the 184,500 base; the profit figure uses the capped branch."
+  }
+ ]
+}
