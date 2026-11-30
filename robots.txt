@@ -3,3 +3,6 @@ Allow: /
 
 Sitemap: https://nydds.github.io/sitemap.xml
 Sitemap: https://nydds.github.io/smb-tools/sitemap.xml
+Sitemap: https://nydds.github.io/summonsdesk/sitemap.xml
+Sitemap: https://nydds.github.io/caremyshop/sitemap.xml
+Sitemap: https://nydds.github.io/recall-rescue/sitemap.xml
