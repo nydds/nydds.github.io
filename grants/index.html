@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Window · 연방 그랜트 적격 사전 판정</title>
+<meta name="description" content="grants.gov 공고 원문과 ProPublica 990 공시를 대조해, 한인·아시아계 비영리 단체가 지금 창에서 신청할 만한 연방 공고를 신청·보류·제외로 판정합니다. 신청서 대필·제출 대행이 아닙니다.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="canonical" href="https://nydds.github.io/grants/">
+<meta name="theme-color" content="#12304f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grant Window">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Grant Window · 연방 그랜트 적격 사전 판정">
+<meta property="og:description" content="공고 원문의 신청자 자격 문장과 단체의 990을 대조해 신청·보류·제외로 판정합니다. 무료 Match 3부터.">
+<meta property="og:url" content="https://nydds.github.io/grants/">
+<meta name="twitter:card" content="summary">
+<!--
+  Grant Window landing draft. Branch: nina/grant-window-draft
+  Intake channel is NOT wired yet. Before any publication, set INTAKE_EMAIL in the
+  script at the bottom of this file. The CareMyShop intake address is not used for
+  this product; do not reuse it here.
+-->
+<style>
+  :root{
+    --ink:#0f1c2e; --body:#2b3a4c; --muted:#5c6c7e;
+    --navy:#12304f; --navy-2:#1b4368; --line:#dde5ef; --bg:#f6f8fb; --card:#ffffff;
+    --go:#0e7a4f; --hold:#a2630a; --nogo:#a8271f; --accent:#1d6fd0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.62;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+  h1,h2,h3,h4{color:var(--ink);line-height:1.28;letter-spacing:-.01em}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99}
+
+  /* header */
+  .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+  .site-header .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:18px}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--navy),#2a6aa8);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.02em}
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .site-nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+  .site-nav a{color:var(--body);font-weight:600}
+  .site-nav a:hover{color:var(--accent)}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#eef4fb 0%,#f8fbff 62%,var(--bg) 100%);border-bottom:1px solid var(--line);padding:44px 0 36px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--navy-2);background:#e3edf9;border:1px solid #c9dcf3;border-radius:999px;padding:5px 12px;margin-bottom:16px}
+  .hero h1{font-size:34px;margin:0 0 14px;max-width:24em}
+  .hero .lede{font-size:17px;max-width:44em;margin:0 0 22px;color:var(--body)}
+  .hero .lede strong{color:var(--ink)}
+  .btn{display:inline-block;padding:13px 22px;border-radius:11px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-2);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--navy);border-color:#c6d4e6}
+  .btn-ghost:hover{border-color:var(--accent);text-decoration:none}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .cta-note{font-size:13px;color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .stat b{display:block;font-size:26px;color:var(--navy);letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--muted)}
+  .stat i{display:block;font-size:11px;font-style:normal;color:#8595a8;margin-top:6px}
+
+  /* sections */
+  section{padding:52px 0}
+  section.soft{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:46em;margin-bottom:26px}
+  .sec-head h2{font-size:25px;margin:0 0 10px}
+  .sec-head p{margin:0;font-size:15.5px;color:var(--body)}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 8px}
+
+  .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .card h3{font-size:16px;margin:0 0 8px}
+  .card p{margin:0;font-size:14.5px;color:var(--body)}
+  .card .num{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:6px}
+
+  /* verdict cards */
+  .verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .verdict{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;border-top:4px solid #ccc}
+  .verdict.go{border-top-color:var(--go)}
+  .verdict.hold{border-top-color:var(--hold)}
+  .verdict.nogo{border-top-color:var(--nogo)}
+  .verdict h3{margin:0 0 4px;font-size:17px}
+  .verdict .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .verdict.go .tag{color:var(--go)} .verdict.hold .tag{color:var(--hold)} .verdict.nogo .tag{color:var(--nogo)}
+  .verdict ul{margin:10px 0 0;padding-left:18px;font-size:14px}
+  .verdict li{margin-bottom:6px}
+
+  /* tables */
+  .t-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+  td code{white-space:nowrap;font-size:.92em;background:#f1f5fa;border-radius:5px;padding:2px 5px}
+  caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:14px 16px 0}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#f0f5fb;color:var(--navy);font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pill.go{background:#e3f4ec;color:var(--go)}
+  .pill.hold{background:#fbf0dc;color:var(--hold)}
+  .pill.nogo{background:#fbe6e4;color:var(--nogo)}
+
+  /* quick check */
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(15,28,46,.04)}
+  .tool form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .field .hint{font-size:12px;color:var(--muted);font-weight:500}
+  select,input[type=text],input[type=email],textarea{font:inherit;font-size:14.5px;padding:10px 12px;border:1px solid #c6d4e6;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #9cc4f0;outline-offset:1px}
+  fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0;grid-column:1/-1}
+  legend{font-size:13.5px;font-weight:700;color:var(--ink);padding:0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;border:1px solid #cfdbe9;border-radius:999px;padding:7px 13px;background:#fafcff;cursor:pointer}
+  .chip input{margin:0;accent-color:var(--navy)}
+  .tool-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:4px}
+
+  .result{margin-top:22px;border-top:1px dashed var(--line);padding-top:20px;display:none}
+  .result.on{display:block}
+  .score-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .score{font-size:38px;font-weight:800;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+  .score small{font-size:14px;font-weight:600;color:var(--muted)}
+  .band{display:inline-block;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px}
+  .band.b1{background:#e3f4ec;color:var(--go)}
+  .band.b2{background:#fbf0dc;color:var(--hold)}
+  .band.b3{background:#fbe6e4;color:var(--nogo)}
+  .bar{height:8px;border-radius:99px;background:#e7eef7;overflow:hidden;margin:6px 0 18px}
+  .bar span{display:block;height:100%;background:linear-gradient(90deg,#2a6aa8,#0e7a4f);width:0;transition:width .35s ease}
+  .checklist{list-style:none;margin:0 0 18px;padding:0}
+  .checklist li{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #e7eef7;font-size:14.5px}
+  .checklist li:last-child{border-bottom:0}
+  .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:8px}
+  .dot.pass{background:var(--go)} .dot.warn{background:var(--hold)} .dot.fail{background:var(--nogo)}
+  .checklist b{color:var(--ink);font-weight:700}
+  .checklist em{font-style:normal;color:var(--muted);display:block;font-size:13.5px;margin-top:3px}
+  .field-notes{margin:0 0 16px;padding:14px 16px;background:#f3f8ff;border:1px solid #d8e6f7;border-radius:12px;font-size:14px}
+  .field-notes h4{margin:0 0 8px;font-size:14px}
+  .field-notes ul{margin:0;padding-left:18px}
+  .field-notes li{margin-bottom:7px}
+  .next-box{background:#f7faf7;border:1px solid #d7e8dd;border-radius:12px;padding:14px 16px;font-size:14px}
+  .next-box b{color:var(--ink)}
+  .disclaim{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px;display:flex;flex-direction:column}
+  .price.feature{border-color:#9cc4f0;box-shadow:0 0 0 3px #eaf3fd}
+  .price h3{font-size:15.5px;margin:0 0 2px}
+  .price .amt{font-size:24px;font-weight:800;color:var(--navy);margin:6px 0 2px;letter-spacing:-.02em}
+  .price .amt small{font-size:13px;font-weight:600;color:var(--muted)}
+  .price .who{font-size:12px;color:var(--muted);margin:0 0 12px}
+  .price ul{margin:0 0 14px;padding-left:17px;font-size:13.5px;flex:1}
+  .price li{margin-bottom:6px}
+  .price .btn{font-size:13.5px;padding:10px 14px;text-align:center}
+  .why{margin-top:16px;font-size:13.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .why b{color:var(--ink)}
+
+  /* lists */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .panel h3{font-size:15.5px;margin:0 0 10px}
+  .panel ul{margin:0;padding-left:18px;font-size:14px}
+  .panel li{margin-bottom:8px}
+  .panel.do{border-left:4px solid var(--go)}
+  .panel.dont{border-left:4px solid var(--nogo)}
+
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px}
+  .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;margin-bottom:10px}
+  .steps b{display:block;color:var(--ink);margin-bottom:4px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14.5px}
+  details p{margin:10px 0 0;font-size:14px}
+
+  .contact{background:linear-gradient(180deg,#12304f,#1b4368);color:#e8f0f9;border-radius:18px;padding:30px 28px}
+  .contact h2{color:#fff;font-size:23px;margin:0 0 8px}
+  .contact p{color:#c9dcef;font-size:14.5px;margin:0 0 18px;max-width:40em}
+  .contact form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  .contact .field label{color:#e8f0f9;font-size:13px}
+  .contact .field .hint{color:#a9c4dd}
+  .contact .tool-actions{grid-column:1/-1}
+  .contact .btn-primary{background:#fff;color:var(--navy)}
+  .contact .btn-primary:hover{background:#e8f0f9}
+  .intake-out{grid-column:1/-1;margin-top:6px;display:none}
+  .intake-out.on{display:block}
+  .intake-out textarea{min-height:132px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.5}
+  .intake-status{font-size:12.5px;color:#a9c4dd;margin:8px 0 0}
+
+  footer{padding:34px 0 46px;font-size:13px;color:var(--muted)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+  .foot-grid h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
+  .foot-grid ul{list-style:none;margin:0;padding:0}
+  .foot-grid li{margin-bottom:6px}
+  .legal{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:12.5px;color:var(--muted)}
+
+  @media (max-width:860px){
+    .price-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .cards-3,.verdicts{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .hero h1{font-size:27px}
+    .hero{padding:32px 0 28px}
+    .stats{grid-template-columns:1fr}
+    .tool form,.contact form{grid-template-columns:1fr}
+    .two-col,.price-grid,.steps,.foot-grid{grid-template-columns:1fr}
+    section{padding:38px 0}
+    .site-nav{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">GW</span>
+      <span>Grant Window<small>연방 그랜트 적격 사전 판정</small></span>
+    </div>
+    <nav class="site-nav" aria-label="주요 섹션">
+      <a href="#verdicts">판정 기준</a>
+      <a href="#check">무료 진단</a>
+      <a href="#pricing">가격</a>
+      <a href="#sample">샘플</a>
+      <a href="#limits">범위와 한계</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">grants.gov 원문 · ProPublica 990 공시</span>
+    <h1>이 공고, 우리 단체가 신청할 수 있는 공고인가?</h1>
+    <p class="lede">
+      연방 공고는 키워드로 검색하면 수백 건이 나옵니다. 문제는 그중 <strong>실제로 신청 자격이 되는 공고</strong>가 몇 건이냐는 것입니다.
+      Grant Window는 공고 원문의 신청자 자격 문장(<code>applicantEligibilityDesc</code>)과 단체의 990 공시를 대조해,
+      지금 창에서 볼 만한 공고 3~8건을 <strong>신청 / 보류 / 제외</strong>로 판정한 1페이지를 만듭니다.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#check">무료 적격 진단 (1분)</a>
+      <a class="btn btn-ghost" href="#sample">샘플 판정표 보기</a>
+      <span class="cta-note">신청서 대필·제출 대행이 아닙니다.</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>149건</b><span>키워드 14개로 모은 고유 공고</span><i>2026-11-30 실측, grants.gov search2</i></div>
+      <div class="stat"><b>140건</b><span>자격 유형(applicantTypes)상 비영리 가능</span><i>숫자만 보면 거의 다 가능해 보입니다</i></div>
+      <div class="stat"><b>약 10건</b><span>커뮤니티 단체가 실제로 쓸 수 있는 공고</span><i>나머지 85~90%는 연구과제(R01·PAR 등)</i></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">먼저 알 것 세 가지</p>
+      <h2>필터의 값은 "자격"이 아니라 "적합성"입니다</h2>
+      <p>공고 검색 API의 자격 파라미터만 믿으면 시간을 크게 잃습니다. 실측에서 확인한 세 가지입니다.</p>
+    </div>
+    <div class="cards-3">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>자격이 있어도 쓸 수 없는 공고가 대부분</h3>
+        <p>비영리(자격코드 12/13)로 검색된 140건 중 85~90%가 NIH 연구과제(R01·PAR 계열)였습니다. 커뮤니티 서비스 단체가 서비스 수행자로서 쓸 수 있는 공고는 10건 내외입니다.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>자격 필터는 틀린 답을 줍니다</h3>
+        <p>AmeriCorps FY2027 State &amp; National(<code>AC-08-28-26</code>)은 비영리 필터로 검색되지만, 원문의 신청자는 "State Service Commission and/or States and US Territories"입니다. 실제 신청 주체가 아닙니다.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>"이번 창에는 없음"도 답입니다</h3>
+        <p>가정폭력 서비스 전용 연방 공고는 이번 창에 사실상 없었습니다(OVW 1건은 부족 코얼리션 전용·초청제). 억지로 신청 대상을 찾는 대신 NYS OVS·NYC 계약으로 라우팅하는 편이 빠릅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="verdicts">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">판정 기준</p>
+      <h2>신청 / 보류 / 제외, 세 단계로 나누는 규칙</h2>
+      <p>모든 판정에는 공고 원문에서 인용한 문장과 이유를 함께 적습니다. 판정 근거를 읽고 단체가 직접 반박할 수 있어야 리포트로 값이 있습니다.</p>
+    </div>
+    <div class="verdicts">
+      <div class="verdict go">
+        <span class="tag">Go · 신청</span>
+        <h3>지금 준비해서 넣을 만하다</h3>
+        <ul>
+          <li>원문 자격 문장에 단체 유형(비영리 12/13)이 명시되어 있다</li>
+          <li>의료기관·PHA·주정부 등 <b>필수 파트너가 없거나, 이미 보유</b>하고 있다</li>
+          <li>상금 상한이 연 예산의 5~50% 범위 (관리 부담이 감당 가능)</li>
+          <li>마감까지 필요서류를 만들 시간이 6주 이상 남아 있다</li>
+          <li>유사 사업 수행 실적이 있다</li>
+        </ul>
+      </div>
+      <div class="verdict hold">
+        <span class="tag">Hold · 보류</span>
+        <h3>자격은 되지만 조건이 걸린다</h3>
+        <ul>
+          <li>파트너가 필수인데 아직 확보 전 (클리닉, PHA, 다세대 소유주 등)</li>
+          <li>cost share(매칭 부담)가 요구된다</li>
+          <li>마감까지 4주 미만이라 서류 준비가 빠듯하다</li>
+          <li>상금이 연 예산을 넘어서 행정 부담이 급증한다</li>
+          <li>자격 조항이 NOFO 본문 섹션에 있어 추가 확인이 필요하다</li>
+        </ul>
+      </div>
+      <div class="verdict nogo">
+        <span class="tag">No-Go · 제외</span>
+        <h3>신청하지 않는 것이 이득이다</h3>
+        <ul>
+          <li>원문 신청자가 다른 주체다 (주 서비스위원회, QFHO, SEA/LEA 등)</li>
+          <li>연구과제(R01·PAR 등)라 커뮤니티 서비스로 수행할 수 없다</li>
+          <li>SAM.gov 미등록·비활성, 990 미공시로 신청 요건 자체가 안 된다</li>
+          <li>요구 서비스가 단체 사업 범위 밖이다</li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaim">표시된 기준은 판정 규칙의 요약입니다. 최종 자격 판단은 항상 NOFO 원문과 grants.gov 공고 페이지를 기준으로 하며, 이 페이지의 어떤 문장도 자격을 보증하지 않습니다.</p>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">무료 도구</p>
+      <h2>Grant Readiness Quick-Check</h2>
+      <p>단체의 법인격·990·SAM.gov 상태와 관심 분야를 넣으면, 연방 그랜트 신청 준비도 체크리스트와 지금 걸리는 지점을 바로 보여줍니다. 서버로 아무것도 보내지 않고, 이 브라우저 안에서만 계산합니다.</p>
+    </div>
+
+    <div class="tool">
+      <form id="qForm" novalidate>
+        <div class="field">
+          <label for="qLegal">법인격</label>
+          <span class="hint">IRS 501(c)(3) 공익법인 여부</span>
+          <select id="qLegal">
+            <option value="yes">501(c)(3) 공익법인이다</option>
+            <option value="other">501(c)(3)가 아니다 (협회·종교단체 등)</option>
+            <option value="unknown">잘 모르겠다 / 확인 필요</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q990">990(Form 990) 공시</label>
+          <span class="hint">최근 회계연도 기준 제출·공개 여부</span>
+          <select id="q990">
+            <option value="3y">최근 3년 모두 제출·공시됨</option>
+            <option value="1y">1~2년만 공시됨</option>
+            <option value="none">제출 이력이 없거나 확인이 안 된다</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qSam">SAM.gov 등록 상태</label>
+          <span class="hint">연방 신청의 전제. UEI 발급 여부</span>
+          <select id="qSam">
+            <option value="active">Active (UEI 유효)</option>
+            <option value="expired">등록했지만 만료·비활성</option>
+            <option value="none">등록한 적 없다</option>
+            <option value="unknown">잘 모르겠다</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qBudget">직전 회계연도 총수입</label>
+          <span class="hint">990 Part I 총수입 기준, 대략이면 됩니다</span>
+          <select id="qBudget">
+            <option value="xs">$250,000 미만</option>
+            <option value="s">$250,000 ~ $1M</option>
+            <option value="m">$1M ~ $5M</option>
+            <option value="l">$5M 이상</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>관심 분야 (복수 선택)</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="field" value="senior"> 시니어·건강</label>
+            <label class="chip"><input type="checkbox" name="field" value="housing"> 주거·지역재생</label>
+            <label class="chip"><input type="checkbox" name="field" value="dv"> 가정폭력·피해자 지원</label>
+            <label class="chip"><input type="checkbox" name="field" value="education"> 교육·청년</label>
+            <label class="chip"><input type="checkbox" name="field" value="immigrant"> 이민자·언어접근</label>
+            <label class="chip"><input type="checkbox" name="field" value="arts"> 예술·문화</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>연방 그랜트 수령 실적</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="federal" value="yes"> 있다</label>
+            <label class="chip"><input type="radio" name="federal" value="no" checked> 없다</label>
+          </div>
+        </fieldset>
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary" id="qGo">준비도 진단하기</button>
+          <button type="button" class="btn btn-ghost" id="qReset">초기화</button>
+          <span class="cta-note">입력값은 저장·전송되지 않습니다.</span>
+        </div>
+      </form>
+
+      <div class="result" id="qResult" aria-live="polite">
+        <div class="score-row">
+          <div class="score"><span id="rScore">0</span><small>/100</small></div>
+          <span class="band b2" id="rBand">조건부 가능</span>
+        </div>
+        <div class="bar"><span id="rBar"></span></div>
+        <div id="rSummary" class="field-notes"><h4>요약</h4><p style="margin:0"></p></div>
+        <ul class="checklist" id="rList"></ul>
+        <div class="field-notes" id="rFields"><h4>선택한 분야에서 열리는 공고 유형</h4><ul></ul></div>
+        <div class="next-box" id="rNext"><b>다음 단계</b><p style="margin:6px 0 0"></p></div>
+        <p class="disclaim">이 진단은 신청 준비 상태를 정리해 주는 도구이며, 특정 공고의 자격 판정이 아닙니다. 실제 자격은 공고 원문(applicantEligibilityDesc·NOFO)과 SAM.gov 등록 상태로 확인해야 합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">가격</p>
+      <h2>판정 1건을 삽니다. 구독이 아닙니다</h2>
+      <p>연방 그랜트가 필요한 시점은 창마다 몰려 있습니다. 그래서 연 단위 데이터베이스 구독이 아니라, 이번 창의 판정표를 건당으로 만듭니다.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <h3>Free Match 3</h3>
+        <div class="amt">$0</div>
+        <p class="who">처음 확인하는 단체</p>
+        <ul>
+          <li>단체 1곳</li>
+          <li>공고 3건</li>
+          <li>건별 3줄 판정 (신청 / 보류 / 제외 + 이유)</li>
+          <li>결제 정보 요구 없음</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">무료로 받기</a>
+      </div>
+      <div class="price feature">
+        <h3>Single Grant Window Audit</h3>
+        <div class="amt">$199</div>
+        <p class="who">이번 창에서 결정해야 하는 단체</p>
+        <ul>
+          <li>공고 5~8건, 건별 1문단</li>
+          <li>적합 이유 · 자격 원문 인용 · 상금 · 마감</li>
+          <li>필요서류 · 경쟁강도 · 판정</li>
+          <li>1페이지 요약 + 30분 통화(선택)</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">신청하기</a>
+      </div>
+      <div class="price">
+        <h3>3-Cycle Pack</h3>
+        <div class="amt">$499 <small>/ 3회</small></div>
+        <p class="who">1년 운영을 보는 단체</p>
+        <ul>
+          <li>Audit 3회 (가을·겨울·봄 창)</li>
+          <li>12개월 연방 마감 캘린더</li>
+          <li>분기 1회 갱신</li>
+          <li>제출서류 체크리스트</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">신청하기</a>
+      </div>
+      <div class="price">
+        <h3>Monthly Radar</h3>
+        <div class="amt">$99 <small>/월</small></div>
+        <p class="who">놓치는 것이 더 비싼 단체</p>
+        <ul>
+          <li>자격 필터를 통과한 신규 공고만 알림</li>
+          <li>마감 D-30 / D-7 알림</li>
+          <li>3-Cycle Pack에 포함 (단독 $99/월)</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">문의하기</a>
+      </div>
+    </div>
+    <div class="why">
+      <b>왜 구독이 아니라 건당인가.</b> 연방 그랜트 도구 시장에는 이미 $9~$47/월짜리 AI 검색 도구가 깔려 있습니다. 데이터베이스 접근을 $99/월에 파는 경쟁은 이길 수 없습니다. 반면 "판정 리포트 1건 $149~$299"는 실제로 거래되는 상품 형태이고, 이 가격대는 단체 예산(연 $2.8M~$16M 규모)에서 승인 부담이 작습니다. 그래서 우리는 접근권이 아니라 판정을 팝니다.
+    </div>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">무료 샘플</p>
+      <h2>1페이지에 담기는 것</h2>
+      <p>아래는 실제 공고 원문으로 만든 예시입니다. 단체명은 가렸고, 공고 번호·마감·상금은 원문 값 그대로입니다. 5개 단체 · 공고 20건을 판정한 실측에서 "지금 신청할 만한 것"은 3건이었고, 나머지 17건은 이름만 보면 맞아 보이는 함정이었습니다.</p>
+    </div>
+    <div class="t-wrap">
+      <table>
+        <caption>실측 판정 예시 · 2026-11-30 grants.gov 원문 확인 · 5개 단체 20건 중 발췌 7행</caption>
+        <colgroup>
+          <col style="width:15%">
+          <col style="width:25%">
+          <col style="width:15%">
+          <col style="width:11%">
+          <col style="width:13%">
+          <col style="width:21%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">단체 유형</th>
+            <th scope="col">공고</th>
+            <th scope="col">번호</th>
+            <th scope="col">마감</th>
+            <th scope="col">상금</th>
+            <th scope="col">판정</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>아시아계 주거·지역재생<br><small>New York, FY매출 $16.0M</small></td>
+            <td>EPA FY27 Brownfield Assessment Grants (Community-wide)</td>
+            <td><code>EPA-OLEM-OBLR-26-02</code></td>
+            <td class="num">2027-01-21</td>
+            <td class="num">상한 $500,000<br><small>약 30건 · $15M</small></td>
+            <td><span class="pill go">신청</span><br><small>매칭 없음 · 지역단위 평가</small></td>
+          </tr>
+          <tr>
+            <td>주거·커뮤니티개발<br><small>Jackson Heights, FY매출 $6.2M</small></td>
+            <td>FHIP Education &amp; Outreach (EOI-G)</td>
+            <td><code>OFH-2600-DC-021A</code></td>
+            <td class="num">2027-01-01</td>
+            <td class="num">$175,000 ~ $250,000<br><small>약 33건</small></td>
+            <td><span class="pill go">신청</span><br><small>공정주택 교육·아웃리치 · 목록의 $2.5M은 전국 미디어(EOI-NMC) 몫</small></td>
+          </tr>
+          <tr>
+            <td>한인 시니어·건강<br><small>Bayside, FY매출 $11.3M</small></td>
+            <td>HUD ROSS-SC Service Coordinator, FY2026</td>
+            <td><code>PIH-2600-DC-0005</code></td>
+            <td class="num">2027-01-05</td>
+            <td class="num">$272,250 ~ $816,750<br><small>143건</small></td>
+            <td><span class="pill hold">보류</span><br><small>PHA·부족/TDHE 지지서한 필수 · 12월 중 확보 못 하면 끝</small></td>
+          </tr>
+          <tr>
+            <td>한인 시니어·건강<br><small>Bayside, FY매출 $11.3M</small></td>
+            <td>HRSA Women's Initiative for Screening and Health (WISH)</td>
+            <td><code>HRSA-27-072</code></td>
+            <td class="num">2027-01-08</td>
+            <td class="num">상한 $1,000,000<br><small>1건 · 5년</small></td>
+            <td><span class="pill nogo">제외</span><br><small>이름은 시니어 건강이지만 실체는 전국 예방서비스 지침 관리 기관 1곳</small></td>
+          </tr>
+          <tr>
+            <td>이민자·주거권<br><small>Flushing, FY매출 $2.8M</small></td>
+            <td>AmeriCorps FY2027 State and National</td>
+            <td><code>AC-08-28-26</code></td>
+            <td class="num">2027-01-13</td>
+            <td class="num">가변<br><small>매칭 필요</small></td>
+            <td><span class="pill nogo">제외</span><br><small>목록엔 비영리 있음, 원문 신청자는 주 서비스위원회</small></td>
+          </tr>
+          <tr>
+            <td>가정폭력 서비스<br><small>Flushing, FY매출 $4.4M</small></td>
+            <td>OVW FY26 Grants to Tribal DV/SA Coalitions</td>
+            <td><code>O-OVW-2026-172811</code></td>
+            <td class="num">2026-12-07</td>
+            <td class="num">$300,516 ~ $342,358<br><small>20건</small></td>
+            <td><span class="pill nogo">제외</span><br><small>부족 코얼리션 전용·초청제</small></td>
+          </tr>
+          <tr>
+            <td>가정폭력 서비스 (주·시)<br><small>Flushing, FY매출 $4.4M</small></td>
+            <td>NYS OVS VOCA Victim Assistance</td>
+            <td><code>2026 RFA</code></td>
+            <td class="num">2026-03-23 마감<br><small>다음 사이클 1월 예상(추정)</small></td>
+            <td class="num">주 재원<br><small>계약연도 10/1 개시</small></td>
+            <td><span class="pill go">신청</span><br><small>12월은 SFS·서식·실적 준비</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaim">단체 유형·규모는 ProPublica 990 공시(FY2024 총수입)에서, 공고 정보는 grants.gov 상세 API에서 가져왔습니다. 판정은 작성 시점의 원문 기준이며, 공고가 수정되면 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="soft" id="limits">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">방법론과 한계</p>
+      <h2>무엇을 하고, 무엇을 하지 않는가</h2>
+      <p>리포트를 사는 쪽이 먼저 알아야 할 것은 우리가 하지 않는 일입니다.</p>
+    </div>
+    <div class="two-col">
+      <div class="panel do">
+        <h3>하는 일</h3>
+        <ul>
+          <li>grants.gov 공고 수집과 원문 자격 문장 판독</li>
+          <li>990 공시 기준 단체 규모·사업 분야 확인</li>
+          <li>공고별 신청 / 보류 / 제외 판정과 이유</li>
+          <li>상금·마감·cost share·필요서류 정리</li>
+          <li>마감 역산 캘린더 (D-30 / D-7)</li>
+          <li>한국어 리포트 (중국어 요청 가능), 영어 원문 인용 병기</li>
+        </ul>
+      </div>
+      <div class="panel dont">
+        <h3>하지 않는 일</h3>
+        <ul>
+          <li>신청서 작성 대필, 제출 대행, 서류 위조</li>
+          <li>자격의 최종 판정 (그건 연방 기관의 몫입니다)</li>
+          <li>보조금 수령 보장, 심사 결과 예측</li>
+          <li>법률·회계 자문</li>
+          <li>단체 승인 없이 기관에 연락하는 일</li>
+          <li>제출 마감 책임 (마감은 단체가 관리합니다)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:34px">
+      <h3 style="font-size:18px;margin:0 0 8px">진행 순서</h3>
+    </div>
+    <ol class="steps">
+      <li><b>단체 정보</b> EIN, 관심 분야, 최근 990. 3분이면 충분합니다.</li>
+      <li><b>공고 수집</b> 현재 창의 연방 공고를 모아 원문 자격 문장을 읽습니다.</li>
+      <li><b>판정 작성</b> 건별 이유와 원문 인용을 붙여 1페이지로 만듭니다. 5영업일.</li>
+      <li><b>전달</b> PDF 1장. 원하면 30분 통화로 판정 이유를 설명합니다.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">FAQ</p>
+      <h2>자주 나오는 질문</h2>
+    </div>
+    <details>
+      <summary>SAM.gov 등록이 없으면 아무것도 못 하나요?</summary>
+      <p>연방 신청 자체가 안 됩니다. 다만 등록이 막다른 길은 아니고, 무료로 만들 수 있습니다. 등록·UEI 발급에 보통 2~6주가 걸리므로 마감에서 역산해 먼저 시작해야 합니다. 진단에서도 이 항목은 "막힘"으로 표시하고 등록을 선행 과제로 올립니다.</p>
+    </details>
+    <details>
+      <summary>990을 한 번도 안 냈으면 신청이 안 되나요?</summary>
+      <p>공고에 따라 다릅니다. 일부는 990 제출을 요구하고, 일부는 요구하지 않습니다. 제출 이력이 없으면 심사에서 감점이 되거나 행정 요건에서 걸리는 경우가 많아, 판정에서는 "보완"으로 표시하고 해당 공고가 실제로 요구하는지 원문에서 확인합니다.</p>
+    </details>
+    <details>
+      <summary>판정이 틀리면 어떻게 되나요?</summary>
+      <p>모든 판정에는 근거 문장을 인용하므로 단체가 직접 확인할 수 있습니다. 인용이 잘못됐거나 판정이 틀린 경우 다음 회차에 무료로 다시 판정합니다. 다만 최종 자격은 기관이 정하므로, 우리 판정은 "확인 비용을 줄이는 필터"로 봐 주세요.</p>
+    </details>
+    <details>
+      <summary>신청서를 대신 써 주나요?</summary>
+      <p>아니요. 대필과 제출 대행은 하지 않습니다. 우리가 파는 것은 신청 / 보류 / 제외 판정과 그 근거입니다. 신청서는 단체가 쓰거나 별도 작성을 검토해야 합니다.</p>
+    </details>
+    <details>
+      <summary>주·시·재단 그랜트도 봐 주나요?</summary>
+      <p>1단계는 연방(grants.gov)과 990이 대상입니다. NYS OVS, NYC DYCD 같은 주·시 프로그램은 공개 API가 없어 이번 범위에 없고, 대신 "이 분야는 주·시로 라우팅하는 편이 빠르다"는 방향만 적어 드립니다.</p>
+    </details>
+    <details>
+      <summary>리포트는 어떤 언어로 오나요?</summary>
+      <p>한국어가 기본이고, 공고 원문 문장은 영어 그대로 인용합니다. 중국어 리포트가 필요한 단체는 요청 시 제공합니다.</p>
+    </details>
+    <details>
+      <summary>얼마나 걸리나요?</summary>
+      <p>Free Match 3는 3영업일, Single Grant Window Audit는 5영업일입니다. 마감이 임박한 건은 먼저 처리합니다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="soft" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>무료 Match 3부터 시작합니다</h2>
+      <p>단체 이름, EIN(있으면), 관심 분야만 주시면 공고 3건을 판정해 1페이지로 보내 드립니다. 비용도 결제 정보도 없습니다.</p>
+      <form id="intakeForm" novalidate>
+        <div class="field">
+          <label for="cOrg">단체 이름</label>
+          <input type="text" id="cOrg" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="cEin">EIN (선택)</label>
+          <span class="hint">9자리. 없으면 비워두세요.</span>
+          <input type="text" id="cEin" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="cEmail">회신 받을 이메일</label>
+          <input type="email" id="cEmail" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="cField">관심 분야</label>
+          <select id="cField">
+            <option>시니어·건강</option>
+            <option>주거·지역재생</option>
+            <option>가정폭력·피해자 지원</option>
+            <option>교육·청년</option>
+            <option>이민자·언어접근</option>
+            <option>예술·문화</option>
+          </select>
+        </div>
+        <div class="tool-actions">
+          <button type="submit" class="btn btn-primary" id="cSubmit">요청서 만들기</button>
+          <span class="cta-note" style="color:#a9c4dd">신청서 대행 요청은 받지 않습니다.</span>
+        </div>
+        <div class="intake-out" id="intakeOut">
+          <label for="intakeText" style="font-size:13px;color:#e8f0f9;font-weight:700">아래 내용을 그대로 보내시면 됩니다</label>
+          <textarea id="intakeText" readonly></textarea>
+          <p class="intake-status" id="intakeStatus"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Grant Window</h2>
+        <p style="margin:0 0 8px">한인·아시아계 비영리 단체를 위한 연방 그랜트 적격 사전 판정. 공고 원문과 990 공시를 대조합니다.</p>
+        <p style="margin:0">New York, USA</p>
+      </div>
+      <div>
+        <h2>이 페이지</h2>
+        <ul>
+          <li><a href="#verdicts">판정 기준</a></li>
+          <li><a href="#check">무료 진단</a></li>
+          <li><a href="#pricing">가격</a></li>
+          <li><a href="#sample">샘플</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>더 보기</h2>
+        <ul>
+          <li><a href="#limits">범위와 한계</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">무료 Match 3</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Grant Window는 연방 공고 정보를 정리·판정해 제공하는 독립 서비스입니다. 정부 기관이 아니며, grants.gov 또는 어떤 연방 기관과도 제휴 관계가 없습니다. 이 페이지의 내용은 법률·회계 자문이 아니고, 자격 판정이나 보조금 수령을 보증하지 않습니다. 최종 확인은 각 공고의 NOFO 원문을 기준으로 하십시오.</p>
+      <p>© 2026 Grant Window. 모든 금액은 미국 달러 기준입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Intake address is intentionally empty in this draft.
+     TODO before publication: put the Grant Window intake address here.
+     The CareMyShop intake address is not used for this product. */
+  var INTAKE_EMAIL = "";
+
+  var FIELD_LABEL = {
+    senior: "시니어·건강",
+    housing: "주거·지역재생",
+    dv: "가정폭력·피해자 지원",
+    education: "교육·청년",
+    immigrant: "이민자·언어접근",
+    arts: "예술·문화"
+  };
+
+  var FIELD_NOTE = {
+    senior: "HRSA·ACL 계열이 주로 열립니다. 대부분 의료·클리닉 파트너와 예방접종·검진 코디네이션 같은 좁은 서비스 정의를 요구하므로, 파트너 유무가 판정을 가릅니다.",
+    housing: "HUD(ROSS-SC·FHIP 등)와 EPA Brownfield가 후보입니다. ROSS-SC는 PHA·다세대 소유주 파트너가, FHIP는 QFHO 요건이 걸리는 경우가 많아 원문 확인이 필수입니다.",
+    dv: "이번 창에 연방 전용 공고가 없을 수 있습니다. 그때는 NYS OVS·NYC 계약으로 라우팅하는 편이 실제로 빠릅니다. \"없음\"도 판정입니다.",
+    education: "ED·NSF 계열은 주 교육청(SEA)·지역교육청(LEA)·대학이 신청자인 경우가 많습니다. 비영리는 파트너 역할로 들어가는 경우가 대부분입니다.",
+    immigrant: "HHS·DHS 계열의 언어접근·시민권 지원 공고가 후보입니다. 마감이 몰리고 상금 편차가 커서 마감 캘린더가 중요합니다.",
+    arts: "NEA는 주 예술위원회를 경유하는 경로가 일반적입니다. 연방 직접 신청은 드물어, 재단·주 프로그램과 함께 보는 편이 낫습니다."
+  };
+
+  function computeReadiness(state){
+    var s = 0;
+    var items = [];
+
+    // 법인격 (30)
+    var legalScore = 0;
+    if (state.legal === "yes"){
+      legalScore = 30;
+      items.push({k:"legal", st:"pass", label:"501(c)(3) 법인격", note:"연방 공고 대부분이 요구하는 기본 요건입니다."});
+    } else if (state.legal === "unknown"){
+      legalScore = 10;
+      items.push({k:"legal", st:"warn", label:"501(c)(3) 법인격 확인 필요", note:"IRS 공익법인 확인서(Determination Letter)와 990 첫 장으로 먼저 확인하세요."});
+    } else {
+      items.push({k:"legal", st:"fail", label:"501(c)(3) 아님", note:"비영리 법인격이 없는 경우 신청 가능한 공고가 크게 줄어듭니다. 재정 후원(fiscal sponsor) 경로가 대안입니다."});
+    }
+    s += legalScore;
+
+    // 990 (20)
+    if (state.p990 === "3y"){
+      s += 20;
+      items.push({k:"p990", st:"pass", label:"990 최근 3년 공시", note:"단체 규모와 사업 분야를 확인하는 근거로 씁니다."});
+    } else if (state.p990 === "1y"){
+      s += 12;
+      items.push({k:"p990", st:"warn", label:"990 공시가 1~2년치만 확인됨", note:"일부 공고는 990 제출을 요구합니다. 누락 연도가 있으면 먼저 정리하세요."});
+    } else {
+      items.push({k:"p990", st:"fail", label:"990 제출 이력 불명", note:"심사 감점·행정 요건 문제가 생길 수 있습니다. 공고별로 990 요구 여부를 원문에서 확인해야 합니다."});
+    }
+
+    // SAM.gov (20)
+    if (state.sam === "active"){
+      s += 20;
+      items.push({k:"sam", st:"pass", label:"SAM.gov Active", note:"연방 신청과 수령의 전제 조건이 충족되어 있습니다."});
+    } else if (state.sam === "expired"){
+      s += 8;
+      items.push({k:"sam", st:"warn", label:"SAM.gov 등록 만료·비활성", note:"재활성화에 보통 2~6주가 걸립니다. 마감에서 역산해 지금 시작하세요."});
+    } else if (state.sam === "unknown"){
+      s += 5;
+      items.push({k:"sam", st:"warn", label:"SAM.gov 상태 확인 필요", note:"UEI 발급 여부부터 확인하세요. 등록은 무료입니다."});
+    } else {
+      items.push({k:"sam", st:"fail", label:"SAM.gov 미등록", note:"이 상태로는 연방 신청 자체가 불가능합니다. 등록·UEI 발급이 첫 과제입니다."});
+    }
+
+    // 예산 (15)
+    if (state.budget === "l"){
+      s += 15;
+      items.push({k:"budget", st:"pass", label:"예산 규모 $5M 이상", note:"상금 규모가 커도 행정 부담을 흡수할 여력이 있습니다."});
+    } else if (state.budget === "m"){
+      s += 15;
+      items.push({k:"budget", st:"pass", label:"예산 규모 $1M~$5M", note:"$50만~$100만 규모 공고와 관리 부담이 균형을 이룹니다."});
+    } else if (state.budget === "s"){
+      s += 10;
+      items.push({k:"budget", st:"warn", label:"예산 규모 $250K~$1M", note:"상금 상한이 연 예산을 크게 넘는 공고는 이행·보고 부담이 급증합니다. 규모가 맞는 공고부터 보세요."});
+    } else {
+      s += 5;
+      items.push({k:"budget", st:"warn", label:"예산 규모 $250K 미만", note:"소규모 단체용 공고(역량강화·소액 사업)와 재정 후원 경로를 함께 보는 편이 현실적입니다."});
+    }
+
+    // 연방 실적 (10)
+    if (state.federal === "yes"){
+      s += 10;
+      items.push({k:"fed", st:"pass", label:"연방 그랜트 수령 실적 있음", note:"감사(A-133)·보고 체계가 이미 있다는 뜻이라 심사에서 유리합니다."});
+    } else {
+      s += 3;
+      items.push({k:"fed", st:"warn", label:"연방 그랜트 수령 실적 없음", note:"첫 신청은 등록·보고 체계 준비에 시간이 더 걸립니다. 마감 6주 전에는 손을 대야 합니다."});
+    }
+
+    // 분야 (5)
+    if (state.fields.length > 0){
+      s += 5;
+      items.push({k:"field", st:"pass", label:"관심 분야 " + state.fields.length + "개 선택", note:"분야가 좁을수록 판정 정확도가 올라갑니다. 최대 2개를 권합니다."});
+    } else {
+      items.push({k:"field", st:"warn", label:"관심 분야 미선택", note:"분야를 하나 이상 고르면 그 분야에서 실제로 열리는 공고 유형을 함께 보여 드립니다."});
+    }
+
+    // 파트너 (필드 의존)
+    var needsPartner = state.fields.indexOf("senior") !== -1 || state.fields.indexOf("housing") !== -1 || state.fields.indexOf("education") !== -1;
+    if (needsPartner){
+      items.push({k:"partner", st:"warn", label:"필수 파트너 확인", note:"선택한 분야는 의료기관·PHA·지역교육청 같은 파트너를 요구하는 공고가 많습니다. 파트너가 없으면 판정이 보류로 내려갑니다."});
+    } else {
+      items.push({k:"partner", st:"pass", label:"필수 파트너 부담 낮음", note:"선택한 분야는 단독 신청 가능한 공고가 상대적으로 많습니다. 다만 건별 원문 확인은 필요합니다."});
+    }
+
+    // cost share
+    items.push({k:"cost", st:"warn", label:"cost share(매칭) 여부 확인", note:"매칭 부담이 있는 공고는 상금이 좋아 보여도 실제 부담이 큽니다. 공고별로 표시해 드립니다."});
+
+    // 마감 준비 기간 (현재 날짜 기반)
+    var now = new Date();
+    var m = now.getMonth() + 1;
+    var daysInWindow;
+    var windowNote;
+    if (m === 11 || m === 12){
+      daysInWindow = 62 - now.getDate();
+      windowNote = "겨울 창(12월~1월 마감)은 커뮤니티 단체용 공고가 얇습니다. 2026-11-30 실측으로 노인(ACL) 공고 0건, OVW 1건(부족·초청제), HUD 전체 5건이었습니다. 지금 시작하면 1월 마감분은 빠듯하고, 봄 창을 겨냥하는 편이 안전합니다.";
+    } else if (m === 1){
+      daysInWindow = 60 - now.getDate();
+      windowNote = "겨울 창 막바지입니다. 1월 마감분은 서류 준비 시간이 부족할 수 있습니다.";
+    } else if (m >= 2 && m <= 4){
+      daysInWindow = 90 - now.getDate();
+      windowNote = "봄 창입니다. 봄은 커뮤니티 단체용 공고가 가장 많이 열리는 구간이라 준비할 시간이 가장 유리합니다.";
+    } else {
+      daysInWindow = 120 - now.getDate();
+      windowNote = "비수기 구간입니다. 10월~1월 창을 겨냥해 SAM.gov·990 같은 선행 요건을 정리하기 좋은 시기입니다.";
+    }
+    if (daysInWindow < 0){ daysInWindow = 0; }
+    if (daysInWindow >= 45){
+      items.push({k:"clock", st:"pass", label:"준비 기간 " + daysInWindow + "일 남음", note: windowNote});
+    } else {
+      items.push({k:"clock", st:"warn", label:"이번 창 준비 기간 " + daysInWindow + "일", note: windowNote});
+    }
+
+    if (s > 100){ s = 100; }
+
+    var band, bandClass, summary, next;
+    if (s >= 75){
+      band = "신청 준비 완료";
+      bandClass = "b1";
+      summary = "연방 신청의 기본 요건이 갖춰져 있습니다. 이제 남은 일은 이번 창에서 어느 공고가 실제로 맞는지 판정하는 것입니다.";
+      next = (state.budget === "l" || state.budget === "m")
+        ? "Single Grant Window Audit($199)로 이번 창 공고 5~8건을 판정하고, 1년을 보려면 3-Cycle Pack($499)이 맞습니다."
+        : "Free Match 3($0)로 3건을 먼저 받아 보고, 맞는 공고가 있으면 Single Grant Window Audit($199)로 넓히세요.";
+    } else if (s >= 45){
+      band = "조건부 가능";
+      bandClass = "b2";
+      summary = "신청은 가능하지만 선행 과제가 남아 있습니다. 점수를 깎는 항목부터 순서대로 처리하면 다음 창에는 준비 완료 구간에 들어갑니다.";
+      next = "Free Match 3($0)로 판정 3건을 받아 어떤 공고가 어떤 요건을 요구하는지 확인한 뒤, 격차를 메우고 Audit($199)로 넘어가세요.";
+    } else {
+      band = "선행 과제 있음";
+      bandClass = "b3";
+      summary = "지금은 신청서를 쓰는 단계가 아닙니다. 법인격·990·SAM.gov 중 막힌 항목을 먼저 해결해야 신청 자체가 가능해집니다.";
+      next = "SAM.gov 등록(무료)과 990 공시 정리를 먼저 하세요. 그동안 Free Match 3($0)로 \"나중에 무엇이 열리는지\"만 확인해 두면 준비 순서가 명확해집니다.";
+    }
+
+    return {
+      score: s,
+      band: band,
+      bandClass: bandClass,
+      summary: summary,
+      next: next,
+      items: items,
+      fieldNotes: state.fields.map(function(f){ return {label: FIELD_LABEL[f], note: FIELD_NOTE[f]}; })
+    };
+  }
+
+  function readState(){
+    var legal = document.getElementById("qLegal").value;
+    var p990 = document.getElementById("q990").value;
+    var sam = document.getElementById("qSam").value;
+    var budget = document.getElementById("qBudget").value;
+    var fields = [];
+    var boxes = document.querySelectorAll('input[name="field"]');
+    for (var i = 0; i < boxes.length; i++){
+      if (boxes[i].checked){ fields.push(boxes[i].value); }
+    }
+    var fed = document.querySelector('input[name="federal"]:checked');
+    return {legal: legal, p990: p990, sam: sam, budget: budget, fields: fields, federal: fed ? fed.value : "no"};
+  }
+
+  function render(r){
+    var res = document.getElementById("qResult");
+    res.className = "result on";
+    document.getElementById("rScore").textContent = String(r.score);
+    var bandEl = document.getElementById("rBand");
+    bandEl.textContent = r.band;
+    bandEl.className = "band " + r.bandClass;
+    document.getElementById("rBar").style.width = r.score + "%";
+
+    var sumEl = document.getElementById("rSummary");
+    sumEl.innerHTML = "";
+    var h4 = document.createElement("h4");
+    h4.textContent = "요약";
+    var p = document.createElement("p");
+    p.style.margin = "0";
+    p.textContent = r.summary;
+    sumEl.appendChild(h4);
+    sumEl.appendChild(p);
+
+    var list = document.getElementById("rList");
+    list.innerHTML = "";
+    for (var i = 0; i < r.items.length; i++){
+      var it = r.items[i];
+      var li = document.createElement("li");
+      var dot = document.createElement("span");
+      dot.className = "dot " + it.st;
+      dot.setAttribute("aria-hidden", "true");
+      var box = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = it.label;
+      var em = document.createElement("em");
+      em.textContent = it.note;
+      box.appendChild(b);
+      box.appendChild(em);
+      li.appendChild(dot);
+      li.appendChild(box);
+      list.appendChild(li);
+    }
+
+    var fEl = document.getElementById("rFields");
+    var fUl = fEl.getElementsByTagName("ul")[0];
+    fUl.innerHTML = "";
+    if (r.fieldNotes.length === 0){
+      fUl.innerHTML = "";
+      var li2 = document.createElement("li");
+      li2.textContent = "관심 분야를 고르면 분야별 공고 유형과 걸리는 요건을 함께 보여 드립니다.";
+      fUl.appendChild(li2);
+    } else {
+      for (var j = 0; j < r.fieldNotes.length; j++){
+        var f = r.fieldNotes[j];
+        var cli = document.createElement("li");
+        var fb = document.createElement("b");
+        fb.textContent = f.label + " — ";
+        cli.appendChild(fb);
+        cli.appendChild(document.createTextNode(f.note));
+        fUl.appendChild(cli);
+      }
+    }
+
+    var nb = document.getElementById("rNext");
+    nb.innerHTML = "";
+    var nh = document.createElement("b");
+    nh.textContent = "다음 단계";
+    var np = document.createElement("p");
+    np.style.margin = "6px 0 0";
+    np.textContent = r.next;
+    nb.appendChild(nh);
+    nb.appendChild(np);
+  }
+
+  var form = document.getElementById("qForm");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      render(computeReadiness(readState()));
+      var res = document.getElementById("qResult");
+      if (res.scrollIntoView){ res.scrollIntoView({block: "nearest"}); }
+    });
+    var resetBtn = document.getElementById("qReset");
+    if (resetBtn){
+      resetBtn.addEventListener("click", function(){
+        form.reset();
+        var res = document.getElementById("qResult");
+        res.className = "result";
+      });
+    }
+  }
+
+  /* intake */
+  var intake = document.getElementById("intakeForm");
+  if (intake){
+    intake.addEventListener("submit", function(e){
+      e.preventDefault();
+      var org = document.getElementById("cOrg").value.replace(/^\s+|\s+$/g, "");
+      var ein = document.getElementById("cEin").value.replace(/^\s+|\s+$/g, "");
+      var email = document.getElementById("cEmail").value.replace(/^\s+|\s+$/g, "");
+      var field = document.getElementById("cField").value;
+      var out = document.getElementById("intakeOut");
+      var status = document.getElementById("intakeStatus");
+      var ta = document.getElementById("intakeText");
+
+      if (!org || !email){
+        status.textContent = "단체 이름과 회신 이메일을 넣어 주세요.";
+        out.className = "intake-out on";
+        ta.value = "";
+        return;
+      }
+
+      var body = "Grant Window 무료 Match 3 요청\n"
+        + "- 단체: " + org + "\n"
+        + "- EIN: " + (ein ? ein : "미기재") + "\n"
+        + "- 회신: " + email + "\n"
+        + "- 관심 분야: " + field + "\n"
+        + "- 요청: 무료 Match 3 (공고 3건 판정)\n";
+
+      ta.value = body;
+      out.className = "intake-out on";
+      if (INTAKE_EMAIL){
+        status.textContent = "아래 내용을 " + INTAKE_EMAIL + " 로 보내 주세요.";
+      } else {
+        status.textContent = "접수 메일 주소를 연결하는 중입니다. 요청 내용은 위 칸에서 복사해 둘 수 있습니다.";
+      }
+      ta.focus();
+    });
+  }
+
+  /* exposed for verification */
+  window.GrantWindowCheck = {
+    computeReadiness: computeReadiness,
+    readState: readState,
+    version: "2026-11-30-1"
+  };
+})();
+</script>
+</body>
+</html>
