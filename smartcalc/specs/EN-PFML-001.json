@@ -269,12 +269,19 @@
      "left": {
       "op": "mul",
       "left": {
-       "op": "var",
-       "name": "hourly_wage"
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "hourly_wage"
+       },
+       "right": {
+        "op": "var",
+        "name": "leave_hours"
+       }
       },
       "right": {
        "op": "var",
-       "name": "leave_hours"
+       "name": "rate_frac"
       }
      },
      "right": {
@@ -653,7 +660,7 @@
      "op": "var",
      "name": "wage_mode"
     },
-    "text": "The wage method credits {app_pct|pct}% of the leave wages, capped at the employee's normal hourly rate times the hours of leave."
+    "text": "A policy paying {rate_pct|raw}% of normal wages pays {wages_per_employee|usd} of leave wages a head, and the wage method credits {app_pct|pct}% of that. Section 45S(b)(1) caps the base at the employee's normal hourly rate times the hours of leave; below full pay the wages actually paid are below that cap, and the credit follows the wages."
    },
    {
     "text": "Section 280C, as amended, denies the deduction for the wages or premiums the credit is computed on, so at {fed_rate|raw}% the {credit|usd} credit costs {haircut|usd} of deduction and is worth {net_after|usd}."
@@ -732,11 +739,11 @@
    "note": "100% pay earns the top rate of 25%: 480 hours x $30 = $14,400, and 25% of that is $3,600, worth $2,844 after the 21% deduction haircut."
   },
   {
-   "name": "V2 Three-quarters pay, nine weeks at $30",
+   "name": "Three-quarters pay over 12 weeks at $30: 18.75% of the wages actually paid",
    "inputs": {
     "rate_pct": 75,
     "hourly_wage": 30,
-    "weeks": 9,
+    "weeks": 12,
     "employees": 1,
     "method": "wages",
     "premium": 0,
@@ -796,12 +803,13 @@
    },
    "expect": {
     "eligible": true,
-    "headline": 250,
+    "headline": 125,
     "values": {
      "app_pct": 0.125,
      "leave_hours": 80,
-     "wages_per_employee": 2000,
-     "net_after": 197.5
+     "wages_per_employee": 1000,
+     "net_after": 98.75,
+     "credit": 125
     },
     "tolerance": 0.005
    },
@@ -911,6 +919,32 @@
     "gate": "no_premium"
    },
    "note": "The premium method multiplies premiums; with none entered there is nothing to credit, and the wage method is the fallback."
+  },
+  {
+   "name": "Half pay over the full 12 weeks: the base is the wages paid, not the normal rate",
+   "inputs": {
+    "rate_pct": 50,
+    "hourly_wage": 30,
+    "weeks": 12,
+    "employees": 1,
+    "method": "wages",
+    "premium": 0,
+    "prior_comp": 55000,
+    "fed_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 900,
+    "values": {
+     "app_pct": 0.125,
+     "leave_hours": 480,
+     "wages_per_employee": 7200,
+     "credit": 900,
+     "net_after": 711
+    },
+    "tolerance": 0.005
+   },
+   "note": "100% pay earns the top rate of 25%: 480 hours x $30 = $14,400, and 25% of that is $3,600, worth $2,844 after the 21% deduction haircut."
   }
  ]
 }

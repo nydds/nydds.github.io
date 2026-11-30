@@ -116,7 +116,7 @@
     <thead><tr><th>Policy pays</th><th class="num">50%</th><th class="num">60%</th><th class="num">75%</th><th class="num">90%</th><th class="num">100%</th></tr></thead>
     <tbody><tr><td>Credit rate on the leave</td><td class="num">12.5%</td><td class="num">15%</td><td class="num">18.75%</td><td class="num">22.5%</td><td class="num">25%</td></tr></tbody>
   </table>
-  <p>Two things about this ladder are easy to get wrong. The first is that the credit rate is not the subsidy: at full pay, 25% of wages is a quarter of the payroll cost of the leave, and at half pay 12.5% of wages is a quarter of what the employer actually pays out — the rate and the pay level move together, so a richer policy means both a bigger bill and a bigger rate. The second is that the ladder starts at 50%: a policy paying 49% earns nothing at all, not a proportionally smaller credit.</p>
+  <p>Two things about this ladder are easy to get wrong. The first is that the rate is a percentage of the wages the policy actually pays, not of the wage the employee would have earned: at 50% pay the 12.5% rate returns 6.25% of the employee's normal wage, and at full pay 25% returns 25% of it — four times the credit on twice the bill. A richer policy is not a bigger cost with a bigger rate bolted on; it earns disproportionately more. The second is that the ladder starts at 50%: a policy paying 49% earns nothing at all, not a proportionally smaller credit.</p>
 
   <h2>Who counts in 2026: $96,000, 20 hours, one year</h2>
   <p>Section 45S(d) defines an eligible employee through four tests, and 2026 has its own numbers for the first of them:</p>
@@ -168,7 +168,7 @@
     <li><strong>Credit.</strong> $6,720 &times; 25% = $1,680 each, or <strong>$16,800</strong> for the ten.</li>
     <li><strong>After section 280C.</strong> The $16,800 of wage deduction goes away, which at 21% costs $3,528, so the credit is worth <strong>$13,272</strong> — 79% of its face value.</li>
   </ul>
-  <p>Three comparisons make the shape of the thing clear. At <strong>60%</strong> pay the rate falls to 15% and the same six weeks are worth $10,080 before the haircut — a policy that pays 40% less generates 40% less credit, so the credit is not a reason to cut the benefit. At <strong>13 weeks</strong> the thirteenth week is paid but not credited, because the 12-week limit is per employee, not per company. And with $40,000 of premiums on a 60% policy, the premium method alone returns <strong>$6,000</strong> in a year when nobody takes leave at all.</p>
+  <p>Three comparisons make the shape of the thing clear. At <strong>60%</strong> pay the rate falls to 15% and the wages it applies to fall too: the same six weeks are $4,032 a head rather than $6,720, so ten employees earn <strong>$6,048</strong> before the haircut instead of $16,800. A policy that pays 40% less earns 64% less credit — the opposite of a reason to trim the benefit. At <strong>13 weeks</strong> the thirteenth week is paid but not credited, because the 12-week limit is per employee, not per company. And with $40,000 of premiums on a 60% policy, the premium method alone returns <strong>$6,000</strong> in a year when nobody takes leave at all.</p>
 
   <h2>Wage method against premium method</h2>
   <p>The wage method credits what you paid out; the premium method credits what the policy cost to insure. Which wins depends on the ratio between the two, and the ratio is different for every employer:</p>
@@ -184,7 +184,7 @@
   <h2>Frequently asked questions</h2>
   <dl class="faq">
     <dt>What is the credit rate for a 75% pay policy?</dt>
-    <dd>18.75%: 12.5% at the 50% floor plus 25 points of pay above it at a quarter point each. A $30 hourly wage and 12 weeks of leave is 480 hours, $14,400 of leave wages, and $2,700 of credit.</dd>
+    <dd>18.75%: 12.5% at the 50% floor plus 25 points of pay above it at a quarter point each. A $30 hourly wage and 12 weeks of leave is 480 hours, and at 75% pay those hours are $10,800 of leave wages, so the credit is 18.75% of that — $2,025. At full pay the same leave would be $14,400 and $3,600.</dd>
     <dt>Can I claim both the wage and the premium method?</dt>
     <dd>Not on the same leave. Notice 2026-28 Q-7 forbids crediting the same leave under both methods, and a blended premium needs a reasonable allocation under Q-6. Different employees or different leave can go different ways if the records separate them.</dd>
     <dt>Does the employee have to be under $96,000?</dt>
@@ -254,7 +254,7 @@
     var capped = weeks > MAX_WEEKS;
     var weeksUsed = Math.min(weeks, MAX_WEEKS);
     var hours = weeksUsed * 40;
-    var perEmp = cents(wage * hours);
+    var perEmp = cents(wage * hours * ratePct / 100);
     var totalWages = cents(perEmp * emps);
     var creditWage = cents(perEmp * appPct * emps);
     var creditPrem = cents(premium * appPct);
@@ -279,7 +279,7 @@
         blocks += "<li>No premium entered, so the premium method credits nothing. Switch to the wage method or enter what the policy costs to insure.</li>";
       }
     } else {
-      blocks += "<li>The wage method credits " + pct(appPct) + " of the leave wages, capped at the normal hourly rate times the hours of leave.</li>";
+      blocks += "<li>The wage method credits " + pct(appPct) + " of the leave wages the policy actually pays - " + money(perEmp) + " a head at " + pctNum(ratePct) + " of the normal rate - and section 45S(b)(1) caps that base at the normal hourly rate times the hours of leave.</li>";
     }
     blocks += "<li>Section 280C denies the deduction for the wages or premiums credited, so at " + Math.round(tax * 100) + "% the credit costs " + money(haircut) + " of deduction.</li>";
 
