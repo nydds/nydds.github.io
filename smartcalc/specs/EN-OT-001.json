@@ -487,7 +487,7 @@
  },
  "outputs": {
   "headline": {
-   "label": "Two years of overtime plus liquidated damages, conservative method",
+   "label": "Back pay, liquidated damages and the penalty, conservative method",
    "value": {
     "op": "var",
     "name": "exposure_total"
@@ -688,7 +688,7 @@
     "text": "Working {hours_per_week|raw} hours gives {ot_hours|raw} overtime hours a week. Read the two methods: {premium_a|usd} a week if the salary is treated as covering every hour worked, {premium_b|usd} if it covers only the first 40. That is {annual_a|usd} against {annual_b|usd} a year."
    },
    {
-    "text": "Two years of the conservative method is {back_pay|usd} of back pay, the same amount again as liquidated damages under 29 U.S.C. 216(b), and up to $2,515 per violation for a repeat or wilful one: {exposure_total|usd} at stake."
+    "text": "{exposure_years|raw} years of the conservative method is {back_pay|usd} of back pay, the same amount again as liquidated damages under 29 U.S.C. 216(b), and up to $2,515 per violation for a repeat or wilful one: {exposure_total|usd} at stake."
    },
    {
     "when": {
