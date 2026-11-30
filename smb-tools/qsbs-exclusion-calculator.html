@@ -116,7 +116,7 @@
   </table>
 
   <h2>The ladder: 50% at three years, 75% at four, 100% at five</h2>
-  <p>Section 1202(a)(5) now contains a table rather than a single rate. For stock issued after the applicable date — July 4, 2025 — a gain clears 50% if the shares were held more than three years, 75% if more than four, and 100% if more than five. "More than" matters at the margin: a sale on the third anniversary is not a three-year holding, and the day that fixes it is the day the shares were issued, not the day they vested or the day the company was formed.</p>
+  <p>Section 1202(a)(5) now contains a table rather than a single rate. For stock issued after the applicable date — July 4, 2025 — a gain clears 50% once the shares have been held at least three years, 75% at least four, and 100% at least five. The new ladder says "at least", not "more than": a sale on the third anniversary already clears 50%, while the older five-year rule still needs a day past the fifth. What fixes the clock is the day the shares were issued, not the day they vested or the day the company was formed.</p>
   <p>This is not a phase-in of the old rule; it is a second ladder that runs alongside it. A share issued in 2024 and sold in 2029 uses the old rule and gets 100% at more than five years. A share issued in 2026 and sold in 2029 uses the new one and gets 50% at three. Nothing converts one into the other.</p>
 
   <h2>Stock issued before July 5, 2025 still runs on five years</h2>
@@ -124,7 +124,7 @@
   <p>Because those eras overlap with the new one at the July 4, 2025 boundary, the issue date is the first thing to establish — from the stock purchase agreement, the board consent, or the Form 8949 of whoever did the issuance. A share certificate does not always carry it.</p>
 
   <h2>$75 million of gross assets at issuance, including the round</h2>
-  <p>Section 1202(d)(1) requires a domestic C corporation, and the size test is applied to gross assets immediately after the stock is issued. The 2025 law raised that ceiling from $50,000,000 to $75,000,000 for stock issued after July 4, 2025, which is why a company that would have failed the test in 2024 can pass it in 2026. Cash raised in the same issuance counts, so a Series B that pushes gross assets past the line disqualifies that round even if every earlier round qualified.</p>
+  <p>Section 1202(d)(1) requires a domestic C corporation, and the size test is applied to gross assets at every point before the stock is issued and again immediately after it. The 2025 law raised that ceiling from $50,000,000 to $75,000,000 for stock issued after July 4, 2025, which is why a company that would have failed the test in 2024 can pass it in 2026. Cash raised in the same issuance counts, so a Series B that pushes gross assets past the line disqualifies that round even if every earlier round qualified.</p>
   <p>The entity question travels with it. An LLC or an S corporation is not a C corporation, so its interests are not QSBS at all. A conversion from an S corporation needs the section 1202(c)(2) analysis, and the date that matters is the date the stock was issued by the corporation that issued it.</p>
 
   <h2>The $15 million cap, the ten-times-basis alternative, and the year it goes to zero</h2>
@@ -271,14 +271,16 @@
     }
 
     var baseLimit = cohort === "after" ? (mfs ? 7500000 : 15000000) : (mfs ? 5000000 : 10000000);
+    var hedgeFine = !hedged || (elected && (cohort === "after" ? years >= 3 : years > 5));
+    if (!hedgeFine) { pct = 0; }
     var tenX = basis * 10;
     var reduced = Math.max(0, baseLimit - prior);
     var cap = Math.max(reduced, tenX);
     var eligible = Math.min(gain, cap);
     var excluded = cents(eligible * pct);
-    var s1202 = cents(eligible - excluded);
+    var s1202 = pct > 0 ? cents(eligible - excluded) : 0;
     var tax28 = cents(s1202 * 0.28);
-    var above = cents(gain - eligible);
+    var above = pct > 0 ? cents(gain - eligible) : cents(gain);
     var tax20 = cents(above * 0.20);
     var total = cents(tax28 + tax20);
     var effective = gain > 0 ? total / gain : 0;
@@ -291,16 +293,18 @@
       blocks += "<li>This era needs more than five years before anything is excluded; five years exactly is not enough.</li>";
     }
     if (hedged && years < 3) {
-      blocks += "<li>A hedged position needs three years run by the first day of the position. No election can supply a holding period that was not there.</li>";
+      blocks += "<li>A hedged position needs three years run by the first day of the position, so no gain is excluded here. No election can supply a holding period that was not there.</li>";
     } else if (hedged && !elected) {
-      blocks += "<li>Section 1202(j)(1) applies to hedged stock only with the election; without it the gain is ordinary long-term capital gain.</li>";
-    } else if (hedged && elected) {
+      blocks += "<li>Section 1202(j)(1) applies to hedged stock only with the election; without it the gain is ordinary long-term capital gain and nothing is excluded.</li>";
+    } else if (hedged && elected && hedgeFine) {
       blocks += "<li>The hedge is on the record and the election was made, so the exclusion survives: the shares are treated as sold at fair value on the first day of the position.</li>";
+    } else if (hedged && elected) {
+      blocks += "<li>Stock issued on or before July 4, 2025 needs more than five years run by the first day of the position even with the election, so no gain is excluded here.</li>";
     }
     if (prior > 0) {
       blocks += "<li>" + money(prior) + " excluded from this company in earlier years has already come off the dollar limit, leaving " + money(reduced) + " before the ten-times-basis figure is compared.</li>";
     }
-    if (eligible >= cap && eligible > 0) {
+    if (pct > 0 && eligible >= cap && eligible > 0) {
       blocks += "<li>The gain runs into the limit of " + money(cap) + ", so " + money(above) + " stays taxable at long-term rates rather than 28%.</li>";
     }
     if (tenX > reduced) {
@@ -327,7 +331,7 @@
       '<tr><td>Gain excluded from income</td><td class="num">' + money(excluded) + '</td></tr>' +
       '<tr><td>Section 1202 gain taxed at 28%</td><td class="num">' + money(s1202) + '</td></tr>' +
       '<tr><td>Tax at 28%</td><td class="num">' + money(tax28) + '</td></tr>' +
-      '<tr><td>Gain above the limit, taxed at 20%</td><td class="num">' + money(above) + '</td></tr>' +
+      '<tr><td>Gain above the limit, or none of it eligible — taxed at 20%</td><td class="num">' + money(above) + '</td></tr>' +
       '<tr><td>Tax at 20%</td><td class="num">' + money(tax20) + '</td></tr>' +
       '<tr><td><strong>Total federal tax on the gain</strong></td><td class="num"><strong>' + money(total) + '</strong></td></tr>' +
       '<tr><td>Effective rate on the whole gain</td><td class="num">' + (effective * 100).toFixed(2) + '%</td></tr>' +

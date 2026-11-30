@@ -501,31 +501,49 @@
    }
   },
   "s1202_gain": {
-   "op": "div",
-   "left": {
-    "op": "round",
-    "value": {
-     "op": "mul",
-     "left": {
-      "op": "sub",
-      "left": {
-       "op": "var",
-       "name": "eligible_gain"
-      },
-      "right": {
-       "op": "var",
-       "name": "excluded"
-      }
-     },
-     "right": {
-      "op": "const",
-      "value": 100
-     }
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
     }
    },
-   "right": {
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "sub",
+       "left": {
+        "op": "var",
+        "name": "eligible_gain"
+       },
+       "right": {
+        "op": "var",
+        "name": "excluded"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
     "op": "const",
-    "value": 100
+    "value": 0
    }
   },
   "tax_28": {
@@ -557,31 +575,49 @@
    }
   },
   "above_cap": {
-   "op": "div",
-   "left": {
-    "op": "round",
-    "value": {
-     "op": "mul",
-     "left": {
-      "op": "sub",
-      "left": {
-       "op": "var",
-       "name": "gain"
-      },
-      "right": {
-       "op": "var",
-       "name": "eligible_gain"
-      }
-     },
-     "right": {
-      "op": "const",
-      "value": 100
-     }
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "pct"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
     }
    },
-   "right": {
-    "op": "const",
-    "value": 100
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "sub",
+       "left": {
+        "op": "var",
+        "name": "gain"
+       },
+       "right": {
+        "op": "var",
+        "name": "eligible_gain"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "var",
+    "name": "gain"
    }
   },
   "tax_20": {
@@ -831,7 +867,7 @@
     "format": "usd"
    },
    {
-    "label": "Gain above the limit, at long-term rates",
+    "label": "Gain above the limit, or none of it eligible — taxed at 20%",
     "value": {
      "op": "var",
      "name": "above_cap"
