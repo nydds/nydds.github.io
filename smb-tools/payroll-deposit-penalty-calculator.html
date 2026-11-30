@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Payroll Deposits in 2026: 2% on Day One, 15% After the Notice</title>
+<meta name="description" content="Section 6656 charges 2% for a payroll deposit 1 to 5 days late, 5% for 6 to 15 days, 10% beyond that and 15% once ten days pass after the first notice. The bands replace each other, they do not add. The 2026 deposit schedule is decided by the July 2024 to June 2025 lookback and the $50,000 line, and a $2,500 quarter needs no deposit at all.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A late 941 deposit: 2% at day one, 15% after the notice — and the rates don't add">
+<meta property="og:description" content="Monthly or semiweekly in 2026, the $100,000 day that locks you into semiweekly for two years, the $2,500 quarter, and what the penalty really costs after tax.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html",
+      "name": "Late Payroll Deposits in 2026: 2% on Day One, 15% After the Notice",
+      "description": "Section 6656 as it applies in 2026: the 2%, 5%, 10% and 15% rates and why they replace each other, the lookback that decides the monthly or semiweekly schedule, the $100,000 same-day rule, the $2,500 quarter, and the section 6672 penalty that can reach a person.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do the 2%, 5% and 10% penalties add up?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Section 6656 charges one rate for one underpayment: 2% for 1 to 5 days late, 5% for 6 to 15, 10% beyond 15, and 15% once ten days have passed after the first notice. The IRS failure-to-deposit page says the penalty amounts do not add up. A deposit seventeen days late is charged 10%, not 17%, which is the single most common error in blog explanations of this penalty." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know whether 2026 is monthly or semiweekly for me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Look back at the four quarters from July 1, 2024 through June 30, 2025. If the Form 941 tax for that window was $50,000 or less, deposits for 2026 are monthly and due on the 15th of the following month. Over $50,000 and the schedule is semiweekly: paydays on Wednesday, Thursday or Friday are due the following Wednesday, and paydays on Saturday, Sunday, Monday or Tuesday are due the following Friday. The lookback is fixed for the whole calendar year." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does one $100,000 payroll day do to my schedule?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It takes effect the next business day. If the accumulated tax in any single day reaches $100,000, that day's liability is due the next business day whatever your schedule says. For a monthly depositor it also switches the business to semiweekly from the next day through the end of the following calendar year, and the schedule returns to monthly only after a full lookback year below the threshold." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the penalty deductible as a business expense?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Section 162(f)(1) denies a deduction for amounts paid to a government in relation to the violation of a law, and the exceptions in section 162(f)(2) cover restitution and costs of complying, not penalties for a missed deposit. At a 24% marginal rate an $1,840 penalty costs $1,398 of after-tax money, which is why the small-quarter rule and the accuracy safe harbour are worth using." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the penalty be waived?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sometimes, and only on request. Section 6656(c) lets the IRS waive the first penalty in the first deposit period, or the first after a change of deposit schedule, if the return was filed on time and the taxpayer meets the net worth limits of section 7430 — $2,000,000 for an individual, or $7,000,000 and 500 employees for a company. The waiver is discretionary, so a calculator can flag the case but never assume it." }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html#app",
+      "name": "Payroll deposit penalty calculator",
+      "url": "https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the formula, the bands and the sources are in the HTML.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "https://nydds.github.io/smb-tools/payroll-deposit-penalty-calculator.html#webpage" },
+      "description": "A section 6656 calculator: the underpayment, the days late, the band that applies, the 15% clock that starts with the notice, the small-quarter rule and the after-tax cost of a penalty that cannot be deducted."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; credits</p>
+  <h1>A late 941 deposit: 2% at day one and 15% after the notice — and the rates don't add</h1>
+  <p class="lede">Section 6656 charges a percentage of the tax that should have been deposited and was not, and the percentages in every article about it are usually wrong in the same way: they get added together. The statute replaces one band with the next. <strong>2% for 1 to 5 days, 5% for 6 to 15, 10% beyond that, 15% once ten days pass after the first notice</strong>. The other half of the question — whether your business is a monthly or a semiweekly depositor in 2026 — is settled by a lookback window that closed on <strong>June 30, 2025</strong> and cannot be changed now.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The statute, the regulation and the IRS pages behind every figure were read on November 30, 2026, and each one is dated in the sources at the bottom.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>The penalty is a percentage of the <strong>underpayment</strong> — the tax that should have been deposited minus what actually reached the IRS by the due date — not of the whole quarter and not of the late payment. The bands are <strong>2% at 1 to 5 days, 5% at 6 to 15, 10% past 15, and 15% once the first notice is more than ten days old</strong>, and they <strong>replace each other</strong>. The 2026 schedule comes from the four quarters ending <strong>June 30, 2025</strong>: <strong>$50,000 or less is monthly</strong> (due the 15th of the next month), more is <strong>semiweekly</strong> (Wednesday through Friday paid by the next Wednesday, Saturday through Tuesday by the next Friday). A quarter under <strong>$2,500</strong> with no $100,000 day needs no deposit at all, and the penalty is not deductible under <strong>section 162(f)(1)</strong>.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> Two decisions matter in 2026 and neither is about the percentage. The first is the lookback: if 2024's second half and 2025's first half carried more than $50,000 of Form 941 tax, every deposit date in 2026 is a semiweekly date, and a business still running on "the 15th" is late every month by design. The second is the $100,000 day: one bonus payroll or one equipment-year-end payroll at that size moves a monthly depositor to semiweekly for the rest of this year and all of next, and there is no way back inside the year. Read the schedule before you read the penalty.</div>
+
+  <h2>The numbers that decide it in 2026</h2>
+  <table>
+    <thead><tr><th>Item</th><th class="num">2026 rule</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 to 5 days late</strong></td><td class="num">2%</td><td>Section 6656(b)(1)(A)(i); Publication 15 (2026), penalty table</td></tr>
+      <tr><td><strong>6 to 15 days late</strong></td><td class="num">5%</td><td>Section 6656(b)(1)(A)(ii)</td></tr>
+      <tr><td><strong>16 days or more, before a notice</strong></td><td class="num">10%</td><td>Section 6656(b)(1)(A)(iii)</td></tr>
+      <tr><td><strong>Paid with the return instead of depositing</strong></td><td class="num">10%</td><td>Publication 15 (2026), penalty table, fourth row</td></tr>
+      <tr><td><strong>Ten days after the first notice</strong></td><td class="num">15%</td><td>Section 6656(b)(1)(B); Publication 15, page 36</td></tr>
+      <tr><td><strong>Days counted</strong></td><td class="num">Calendar days</td><td>Section 6656(b)(1); the IRS failure-to-deposit page</td></tr>
+      <tr><td><strong>What the percentage is charged on</strong></td><td class="num">The underpayment</td><td>Section 6656(b)(2): required deposit minus amount deposited on time</td></tr>
+      <tr><td><strong>2026 schedule lookback</strong></td><td class="num">July 1, 2024 – June 30, 2025</td><td>Publication 15 (2026), Table 1, page 32; Reg. 31.6302-1(b)</td></tr>
+      <tr><td><strong>Monthly depositor</strong></td><td class="num">$50,000 or less</td><td>Reg. 31.6302-1(b)(2); due the 15th of the next month</td></tr>
+      <tr><td><strong>Semiweekly depositor</strong></td><td class="num">Over $50,000</td><td>Reg. 31.6302-1(b)(3), (c)(2)</td></tr>
+      <tr><td><strong>Any single day reaching $100,000</strong></td><td class="num">Next business day</td><td>Reg. 31.6302-1(c)(3); monthly depositors switch to semiweekly</td></tr>
+      <tr><td><strong>A quarter under $2,500</strong></td><td class="num">No deposit required</td><td>Publication 15, page 31, with no $100,000 day in the quarter</td></tr>
+      <tr><td><strong>Accuracy safe harbour</strong></td><td class="num">$100 or 2%, whichever is larger</td><td>Publication 15, page 35, Accuracy of Deposits Rule</td></tr>
+      <tr><td><strong>Form 941 due dates</strong></td><td class="num">Apr 30 · Jul 31 · Oct 31 · Jan 31</td><td>February 10 instead, if every deposit was made on time</td></tr>
+      <tr><td><strong>FUTA, Form 940</strong></td><td class="num">Month end after the quarter; Q4 by Jan 31</td><td>Publication 15, section 14 — a separate clock from 941</td></tr>
+      <tr><td><strong>Waiver</strong></td><td class="num">First period, or first after a change</td><td>Section 6656(c); discretionary, section 7430 net worth limits</td></tr>
+      <tr><td><strong>Designating a payment</strong></td><td class="num">Within 90 days of a notice</td><td>Section 6656(e); otherwise the payment goes to the most recent liability</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Two schedules, one lookback that is already closed</h2>
+  <p>The deposit schedule is not a choice and it is not this year's number. For the 2026 calendar year it is decided by the Form 941 tax reported for the four quarters from July 1, 2024 through June 30, 2025. At or under $50,000 the business is a monthly depositor: the tax for each month is due by the 15th of the following month. Over $50,000 it is semiweekly, and the due date depends on the weekday of the payday rather than the month.</p>
+  <p>The trap is the business that grew. A company that crossed $50,000 during 2024 and never looked back is a semiweekly depositor for all of 2026 while its bookkeeper still runs a monthly calendar. Nothing in the notice process tells it otherwise — the first thing that arrives is a penalty notice for a date the business never knew it had. The lookback line is at or under, so exactly $50,000 stays monthly; one dollar over does not.</p>
+
+  <h2>Monthly: the 15th, and what happens when the 15th is a Sunday</h2>
+  <p>A monthly depositor deposits each month's employment tax by the 15th of the following month. When that date falls on a Saturday, Sunday or legal holiday, the deadline moves to the next business day, and the deposit counts as on time if it arrives then. The EFTPS system will accept a scheduled payment for the next business day, which is the simplest way to avoid a silent miss in a month that starts on a weekend.</p>
+  <p>Two things that trip people on this schedule: a month with no payroll has no deposit but still leaves the quarter's liability to reconcile, and a month whose 15th is also a federal holiday for a different reason — the Monday of a three-day weekend is the common case — moves the deadline to the Tuesday.</p>
+
+  <h2>Semiweekly: a Wednesday deadline for a Friday payday</h2>
+  <p>On the semiweekly schedule the payday decides. Tax accumulated on a Wednesday, Thursday or Friday is due the following Wednesday; tax accumulated on a Saturday, Sunday, Monday or Tuesday is due the following Friday. Wages paid on Friday therefore give a Wednesday deadline five days later, not the following Tuesday.</p>
+  <p>Two rules sit on top of that. The first is the three-business-day floor: a semiweekly depositor always has at least three business days between the liability and the due date, which matters around Thanksgiving, Christmas and the first week of January. The second is the same weekend rule — a due date on a holiday moves forward to the next business day, because EFTPS does not settle on a holiday.</p>
+
+  <h2>The $100,000 day that locks you into semiweekly for two years</h2>
+  <p>If the tax accumulated on any single day reaches $100,000, that day's liability is due the next business day, whatever the schedule says. For a monthly depositor there is a second consequence: from that day forward the business is a semiweekly depositor, and it stays one through the end of the following calendar year. It returns to monthly only after a lookback year under the $50,000 line. A Schedule B is then required when Form 941 is filed, which is its own compliance burden.</p>
+  <p>This is the rule that catches a company with one large December payroll: a $400,000 bonus run on December 19 produces $100,000 or more of withholding and FICA in a single day, so the money is due the next business day — Monday, December 21 in 2026 — not January 15, and the following year is semiweekly whether or not the company wants it.</p>
+
+  <h2>The $2,500 quarter, and when the return is the deposit</h2>
+  <p>Where the Form 941 tax for a quarter is under $2,500 and no $100,000 day occurred in it, no deposit is required and the tax can be paid with the return. That is not a late deposit — it is no deposit — so the 2/5/10 ladder never opens. The condition matters: a small quarter that contains a $100,000 day is still a quarter where deposits were required, and the small-quarter exception does not apply.</p>
+
+  <h2>The ladder: why 2% + 5% + 10% is wrong</h2>
+  <p>Section 6656(b)(1) reads as a list of alternatives: 2% where the failure is not more than 5 days, 5% where it is more than 5 but not more than 15, and 10% in any other case before a notice. The rates are a single charge, not a stack. A deposit 17 days late is charged 10% — $1,840 on $18,400, not the $3,128 that adding 2, 5 and 10 would give.</p>
+  <p>The 15% band is different in kind. It does not open on the sixteenth day of delay; it opens ten days after the date on the first notice demanding the tax, or immediately if the notice asks for payment on demand. That means the same $18,400 grows from $1,840 to $2,760 by sitting on a CP220 for eleven days — a 50% increase in the penalty for a delay measured after the letter, not after the due date. Any calculator that has no field for the notice date cannot see this band at all.</p>
+
+  <div class="card">
+    <h2>Calculator: what a late deposit costs</h2>
+    <p>Enter the tax that should have been deposited, what arrived by the due date, and the two dates. Add the notice date only if a letter has arrived — that is what opens the 15% band.</p>
+    <label for="ftd-liability">Tax that should have been deposited ($)</label>
+    <input type="number" id="ftd-liability" min="0" max="100000000" step="100" value="18400">
+    <label for="ftd-deposited">Deposited by the due date ($)</label>
+    <input type="number" id="ftd-deposited" min="0" max="100000000" step="100" value="0">
+    <label for="ftd-quarter">Total tax for the quarter ($)</label>
+    <input type="number" id="ftd-quarter" min="0" max="100000000" step="100" value="18400">
+    <label for="ftd-lookback">Form 941 tax, July 2024 to June 2025 ($)</label>
+    <input type="number" id="ftd-lookback" min="0" max="500000000" step="1000" value="38000">
+    <label for="ftd-due">Deposit due date</label>
+    <input type="date" id="ftd-due" value="2026-05-15">
+    <label for="ftd-paid">Date the money reached the IRS</label>
+    <input type="date" id="ftd-paid" value="2026-06-01">
+    <label for="ftd-notified">An IRS notice has arrived</label>
+    <select id="ftd-notified">
+      <option value="no" selected>No notice yet</option>
+      <option value="yes">Yes — count from the notice date</option>
+    </select>
+    <label for="ftd-notice">Date on that notice</label>
+    <input type="date" id="ftd-notice" value="2026-06-10">
+    <label for="ftd-withreturn">Paid with the return instead of depositing</label>
+    <select id="ftd-withreturn">
+      <option value="no" selected>No — a deposit was required</option>
+      <option value="yes">Yes — paid with Form 941</option>
+    </select>
+    <label for="ftd-rate">Your marginal tax rate (%)</label>
+    <select id="ftd-rate">
+      <option value="21">21% — corporation</option>
+      <option value="24" selected>24%</option>
+      <option value="32">32%</option>
+      <option value="37">37%</option>
+    </select>
+    <div class="result" id="ftd-out" aria-live="polite"></div>
+    <p class="hint">A single underpayment is modelled here. A quarter with several missed dates is charged date by date, and interest under section 6601 runs on top of the penalty. This is an estimate, not a filed computation.</p>
+  </div>
+
+  <h2>Worked example: $18,400 deposited four, thirteen and seventeen days late</h2>
+  <p>A one-location restaurant with $38,000 of Form 941 tax in the 2025 lookback is a monthly depositor, so the May 2026 liability of $18,400 is due June 15 and was deposited on the dates below.</p>
+  <ul class="checklist">
+    <li><strong>Four days late (June 19).</strong> 2% of $18,400 is <strong>$368</strong> — $92 a day.</li>
+    <li><strong>Fourteen days late (June 29).</strong> 5% is <strong>$920</strong>. Nothing from the 2% band is added.</li>
+    <li><strong>Seventeen days late (July 2).</strong> 10% is <strong>$1,840</strong>, still not 17%.</li>
+    <li><strong>Fifteen days after a notice dated June 10.</strong> 15% is <strong>$2,760</strong>, because the clock that matters is the ten days after the letter.</li>
+    <li><strong>What it costs after tax.</strong> Section 162(f)(1) denies the deduction, so at 24% the $1,840 is <strong>$1,398</strong> of after-tax money, and the $2,760 is $2,098.</li>
+  </ul>
+  <p>Now add a partial deposit: $10,000 on time and $8,400 late by seventeen days. The penalty is 10% of the $8,400 shortfall, <strong>$840</strong> — because section 6656(b)(2) charges the amount that should have been deposited and was not deposited by the due date. The $8,400 that arrives in July does not reduce the base; it only ends the clock.</p>
+
+  <h2>Two penalties in the same quarter, and only one goes to the company</h2>
+  <p>Section 6656 charges the employer. Section 6672 is a different instrument: where withheld income tax and the employee's share of FICA were not paid over, the trust fund portion can be assessed at <strong>100%</strong> against any person responsible for collecting and paying it — an owner, a controller, a signatory. Section 6656's percentage and section 6672's full amount are separate exposures with separate appeals, and a business that has already paid a 10% failure-to-deposit penalty has not resolved the trust fund question.</p>
+
+  <h2>Asking for relief, and the one deadline that is not a payment date</h2>
+  <p>Section 6656(c) allows a waiver in two narrow situations: the first deposit period in which the business was required to deposit, or the first deposit period after its schedule changed. The return has to be filed on time and the taxpayer has to meet the section 7430 net worth limits. The waiver is discretionary and must be requested — first on the penalty notice response, then on Form 843 if that fails. Reasonable cause remains available apart from the waiver, and the burden of showing it is the taxpayer's.</p>
+  <p>The other date to know is section 6656(e). A voluntary payment is applied to the most recent liability by default, so a business that missed an early deposit and paid a large amount late can find the payment absorbed by a later period while the early shortfall stands. Within <strong>90 days</strong> of a notice, the taxpayer can designate which period a payment belongs to. That designation is the only correction available after the fact.</p>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>Do the percentages add up?</dt>
+    <dd>No. One rate applies to one underpayment: 2%, 5%, 10%, or 15% once the notice is more than ten days old. Seventeen days late is 10%, not 17%.</dd>
+    <dt>Which lookback decides my 2026 schedule?</dt>
+    <dd>July 1, 2024 through June 30, 2025. At or under $50,000 of Form 941 tax the schedule is monthly; over it, semiweekly. The window is fixed for the year.</dd>
+    <dt>Does a weekend move the deadline?</dt>
+    <dd>Yes. A due date on a Saturday, Sunday or federal holiday moves to the next business day, and EFTPS will schedule the payment for that day.</dd>
+    <dt>Can I pay a small quarter with the return?</dt>
+    <dd>Where the quarter's tax is under $2,500 and no day reached $100,000, no deposit is required and the tax goes on Form 941. The late-deposit ladder never starts.</dd>
+    <dt>Is the penalty deductible?</dt>
+    <dd>No — section 162(f)(1) denies a deduction for a penalty paid to the government. Budget the after-tax cost, not the face amount.</dd>
+    <dt>What about FUTA?</dt>
+    <dd>Form 940 runs on its own clock: deposits are due by the end of the month after each quarter, and the fourth quarter's by January 31. A business that has 941 under control can still miss 940.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the statute, the regulation or the IRS page listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6656">26 U.S.C. 6656</a> ((a) the penalty on the underpayment, (b)(1) the 2/5/10/15% bands, (b)(2) the base, (c) the waiver, (e) designation; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6302">26 U.S.C. 6302</a> (the deposit requirement the schedule serves; read 2026-11-30)</li>
+    <li><a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-C/part-31/subpart-G/section-31.6302-1">Treas. Reg. 31.6302-1</a> (monthly and semiweekly schedules, the $50,000 lookback, the $100,000 rule; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/p15.pdf">Publication 15 (2026)</a> (deposit tables pages 31–34, penalty table page 36; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/payments/failure-to-deposit-penalty">IRS — failure to deposit penalty</a> (the rates do not add up; calendar days; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i941.pdf">Instructions for Form 941</a> (Schedule B, the deposit schedule, the small-quarter rule; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i940.pdf">Instructions for Form 940</a> (FUTA deposits and the January 31 date; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6672">26 U.S.C. 6672</a> (trust fund recovery penalty against a responsible person; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/162">26 U.S.C. 162</a> ((f)(1) denies the deduction for a penalty paid to a government; read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Verified 2026-11-30 against the statute, the regulation and the IRS pages above. This page is general information, not tax advice: whether a payment was made on time, and which period it should be applied to, are questions of fact and of the deposit record. Affiliate disclosure: this page carries no affiliate links and no sponsored placements.</p>
+    <p><a href="./">&larr; Back to the hub</a> · <a href="qsbs-exclusion-calculator.html">QSBS: 50% at three years, $15 million cap</a> · <a href="section-163j-interest-limit-calculator.html">Section 163(j): the $32 million interest line</a> · <a href="s-corp-vs-llc-tax-calculator.html">S-corp vs LLC</a> · <a href="https://nydds.github.io/smartcalc/en/?spec=EN-FTD-001">Run it in SmartCalc</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function cents(n) { return Math.round(n * 100) / 100; }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+  function sel(id, fallback) {
+    var el = document.getElementById(id);
+    return (el && el.value) ? el.value : fallback;
+  }
+  function day(value) {
+    if (!value) { return null; }
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    if (!m) { return null; }
+    var ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    var d = new Date(ms);
+    if (d.getUTCFullYear() !== Number(m[1]) || d.getUTCMonth() !== Number(m[2]) - 1 || d.getUTCDate() !== Number(m[3])) {
+      return null;
+    }
+    return ms;
+  }
+
+  function calc() {
+    var liability = num("ftd-liability", 0);
+    var deposited = num("ftd-deposited", 0);
+    var quarter = num("ftd-quarter", 0);
+    var lookback = num("ftd-lookback", 0);
+    var due = day(sel("ftd-due", ""));
+    var paid = day(sel("ftd-paid", ""));
+    var notified = sel("ftd-notified", "no") === "yes";
+    var notice = day(sel("ftd-notice", ""));
+    var withReturn = sel("ftd-withreturn", "no") === "yes";
+    var taxRate = parseFloat(sel("ftd-rate", "24")) / 100;
+
+    var monthly = lookback <= 50000;
+    if (due === null || paid === null) {
+      document.getElementById("ftd-out").innerHTML =
+        '<p class="k">Section 6656 penalty</p>' +
+        '<p class="v">\u2014</p>' +
+        '<p class="hint" style="margin:0">Enter both dates: the deposit due date and the date the money reached the IRS. A date typed in full, YYYY-MM-DD, is what the field needs.</p>';
+      return;
+    }
+    var underpayment = Math.max(0, liability - deposited);
+    var daysLate = (due !== null && paid !== null) ? Math.max(0, Math.round((paid - due) / 86400000)) : 0;
+    var noticeDays = (notified && notice !== null && paid !== null) ? Math.round((paid - notice) / 86400000) : 0;
+    var afterNotice = notified && noticeDays > 10;
+    var ladder = afterNotice ? 0.15
+      : withReturn ? 0.10
+      : daysLate > 15 ? 0.10
+      : daysLate > 5 ? 0.05
+      : daysLate >= 1 ? 0.02 : 0;
+    var smallQuarter = quarter < 2500;
+    var rate = smallQuarter ? 0 : ladder;
+    var penalty = cents(underpayment * rate);
+    var afterTax = cents(penalty * (1 - taxRate));
+    var total = cents(underpayment + penalty);
+    var perDay = daysLate > 0 ? cents(penalty / daysLate) : 0;
+
+    var blocks = "";
+    blocks += "<li>Form 941 tax of " + money(lookback) + " for July 2024 through June 2025 puts 2026 on the " + (monthly ? "monthly" : "semiweekly") + " schedule: " + (monthly ? "the 15th of the following month." : "Wednesday through Friday paid by the next Wednesday, Saturday through Tuesday by the next Friday.") + "</li>";
+    if (daysLate === 0) {
+      blocks += "<li>The money arrived on or before the due date, so no penalty applies however the rest of the quarter looks.</li>";
+    } else {
+      blocks += "<li>" + daysLate + " calendar days late: the ladder gives " + (ladder * 100).toFixed(0) + "%, and the bands replace each other rather than adding.</li>";
+    }
+    if (afterNotice) {
+      blocks += "<li>The notice is " + noticeDays + " days before the deposit, so the 15% band is open. Ten days from the notice date, not the sixteenth day of delay, is what moves it.</li>";
+    } else if (notified) {
+      blocks += "<li>A notice is recorded but the deposit came within ten days of it, so the 10% ceiling still applies unless the payment arrived after the sixteenth day.</li>";
+    }
+    if (withReturn && !afterNotice) {
+      blocks += "<li>Paying with the return carries 10% whatever the day count, so four days and forty days cost the same.</li>";
+    }
+    if (smallQuarter) {
+      blocks += "<li>The quarter is under $2,500, so no deposit was required unless a single day reached $100,000: the penalty is zero and the tax goes on the return.</li>";
+    }
+    if (liability > quarter) {
+      blocks += "<li>The amount that should have been deposited is larger than the quarter's tax, which cannot be right: a deposit is a slice of the quarter.</li>";
+    }
+    blocks += "<li>Section 162(f)(1) forbids the deduction, so at " + (taxRate * 100).toFixed(0) + "% the penalty costs " + money(afterTax) + " of after-tax money.</li>";
+
+    document.getElementById("ftd-out").innerHTML =
+      '<p class="k">Section 6656 penalty</p>' +
+      '<p class="v">' + money(penalty) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' +
+        (rate * 100).toFixed(0) + "% of an underpayment of " + money(underpayment) + ", " + daysLate + " days after the due date." +
+      '</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Deposit schedule for 2026</td><td class="num">' + (monthly ? "monthly" : "semiweekly") + '</td></tr>' +
+      '<tr><td>Tax that should have been deposited</td><td class="num">' + money(liability) + '</td></tr>' +
+      '<tr><td>Deposited by the due date</td><td class="num">' + money(deposited) + '</td></tr>' +
+      '<tr><td>Underpayment</td><td class="num">' + money(underpayment) + '</td></tr>' +
+      '<tr><td>Days late</td><td class="num">' + daysLate + '</td></tr>' +
+      '<tr><td>Days after the notice</td><td class="num">' + noticeDays + '</td></tr>' +
+      '<tr><td>Rate on the day count, before the small-quarter rule</td><td class="num">' + (ladder * 100).toFixed(0) + '%</td></tr>' +
+      '<tr><td>Rate applied</td><td class="num">' + (rate * 100).toFixed(0) + '%</td></tr>' +
+      '<tr><td><strong>Penalty</strong></td><td class="num"><strong>' + money(penalty) + '</strong></td></tr>' +
+      '<tr><td>Still owed before interest</td><td class="num">' + money(total) + '</td></tr>' +
+      '<tr><td>Penalty per late day</td><td class="num">' + money(perDay) + '</td></tr>' +
+      '<tr><td>Cost after the deduction you cannot take</td><td class="num">' + money(afterTax) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul>' + blocks + '</ul>';
+  }
+
+  ["ftd-liability", "ftd-deposited", "ftd-quarter", "ftd-lookback", "ftd-due", "ftd-paid",
+   "ftd-notified", "ftd-notice", "ftd-withreturn", "ftd-rate"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

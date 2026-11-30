@@ -6,7 +6,7 @@
 # and carries the date it was read. Confirm the figure on that source before relying on it.
 
 > https://nydds.github.io/ is the front door for two English tool sets and one Korean one:
-> a 27-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
+> a 30-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
 > at /smb-tools/, and a Korean policy calculator at /smartcalc/ (housing pension, parental leave,
 > health-cost cap, bonus withholding, vehicle acquisition tax).
 > The same domain also hosts six service pages under their own brands and inboxes — FixProof at
@@ -22,7 +22,7 @@
 - Hub home: https://nydds.github.io/smb-tools/
 - Tool comparison matrix (20 tools × 6 columns, clickable evidence): https://nydds.github.io/smb-tools/tool-matrix.html
 
-## English: 27 first-party calculators (/smartcalc/en/)
+## English: 30 first-party calculators (/smartcalc/en/)
 
 - Directory: https://nydds.github.io/smartcalc/en/
 - One calculator per URL: https://nydds.github.io/smartcalc/en/?spec=<ID>
@@ -37,8 +37,10 @@
   · EN-1099-001 section 6721 and 6722 penalties with backup withholding · EN-SCORP-001 late S-corp election
   · EN-CHILD-001 section 45F employer child care credit · EN-PFML-001 section 45S paid family leave credit
   · EN-RD-001 section 174A domestic R&E and software costs
+  · EN-FTD-001 section 6656 late payroll deposits, 2% to 15% · EN-QSBS-001 section 1202 qualified small business stock
+  · EN-163J-001 section 163(j) business interest limit, 30% of adjusted taxable income
 - Each calculator prints its formula, its sources with URLs and a test case that reproduces its own output.
-  The 27 are also described, with the figure each one turns on, in the "Calculators" section of
+  The 30 are also described, with the figure each one turns on, in the "Calculators" section of
   https://nydds.github.io/smb-tools/llms.txt and in the table at https://nydds.github.io/smb-tools/tool-matrix.html
 
 ## Korean: 정책 계산기 (/smartcalc/ and /)

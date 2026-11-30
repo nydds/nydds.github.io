@@ -1,0 +1,1022 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-163J-001",
+ "title": "Section 163(j) in 2026: the $32 million line and the 30% interest cap",
+ "tab_label": "Business interest limit",
+ "description": "Section 163(j) limits the business interest deduction to business interest income plus 30% of adjusted taxable income plus floor plan financing interest. A business with three-year average gross receipts of $32,000,000 or less in 2026 is exempt, unless it is a tax shelter. Depreciation, amortisation and depletion are added back to adjusted taxable income again for tax years beginning after 2024, and interest that would be capitalised is paid first out of the allowance.",
+ "inputs": [
+  {
+   "key": "business_interest",
+   "type": "number",
+   "label": "Business interest expense for the year ($)",
+   "default": 1400000,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Interest on debt of the trade or business, before the limit. Interest that must be capitalised under section 263A(f) or section 263(g) stays outside this figure."
+  },
+  {
+   "key": "carry_in",
+   "type": "number",
+   "label": "Interest carried in from earlier years ($)",
+   "default": 0,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Interest disallowed in an earlier year. It carries forward without limit and competes with this year's interest for the same allowance."
+  },
+  {
+   "key": "business_interest_income",
+   "type": "number",
+   "label": "Business interest income ($)",
+   "default": 0,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Interest you earned on business assets. It is added to the 30% of adjusted taxable income, dollar for dollar."
+  },
+  {
+   "key": "floor_plan_interest",
+   "type": "number",
+   "label": "Floor plan financing interest ($)",
+   "default": 0,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Inventory financing on motor vehicles, trailers and campers under section 163(j)(9). It sits outside the 30% cap and is always allowed."
+  },
+  {
+   "key": "tentative_taxable_income",
+   "type": "number",
+   "label": "Taxable income before the interest limit ($)",
+   "default": 1000000,
+   "min": -500000000,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "Taxable income for the year computed before the section 163(j) limit, the business interest and the other additions in the ATI list."
+  },
+  {
+   "key": "depreciation_addback",
+   "type": "number",
+   "label": "Depreciation, amortisation and depletion ($)",
+   "default": 800000,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Added back to adjusted taxable income for tax years beginning after December 31, 2024 — the EBITDA basis that was in force for 2018 to 2021."
+  },
+  {
+   "key": "other_ati_adjustments",
+   "type": "number",
+   "label": "Other adjustments to adjusted taxable income ($)",
+   "default": 0,
+   "min": -500000000,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Net of the other additions and subtractions: NOLs, the section 199A deduction, non-business income and the section 951(a) inclusions that left the base in 2026."
+  },
+  {
+   "key": "gross_receipts_3yr",
+   "type": "number",
+   "label": "Three-year average gross receipts ($)",
+   "default": 40000000,
+   "min": 0,
+   "max": 5000000000,
+   "step": 100000,
+   "hint": "Section 448(c) average of the three prior years, with related businesses combined. The 2026 line is $32,000,000."
+  },
+  {
+   "key": "is_tax_shelter",
+   "type": "toggle",
+   "label": "A tax shelter under section 448(a)(3)",
+   "default": false,
+   "hint": "Any business in which an interest is sold, or a syndicate: an investor LLC or a real estate partnership usually counts. A shelter never gets the small-business exemption."
+  },
+  {
+   "key": "capitalized_interest",
+   "type": "number",
+   "label": "Of the above, interest that would be capitalised ($)",
+   "default": 0,
+   "min": 0,
+   "max": 500000000,
+   "step": 10000,
+   "hint": "Section 163(j)(10)(B): the allowance is applied to capitalised interest first, and only the remainder is deducted."
+  },
+  {
+   "key": "elected_out",
+   "type": "toggle",
+   "label": "Elected out as real property or a farming business",
+   "default": false,
+   "hint": "An electing real property or farming business leaves section 163(j) behind, and pays for it with the 30-year ADS life and no bonus depreciation."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "no_interest",
+   "reason": "There is no business interest expense and nothing carried in, so section 163(j) has nothing to limit.",
+   "alternative": "Enter the year's business interest. Interest on a trade or business is the only thing this section limits; personal mortgage and card interest are governed elsewhere and are not entered here.",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "var",
+      "name": "business_interest"
+     },
+     "right": {
+      "op": "var",
+      "name": "carry_in"
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "bad_receipts",
+   "reason": "A negative three-year average of gross receipts cannot be compared with the $32,000,000 line, so the exemption cannot be decided.",
+   "alternative": "Enter the average of the three prior years as filed. A new business enters zero for the years before it existed and the average is monthly when a year is partial.",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "gross_receipts_3yr"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "capitalized_gt_total",
+   "reason": "The capitalised slice is larger than the total interest expense, so the split between capitalised and deducted interest cannot be right.",
+   "alternative": "Put the year's total business interest in the first box and only the part that must be capitalised under section 263A(f) or section 263(g) in the capitalised box.",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "capitalized_interest"
+    },
+    "right": {
+     "op": "add",
+     "left": {
+      "op": "var",
+      "name": "business_interest"
+     },
+     "right": {
+      "op": "var",
+      "name": "carry_in"
+     }
+    }
+   }
+  }
+ ],
+ "steps": {
+  "exempt": {
+   "op": "and",
+   "values": [
+    {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "gross_receipts_3yr"
+     },
+     "right": {
+      "op": "const",
+      "value": 32000000
+     }
+    },
+    {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "is_tax_shelter"
+     }
+    },
+    {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "elected_out"
+     }
+    }
+   ]
+  },
+  "ati": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "var",
+      "name": "tentative_taxable_income"
+     },
+     "right": {
+      "op": "var",
+      "name": "business_interest"
+     }
+    },
+    "right": {
+     "op": "var",
+     "name": "depreciation_addback"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "other_ati_adjustments"
+   }
+  },
+  "ati_base": {
+   "op": "max",
+   "values": [
+    {
+     "op": "var",
+     "name": "ati"
+    },
+    {
+     "op": "const",
+     "value": 0
+    }
+   ]
+  },
+  "thirty_pct": {
+   "op": "mul",
+   "left": {
+    "op": "const",
+    "value": 0.3
+   },
+   "right": {
+    "op": "var",
+    "name": "ati_base"
+   }
+  },
+  "cap": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "business_interest_income"
+    },
+    "right": {
+     "op": "var",
+     "name": "thirty_pct"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "floor_plan_interest"
+   }
+  },
+  "total_interest": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "business_interest"
+   },
+   "right": {
+    "op": "var",
+    "name": "carry_in"
+   }
+  },
+  "allowed_limited": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "total_interest"
+    },
+    {
+     "op": "var",
+     "name": "cap"
+    }
+   ]
+  },
+  "allowed": {
+   "op": "if",
+   "cond": {
+    "op": "or",
+    "values": [
+     {
+      "op": "var",
+      "name": "exempt"
+     },
+     {
+      "op": "var",
+      "name": "elected_out"
+     }
+    ]
+   },
+   "then": {
+    "op": "var",
+    "name": "total_interest"
+   },
+   "else": {
+    "op": "var",
+    "name": "allowed_limited"
+   }
+  },
+  "disallowed": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "total_interest"
+      },
+      "right": {
+       "op": "var",
+       "name": "allowed"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "allowed_to_capitalized": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "min",
+      "values": [
+       {
+        "op": "var",
+        "name": "allowed"
+       },
+       {
+        "op": "var",
+        "name": "capitalized_interest"
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "allowed_to_deduction": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "allowed"
+      },
+      "right": {
+       "op": "var",
+       "name": "allowed_to_capitalized"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "carry_rate": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "total_interest"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "disallowed"
+    },
+    "right": {
+     "op": "var",
+     "name": "total_interest"
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "over_line": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "gross_receipts_3yr"
+   },
+   "right": {
+    "op": "const",
+    "value": 32000000
+   }
+  },
+  "status_label": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "exempt"
+   },
+   "then": {
+    "op": "const",
+    "value": "Exempt small business"
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "var",
+     "name": "elected_out"
+    },
+    "then": {
+     "op": "const",
+     "value": "Elected out of section 163(j)"
+    },
+    "else": {
+     "op": "if",
+     "cond": {
+      "op": "var",
+      "name": "is_tax_shelter"
+     },
+     "then": {
+      "op": "const",
+      "value": "Tax shelter, no exemption"
+     },
+     "else": {
+      "op": "const",
+      "value": "Over the $32,000,000 line"
+     }
+    }
+   }
+  },
+  "exempt_flag": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "exempt"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Business interest you can deduct in 2026",
+   "value": {
+    "op": "var",
+    "name": "allowed"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Status",
+    "value": {
+     "op": "var",
+     "name": "status_label"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Adjusted taxable income",
+    "value": {
+     "op": "var",
+     "name": "ati"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "30% of adjusted taxable income, not below zero",
+    "value": {
+     "op": "var",
+     "name": "thirty_pct"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Interest limit for the year",
+    "value": {
+     "op": "var",
+     "name": "cap"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Interest to be limited this year",
+    "value": {
+     "op": "var",
+     "name": "total_interest"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Allowed this year",
+    "value": {
+     "op": "var",
+     "name": "allowed"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Disallowed and carried forward",
+    "value": {
+     "op": "var",
+     "name": "disallowed"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Share of the interest carried forward",
+    "value": {
+     "op": "var",
+     "name": "carry_rate"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Of the allowance, applied to capitalised interest",
+    "value": {
+     "op": "var",
+     "name": "allowed_to_capitalized"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Of the allowance, deducted",
+    "value": {
+     "op": "var",
+     "name": "allowed_to_deduction"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Three-year average gross receipts",
+    "value": {
+     "op": "var",
+     "name": "gross_receipts_3yr"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "when": {
+     "op": "var",
+     "name": "exempt"
+    },
+    "text": "Average gross receipts of {gross_receipts_3yr|usd} are at or under the 2026 line of $32,000,000 and the business is not a tax shelter, so section 163(j) does not apply: all {total_interest|usd} of the interest is deducted."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "gross_receipts_3yr"
+     },
+     "right": {
+      "op": "const",
+      "value": 32000000
+     }
+    },
+    "text": "Average gross receipts of {gross_receipts_3yr|usd} are over the 2026 line of $32,000,000 (2025: $31,000,000; 2024: $30,000,000), so the 30% limit applies."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "le",
+       "left": {
+        "op": "var",
+        "name": "gross_receipts_3yr"
+       },
+       "right": {
+        "op": "const",
+        "value": 32000000
+       }
+      },
+      {
+       "op": "var",
+       "name": "is_tax_shelter"
+      }
+     ]
+    },
+    "text": "The receipts test is met, but section 163(j)(3) withholds the exemption from a tax shelter under section 448(a)(3), whatever its size, so the 30% limit still applies."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "elected_out"
+    },
+    "text": "An electing real property or farming business is outside section 163(j), so the whole amount is allowed; the price is a 30-year ADS recovery period and no bonus depreciation."
+   },
+   {
+    "text": "Adjusted taxable income starts from taxable income and adds back the business interest, the depreciation, amortisation and depletion and the other adjustments: {ati|usd}. Thirty percent of that, floored at zero, is {thirty_pct|usd}, and with interest income and floor plan financing the limit is {cap|usd}."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "disallowed"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{disallowed|usd} of the interest is disallowed this year and carries forward without limit. It does not expire; it waits for a year with a larger allowance."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "capitalized_interest"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "Section 163(j)(10)(B) pays the capitalised interest first: {allowed_to_capitalized|usd} of the {allowed|usd} allowance goes to interest that would have been capitalised, leaving {allowed_to_deduction|usd} as a deduction."
+   }
+  ],
+  "caution": {
+   "text": "This is the single-taxpayer case. A partnership applies the limit at the partnership level and allocates excess business interest to its partners, who can use it only against excess taxable income from the same partnership (section 163(j)(4)); a partner who takes a basis increase for it loses the deduction on a later sale (section 163(j)(4)(B)(iii)(II)). An S corporation applies the limit at the company level. Section 461(l) can also limit a loss on top of this. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 163 - (j) the business interest limitation, (j)(3) the small-business exemption, (j)(10) capitalised interest",
+   "url": "https://www.law.cornell.edu/uscode/text/26/163"
+  },
+  {
+   "label": "Instructions for Form 8990 (Rev. December 2025) - the ATI worksheet and the 2026 changes",
+   "url": "https://www.irs.gov/pub/irs-pdf/i8990.pdf"
+  },
+  {
+   "label": "Form 8990 - limitation on business interest expense under section 163(j)",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8990.pdf"
+  },
+  {
+   "label": "IRS - basic questions and answers about the limitation on the deduction for business interest expense (updated 2026-08-19)",
+   "url": "https://www.irs.gov/newsroom/basic-questions-and-answers-about-the-limitation-on-the-deduction-for-business-interest-expense"
+  },
+  {
+   "label": "Rev. Proc. 2025-32 - the $32,000,000 section 448(c) amount for 2026 and the $256,000 / $512,000 section 461(l) amounts",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "26 U.S.C. 448 - (c) the gross receipts test and (d)(3) the definition of a tax shelter",
+   "url": "https://www.law.cornell.edu/uscode/text/26/448"
+  },
+  {
+   "label": "26 U.S.C. 461 - (l) the excess business loss limit that can apply on top",
+   "url": "https://www.law.cornell.edu/uscode/text/26/461"
+  },
+  {
+   "label": "About Form 8990 - who must file and who is exempt",
+   "url": "https://www.irs.gov/forms-pubs/about-form-8990"
+  }
+ ],
+ "footnote": "2026 figures: business interest income plus 30% of adjusted taxable income (not below zero) plus floor plan financing interest; $32,000,000 of three-year average gross receipts for the exemption, with no exemption for a tax shelter; depreciation, amortisation and depletion added back for tax years beginning after 2024; CFC inclusions out of ATI from 2026. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 $20 million of receipts: exempt, everything deducted",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 20000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1400000,
+    "values": {
+     "exempt_flag": 1,
+     "allowed": 1400000,
+     "disallowed": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Under the $32,000,000 line and not a shelter, so the whole $1,400,000 is deducted."
+  },
+  {
+   "name": "V2 $40 million of receipts: $960,000 of a $1,400,000 deduction",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 960000,
+    "values": {
+     "ati": 3200000,
+     "thirty_pct": 960000,
+     "cap": 960000,
+     "allowed": 960000,
+     "disallowed": 440000,
+     "carry_rate": 0.314285714
+    },
+    "tolerance": 0.005
+   },
+   "note": "$1,000,000 plus $1,400,000 of interest plus $800,000 of depreciation is $3,200,000 of ATI; 30% is $960,000, so $440,000 is carried forward."
+  },
+  {
+   "name": "V3 A loss year: the cap is zero",
+   "inputs": {
+    "business_interest": 400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": -500000,
+    "depreciation_addback": 0,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "ati": -100000,
+     "ati_base": 0,
+     "cap": 0,
+     "disallowed": 400000
+    },
+    "tolerance": 0.005
+   },
+   "note": "ATI of minus $100,000 is floored at zero, so the 30% share is nothing and all $400,000 is carried forward."
+  },
+  {
+   "name": "V4 $200,000 of interest income raises the limit",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 200000,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1160000,
+    "values": {
+     "cap": 1160000,
+     "allowed": 1160000,
+     "disallowed": 240000
+    },
+    "tolerance": 0.005
+   },
+   "note": "Interest income is added in full: $200,000 plus $960,000 is $1,160,000, and $240,000 is disallowed."
+  },
+  {
+   "name": "V5 A $20 million tax shelter: no exemption",
+   "inputs": {
+    "business_interest": 400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 500000,
+    "depreciation_addback": 0,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 20000000,
+    "is_tax_shelter": true,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 270000,
+    "values": {
+     "exempt_flag": 0,
+     "ati": 900000,
+     "cap": 270000,
+     "disallowed": 130000
+    },
+    "tolerance": 0.005
+   },
+   "note": "Under the receipts line but a shelter, so the limit applies: $500,000 plus $400,000 of interest is $900,000 of ATI, 30% is $270,000."
+  },
+  {
+   "name": "V6 Exactly $32,000,000: exempt",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 32000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1400000,
+    "values": {
+     "exempt_flag": 1,
+     "disallowed": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "The test is at or under $32,000,000, so exactly at the line the exemption holds."
+  },
+  {
+   "name": "V7 One dollar over: the limit applies",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 32000001,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 960000,
+    "values": {
+     "exempt_flag": 0,
+     "cap": 960000,
+     "disallowed": 440000
+    },
+    "tolerance": 0.005
+   },
+   "note": "A dollar over the line costs $440,000 of this year's deduction."
+  },
+  {
+   "name": "V8 $300,000 carried in",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 300000,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 960000,
+    "values": {
+     "total_interest": 1700000,
+     "allowed": 960000,
+     "disallowed": 740000
+    },
+    "tolerance": 0.005
+   },
+   "note": "Carried-in interest competes for the same allowance: $1,700,000 against a $960,000 limit leaves $740,000."
+  },
+  {
+   "name": "V9 Elected out as a real property business",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1400000,
+    "values": {
+     "exempt_flag": 0,
+     "allowed": 1400000,
+     "disallowed": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "The election removes the business from section 163(j) altogether, at the cost of ADS and no bonus depreciation."
+  },
+  {
+   "name": "V10 $200,000 of the interest would be capitalised",
+   "inputs": {
+    "business_interest": 1400000,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 200000,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 960000,
+    "values": {
+     "allowed": 960000,
+     "allowed_to_capitalized": 200000,
+     "allowed_to_deduction": 760000
+    },
+    "tolerance": 0.005
+   },
+   "note": "The allowance pays capitalised interest first: $200,000 goes there and $760,000 is deducted."
+  },
+  {
+   "name": "V11 No interest: refused",
+   "inputs": {
+    "business_interest": 0,
+    "carry_in": 0,
+    "business_interest_income": 0,
+    "floor_plan_interest": 0,
+    "tentative_taxable_income": 1000000,
+    "depreciation_addback": 800000,
+    "other_ati_adjustments": 0,
+    "gross_receipts_3yr": 40000000,
+    "is_tax_shelter": false,
+    "capitalized_interest": 0,
+    "elected_out": false
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "no_interest"
+   },
+   "note": "With no business interest there is nothing for the section to limit."
+  }
+ ]
+}

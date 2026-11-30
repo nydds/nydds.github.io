@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 163(j) in 2026: the $32 Million Line and the 30% Interest Cap</title>
+<meta name="description" content="Section 163(j) caps the business interest deduction at business interest income plus 30% of adjusted taxable income plus floor plan financing interest. A business averaging $32,000,000 or less of gross receipts in 2026 is exempt unless it is a tax shelter, depreciation is added back to ATI again after 2024, and the allowance pays capitalised interest first.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Section 163(j) in 2026: the $32 million line, and a 30% cap that is permanent again">
+<meta property="og:description" content="Who is exempt, why a tax shelter never is, how adjusted taxable income is rebuilt with depreciation, and where the interest you cannot deduct goes.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html",
+      "name": "Section 163(j) in 2026: the $32 Million Line and the 30% Interest Cap",
+      "description": "The section 163(j) business interest limitation for 2026: the three-part cap, the $32,000,000 small-business exemption and its tax-shelter trapdoor, adjusted taxable income after depreciation came back, the carryforward, the real property and farming elections, and the capitalised interest rule.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the gross receipts limit for 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "$32,000,000 of average annual gross receipts over the three prior years, measured under section 448(c). The figure rises with inflation each year: $30,000,000 for 2024, $31,000,000 for 2025 and $32,000,000 for 2026, so a table copied from a 2024 article is wrong by two million dollars. At or under the line the business is exempt from section 163(j) altogether." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a tax shelter not get the exemption?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Section 163(j)(3) grants the exemption only to a business that is not a tax shelter prohibited from using the cash method by section 448(a)(3). A syndicate, or any business in which an interest is sold, is a tax shelter for this purpose, and the gross receipts test is irrelevant to it. An investor LLC or a small real estate partnership can have $2 million of receipts and still compute the 30% limit every year." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is adjusted taxable income calculated in 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start with taxable income and add back the business interest expense, the net operating loss deduction, the section 199A deduction, and — for tax years beginning after December 31, 2024 — depreciation, amortisation and depletion. Non-business income and deductions come out. From 2026 the section 951(a) and 951A inclusions and the section 78 gross-up are also excluded, so a company with foreign subsidiaries reports a smaller ATI than it did in 2025." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to interest I cannot deduct this year?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It carries forward without limit under section 163(j)(2) and competes with the following year's interest for that year's allowance. In a partnership the disallowed amount becomes excess business interest and is allocated to the partners, who can use it only when the partnership allocates them excess taxable income; if a partner takes a basis increase for it, section 163(j)(4)(B)(iii)(II) denies a deduction for that amount on a later sale of the interest." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does electing out of section 163(j) pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For an electing real property or farming business the trade-off is explicit: the business leaves section 163(j) and in exchange must use the alternative depreciation system over 30 years for residential rental and nonresidential real property and gives up bonus depreciation on qualified property. In a year with a large renovation or a newly placed asset, the depreciation surrendered can cost more than the interest the election frees, so the comparison is done year by year." }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html#app",
+      "name": "Section 163(j) business interest limit calculator",
+      "url": "https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the formula, the exemption tests and the sources are in the HTML.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "https://nydds.github.io/smb-tools/section-163j-interest-limit-calculator.html#webpage" },
+      "description": "A section 163(j) calculator: adjusted taxable income with the depreciation addback, the three-part limit, the small-business exemption with the tax-shelter test, the carryforward and the split between capitalised interest and a deduction."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; credits</p>
+  <h1>Section 163(j) in 2026: the $32 million line, and a 30% interest cap that is permanent again</h1>
+  <p class="lede">Section 163(j) limits how much business interest a company can deduct in a year to <strong>business interest income plus 30% of adjusted taxable income plus floor plan financing interest</strong>. The 2025 law made the EBITDA version of that base permanent, so depreciation, amortisation and depletion go back into the calculation for tax years beginning after 2024. The small-business exemption rose to <strong>$32,000,000</strong> of three-year average gross receipts for 2026 — but a <strong>tax shelter never gets it</strong>, whatever its size.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The statute, Form 8990 and its instructions, the revenue procedure and the IRS question-and-answer page behind every figure were read on November 30, 2026, and each is dated in the sources at the bottom.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>The deduction is capped at <strong>business interest income + 30% of adjusted taxable income + floor plan financing interest</strong>, and the 30% slice cannot go below zero. A business with three-year average gross receipts of <strong>$32,000,000 or less</strong> in 2026 is exempt — unless it is a <strong>tax shelter under section 448(a)(3)</strong>, which is never exempt. Adjusted taxable income is taxable income with business interest, depreciation and amortisation, the NOL and the section 199A deduction added back. Interest that is disallowed <strong>carries forward indefinitely</strong>, and the allowance is applied to <strong>capitalised interest first</strong>.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> The exemption is the whole ballgame for a small company, and the receipts test is the only thing that stands between a $1.4 million interest bill and a $960,000 deduction. Two rules decide it and neither is about the size of the business: a syndicate is a tax shelter and never exempt, and the $32 million is measured over three years with related businesses combined. A real estate partnership that buys one more property through an investor LLC can move itself across the line without its own receipts changing at all.</div>
+
+  <h2>The numbers that decide it in 2026</h2>
+  <table>
+    <thead><tr><th>Item</th><th class="num">2026 rule</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The cap</strong></td><td class="num">Interest income + 30% ATI + floor plan</td><td>Section 163(j)(1); Form 8990 Part II</td></tr>
+      <tr><td><strong>30% of ATI</strong></td><td class="num">Never below zero</td><td>Section 163(j)(1), last sentence</td></tr>
+      <tr><td><strong>Small-business exemption</strong></td><td class="num">$32,000,000 average receipts</td><td>Section 163(j)(3); Rev. Proc. 2025-32, section .30</td></tr>
+      <tr><td><strong>Same line in earlier years</strong></td><td class="num">2024 $30M · 2025 $31M</td><td>IRS business interest FAQ, question 3 (updated 2026-08-19)</td></tr>
+      <tr><td><strong>Tax shelter</strong></td><td class="num">Never exempt</td><td>Section 163(j)(3); section 448(a)(3) and (d)(3)</td></tr>
+      <tr><td><strong>Depreciation in ATI</strong></td><td class="num">Added back again</td><td>Section 163(j)(8)(A)(v) as amended; tax years after 2024</td></tr>
+      <tr><td><strong>Foreign inclusions in ATI</strong></td><td class="num">Excluded from 2026</td><td>Section 163(j)(8)(A)(vi); P.L. 119-21 section 70342</td></tr>
+      <tr><td><strong>Disallowed interest</strong></td><td class="num">Carried forward, no expiry</td><td>Section 163(j)(2)</td></tr>
+      <tr><td><strong>Capitalised interest</strong></td><td class="num">Paid from the allowance first</td><td>Section 163(j)(10)(B); section 263(g) and 263A(f) outside the limit</td></tr>
+      <tr><td><strong>Electing real property or farming</strong></td><td class="num">Outside 163(j)</td><td>Section 163(j)(7)(A)(ii), (iii); ADS and no bonus depreciation</td></tr>
+      <tr><td><strong>Floor plan financing</strong></td><td class="num">Outside the 30% cap</td><td>Section 163(j)(9), including trailers and campers after 2024</td></tr>
+      <tr><td><strong>Related businesses</strong></td><td class="num">Combined for the test</td><td>Section 448(c)(2); sections 52(a), 52(b), 414(m), 414(o)</td></tr>
+      <tr><td><strong>Where it is reported</strong></td><td class="num">Form 8990</td><td>Required unless exempt, and the exemption is stated on the form</td></tr>
+      <tr><td><strong>The limit on top</strong></td><td class="num">$256,000 / $512,000</td><td>Section 461(l) for 2026, Rev. Proc. 2025-32 section .31</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Who is caught: three years of receipts and the $32 million figure</h2>
+  <p>Section 163(j)(3) exempts a business whose average annual gross receipts for the three prior tax years are at or under the section 448(c) threshold. For 2026 that threshold is <strong>$32,000,000</strong>; it was $31,000,000 in 2025 and $30,000,000 in 2024. Because the figure moves every year, a table copied from a two-year-old article is wrong by two million dollars in a direction that matters: it would tell a business at $31.5 million it is exempt in 2026, and it is not.</p>
+  <p>The receipts are combined across related businesses — a group connected through more than 50% common ownership, and through the family and controlled-group rules of sections 52 and 414 — so a holding company and its operating subsidiaries are tested as one. A business that is part of a larger group cannot pass the test on its own revenue.</p>
+
+  <h2>The exemption has a trapdoor: a tax shelter never qualifies</h2>
+  <p>Section 163(j)(3) gives the exemption only to a taxpayer that is not "a tax shelter prohibited from using the cash method of accounting under section 448(a)(3)". A tax shelter for that purpose is a syndicate, or any business in which an interest is sold. In practice that is the investor LLC and the real estate partnership: a ten-investor LLC with $2 million of rent is a tax shelter and computes the 30% limit, while the same building held by one family is not.</p>
+  <p>The consequence is not a technicality. It changes the return: Form 8990 becomes required, the ATI worksheet has to be built, and the interest above the limit is carried. A small syndicate is exactly the taxpayer most likely to assume the $32 million line rescues it.</p>
+
+  <h2>Adjusted taxable income, rebuilt: what goes back in for years after 2024</h2>
+  <p>Adjusted taxable income starts from <strong>taxable income</strong>, not from EBITDA on the financial statements. Then business interest expense and business interest income come out of the income figure and go back in as their own terms, the NOL deduction is added back, the section 199A deduction is added back, and — for tax years beginning after December 31, 2024 — <strong>depreciation, amortisation and depletion are added back</strong>. Non-business income and deductions are removed.</p>
+  <p>That addback is what makes 2026 different from 2022 to 2024, when the law dropped depreciation out of ATI. A company that reuses its 2023 worksheet understates ATI and overstates the interest it has to carry. The 2025 law also took the section 951(a) and 951A inclusions and the section 78 gross-up out of ATI for tax years beginning after 2025, which reduces ATI for a group with foreign subsidiaries — and, since the IRS updated its question-and-answer page in August 2026 to say so, it is a live change rather than a drafting detail.</p>
+
+  <h2>The cap: interest income, 30% of ATI, floor plan financing</h2>
+  <p>Three numbers are added: the business interest income for the year, thirty percent of adjusted taxable income (never less than zero), and the floor plan financing interest. Floor plan interest is financing on inventory of motor vehicles, trailers and campers, and it is allowed outside the percentage cap because Congress wanted dealers' inventory floor plans unaffected. A company with no interest income and no floor plan financing has a limit of exactly 30% of ATI.</p>
+  <p>When ATI is negative the thirty-percent slice is zero, and the cap falls to interest income plus floor plan financing. A loss year therefore carries the entire interest expense forward rather than deducting part of it, which is the opposite of what most spreadsheets assume.</p>
+
+  <h2>What happens to the interest you cannot deduct this year</h2>
+  <p>Section 163(j)(2) carries the disallowed amount forward without limit. It does not expire and it does not shrink; it waits for a year with a larger allowance, and in that year it competes with the current interest on equal terms — first in, first out is not the rule; it is all one pool. For a partnership the mechanics change: the partnership applies the limit at its own level and allocates <strong>excess business interest</strong> to the partners, who can use it only when the partnership allocates them <strong>excess taxable income</strong>. A partner who takes a basis increase for the allocated interest cannot deduct that amount on a later sale of the partnership interest (section 163(j)(4)(B)(iii)(II)). An S corporation, by contrast, applies the limit at the company level and the disallowed interest stays there.</p>
+
+  <div class="card">
+    <h2>Calculator: how much interest you can deduct this year</h2>
+    <p>Enter the interest, the income it is measured against and the receipts test. The calculator decides the exemption first, then builds adjusted taxable income and applies the three-part cap.</p>
+    <label for="j-interest">Business interest expense ($)</label>
+    <input type="number" id="j-interest" min="0" max="500000000" step="10000" value="1400000">
+    <label for="j-carry">Interest carried in from earlier years ($)</label>
+    <input type="number" id="j-carry" min="0" max="500000000" step="10000" value="0">
+    <label for="j-income">Business interest income ($)</label>
+    <input type="number" id="j-income" min="0" max="500000000" step="10000" value="0">
+    <label for="j-floor">Floor plan financing interest ($)</label>
+    <input type="number" id="j-floor" min="0" max="500000000" step="10000" value="0">
+    <label for="j-tti">Taxable income before the limit ($)</label>
+    <input type="number" id="j-tti" min="-500000000" max="1000000000" step="10000" value="1000000">
+    <label for="j-dep">Depreciation, amortisation and depletion ($)</label>
+    <input type="number" id="j-dep" min="0" max="500000000" step="10000" value="800000">
+    <label for="j-other">Other ATI adjustments, net ($)</label>
+    <input type="number" id="j-other" min="-500000000" max="500000000" step="10000" value="0">
+    <label for="j-receipts">Three-year average gross receipts ($)</label>
+    <input type="number" id="j-receipts" min="0" max="5000000000" step="100000" value="40000000">
+    <label for="j-shelter">A tax shelter under section 448(a)(3)</label>
+    <select id="j-shelter">
+      <option value="no" selected>No</option>
+      <option value="yes">Yes — a syndicate or interests are sold</option>
+    </select>
+    <label for="j-capital">Of the interest, the part that would be capitalised ($)</label>
+    <input type="number" id="j-capital" min="0" max="500000000" step="10000" value="0">
+    <label for="j-elected">Elected real property or farming business</label>
+    <select id="j-elected">
+      <option value="no" selected>No</option>
+      <option value="yes">Yes — outside section 163(j)</option>
+    </select>
+    <div class="result" id="j-out" aria-live="polite"></div>
+    <p class="hint">An S corporation applies this at the company level and a partnership at the partnership level; this models the single-taxpayer case. Section 461(l) and the alternative minimum tax are outside the figure.</p>
+  </div>
+
+  <h2>Worked example: $40 million of receipts and $1.4 million of interest</h2>
+  <p>A distributor averaged $40,000,000 of gross receipts over three years, so it is over the line. Its taxable income before the limit is $1,000,000, it paid $1,400,000 of business interest, and it claimed $800,000 of depreciation.</p>
+  <ul class="checklist">
+    <li><strong>Adjusted taxable income.</strong> $1,000,000 + $1,400,000 of interest + $800,000 of depreciation = <strong>$3,200,000</strong>.</li>
+    <li><strong>The cap.</strong> 30% of $3,200,000 is <strong>$960,000</strong>, and there is no interest income or floor plan financing to add.</li>
+    <li><strong>The deduction.</strong> $960,000 of the $1,400,000 is allowed; <strong>$440,000</strong> is carried forward, 31.4% of the year's interest.</li>
+    <li><strong>The same business at $20 million of receipts.</strong> Exempt, the whole $1,400,000 is deducted, and the $440,000 carryforward never arises.</li>
+    <li><strong>The same business as a syndicate at $20 million.</strong> Not exempt: the cap is still $960,000, because the receipts test does not reach a tax shelter.</li>
+  </ul>
+  <p>Now add $300,000 of interest carried in from 2025. The pool becomes $1,700,000 against the same $960,000 cap, so $740,000 carries forward — the carried-in amount does not get priority, it competes. And if $200,000 of this year's interest had to be capitalised under section 263A(f), the $960,000 allowance would pay that first: $200,000 capitalised and $760,000 deducted.</p>
+
+  <h2>The elections: real property, farming, and the ADS price</h2>
+  <p>An electing real property trade or business, and an electing farming business, leave section 163(j) entirely. The price is stated in the statute: the business must use the alternative depreciation system for nonresidential real property, residential rental property and qualified improvement property, and it may not claim bonus depreciation on those assets. A year with a large renovation or a newly placed building can make the depreciation surrendered worth more than the interest freed, so the election is a comparison rather than a default. It is made on a timely filed return and is revocable only with IRS consent.</p>
+
+  <h2>Where section 163(j) meets section 461(l): $256,000 and $512,000</h2>
+  <p>The interest limit sits on top of the excess business loss limit. For 2026 a non-corporate taxpayer can use business losses only up to <strong>$256,000</strong> single or <strong>$512,000</strong> married filing jointly under section 461(l), with the excess carried as a net operating loss. The two provisions compute in a fixed order — the interest limitation is applied first and the loss disallowance second — so a business that has both a disallowed interest carryforward and a disallowed loss has two separate pools with two separate release rules, not one.</p>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>What is the receipts limit for 2026?</dt>
+    <dd>$32,000,000 of average annual gross receipts over the three prior years. It was $31,000,000 in 2025 and $30,000,000 in 2024, and it is at or under, not below.</dd>
+    <dt>Is a small investor LLC exempt?</dt>
+    <dd>No. A syndicate or a business in which an interest is sold is a tax shelter under section 448(a)(3), and section 163(j)(3) withholds the exemption from a tax shelter whatever its receipts.</dd>
+    <dt>Does depreciation count in ATI?</dt>
+    <dd>Yes, for tax years beginning after December 31, 2024. The 2025 law made the EBITDA base permanent, so a worksheet built for 2022 to 2024 understates ATI.</dd>
+    <dt>Does the disallowed interest expire?</dt>
+    <dd>No. It carries forward without limit under section 163(j)(2), and in a partnership it becomes excess business interest allocated to the partners.</dd>
+    <dt>Can the interest be deducted if it was capitalised?</dt>
+    <dd>Section 163(j)(10)(B) applies the allowance to interest that would otherwise be capitalised first, and only the remainder is deducted. Interest capitalised under section 263A(f) or 263(g) is outside the limit to begin with.</dd>
+    <dt>Is a dealer's floor plan interest limited?</dt>
+    <dd>No. Floor plan financing interest under section 163(j)(9), which since 2024 includes trailers and campers, is added to the cap in full and never limited by the 30%.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the statute, the revenue procedure or the IRS page listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/163">26 U.S.C. 163</a> ((j)(1) the cap, (j)(3) the exemption, (j)(4) partnerships, (j)(8) ATI, (j)(10) capitalised interest; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i8990.pdf">Instructions for Form 8990 (Rev. December 2025)</a> (the ATI worksheet and what changed for 2026; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/f8990.pdf">Form 8990</a> (the form itself, Parts I to III; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/newsroom/basic-questions-and-answers-about-the-limitation-on-the-deduction-for-business-interest-expense">IRS — basic questions and answers about the business interest limitation</a> (updated 2026-08-19; exemption, ATI, 2026 changes; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32</a> (section .30, the $32,000,000 amount for 2026; section .31, the section 461(l) amounts; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/448">26 U.S.C. 448</a> ((c) the gross receipts test and (d)(3) the tax shelter definition; read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/461">26 U.S.C. 461</a> ((l) the excess business loss limit that sits on top; read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/forms-pubs/about-form-8990">IRS — about Form 8990</a> (who files and who is exempt; read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Verified 2026-11-30 against the statute, the revenue procedure and the IRS pages above. This page is general information, not tax advice: whether a business is a tax shelter, and how a group's receipts combine, are questions of fact that need the ownership records. Affiliate disclosure: this page carries no affiliate links and no sponsored placements.</p>
+    <p><a href="./">&larr; Back to the hub</a> · <a href="payroll-deposit-penalty-calculator.html">Late payroll deposits: 2% to 15%</a> · <a href="qsbs-exclusion-calculator.html">QSBS: 50% at three years, $15 million cap</a> · <a href="s-corp-vs-llc-tax-calculator.html">S-corp vs LLC</a> · <a href="https://nydds.github.io/smartcalc/en/?spec=EN-163J-001">Run it in SmartCalc</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function cents(n) { return Math.round(n * 100) / 100; }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? v : fallback;
+  }
+  function nonneg(id, fallback) { return Math.max(0, num(id, fallback)); }
+  function sel(id, fallback) {
+    var el = document.getElementById(id);
+    return (el && el.value) ? el.value : fallback;
+  }
+
+  function calc() {
+    var interest = nonneg("j-interest", 0);
+    var carry = nonneg("j-carry", 0);
+    var biIncome = nonneg("j-income", 0);
+    var floor = nonneg("j-floor", 0);
+    var tti = num("j-tti", 0);
+    var dep = nonneg("j-dep", 0);
+    var other = num("j-other", 0);
+    var receipts = nonneg("j-receipts", 0);
+    var shelter = sel("j-shelter", "no") === "yes";
+    var capital = nonneg("j-capital", 0);
+    var elected = sel("j-elected", "no") === "yes";
+
+    var exempt = receipts <= 32000000 && !shelter && !elected;
+    var ati = tti + interest + dep + other;
+    var atiBase = Math.max(0, ati);
+    var thirty = 0.30 * atiBase;
+    var cap = biIncome + thirty + floor;
+    var total = interest + carry;
+    var allowed = (exempt || elected) ? total : Math.min(total, cap);
+    var disallowed = cents(total - allowed);
+    var toCapital = cents(Math.min(allowed, capital));
+    var toDeduction = cents(allowed - toCapital);
+    var carryRate = total > 0 ? disallowed / total : 0;
+    var status = exempt ? "Exempt small business"
+      : elected ? "Elected out of section 163(j)"
+      : shelter ? "Tax shelter, no exemption"
+      : "Over the $32,000,000 line";
+
+    var blocks = "";
+    if (exempt) {
+      blocks += "<li>Receipts of " + money(receipts) + " are at or under the 2026 line of $32,000,000 and the business is not a tax shelter, so section 163(j) does not apply and all " + money(total) + " of the interest is deducted.</li>";
+    } else if (shelter && receipts <= 32000000) {
+      blocks += "<li>The receipts test is met, but a tax shelter under section 448(a)(3) never gets the exemption, so the 30% limit still applies.</li>";
+    } else if (elected) {
+      blocks += "<li>An electing real property or farming business is outside section 163(j); the price is the 30-year ADS life and no bonus depreciation.</li>";
+    } else {
+      blocks += "<li>Receipts of " + money(receipts) + " are over the 2026 line of $32,000,000 (2025: $31,000,000; 2024: $30,000,000), so the 30% limit applies.</li>";
+    }
+    blocks += "<li>Adjusted taxable income: " + money(tti) + " of taxable income, plus " + money(interest) + " of interest, plus " + money(dep) + " of depreciation and " + money(other) + " of other adjustments, is " + money(ati) + ".</li>";
+    if (ati < 0) {
+      blocks += "<li>ATI is negative, so the 30% slice is floored at zero and the limit is interest income plus floor plan financing only.</li>";
+    }
+    if (disallowed > 0) {
+      blocks += "<li>" + money(disallowed) + " of the interest is disallowed this year and carries forward without limit; the carried-in amount competes with this year's interest rather than going first.</li>";
+    }
+    if (capital > 0) {
+      blocks += "<li>Section 163(j)(10)(B) pays capitalised interest first: " + money(toCapital) + " of the " + money(allowed) + " allowance goes there, leaving " + money(toDeduction) + " as a deduction.</li>";
+    }
+    if (capital > total) {
+      blocks += "<li>The capitalised slice is larger than the total interest, so the split between capitalised and deducted interest cannot be right.</li>";
+    }
+    blocks += "<li>Section 461(l) can limit a loss on top of this: $256,000 single, $512,000 married filing jointly for 2026.</li>";
+
+    document.getElementById("j-out").innerHTML =
+      '<p class="k">Business interest you can deduct in 2026</p>' +
+      '<p class="v">' + money(allowed) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' + status + ', on ' + money(ati) + ' of adjusted taxable income.</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Status</td><td class="num">' + status + '</td></tr>' +
+      '<tr><td>Adjusted taxable income</td><td class="num">' + money(ati) + '</td></tr>' +
+      '<tr><td>30% of ATI, not below zero</td><td class="num">' + money(thirty) + '</td></tr>' +
+      '<tr><td>Interest income</td><td class="num">' + money(biIncome) + '</td></tr>' +
+      '<tr><td>Floor plan financing interest</td><td class="num">' + money(floor) + '</td></tr>' +
+      '<tr><td>Interest limit for the year</td><td class="num">' + money(cap) + '</td></tr>' +
+      '<tr><td>Interest to be limited this year</td><td class="num">' + money(total) + '</td></tr>' +
+      '<tr><td><strong>Allowed this year</strong></td><td class="num"><strong>' + money(allowed) + '</strong></td></tr>' +
+      '<tr><td>Disallowed and carried forward</td><td class="num">' + money(disallowed) + '</td></tr>' +
+      '<tr><td>Share of the interest carried forward</td><td class="num">' + (carryRate * 100).toFixed(2) + '%</td></tr>' +
+      '<tr><td>Of the allowance, applied to capitalised interest</td><td class="num">' + money(toCapital) + '</td></tr>' +
+      '<tr><td>Of the allowance, deducted</td><td class="num">' + money(toDeduction) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul>' + blocks + '</ul>';
+  }
+
+  ["j-interest", "j-carry", "j-income", "j-floor", "j-tti", "j-dep", "j-other", "j-receipts",
+   "j-shelter", "j-capital", "j-elected"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
