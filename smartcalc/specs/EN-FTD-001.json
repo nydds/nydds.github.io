@@ -79,7 +79,7 @@
    "type": "toggle",
    "label": "Paid with the return instead of depositing",
    "default": false,
-   "hint": "The 10% rate for paying the tax with Form 941 or 940 rather than depositing it, or paying it directly to the IRS on demand."
+   "hint": "The 10% rate for paying the tax with Form 941 or 940 rather than depositing it, or paying it directly to the IRS instead of through EFTPS."
   },
   {
    "key": "marginal_rate",
@@ -743,7 +743,7 @@
       }
      ]
     },
-    "text": "Paying with the return or on demand carries 10% whatever the day count, so the day ladder does not apply to this payment."
+    "text": "Paying with the return, or directly to the IRS instead of depositing, carries 10% whatever the day count, so the day ladder does not apply to this payment."
    },
    {
     "when": {
