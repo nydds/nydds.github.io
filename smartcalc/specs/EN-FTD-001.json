@@ -1,0 +1,1145 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-FTD-001",
+ "title": "Late payroll deposits 2026: 2% on day one, 15% after the notice",
+ "tab_label": "Payroll deposit penalty",
+ "description": "Section 6656 charges 2% of the underpayment for a deposit 1 to 5 days late, 5% for 6 to 15 days, 10% beyond that, and 15% once ten days pass after the first notice. The rates replace each other, they do not add. The penalty is charged on the tax that should have been deposited and was not deposited by the due date, and section 162(f)(1) forbids deducting it. A quarter under $2,500 needs no deposit at all where no $100,000 day occurred.",
+ "inputs": [
+  {
+   "key": "liability",
+   "type": "number",
+   "label": "Tax that should have been deposited ($)",
+   "default": 18400,
+   "min": 0,
+   "max": 100000000,
+   "step": 100,
+   "hint": "The liability figure from Schedule B or the deposit record, not the shortfall: the underpayment is worked out from it."
+  },
+  {
+   "key": "deposited_on_time",
+   "type": "number",
+   "label": "Deposited by the due date ($)",
+   "default": 0,
+   "min": 0,
+   "max": 100000000,
+   "step": 100,
+   "hint": "Only money that reached the IRS on or before the due date counts. Section 6656(b)(2) measures the shortfall against this figure, so a late top-up does not reduce it."
+  },
+  {
+   "key": "quarter_liability",
+   "type": "number",
+   "label": "Total tax for the quarter ($)",
+   "default": 18400,
+   "min": 0,
+   "max": 100000000,
+   "step": 100,
+   "hint": "Form 941 line 12 for the quarter. Under $2,500 with no $100,000 deposit day, the deposit rules do not apply and the tax can be paid with the return."
+  },
+  {
+   "key": "lookback_tax",
+   "type": "number",
+   "label": "Form 941 taxes, July 2024 to June 2025 ($)",
+   "default": 38000,
+   "min": 0,
+   "max": 500000000,
+   "step": 1000,
+   "hint": "The four quarters ending June 30, 2025, which decide the 2026 deposit schedule. $50,000 or less is a monthly depositor; more is semiweekly."
+  },
+  {
+   "key": "due_date",
+   "type": "date",
+   "label": "Deposit due date",
+   "default": "2026-05-15",
+   "hint": "Monthly depositors: the 15th of the following month. Semiweekly: the Wednesday or Friday after the payday, per the weekday table."
+  },
+  {
+   "key": "deposit_date",
+   "type": "date",
+   "label": "Date the money reached the IRS",
+   "default": "2026-05-19",
+   "hint": "The date of the deposit, not the date you decided to send it. A weekend or holiday due date moves to the next business day."
+  },
+  {
+   "key": "notified",
+   "type": "toggle",
+   "label": "An IRS notice has arrived",
+   "default": false,
+   "hint": "A CP220 or similar first notice. Ten days after its date the 15% rate opens, which is a different clock from the 16-day rule."
+  },
+  {
+   "key": "notice_date",
+   "type": "date",
+   "label": "Date on that first notice",
+   "default": "2026-05-15",
+   "hint": "Read from the notice, not from the envelope. Used only when the toggle above is on."
+  },
+  {
+   "key": "paid_with_return",
+   "type": "toggle",
+   "label": "Paid with the return instead of depositing",
+   "default": false,
+   "hint": "The 10% rate for paying the tax with Form 941 or 940 rather than depositing it, or paying it directly to the IRS on demand."
+  },
+  {
+   "key": "marginal_rate",
+   "type": "number",
+   "label": "Your marginal tax rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "hint": "Used for one line: what the penalty costs after tax, given that section 162(f)(1) denies the deduction."
+  },
+  {
+   "key": "first_quarter",
+   "type": "toggle",
+   "label": "This is the first quarter you owed deposits",
+   "default": false,
+   "hint": "One of the two section 6656(c) relief cases: the first deposit period, or the first deposit after a change of schedule."
+  },
+  {
+   "key": "after_frequency_change",
+   "type": "toggle",
+   "label": "First deposit after a schedule change",
+   "default": false,
+   "hint": "The second section 6656(c) case: the first deposit period after the monthly or semiweekly schedule changed."
+  },
+  {
+   "key": "net_worth_ok",
+   "type": "toggle",
+   "label": "Within the section 7430 net worth limits",
+   "default": true,
+   "hint": "Individual net worth $2,000,000 or less, or a company with $7,000,000 or less and 500 or fewer employees. Relief under section 6656(c) is discretionary, not automatic."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "nothing_to_deposit",
+   "reason": "There is no tax that should have been deposited, and section 6656 charges a percentage of the amount that should have been deposited. With nothing required, there is nothing to be late on.",
+   "alternative": "Enter the liability from the deposit record or Schedule B. If the money was paid another way, turn on the paid-with-the-return switch instead of leaving this at zero.",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "liability"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "liability_gt_quarter",
+   "reason": "The amount that should have been deposited is larger than the whole quarter's tax, which cannot be right: a deposit can never exceed the liability it settles.",
+   "alternative": "Put the quarter's total tax under section 6656 in the quarter box, and the part that should have been deposited by this one date in the first box. A single deposit is a slice of the quarter.",
+   "when": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "liability"
+    },
+    "right": {
+     "op": "var",
+     "name": "quarter_liability"
+    }
+   }
+  },
+  {
+   "id": "bad_lookback",
+   "reason": "A negative lookback total cannot decide a deposit schedule, so the monthly or semiweekly label would be meaningless.",
+   "alternative": "Add the four Form 941 liabilities from July 2024 through June 2025; if the business did not exist, the figure is zero and the schedule is monthly.",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "lookback_tax"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  }
+ ],
+ "steps": {
+  "monthly": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "lookback_tax"
+   },
+   "right": {
+    "op": "const",
+    "value": 50000
+   }
+  },
+  "schedule": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "monthly"
+   },
+   "then": {
+    "op": "const",
+    "value": "monthly"
+   },
+   "else": {
+    "op": "const",
+    "value": "semiweekly"
+   }
+  },
+  "underpayment": {
+   "op": "max",
+   "values": [
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "liability"
+     },
+     "right": {
+      "op": "var",
+      "name": "deposited_on_time"
+     }
+    },
+    {
+     "op": "const",
+     "value": 0
+    }
+   ]
+  },
+  "days_late": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "days_between",
+     "from": {
+      "op": "var",
+      "name": "due_date"
+     },
+     "to": {
+      "op": "var",
+      "name": "deposit_date"
+     }
+    }
+   ]
+  },
+  "notice_days": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "notified"
+   },
+   "then": {
+    "op": "days_between",
+    "from": {
+     "op": "var",
+     "name": "notice_date"
+    },
+    "to": {
+     "op": "var",
+     "name": "deposit_date"
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "late": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "days_late"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "after_notice_ten_days": {
+   "op": "and",
+   "values": [
+    {
+     "op": "var",
+     "name": "notified"
+    },
+    {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "notice_days"
+     },
+     "right": {
+      "op": "const",
+      "value": 10
+     }
+    }
+   ]
+  },
+  "ladder_rate": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "after_notice_ten_days"
+   },
+   "then": {
+    "op": "const",
+    "value": 0.15
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "var",
+     "name": "paid_with_return"
+    },
+    "then": {
+     "op": "const",
+     "value": 0.1
+    },
+    "else": {
+     "op": "if",
+     "cond": {
+      "op": "gt",
+      "left": {
+       "op": "var",
+       "name": "days_late"
+      },
+      "right": {
+       "op": "const",
+       "value": 15
+      }
+     },
+     "then": {
+      "op": "const",
+      "value": 0.1
+     },
+     "else": {
+      "op": "if",
+      "cond": {
+       "op": "gt",
+       "left": {
+        "op": "var",
+        "name": "days_late"
+       },
+       "right": {
+        "op": "const",
+        "value": 5
+       }
+      },
+      "then": {
+       "op": "const",
+       "value": 0.05
+      },
+      "else": {
+       "op": "if",
+       "cond": {
+        "op": "ge",
+        "left": {
+         "op": "var",
+         "name": "days_late"
+        },
+        "right": {
+         "op": "const",
+         "value": 1
+        }
+       },
+       "then": {
+        "op": "const",
+        "value": 0.02
+       },
+       "else": {
+        "op": "const",
+        "value": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  "de_minimis": {
+   "op": "lt",
+   "left": {
+    "op": "var",
+    "name": "quarter_liability"
+   },
+   "right": {
+    "op": "const",
+    "value": 2500
+   }
+  },
+  "rate": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "de_minimis"
+   },
+   "then": {
+    "op": "const",
+    "value": 0
+   },
+   "else": {
+    "op": "var",
+    "name": "ladder_rate"
+   }
+  },
+  "penalty": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "underpayment"
+      },
+      "right": {
+       "op": "var",
+       "name": "rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "total_due": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "underpayment"
+      },
+      "right": {
+       "op": "var",
+       "name": "penalty"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "per_day": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "late"
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "penalty"
+       },
+       "right": {
+        "op": "var",
+        "name": "days_late"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "after_tax_cost": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "penalty"
+      },
+      "right": {
+       "op": "sub",
+       "left": {
+        "op": "const",
+        "value": 1
+       },
+       "right": {
+        "op": "div",
+        "left": {
+         "op": "var",
+         "name": "marginal_rate"
+        },
+        "right": {
+         "op": "const",
+         "value": 100
+        }
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "waiver_candidate": {
+   "op": "and",
+   "values": [
+    {
+     "op": "or",
+     "values": [
+      {
+       "op": "var",
+       "name": "first_quarter"
+      },
+      {
+       "op": "var",
+       "name": "after_frequency_change"
+      }
+     ]
+    },
+    {
+     "op": "var",
+     "name": "net_worth_ok"
+    }
+   ]
+  },
+  "monthly_flag": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "monthly"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "de_minimis_flag": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "de_minimis"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "waiver_flag": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "waiver_candidate"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Section 6656 penalty",
+   "value": {
+    "op": "var",
+    "name": "penalty"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Deposit schedule for 2026",
+    "value": {
+     "op": "var",
+     "name": "schedule"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Days from the due date to the deposit",
+    "value": {
+     "op": "var",
+     "name": "days_late"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Days from the first notice to the deposit",
+    "value": {
+     "op": "var",
+     "name": "notice_days"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Penalty rate applied",
+    "value": {
+     "op": "var",
+     "name": "rate"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Rate the delay would carry without the small-quarter rule",
+    "value": {
+     "op": "var",
+     "name": "ladder_rate"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Tax that should have been deposited",
+    "value": {
+     "op": "var",
+     "name": "liability"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Deposited by the due date",
+    "value": {
+     "op": "var",
+     "name": "deposited_on_time"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Underpayment the penalty is charged on",
+    "value": {
+     "op": "var",
+     "name": "underpayment"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Penalty",
+    "value": {
+     "op": "var",
+     "name": "penalty"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Still owed before interest",
+    "value": {
+     "op": "var",
+     "name": "total_due"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Penalty per late day",
+    "value": {
+     "op": "var",
+     "name": "per_day"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cost after the deduction you cannot take",
+    "value": {
+     "op": "var",
+     "name": "after_tax_cost"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "Form 941 tax of {lookback_tax|usd} for July 2024 through June 2025 is at or under the $50,000 lookback line, so 2026 runs on the {schedule} schedule. That is the 2026 test: the four quarters ending June 30, 2025, not last year's schedule."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "de_minimis"
+    },
+    "text": "The quarter's tax of {quarter_liability|usd} is under $2,500, so no deposit was required unless a single day reached $100,000. The penalty shown is zero, and the tax goes on the return; the late-deposit ladder would otherwise have charged {ladder_rate|pct}%."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "late"
+    },
+    "text": "The deposit arrived {days_late|raw} days after the due date, which lands in the {rate|pct}% band: 2% for 1 to 5 days, 5% for 6 to 15, 10% beyond that, and 15% once ten days pass after the first notice. The bands replace each other; they do not add."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "after_notice_ten_days"
+    },
+    "text": "The notice is dated {notice_days|raw} days before the deposit, so the 15% rate is open. Ten days from the notice date, not the sixteenth day of delay, is what moves a deposit from 10% to 15%."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "var",
+       "name": "paid_with_return"
+      },
+      {
+       "op": "not",
+       "value": {
+        "op": "var",
+        "name": "after_notice_ten_days"
+       }
+      }
+     ]
+    },
+    "text": "Paying with the return or on demand carries 10% whatever the day count, so the day ladder does not apply to this payment."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "waiver_candidate"
+    },
+    "text": "This looks like a section 6656(c) case: first deposit period or first after a schedule change, with the section 7430 net worth limits met. Relief there is discretionary and has to be asked for in writing, so the calculator still shows the penalty."
+   },
+   {
+    "text": "Section 162(f)(1) forbids deducting a penalty paid to the government, so at {marginal_rate|raw}% the {penalty|usd} costs {after_tax_cost|usd} of after-tax money. The penalty is not a business expense."
+   }
+  ],
+  "caution": {
+   "text": "This is section 6656 on a single underpayment. A quarter with several missed deposit dates is charged date by date, and a payment is applied to the most recent liability unless you designate it within 90 days of a notice under section 6656(e). Interest under section 6601 runs separately and is not in this figure. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 6656 - failure to deposit, the 2/5/10/15% ladder and the underpayment base",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6656"
+  },
+  {
+   "label": "26 U.S.C. 6302 - the deposit rules the schedule comes from",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6302"
+  },
+  {
+   "label": "Treas. Reg. 31.6302-1 - monthly and semiweekly schedules, the $50,000 lookback, the $100,000 rule",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-C/part-31/subpart-G/section-31.6302-1"
+  },
+  {
+   "label": "Publication 15 (2026) - the deposit tables, the $2,500 rule and the penalty table",
+   "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf"
+  },
+  {
+   "label": "IRS - failure to deposit penalty (the rates do not add up, calendar days)",
+   "url": "https://www.irs.gov/payments/failure-to-deposit-penalty"
+  },
+  {
+   "label": "Instructions for Form 941 - Schedule B, the deposit schedule and the small-quarter rule",
+   "url": "https://www.irs.gov/pub/irs-pdf/i941.pdf"
+  },
+  {
+   "label": "Instructions for Form 940 - FUTA deposits on a separate clock",
+   "url": "https://www.irs.gov/pub/irs-pdf/i940.pdf"
+  },
+  {
+   "label": "26 U.S.C. 6672 - the trust fund recovery penalty against a responsible person",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6672"
+  },
+  {
+   "label": "26 U.S.C. 162 - (f)(1) denies a deduction for amounts paid to a government in relation to a violation of law",
+   "url": "https://www.law.cornell.edu/uscode/text/26/162"
+  }
+ ],
+ "footnote": "2026 figures: 2% for 1 to 5 days late, 5% for 6 to 15, 10% beyond 15, 15% after ten days from the first notice, 10% for paying with the return; $50,000 lookback for July 2024 through June 2025 deciding the 2026 schedule; $2,500 small-quarter rule; $100,000 same-day rule; $100 or 2% accuracy safe harbor. Section 6656(c) relief is discretionary. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 Four days late: 2% of $18,400",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 368,
+    "values": {
+     "days_late": 4,
+     "rate": 0.02,
+     "penalty": 368,
+     "underpayment": 18400,
+     "per_day": 92,
+     "monthly_flag": 1
+    },
+    "tolerance": 0.005
+   },
+   "note": "May 19 is four calendar days after May 15, so the first band applies: $18,400 x 2% = $368, or $92 a day."
+  },
+  {
+   "name": "V2 Thirteen days late: 5%",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-28",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 920,
+    "values": {
+     "days_late": 13,
+     "rate": 0.05,
+     "penalty": 920
+    },
+    "tolerance": 0.005
+   },
+   "note": "Thirteen days is past the fifth day and inside the fifteenth, so 5%: $920."
+  },
+  {
+   "name": "V3 Seventeen days late: 10%, not 17%",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-06-01",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1840,
+    "values": {
+     "days_late": 17,
+     "rate": 0.1,
+     "penalty": 1840,
+     "after_tax_cost": 1398.4
+    },
+    "tolerance": 0.005
+   },
+   "note": "Seventeen days is in the 10% band. Adding 2 + 5 + 10 would give 17%, which is the mistake the IRS page warns about: $1,840, not $3,128."
+  },
+  {
+   "name": "V4 Fifteen days after the notice: 15%",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-06-25",
+    "notified": true,
+    "notice_date": "2026-06-10",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 2760,
+    "values": {
+     "notice_days": 15,
+     "rate": 0.15,
+     "penalty": 2760
+    },
+    "tolerance": 0.005
+   },
+   "note": "The notice is dated June 10 and the money arrived June 25: fifteen days, so the 15% rate is open even though the delay from the due date is 41 days."
+  },
+  {
+   "name": "V5 Paid with the return: a flat 10%",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": true,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1840,
+    "values": {
+     "days_late": 4,
+     "rate": 0.1,
+     "penalty": 1840
+    },
+    "tolerance": 0.005
+   },
+   "note": "Paying with Form 941 instead of depositing carries 10% regardless of four days or forty."
+  },
+  {
+   "name": "V6 $52,000 lookback: semiweekly, deposited on time",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 52000,
+    "due_date": "2026-06-03",
+    "deposit_date": "2026-06-03",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "monthly_flag": 0,
+     "days_late": 0,
+     "rate": 0,
+     "penalty": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Over $50,000 the schedule is semiweekly, and a Wednesday payday is due the following Wednesday; the money arrived that day, so nothing is owed."
+  },
+  {
+   "name": "V7 Exactly $50,000: still monthly",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 50000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 368,
+    "values": {
+     "monthly_flag": 1,
+     "rate": 0.02
+    },
+    "tolerance": 0.005
+   },
+   "note": "The lookback test is at or under $50,000, so exactly $50,000 stays on the monthly schedule."
+  },
+  {
+   "name": "V8 A $2,100 quarter: no deposit required",
+   "inputs": {
+    "liability": 2000,
+    "deposited_on_time": 0,
+    "quarter_liability": 2100,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "de_minimis_flag": 1,
+     "rate": 0,
+     "ladder_rate": 0.02,
+     "penalty": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Under $2,500 with no $100,000 day, the tax can go on the return; the 2% band is shown but not charged."
+  },
+  {
+   "name": "V9 $10,000 deposited on time, $8,400 short",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 10000,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-06-01",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 840,
+    "values": {
+     "underpayment": 8400,
+     "rate": 0.1,
+     "penalty": 840
+    },
+    "tolerance": 0.005
+   },
+   "note": "Section 6656(b)(2) charges the shortfall: $18,400 minus $10,000 is $8,400, and 10% of that is $840."
+  },
+  {
+   "name": "V10 First quarter as an employer: a discretionary waiver",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 18400,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": true,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 368,
+    "values": {
+     "waiver_flag": 1,
+     "rate": 0.02,
+     "penalty": 368
+    },
+    "tolerance": 0.005
+   },
+   "note": "The section 6656(c) flag is on, but relief is discretionary: the penalty is still computed at 2%, and the request has to be made."
+  },
+  {
+   "name": "V11 No liability: refused",
+   "inputs": {
+    "liability": 0,
+    "deposited_on_time": 0,
+    "quarter_liability": 0,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "nothing_to_deposit"
+   },
+   "note": "A percentage of nothing is nothing; the calculator refuses rather than print a meaningless zero."
+  },
+  {
+   "name": "V12 Liability above the quarter: refused",
+   "inputs": {
+    "liability": 18400,
+    "deposited_on_time": 0,
+    "quarter_liability": 9000,
+    "lookback_tax": 38000,
+    "due_date": "2026-05-15",
+    "deposit_date": "2026-05-19",
+    "notified": false,
+    "notice_date": "2026-05-15",
+    "paid_with_return": false,
+    "marginal_rate": 24,
+    "first_quarter": false,
+    "after_frequency_change": false,
+    "net_worth_ok": true
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "liability_gt_quarter"
+   },
+   "note": "A deposit cannot exceed the quarter's tax, so this pair of figures is internally impossible."
+  }
+ ]
+}
