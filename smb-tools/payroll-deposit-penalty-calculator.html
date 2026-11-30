@@ -271,6 +271,13 @@
     var taxRate = parseFloat(sel("ftd-rate", "24")) / 100;
 
     var monthly = lookback <= 50000;
+    if (due === null || paid === null) {
+      document.getElementById("ftd-out").innerHTML =
+        '<p class="k">Section 6656 penalty</p>' +
+        '<p class="v">\u2014</p>' +
+        '<p class="hint" style="margin:0">Enter both dates: the deposit due date and the date the money reached the IRS. A date typed in full, YYYY-MM-DD, is what the field needs.</p>';
+      return;
+    }
     var underpayment = Math.max(0, liability - deposited);
     var daysLate = (due !== null && paid !== null) ? Math.max(0, Math.round((paid - due) / 86400000)) : 0;
     var noticeDays = (notified && notice !== null && paid !== null) ? Math.round((paid - notice) / 86400000) : 0;
