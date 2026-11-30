@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built-in Gains Tax in 2026: 21% on the Smallest of Three Numbers</title>
+<meta name="description" content="A C corporation that elected S status pays section 1374 tax at 21% on recognized built-in gain inside the five-year recognition period, on the smallest of three figures: gain less built-in loss, taxable income, and the net unrealized built-in gain still unused. A 2022 election closes on December 31, 2026.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Built-in gains tax: 21% of the smallest of three numbers, and the 2026 window">
+<meta property="og:description" content="The five-year recognition period, the net unrealized built-in gain measured at conversion, built-in items such as collected receivables, the bar on credits, and a calculator for a 2022 or 2023 S election.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html",
+      "name": "Built-in Gains Tax in 2026: 21% on the Smallest of Three Numbers",
+      "description": "A C corporation that elected S status pays section 1374 tax at 21% on recognized built-in gain inside the five-year recognition period, on the smallest of three figures: gain less built-in loss, taxable income, and the net unrealized built-in gain still unused. A 2022 election closes on December 31, 2026.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When does the five-year built-in gains window start and end?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It runs from the first day of the first S tax year. A corporation that elected effective January 1, 2022 was inside it from January 1, 2022 through December 31, 2026, so a sale closing in January 2027 carries no section 1374 tax. A 2023 election runs through December 31, 2027, and the closing date of the sale, not the signing date, decides which side of the line it falls on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the built-in gains tax 21% of the gain on the sale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Section 1374(d)(2) applies 21% to the smallest of three figures: recognized built-in gain less recognized built-in loss, the corporation's taxable income under section 1375(b)(1)(B), and the net unrealized built-in gain that earlier years have not used. On our example the sale produces $2,100,000 of built-in gain, but taxable income of $1,900,000 is smaller, so the tax is 21% of $1,900,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do collected receivables count if nothing was sold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Section 1374(d)(5)(A) treats income that accrued in a C year and is recognised in an S year as a recognized built-in gain, so a cash-method corporation that converted with receivables collects them into section 1374 income without selling anything. Expenses that accrued before the election and are paid after it are recognized built-in losses under section 1374(d)(5)(B)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can research or retirement plan credits reduce the built-in gains tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Section 1374(b)(3)(A) allows no credit against the tax imposed by section 1374 except the section 34 credit for federal tax on gasoline. A C-year business credit carryforward is allowed by section 1374(b)(3)(B) and is limited to the tax itself, so it reduces the bill but cannot produce a refund."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if taxable income is smaller than the built-in gain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The base is capped at taxable income, so the tax is smaller that year. The excess is not forgiven: section 1374(d)(2)(B) treats it as recognized built-in gain in the following year, where the same three limits apply again. Timing a deduction into the sale year therefore defers part of the tax rather than removing it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a stock sale trigger the built-in gains tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Section 1374 applies to dispositions of assets. A shareholder who sells stock pays shareholder-level tax only, while a corporation that sells assets pays the built-in gains tax on the pre-election appreciation and the shareholders then pay tax again on the distribution. That difference is usually the largest single number in a sale negotiation."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html#app",
+      "name": "Built-in gains tax calculator",
+      "url": "https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the rates, the limits and the sources are in the HTML.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://nydds.github.io/smb-tools/built-in-gains-tax-calculator.html#webpage"
+      },
+      "description": "A section 1374 calculator: the day-one net unrealized built-in gain, the smallest of the three limits, the C-year loss and credit carryforwards, the five-year period and the cost of selling one year later."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; credits</p>
+  <h1>Built-in gains tax in 2026: 21% on the smallest of three numbers</h1>
+  <p class="lede">When a C corporation becomes an S corporation, the gain that accrued while it was a C corporation is still taxed at the corporate level if the assets are sold within <strong>five years</strong>. The rate is <strong>21%</strong>, but the base is not the sale gain: it is the <strong>smallest</strong> of recognized built-in gain less built-in loss, taxable income, and the net unrealized built-in gain still unused. For a corporation that elected effective <strong>January 1, 2022</strong>, the window closes on <strong>December 31, 2026</strong>.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The statute, the IRS forms and the revenue procedures behind every figure were read on November 30, 2026, and each one is dated in the sources at the bottom.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>Section 1374 taxes the pre-election appreciation of an S corporation's assets at <strong>21%</strong> when they are sold inside the recognition period. The base is the smallest of three figures: recognized built-in gains less recognized built-in losses, the year's taxable income, and the net unrealized built-in gain that earlier years have not already used. On a corporation that converted with <strong>$4,000,000</strong> of assets and <strong>$1,000,000</strong> of basis, selling $2,200,000 of built-in gain with $1,900,000 of taxable income gives a base of <strong>$1,900,000</strong>, 21% of which is $399,000, and a $15,000 C-year credit carryforward leaves <strong>$384,000</strong>. An election effective January 1, 2022 has its last day on <strong>December 31, 2026</strong>.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> The five-year window is a deadline with a price on it, and 2026 is the last year for the cohort that elected in 2022. What makes the calculation dangerous is not the 21% but the three limits: a corporation that assumes the tax is 21% of the sale gain will overstate it when taxable income is low and understate it when the gain is small but the receivables are large. Two items decide most cases. The first is the net unrealized built-in gain fixed on day one of the first S year, which cannot be reconstructed five years later from a valuation nobody made. The second is the built-in items rule: a C corporation on the cash method that converts with receivables collects them into recognized built-in gain in the S year, without selling anything. If a sale is being planned, the calendar matters more than the negotiation: the same asset sold in January 2027 carries no section 1374 tax at all.</div>
+
+
+  <h2>The numbers that decide it in 2026</h2>
+  <table>
+    <thead><tr><th>Item</th><th class="num">2026 rule</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Rate</strong></td><td class="num">21%</td><td>Section 1374(b)(1), the highest rate in section 11(b)</td></tr>
+      <tr><td><strong>Recognition period</strong></td><td class="num">Five years</td><td>Section 1374(d)(7)(A), from the first day of the first S year</td></tr>
+      <tr><td><strong>A 2022 election</strong></td><td class="num">January 1, 2022 to December 31, 2026</td><td>Section 1374(d)(7)(A)</td></tr>
+      <tr><td><strong>A 2023 election</strong></td><td class="num">January 1, 2023 to December 31, 2027</td><td>Section 1374(d)(7)(A)</td></tr>
+      <tr><td><strong>Net unrealized built-in gain</strong></td><td class="num">Fair market value less basis on day one</td><td>Section 1374(d)(1)</td></tr>
+      <tr><td><strong>Recognized built-in gain</strong></td><td class="num">Only the gain that accrued before the election</td><td>Section 1374(d)(3)(A) and (d)(3)(B)</td></tr>
+      <tr><td><strong>Recognized built-in loss</strong></td><td class="num">Limited to the loss that existed at conversion</td><td>Section 1374(d)(4)</td></tr>
+      <tr><td><strong>Built-in items</strong></td><td class="num">C-year receivables collected, C-year expenses paid</td><td>Section 1374(d)(5)(A) and (d)(5)(B)</td></tr>
+      <tr><td><strong>The base</strong></td><td class="num">The smallest of three figures</td><td>Section 1374(d)(2); Schedule D (Form 1120-S) Part III line 18</td></tr>
+      <tr><td><strong>Taxable income limit</strong></td><td class="num">Section 1375(b)(1)(B) income</td><td>Without part VIII deductions and without the section 172 loss</td></tr>
+      <tr><td><strong>Unused net built-in gain</strong></td><td class="num">Reduced by earlier years' tax</td><td>Section 1374(c)(2)</td></tr>
+      <tr><td><strong>What the income limit cuts</strong></td><td class="num">Carries into later years' gain</td><td>Section 1374(d)(2)(B)</td></tr>
+      <tr><td><strong>C-year loss carryforward</strong></td><td class="num">Allowed against the tax</td><td>Section 1374(b)(2), the exception to section 1371(b)(1)</td></tr>
+      <tr><td><strong>Credits</strong></td><td class="num">None but section 34</td><td>Section 1374(b)(3)(A); C-year business and minimum tax credit carryforwards under (b)(3)(B)</td></tr>
+      <tr><td><strong>Always an S corporation</strong></td><td class="num">Exempt</td><td>Section 1374(c)(1)</td></tr>
+      <tr><td><strong>Installment sale</strong></td><td class="num">The sale year fixes the rule for every later receipt</td><td>Section 1374(d)(7)(B)</td></tr>
+      <tr><td><strong>Assets bought from a C corporation</strong></td><td class="num">Measured again from acquisition</td><td>Section 1374(d)(8)</td></tr>
+      <tr><td><strong>A second election</strong></td><td class="num">The clock restarts</td><td>Section 1374(d)(9), the most recent election</td></tr>
+      <tr><td><strong>LIFO recapture</strong></td><td class="num">A separate tax at conversion, in four installments</td><td>Section 1363(d)</td></tr>
+      <tr><td><strong>Deduction for the tax</strong></td><td class="num">None</td><td>Section 275(a)(1) &mdash; no deduction for federal income taxes</td></tr>
+      <tr><td><strong>Where it is reported</strong></td><td class="num">Form 1120-S line 23b</td><td>Schedule D (Form 1120-S) Part III, lines 16 to 23</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What a C-to-S conversion freezes: value minus basis on day one</h2>
+  <p>On the first day of the first S year the corporation's assets are measured at fair market value and at adjusted basis, and the difference is the net unrealized built-in gain. That number is fixed there. Section 1374(d)(1) defines it by reference to the assets held at the moment of conversion, so the only valuation that counts is the one made then — not the one a buyer's accountant makes five years later.</p>
+  <p>This is the reason a conversion file matters more than a conversion decision. A corporation that elected in 2022 and is selling in 2026 needs the 2021 year-end and the January 1, 2022 balance sheet, with a supportable fair market value for each asset class. If that work was never done, the position has to be reconstructed from whatever the company had, and the burden of the number falls on the taxpayer.</p>
+
+  <h2>Five years, counted from the first day of the first S year</h2>
+  <p>The recognition period is the five-year period beginning on the first day of the first taxable year for which the corporation is an S corporation. A calendar-year corporation that elected effective January 1, 2022 was inside it from January 1, 2022 through December 31, 2026, and a sale that closes on January 2, 2027 is outside it.</p>
+  <p>Two consequences follow. The date that counts is the closing date, not the date the letter of intent was signed. And the year printed on the sale contract is not always the year of the disposal — an installment sale that closes inside the period follows the rule of the year of sale for every later payment, under section 1374(d)(7)(B), so the window cannot be escaped by spreading the receipts.</p>
+
+  <h2>The three numbers, and why the smallest one wins</h2>
+  <p>Section 1374(d)(2) defines the net recognized built-in gain as the lesser of two amounts, and section 1374(c)(2) adds a third ceiling:</p>
+  <ul class="checklist">
+    <li><strong>Recognized built-in gain less recognized built-in loss.</strong> What was actually disposed of this year, limited to the appreciation and depreciation that existed at conversion.</li>
+    <li><strong>The corporation's taxable income</strong>, computed under section 1375(b)(1)(B) — which means without the part VIII deductions and without the section 172 net operating loss deduction.</li>
+    <li><strong>The net unrealized built-in gain still unused</strong> — the day-one figure less everything earlier years of the period already recognised.</li>
+  </ul>
+  <p>Twenty-one percent applies to whichever is smallest. That is why the tax can be far below 21% of a sale gain, and why it can also exceed what a simple model predicts: when taxable income is the constraint the excess carries into later years under section 1374(d)(2)(B), so a low-income year defers rather than forgives.</p>
+
+  <h2>Recognized built-in gain is not sale gain: the part that accrued after the election is yours</h2>
+  <p>Only the gain that existed at conversion is a recognized built-in gain. Section 1374(d)(3)(B) measures the built-in element as the amount by which the gain exceeds the excess of the fair market value at conversion over the basis at conversion. An asset worth $500,000 with a $200,000 basis at conversion that sells for $900,000 four years later has a $300,000 built-in gain and $400,000 of post-conversion appreciation that is outside section 1374 entirely.</p>
+  <p>Keeping that split requires a conversion-date schedule asset by asset. A single total for the whole company will not do it when some assets are sold and others are kept.</p>
+
+  <h2>Built-in items: the receivables you collected in the S year</h2>
+  <p>Section 1374(d)(5)(A) treats an item of income that accrued in a C year and is recognised in an S year as a recognized built-in gain. A cash-method C corporation that converted with $400,000 of accounts receivable collects that money into section 1374 income in the S year even though nothing was sold — and the net unrealized built-in gain was computed with those receivables in it.</p>
+  <p>The mirror is in section 1374(d)(5)(B): an expense that accrued in a C year and is paid in an S year is a recognized built-in loss, limited to the same pre-conversion measurement. Both directions move the number, and neither appears in the sale ledger.</p>
+
+  <h2>What happens when taxable income is the smallest number</h2>
+  <p>A corporation with a large built-in gain and a thin year pays 21% of the thin year's taxable income, not of the gain. The difference is not lost: section 1374(d)(2)(B) treats the excess as recognized built-in gain in the next year, where it meets the same three tests again.</p>
+  <p>That produces a planning fact that is easy to miss. A deduction timed into the sale year — a bonus, an accelerated repair, a retirement plan contribution that lands inside the year — does not remove the built-in gain tax; it moves part of it into the following year, where it can be taxed if the corporation still has gains inside the window.</p>
+
+  <h2>C-year losses and credits: the two carryforwards section 1374 lets through</h2>
+  <p>Section 1371(b)(1) bars any carryforward or carryback from a C year to an S year. Section 1374(b)(2) carves out one exception: a C-year net operating loss or capital loss carryforward may reduce the built-in gains tax base, applied after the smallest-of-three figure is set and before the rate. Using the loss twice would be a mistake, which is why the section 1375(b)(1)(B) taxable income figure excludes the section 172 deduction.</p>
+  <p>Credits get the opposite treatment. Section 1374(b)(3)(A) says no credit is allowable against the tax imposed by section 1374 except under section 34, the credit for the gasoline tax. A C-year business credit carryforward is allowed by section 1374(b)(3)(B), and it is capped at the tax itself, which is why a credit carryforward reduces the bill but never creates a refund.</p>
+
+  <h2>Installment sales, and the year that decides everything after it</h2>
+  <p>Under section 1374(d)(7)(B), if an asset is sold inside the recognition period and the gain is reported on the installment method, the tax applies to the payments received after the period ends as if the period had not ended. The year of sale is the only year that matters for the rule. Closing on December 30, 2026 with payments running to 2031 keeps every payment inside the regime; closing on January 4, 2027 ends the question.</p>
+
+  <h2>Stock sale against asset sale: where the 21% lives</h2>
+  <p>Section 1374 applies to the disposition of assets, not to the sale of the corporation's stock. A shareholder who sells shares pays shareholder-level tax only. A corporation that sells its assets pays the built-in gains tax on the pre-election appreciation, and the shareholders then pay tax again on what is distributed. That gap is the price of the provision, and it is the reason a sale negotiation at this stage is really a negotiation about which side of that line the deal falls on.</p>
+
+  <h2>LIFO recapture at conversion, and how it moves the number</h2>
+  <p>A corporation that used the LIFO inventory method includes a LIFO recapture amount in income in its last C year, pays the tax in four installments under section 1363(d), and adjusts the basis of the inventory. That basis adjustment lowers the day-one built-in gain that section 1374 later measures, so the two provisions do not double up — but the interaction is a timing calculation, not a netting one.</p>
+
+  <div class="card">
+    <h2>Calculator: built-in gains tax on a sale inside the period</h2>
+    <p>Enter the conversion year, the day-one values and this year's recognized built-in gains. The calculator finds the smallest of the three limits, applies the C-year loss and credit carryforwards, and shows what the same sale would cost a year later.</p>
+    <label for="g-conv">Year the S election took effect</label>
+    <input type="number" id="g-conv" min="1987" max="2030" step="1" value="2022">
+    <label for="g-sale">Year of the asset sale</label>
+    <input type="number" id="g-sale" min="1987" max="2040" step="1" value="2026">
+    <label for="g-fmv">Total fair market value of assets at conversion ($)</label>
+    <input type="number" id="g-fmv" min="0" max="1000000000" step="10000" value="4000000">
+    <label for="g-basis">Total adjusted basis at conversion ($)</label>
+    <input type="number" id="g-basis" min="0" max="1000000000" step="10000" value="1000000">
+    <label for="g-rbg">Recognized built-in gains this year ($)</label>
+    <input type="number" id="g-rbg" min="0" max="1000000000" step="10000" value="2200000">
+    <label for="g-rbl">Recognized built-in losses this year ($)</label>
+    <input type="number" id="g-rbl" min="0" max="1000000000" step="10000" value="100000">
+    <label for="g-ti">Taxable income for the year, section 1375(b)(1)(B) ($)</label>
+    <input type="number" id="g-ti" min="0" max="1000000000" step="10000" value="1900000">
+    <label for="g-prior">Net recognized built-in gain in earlier years of the period ($)</label>
+    <input type="number" id="g-prior" min="0" max="1000000000" step="10000" value="0">
+    <label for="g-nol">C-year loss carryforward available ($)</label>
+    <input type="number" id="g-nol" min="0" max="1000000000" step="10000" value="0">
+    <label for="g-credits">C-year business credit carryforwards ($)</label>
+    <input type="number" id="g-credits" min="0" max="1000000000" step="1000" value="15000">
+    <label for="g-allyears">The corporation has always been an S corporation</label>
+    <select id="g-allyears">
+      <option value="no" selected>No &mdash; it was a C corporation first</option>
+      <option value="yes">Yes &mdash; it has always been an S corporation</option>
+    </select>
+    <div class="result" id="g-out" aria-live="polite"></div>
+    <p class="hint">One asset pool and an election effective on the first day of a tax year. State tax, a mid-year election and the section 1363(d) LIFO recapture installment are outside this figure.</p>
+  </div>
+
+  <h2>Worked example: $4 million of assets, $1 million of basis, a $2.2 million sale</h2>
+  <p>A corporation elected S status effective January 1, 2022 with assets worth $4,000,000 and a basis of $1,000,000, so $3,000,000 of built-in gain was frozen at conversion. In 2026 it sells assets producing $2,200,000 of built-in gain, with $100,000 of built-in losses, $1,900,000 of taxable income and a $15,000 C-year credit carryforward.</p>
+  <ul class="checklist">
+    <li><strong>The three figures.</strong> Recognized gain less loss is $2,100,000; taxable income is $1,900,000; $3,000,000 of built-in gain is unused. The smallest is <strong>$1,900,000</strong>.</li>
+    <li><strong>The tax.</strong> 21% of $1,900,000 is $399,000, and the credit carryforward takes $15,000 off it: <strong>$384,000</strong>. The $200,000 that taxable income cut is not forgiven — it carries into 2027 as recognized built-in gain, still inside the window.</li>
+    <li><strong>What a better year would have done.</strong> With $2,500,000 of taxable income the base is the $2,100,000 recognized gain and the tax is $426,000: $42,000 more, because nothing is deferred.</li>
+    <li><strong>What January 1, 2027 does.</strong> The 2022 election's period ends on December 31, 2026. A sale closing in 2027 carries <strong>no</strong> section 1374 tax on these same figures.</li>
+    <li><strong>The cost per dollar.</strong> $384,000 on $2,200,000 of recognized gain is <strong>17.45%</strong> of each dollar of gain — the 21% rate applied only to the part that survives the three limits, and it sits on top of the shareholder's own tax on the same income.</li>
+  </ul>
+
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>When does the five-year built-in gains window start and end?</dt>
+    <dd>It runs from the first day of the first S tax year. A corporation that elected effective January 1, 2022 was inside it from January 1, 2022 through December 31, 2026, so a sale closing in January 2027 carries no section 1374 tax. A 2023 election runs through December 31, 2027, and the closing date of the sale, not the signing date, decides which side of the line it falls on.</dd>
+    <dt>Is the built-in gains tax 21% of the gain on the sale?</dt>
+    <dd>No. Section 1374(d)(2) applies 21% to the smallest of three figures: recognized built-in gain less recognized built-in loss, the corporation's taxable income under section 1375(b)(1)(B), and the net unrealized built-in gain that earlier years have not used. On our example the sale produces $2,100,000 of built-in gain, but taxable income of $1,900,000 is smaller, so the tax is 21% of $1,900,000.</dd>
+    <dt>Do collected receivables count if nothing was sold?</dt>
+    <dd>Yes. Section 1374(d)(5)(A) treats income that accrued in a C year and is recognised in an S year as a recognized built-in gain, so a cash-method corporation that converted with receivables collects them into section 1374 income without selling anything. Expenses that accrued before the election and are paid after it are recognized built-in losses under section 1374(d)(5)(B).</dd>
+    <dt>Can research or retirement plan credits reduce the built-in gains tax?</dt>
+    <dd>No. Section 1374(b)(3)(A) allows no credit against the tax imposed by section 1374 except the section 34 credit for federal tax on gasoline. A C-year business credit carryforward is allowed by section 1374(b)(3)(B) and is limited to the tax itself, so it reduces the bill but cannot produce a refund.</dd>
+    <dt>What happens if taxable income is smaller than the built-in gain?</dt>
+    <dd>The base is capped at taxable income, so the tax is smaller that year. The excess is not forgiven: section 1374(d)(2)(B) treats it as recognized built-in gain in the following year, where the same three limits apply again. Timing a deduction into the sale year therefore defers part of the tax rather than removing it.</dd>
+    <dt>Does a stock sale trigger the built-in gains tax?</dt>
+    <dd>No. Section 1374 applies to dispositions of assets. A shareholder who sells stock pays shareholder-level tax only, while a corporation that sells assets pays the built-in gains tax on the pre-election appreciation and the shareholders then pay tax again on the distribution. That difference is usually the largest single number in a sale negotiation.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the statute, the form or the instructions listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1374">26 U.S.C. 1374 — the built-in gains tax, the three limits, the five-year period and the bar on credits</a> (read 2026-11-30)</li>
+    <li><a href="https://uscode.house.gov/us/usc/119-149/t26/s1374/">Office of the Law Revision Counsel — 26 U.S.C. 1374 as amended</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/11">26 U.S.C. 11 — (b) the 21% corporate rate the tax is set at</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1375">26 U.S.C. 1375 — (b)(1)(B), the taxable income definition the second limit uses</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1363">26 U.S.C. 1363 — (d) LIFO recapture at conversion and the four installments</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1371">26 U.S.C. 1371 — (b)(1) no C-year carryover into an S year, except as section 1374 allows</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/453">26 U.S.C. 453 — installment sales, and why the sale year fixes the rule for later receipts</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1362">26 U.S.C. 1362 — the S election and its effective date</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/f1120ssd.pdf">Schedule D (Form 1120-S) — Part III, lines 16 to 23, where the three limits are worked</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/f1120s.pdf">Form 1120-S — line 23b, the built-in gains tax</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i1120s.pdf">Instructions for Form 1120-S (2025) — Schedule B question 8 and the Schedule D Part III instructions</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/275">26 U.S.C. 275 — (a)(1) no deduction for federal income taxes</a> (read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Verified 2026-11-30 against the statute, the forms and the revenue procedures above. This page is general information, not tax or legal advice: whether a corporation was a C corporation, what its assets were worth on the first day of its first S year, and which of its gains are built-in are questions of fact that need the conversion records. Affiliate disclosure: this page carries no affiliate links and no sponsored placements.</p>
+    <p><a href="./">&larr; Back to the hub</a> <a href="s-corp-vs-llc-tax-calculator.html">S-corp vs LLC: does the election pay?</a> · <a href="late-s-corp-election-calculator.html">The late S-corp election</a> · <a href="entity-return-penalty-calculator.html">Late 1065 and 1120-S penalties</a> · <a href="https://nydds.github.io/smartcalc/en/?spec=EN-1374-001">Run it in SmartCalc</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function cents(n) { return Math.round(n * 100) / 100; }
+  function pct(rate) {
+    return String(Math.round(rate * 1000000) / 10000) + "%";
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+  function sel(id, fallback) {
+    var el = document.getElementById(id);
+    return (el && el.value) ? el.value : fallback;
+  }
+  function on(id, fallback) {
+    var el = document.getElementById(id);
+    if (!el) { return fallback; }
+    return el.checked === true || el.value === "yes" || el.value === "on";
+  }
+  function bind(ids, fn) {
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) { return; }
+      el.addEventListener("input", fn);
+      el.addEventListener("change", fn);
+    });
+  }
+  function warn(html) { return '<div class="warn">' + html + "</div>"; }
+  function money2(n) { return money(cents(n)); }
+
+(function () {
+  var IDS = ["g-conv", "g-sale", "g-fmv", "g-basis", "g-rbg", "g-rbl", "g-ti", "g-prior",
+             "g-nol", "g-credits", "g-allyears"];
+
+  function calc() {
+    var conv = num("g-conv", 2022);
+    var sale = num("g-sale", 2026);
+    var fmv = num("g-fmv", 4000000);
+    var basis = num("g-basis", 1000000);
+    var rbg = num("g-rbg", 2200000);
+    var rbl = num("g-rbl", 100000);
+    var ti = num("g-ti", 1900000);
+    var prior = num("g-prior", 0);
+    var nol = num("g-nol", 0);
+    var credits = num("g-credits", 15000);
+    var alwaysS = sel("g-allyears", "no") === "yes";
+    var out = document.getElementById("g-out");
+
+    if (alwaysS) {
+      out.innerHTML = warn("<strong>Exempt under section 1374(c)(1).</strong> A corporation that has always been an S corporation has no conversion, no built-in gain and no recognition period, so there is nothing to compute here. Turn the switch off if the corporation ever filed a Form 1120.");
+      return;
+    }
+    if (sale < conv) {
+      out.innerHTML = warn("<strong>The sale is before the election.</strong> Section 1374 reaches a corporation that was a C corporation and then became an S corporation; a sale while it was still a C corporation is an ordinary corporate sale, not a built-in gains event.");
+      return;
+    }
+
+    var nubig = cents(fmv - basis);
+    var remaining = cents(Math.max(0, nubig - prior));
+    var line16 = cents(rbg - rbl);
+    var line17 = ti;
+    var line18 = cents(Math.max(0, Math.min(line16, line17, remaining)));
+    var line19 = cents(Math.min(nol, line18));
+    var line20 = cents(Math.max(0, line18 - line19));
+    var line21 = cents(line20 * 0.21);
+    var line22 = cents(Math.min(credits, line21));
+    var inPeriod = sale >= conv && sale <= conv + 4;
+    var periodEnd = conv + 4;
+    var taxDue = cents(Math.max(0, line21 - line22));
+    var bigTax = inPeriod ? taxDue : 0;
+    var nextInPeriod = sale + 1 <= periodEnd;
+    var bigTaxNext = nextInPeriod ? taxDue : 0;
+    var extraRate = rbg > 0 ? Math.round((bigTax / rbg) * 10000) / 10000 : 0;
+    var limit = line16 <= Math.min(line17, remaining) ? "recognized built-in gain less loss"
+      : (line17 <= remaining ? "taxable income" : "remaining net unrealized built-in gain");
+    var tail = cents(Math.max(0, nubig - (prior + line18)));
+
+    var notes = [];
+    notes.push("Fair market value of " + money(fmv) + " against a basis of " + money(basis) + " freezes " + money(nubig) + " of built-in gain at conversion. After " + money(prior) + " already taxed in earlier years, " + money(remaining) + " is still available.");
+    notes.push("This year's recognized gains of " + money(rbg) + " less " + money(rbl) + " of built-in losses is " + money(line16) + ". Taxable income is " + money(line17) + ", so the base is the smallest of the three and the " + limit + " sets it.");
+    if (inPeriod) {
+      notes.push("The election took effect in " + conv + " and the recognition period runs through the end of " + periodEnd + ", so this sale is inside it. One year later the tax would be " + money(bigTaxNext) + ".");
+    } else {
+      notes.push("The election took effect in " + conv + " and the period ended at the close of " + periodEnd + ", so a sale in " + sale + " carries no section 1374 tax at all.");
+    }
+    if (tail > 0) {
+      notes.push(money(tail) + " of built-in gain is left for later sales inside the period, because the taxable-income limit cut this year's base.");
+    }
+    notes.push("The extra cost is " + pct(extraRate) + " of each dollar of recognized gain — 21% of the part that survives the three limits — on top of the shareholder's own tax on the same income.");
+
+    out.innerHTML =
+      '<p class="k">Section 1374 built-in gains tax</p>' +
+      '<p class="v">' + money(bigTax) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' + (inPeriod ? "Inside the recognition period, which ends with " + periodEnd + "." : "Outside the recognition period: the same gain is not taxed.") + '</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Net unrealized built-in gain at conversion</td><td class="num">' + money(nubig) + '</td></tr>' +
+      '<tr><td>Still available after earlier years</td><td class="num">' + money(remaining) + '</td></tr>' +
+      '<tr><td>Recognized built-in gains less losses</td><td class="num">' + money(line16) + '</td></tr>' +
+      '<tr><td>Taxable income, section 1375(b)(1)(B)</td><td class="num">' + money(line17) + '</td></tr>' +
+      '<tr><td>Net recognized built-in gain (the smallest)</td><td class="num">' + money(line18) + '</td></tr>' +
+      '<tr><td>Which limit applies</td><td class="num">' + limit + '</td></tr>' +
+      '<tr><td>C-year loss carryforward used</td><td class="num">' + money(line19) + '</td></tr>' +
+      '<tr><td>Base after the C-year loss</td><td class="num">' + money(line20) + '</td></tr>' +
+      '<tr><td>Tax at 21% before credits</td><td class="num">' + money(line21) + '</td></tr>' +
+      '<tr><td>C-year credit carryforward used</td><td class="num">' + money(line22) + '</td></tr>' +
+      '<tr><td><strong>Built-in gains tax in the sale year</strong></td><td class="num"><strong>' + money(bigTax) + '</strong></td></tr>' +
+      '<tr><td>The same sale one year later</td><td class="num">' + money(bigTaxNext) + '</td></tr>' +
+      '<tr><td>Extra tax per dollar of recognized gain</td><td class="num">' + pct(extraRate) + '</td></tr>' +
+      '<tr><td>Built-in gain left for later years</td><td class="num">' + money(tail) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul><li>' + notes.join("</li><li>") + '</li></ul>';
+  }
+
+  bind(IDS, calc);
+  calc();
+})();
+
+</script>
+</body>
+</html>

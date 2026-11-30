@@ -1,0 +1,955 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-6698-001",
+ "title": "Late 1065 or 1120-S in 2027: $260 a partner, a month, up to twelve",
+ "tab_label": "Entity return penalty",
+ "description": "Section 6698 charges a partnership $260 for each month or part of a month that its Form 1065 is late, multiplied by the number of people who were partners at any point in the year; section 6699 does the same for an S corporation and its shareholders. Twelve months is the ceiling, the clock starts after any extension, and a return filed even one day late costs a full month.",
+ "inputs": [
+  {
+   "key": "entity_type",
+   "type": "select",
+   "label": "Entity type",
+   "default": "partnership",
+   "options": [
+    {
+     "value": "partnership",
+     "label": "Partnership - Form 1065, section 6698"
+    },
+    {
+     "value": "s_corp",
+     "label": "S corporation - Form 1120-S, section 6699"
+    }
+   ],
+   "hint": "Both sections use the same arithmetic and the same per-person rate; only the return differs."
+  },
+  {
+   "key": "persons",
+   "type": "number",
+   "label": "Partners or shareholders at any time in the year",
+   "default": 12,
+   "min": 0,
+   "max": 100000,
+   "step": 1,
+   "hint": "Count everyone who held an interest for any part of the year, including anyone who left in February and anyone who joined in December. A 1% interest is one person."
+  },
+  {
+   "key": "return_filing_year",
+   "type": "select",
+   "label": "Year the return is required to be filed",
+   "default": "2027",
+   "options": [
+    {
+     "value": "2026",
+     "label": "2026 - a 2025 return, $255 a person a month"
+    },
+    {
+     "value": "2027",
+     "label": "2027 - a 2026 return, $260 a person a month"
+    }
+   ],
+   "hint": "The rate is tied to the calendar year the return is due in, not the tax year it covers."
+  },
+  {
+   "key": "extension_filed",
+   "type": "toggle",
+   "label": "Form 7004 filed by the original due date",
+   "default": true,
+   "hint": "Section 6698(a)(1) measures lateness against the time prescribed with regard to any extension, so the clock starts at the extended date."
+  },
+  {
+   "key": "original_due_date",
+   "type": "date",
+   "label": "Original due date",
+   "default": "2027-03-15",
+   "hint": "Section 6072(b): the 15th day of the third month after the year ends. A weekend or holiday moves it under section 7503."
+  },
+  {
+   "key": "extended_due_date",
+   "type": "date",
+   "label": "Extended due date",
+   "default": "2027-09-15",
+   "hint": "Form 7004 adds six months. It moves the penalty clock; it does not remove it."
+  },
+  {
+   "key": "filing_date",
+   "type": "date",
+   "label": "Date filed, or planned",
+   "default": "2027-10-20",
+   "hint": "Used to count calendar days after the applicable due date. The month count itself is entered below, because a month is counted by the calendar, not by 30 days."
+  },
+  {
+   "key": "months_late",
+   "type": "number",
+   "label": "Months late, counting any part of a month",
+   "default": 2,
+   "min": 0,
+   "max": 200,
+   "step": 1,
+   "hint": "March 15 to April 16 is 2 months, because the extra day is a fraction of a month. Fifteen days past the due date is also 1 month."
+  },
+  {
+   "key": "reasonable_cause",
+   "type": "toggle",
+   "label": "Reasonable cause can be shown",
+   "default": false,
+   "hint": "The only relief in the statute. It is not a filing-status question and it is not automatic."
+  },
+  {
+   "key": "incomplete_return",
+   "type": "toggle",
+   "label": "Return filed but required information missing",
+   "default": false,
+   "hint": "Section 6698(a)(2) charges the same rate where a return fails to show the information required, including K-1 items."
+  },
+  {
+   "key": "corporate_rate",
+   "type": "number",
+   "label": "Entity tax rate for the after-tax view (%)",
+   "default": 21,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "hint": "Section 162(f)(1) forbids deducting the penalty, so it is paid out of after-tax money."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "no_persons",
+   "reason": "The penalty is a per-person rate multiplied by months. With no partners or shareholders there is no person to multiply by.",
+   "alternative": "Count everyone who was a partner or shareholder for any part of the year. An entity that existed for one month still has the people who held it in that month.",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "persons"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  }
+ ],
+ "steps": {
+  "rate": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "return_filing_year"
+    },
+    "right": {
+     "op": "const",
+     "value": "2027"
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 260
+   },
+   "else": {
+    "op": "const",
+    "value": 255
+   }
+  },
+  "months_counted": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "months_late"
+    },
+    {
+     "op": "const",
+     "value": 12
+    }
+   ]
+  },
+  "per_month": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "persons"
+      },
+      "right": {
+       "op": "var",
+       "name": "rate"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "gross": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "per_month"
+      },
+      "right": {
+       "op": "var",
+       "name": "months_counted"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "penalty": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "reasonable_cause"
+   },
+   "then": {
+    "op": "const",
+    "value": 0
+   },
+   "else": {
+    "op": "var",
+    "name": "gross"
+   }
+  },
+  "max_per_person": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "rate"
+      },
+      "right": {
+       "op": "const",
+       "value": 12
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "max_total": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "persons"
+       },
+       "right": {
+        "op": "var",
+        "name": "rate"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 12
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "after_tax_cost": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "penalty"
+      },
+      "right": {
+       "op": "sub",
+       "left": {
+        "op": "const",
+        "value": 1
+       },
+       "right": {
+        "op": "div",
+        "left": {
+         "op": "var",
+         "name": "corporate_rate"
+        },
+        "right": {
+         "op": "const",
+         "value": 100
+        }
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "capped": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "months_late"
+   },
+   "right": {
+    "op": "const",
+    "value": 12
+   }
+  },
+  "late": {
+   "op": "gt",
+   "left": {
+    "op": "var",
+    "name": "months_late"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "clock_start": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "extension_filed"
+   },
+   "then": {
+    "op": "const",
+    "value": "extended due date"
+   },
+   "else": {
+    "op": "const",
+    "value": "original due date"
+   }
+  },
+  "entity_label": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "entity_type"
+    },
+    "right": {
+     "op": "const",
+     "value": "s_corp"
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": "S corporation (Form 1120-S)"
+   },
+   "else": {
+    "op": "const",
+    "value": "Partnership (Form 1065)"
+   }
+  },
+  "clock_date": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "extension_filed"
+   },
+   "then": {
+    "op": "var",
+    "name": "extended_due_date"
+   },
+   "else": {
+    "op": "var",
+    "name": "original_due_date"
+   }
+  },
+  "days_after_clock": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "days_between",
+     "from": {
+      "op": "var",
+      "name": "clock_date"
+     },
+     "to": {
+      "op": "var",
+      "name": "filing_date"
+     }
+    }
+   ]
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Section 6698 / 6699 penalty",
+   "value": {
+    "op": "var",
+    "name": "penalty"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Entity and return",
+    "value": {
+     "op": "var",
+     "name": "entity_label"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Rate per person per month",
+    "value": {
+     "op": "var",
+     "name": "rate"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "People counted",
+    "value": {
+     "op": "var",
+     "name": "persons"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Per month for this entity",
+    "value": {
+     "op": "var",
+     "name": "per_month"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Months counted, part of a month included",
+    "value": {
+     "op": "var",
+     "name": "months_counted"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Penalty before any relief",
+    "value": {
+     "op": "var",
+     "name": "gross"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Ceiling per person at twelve months",
+    "value": {
+     "op": "var",
+     "name": "max_per_person"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Ceiling for this entity at twelve months",
+    "value": {
+     "op": "var",
+     "name": "max_total"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Clock starts at",
+    "value": {
+     "op": "var",
+     "name": "clock_start"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Days from that date to the filing date",
+    "value": {
+     "op": "var",
+     "name": "days_after_clock"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Cost after the deduction you cannot take",
+    "value": {
+     "op": "var",
+     "name": "after_tax_cost"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "A return due in {return_filing_year} carries {rate|usd} a person a month. With {persons|raw} people that is {per_month|usd} a month, and {months_counted|raw} month(s) is {gross|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "extension_filed"
+    },
+    "text": "Form 7004 was filed, so the clock starts at the extended due date of {extended_due_date}, not at the original {original_due_date}. The extension moved the clock; it did not remove it."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "extension_filed"
+     }
+    },
+    "text": "No extension was filed, so the clock starts at the original due date of {original_due_date}. One day past it is a full month."
+   },
+   {
+    "text": "Twelve months is the ceiling: {max_per_person|usd} a person and {max_total|usd} for this entity. Nothing beyond twelve months is charged."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "capped"
+    },
+    "text": "The delay entered is longer than twelve months, so the penalty is held at the ceiling and the extra months cost nothing further."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "reasonable_cause"
+    },
+    "text": "Reasonable cause is on, so the penalty shown is zero. The figure before relief, {gross|usd}, is still what the IRS will assess if the explanation is rejected."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "incomplete_return"
+    },
+    "text": "A return that leaves out required information is charged at the same rate as a late one, starting from the date the information should have been shown."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "late"
+     }
+    },
+    "text": "The return is not late on the month count entered, so nothing is charged. A part of a month still counts as a whole month — one day late is one month."
+   },
+   {
+    "text": "Section 162(f)(1) forbids deducting a penalty paid to a government, so at {corporate_rate|raw}% the {penalty|usd} costs {after_tax_cost|usd} of after-tax money."
+   }
+  ],
+  "caution": {
+   "text": "This is section 6698 or 6699 alone. An S corporation that owes tax can also face section 6651, which is charged on the tax shown on the return rather than on the people, and the two are not added here. Interest runs separately under section 6601, the deficiency procedures do not apply to these penalties, and reasonable cause is decided case by case. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 6698 - failure to file a partnership return, the per-person rate and the twelve-month ceiling",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6698"
+  },
+  {
+   "label": "26 U.S.C. 6699 - the same penalty for an S corporation return",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6699"
+  },
+  {
+   "label": "26 U.S.C. 6031 - the partnership return requirement",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6031"
+  },
+  {
+   "label": "26 U.S.C. 6037 - the S corporation return requirement",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6037"
+  },
+  {
+   "label": "26 U.S.C. 6072(b) - the 15th day of the third month",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6072"
+  },
+  {
+   "label": "26 U.S.C. 6081 - the extension of time to file",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6081"
+  },
+  {
+   "label": "Rev. Proc. 2025-32 - the 2027 filing-year figure of $260 per person per month",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "Rev. Proc. 2024-40 - the 2026 filing-year figure of $255 per person per month",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+  },
+  {
+   "label": "Form 7004 - the automatic extension, six months for Form 1065 and 1120-S",
+   "url": "https://www.irs.gov/pub/irs-pdf/f7004.pdf"
+  },
+  {
+   "label": "Instructions for Form 7004 - the six-month period and the payment requirement",
+   "url": "https://www.irs.gov/pub/irs-pdf/i7004.pdf"
+  },
+  {
+   "label": "Instructions for Form 1065 (2025) - late filing penalties and reasonable cause",
+   "url": "https://www.irs.gov/pub/irs-pdf/i1065.pdf"
+  },
+  {
+   "label": "Instructions for Form 1120-S (2025) - late filing, the $525 minimum and section 6651",
+   "url": "https://www.irs.gov/pub/irs-pdf/i1120s.pdf"
+  },
+  {
+   "label": "26 U.S.C. 6651 - the separate late-filing addition for a return that shows tax",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6651"
+  },
+  {
+   "label": "26 U.S.C. 162 - (f)(1) denies a deduction for a penalty paid to a government",
+   "url": "https://www.law.cornell.edu/uscode/text/26/162"
+  }
+ ],
+ "footnote": "$255 a person a month for a return required to be filed in 2026 and $260 for one required in 2027 (Rev. Proc. 2024-40 sections .56-.57, Rev. Proc. 2025-32 sections .55-.56). Months are calendar months and any part counts as one. An extension moves the start of the clock to the extended due date. The penalty is not deductible (section 162(f)(1)). Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 Twelve partners, two months late, post-extension",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 12,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 2,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 6240,
+    "values": {
+     "rate": 260,
+     "per_month": 3120,
+     "months_counted": 2,
+     "penalty": 6240,
+     "max_per_person": 3120,
+     "max_total": 37440
+    },
+    "tolerance": 0.005
+   },
+   "note": "$260 x 12 people = $3,120 a month; two months is $6,240."
+  },
+  {
+   "name": "V2 One day late without an extension is a full month",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 12,
+    "return_filing_year": "2027",
+    "extension_filed": false,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 1,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 3120,
+    "values": {
+     "months_counted": 1,
+     "penalty": 3120,
+     "clock_start": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "The statute counts any part of a month, so a return filed on March 16 is one month and $3,120."
+  },
+  {
+   "name": "V3 An S corporation with four shareholders",
+   "inputs": {
+    "entity_type": "s_corp",
+    "persons": 4,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 2,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 2080,
+    "values": {
+     "per_month": 1040,
+     "penalty": 2080
+    },
+    "tolerance": 0.005
+   },
+   "note": "Section 6699 uses the same rate and the same ceiling; only the return and the people change."
+  },
+  {
+   "name": "V4 Sixty partners held at the twelve-month ceiling",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 60,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 13,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 187200,
+    "values": {
+     "months_counted": 12,
+     "capped": 1,
+     "penalty": 187200
+    },
+    "tolerance": 0.005
+   },
+   "note": "Thirteen months of delay is charged as twelve: $260 x 60 x 12."
+  },
+  {
+   "name": "V5 A return due in 2026 carries $255",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 12,
+    "return_filing_year": "2026",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 2,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 6120,
+    "values": {
+     "rate": 255,
+     "max_per_person": 3060,
+     "penalty": 6120
+    },
+    "tolerance": 0.005
+   },
+   "note": "The dollar figure follows the year the return is due, so a 2025 return filed in 2026 is still at $255."
+  },
+  {
+   "name": "V6 Reasonable cause: zero, with the amount it forgives",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 12,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 2,
+    "reasonable_cause": true,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "gross": 6240,
+     "penalty": 0,
+     "after_tax_cost": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "Reasonable cause is the only relief in the statute, and it is discretionary: the figures before relief stay visible."
+  },
+  {
+   "name": "V7 One partner at twelve months hits the per-person ceiling",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 1,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 12,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 3120,
+    "values": {
+     "months_counted": 12,
+     "penalty": 3120,
+     "max_per_person": 3120
+    },
+    "tolerance": 0.005
+   },
+   "note": "The twelve-month ceiling is $3,120 a person, which is exactly what one person at twelve months pays."
+  },
+  {
+   "name": "V8 Filed on time: nothing charged",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 12,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 0,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "months_counted": 0,
+     "penalty": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "With no month late there is no month to charge, and the calculator says so instead of guessing."
+  },
+  {
+   "name": "V9 An incomplete return is charged at the same rate",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 12,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 2,
+    "reasonable_cause": false,
+    "incomplete_return": true,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 6240,
+    "values": {
+     "incomplete_return": 1,
+     "penalty": 6240
+    },
+    "tolerance": 0.005
+   },
+   "note": "Section 6698(a)(2) reaches a return that fails to show required information, including K-1 items, at the same per-person rate."
+  },
+  {
+   "name": "V10 One hundred people, one month: the after-tax cost",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 100,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 1,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 26000,
+    "values": {
+     "per_month": 26000,
+     "penalty": 26000,
+     "after_tax_cost": 20540
+    },
+    "tolerance": 0.005
+   },
+   "note": "100 people x $260 for one month, and section 162(f)(1) means the $26,000 costs $20,540 of after-tax money."
+  },
+  {
+   "name": "V11 No partners: refused",
+   "inputs": {
+    "entity_type": "partnership",
+    "persons": 0,
+    "return_filing_year": "2027",
+    "extension_filed": true,
+    "original_due_date": "2027-03-15",
+    "extended_due_date": "2027-09-15",
+    "filing_date": "2027-10-20",
+    "months_late": 2,
+    "reasonable_cause": false,
+    "incomplete_return": false,
+    "corporate_rate": 21
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "no_persons"
+   },
+   "note": "A per-person rate with no people is not a penalty; the calculator refuses."
+  }
+ ]
+}

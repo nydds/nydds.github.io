@@ -1,0 +1,1347 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-83B-001",
+ "title": "An 83(b) election in 2026: $9,000 of income now against $499,000 at vesting",
+ "tab_label": "83(b) election",
+ "description": "A section 83(b) election pulls the spread between the grant-date fair market value and the price paid into this year's income, and turns everything after that into capital gain with a holding period that starts at the grant. The election is due 30 days after the transfer, cannot be revoked without IRS consent, and if the shares are forfeited the tax paid is not deductible. This compares the election against waiting until vesting.",
+ "inputs": [
+  {
+   "key": "shares",
+   "type": "number",
+   "label": "Shares granted",
+   "default": 100000,
+   "min": 0,
+   "max": 100000000,
+   "step": 1000,
+   "hint": "Restricted stock subject to vesting. Options and RSUs are not section 83(b) property."
+  },
+  {
+   "key": "fmv_at_grant",
+   "type": "number",
+   "label": "Fair market value per share at grant ($)",
+   "default": 0.1,
+   "min": 0,
+   "max": 100000,
+   "step": 0.01,
+   "hint": "The section 83 valuation at transfer, ignoring the vesting restriction. Not the 409A price."
+  },
+  {
+   "key": "price_paid",
+   "type": "number",
+   "label": "Price paid per share ($)",
+   "default": 0.01,
+   "min": 0,
+   "max": 100000,
+   "step": 0.01,
+   "hint": "Purchase price. A grant for services with no price paid leaves this at zero."
+  },
+  {
+   "key": "value_at_vest",
+   "type": "number",
+   "label": "Expected value per share at vesting ($)",
+   "default": 5.0,
+   "min": 0,
+   "max": 100000,
+   "step": 0.01,
+   "hint": "What the shares are worth when the restriction lapses, which is the number that decides the election."
+  },
+  {
+   "key": "sale_price",
+   "type": "number",
+   "label": "Expected sale price per share ($)",
+   "default": 5.0,
+   "min": 0,
+   "max": 100000,
+   "step": 0.01,
+   "hint": "The exit price. It does not change the election's value when the sale happens after vesting."
+  },
+  {
+   "key": "vesting_years",
+   "type": "number",
+   "label": "Years from grant to full vesting",
+   "default": 4,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "hint": "With the election the holding period starts at the grant, so this counts toward long-term capital gain."
+  },
+  {
+   "key": "years_vest_to_sale",
+   "type": "number",
+   "label": "Years held after vesting before the sale",
+   "default": 1,
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "hint": "Under one year after vesting, a sale without the election is short-term capital gain at ordinary rates."
+  },
+  {
+   "key": "ordinary_rate",
+   "type": "number",
+   "label": "Your marginal ordinary rate (%)",
+   "default": 37,
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "hint": "The 2026 top rate is 37%, from Rev. Proc. 2025-32. This rate applies to the compensation either way."
+  },
+  {
+   "key": "cap_gain_rate",
+   "type": "number",
+   "label": "Long-term capital gains rate (%)",
+   "default": 20,
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "hint": "The 2026 top rate is 20%. Net investment income tax is the separate switch below."
+  },
+  {
+   "key": "niit",
+   "type": "toggle",
+   "label": "Net investment income tax applies (3.8%)",
+   "default": true,
+   "hint": "MAGI above $200,000 single or $250,000 joint, section 1411. It reaches capital gain but not compensation."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "no_shares",
+   "reason": "No shares were granted, and the election is made per property. There is nothing to elect on.",
+   "alternative": "Enter the restricted shares transferred this year. An option grant is not section 83(b) property: it is taxed when exercised under section 83(a) and section 421.",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "shares"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "fully_vested",
+   "reason": "Shares that are already vested on the transfer date are taxed under section 83(a) in that year with a basis equal to their value. There is no 30-day window because there is no restriction to elect on.",
+   "alternative": "Leave this at zero years and compare the grant-year tax against the vesting-year tax. If the shares really are unvested, count the years to full vesting.",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "vesting_years"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  }
+ ],
+ "steps": {
+  "spread": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "max",
+       "values": [
+        {
+         "op": "sub",
+         "left": {
+          "op": "var",
+          "name": "fmv_at_grant"
+         },
+         "right": {
+          "op": "var",
+          "name": "price_paid"
+         }
+        },
+        {
+         "op": "const",
+         "value": 0
+        }
+       ]
+      },
+      "right": {
+       "op": "var",
+       "name": "shares"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "tax_at_grant": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "spread"
+       },
+       "right": {
+        "op": "var",
+        "name": "ordinary_rate"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "income_at_vest": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "max",
+       "values": [
+        {
+         "op": "sub",
+         "left": {
+          "op": "var",
+          "name": "value_at_vest"
+         },
+         "right": {
+          "op": "var",
+          "name": "price_paid"
+         }
+        },
+        {
+         "op": "const",
+         "value": 0
+        }
+       ]
+      },
+      "right": {
+       "op": "var",
+       "name": "shares"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "tax_at_vest": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "income_at_vest"
+       },
+       "right": {
+        "op": "var",
+        "name": "ordinary_rate"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cap_rate_used": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "cap_gain_rate"
+    },
+    "right": {
+     "op": "if",
+     "cond": {
+      "op": "var",
+      "name": "niit"
+     },
+     "then": {
+      "op": "const",
+      "value": 3.8
+     },
+     "else": {
+      "op": "const",
+      "value": 0
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "basis_with": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "price_paid"
+       },
+       "right": {
+        "op": "var",
+        "name": "shares"
+       }
+      },
+      "right": {
+       "op": "var",
+       "name": "spread"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "basis_without": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "value_at_vest"
+      },
+      "right": {
+       "op": "var",
+       "name": "shares"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "proceeds": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "sale_price"
+      },
+      "right": {
+       "op": "var",
+       "name": "shares"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "gain_with": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "proceeds"
+      },
+      "right": {
+       "op": "var",
+       "name": "basis_with"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "gain_without": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "proceeds"
+      },
+      "right": {
+       "op": "var",
+       "name": "basis_without"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "ltcg_with": {
+   "op": "ge",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "vesting_years"
+    },
+    "right": {
+     "op": "var",
+     "name": "years_vest_to_sale"
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 1
+   }
+  },
+  "ltcg_without": {
+   "op": "ge",
+   "left": {
+    "op": "var",
+    "name": "years_vest_to_sale"
+   },
+   "right": {
+    "op": "const",
+    "value": 1
+   }
+  },
+  "holding_text_with": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "ltcg_with"
+   },
+   "then": {
+    "op": "const",
+    "value": "long-term, clock from the grant"
+   },
+   "else": {
+    "op": "const",
+    "value": "short-term, inside one year"
+   }
+  },
+  "holding_text_without": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "ltcg_without"
+   },
+   "then": {
+    "op": "const",
+    "value": "long-term, clock from vesting"
+   },
+   "else": {
+    "op": "const",
+    "value": "short-term, sold within a year of vesting"
+   }
+  },
+  "ord_rate": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "ordinary_rate"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "rate_with": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "ltcg_with"
+   },
+   "then": {
+    "op": "var",
+    "name": "cap_rate_used"
+   },
+   "else": {
+    "op": "var",
+    "name": "ord_rate"
+   }
+  },
+  "rate_without": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "ltcg_without"
+   },
+   "then": {
+    "op": "var",
+    "name": "cap_rate_used"
+   },
+   "else": {
+    "op": "var",
+    "name": "ord_rate"
+   }
+  },
+  "cap_tax_with": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "max",
+       "values": [
+        {
+         "op": "var",
+         "name": "gain_with"
+        },
+        {
+         "op": "const",
+         "value": 0
+        }
+       ]
+      },
+      "right": {
+       "op": "var",
+       "name": "rate_with"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cap_tax_without": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "max",
+       "values": [
+        {
+         "op": "var",
+         "name": "gain_without"
+        },
+        {
+         "op": "const",
+         "value": 0
+        }
+       ]
+      },
+      "right": {
+       "op": "var",
+       "name": "rate_without"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "total_with": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "tax_at_grant"
+      },
+      "right": {
+       "op": "var",
+       "name": "cap_tax_with"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "total_without": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "tax_at_vest"
+      },
+      "right": {
+       "op": "var",
+       "name": "cap_tax_without"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "savings": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "total_without"
+      },
+      "right": {
+       "op": "var",
+       "name": "total_with"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cash_with": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "proceeds"
+      },
+      "right": {
+       "op": "var",
+       "name": "total_with"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "cash_without": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "proceeds"
+      },
+      "right": {
+       "op": "var",
+       "name": "total_without"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "forfeit_cost": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "div",
+      "left": {
+       "op": "mul",
+       "left": {
+        "op": "var",
+        "name": "spread"
+       },
+       "right": {
+        "op": "var",
+        "name": "ordinary_rate"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 100
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "zero_spread": {
+   "op": "le",
+   "left": {
+    "op": "var",
+    "name": "spread"
+   },
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "What the election saves (a negative figure is a loss)",
+   "value": {
+    "op": "var",
+    "name": "savings"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Spread taxed this year with the election",
+    "value": {
+     "op": "var",
+     "name": "spread"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax paid this year with the election",
+    "value": {
+     "op": "var",
+     "name": "tax_at_grant"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Compensation if you wait until vesting",
+    "value": {
+     "op": "var",
+     "name": "income_at_vest"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax at vesting without the election",
+    "value": {
+     "op": "var",
+     "name": "tax_at_vest"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Basis of the whole position with the election",
+    "value": {
+     "op": "var",
+     "name": "basis_with"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Basis of the whole position without the election",
+    "value": {
+     "op": "var",
+     "name": "basis_without"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Capital gain taxed with the election",
+    "value": {
+     "op": "var",
+     "name": "gain_with"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Capital gain taxed without the election",
+    "value": {
+     "op": "var",
+     "name": "gain_without"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Long-term rate applied with the election",
+    "value": {
+     "op": "var",
+     "name": "rate_with"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Long-term rate applied without the election",
+    "value": {
+     "op": "var",
+     "name": "rate_without"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Total tax with the election",
+    "value": {
+     "op": "var",
+     "name": "total_with"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Total tax without the election",
+    "value": {
+     "op": "var",
+     "name": "total_without"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Money left after tax with the election",
+    "value": {
+     "op": "var",
+     "name": "cash_with"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Money left after tax without the election",
+    "value": {
+     "op": "var",
+     "name": "cash_without"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax lost if the shares are forfeited",
+    "value": {
+     "op": "var",
+     "name": "forfeit_cost"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Holding period with the election",
+    "value": {
+     "op": "var",
+     "name": "holding_text_with"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Holding period without the election",
+    "value": {
+     "op": "var",
+     "name": "holding_text_without"
+    },
+    "format": "raw"
+   }
+  ],
+  "applied": [
+   {
+    "text": "The election taxes {spread|usd} this year at {ordinary_rate|raw}%, which is {tax_at_grant|usd}. Waiting until vesting would tax {income_at_vest|usd} at the same rate: {tax_at_vest|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "zero_spread"
+    },
+    "text": "The price paid is at or above the grant-date fair market value, so the election brings in no income this year. It still starts the holding period at the grant, so every dollar of later growth becomes capital gain."
+   },
+   {
+    "text": "With the election the basis is {basis_with|usd} and the gain on a sale at the price entered is {gain_with|usd}, taxed at {rate_with|pct}%. Without it the basis is {basis_without|usd} and the gain is {gain_without|usd} at {rate_without|pct}%."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "ltcg_with"
+    },
+    "text": "The holding period with the election starts at the grant: {vesting_years|raw} years to vest plus {years_vest_to_sale|raw} after it clears the one-year line, so the long-term rate applies."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "ltcg_without"
+     }
+    },
+    "text": "Without the election the clock starts at vesting, and {years_vest_to_sale|raw} year(s) later is short of the one-year line — that gain is short-term and taxed at ordinary rates."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "niit"
+    },
+    "text": "The 3.8% net investment income tax is added to the {cap_gain_rate|raw}% capital gains rate, so the long-term slice is taxed at {cap_rate_used|pct}%. It does not touch the compensation taxed either way."
+   },
+   {
+    "text": "If the shares are forfeited before vesting, the {forfeit_cost|usd} already paid is not deductible: section 83(b)(1) allows no deduction for the amount included in income. A capital loss is the only route, and it is capped."
+   }
+  ],
+  "caution": {
+   "text": "This compares two federal income tax bills on one grant. It leaves out state tax, the section 1211(b) $3,000 capital loss limit that would govern a forfeiture loss, the alternative minimum tax, and any withholding. Section 83(b) applies to restricted stock: an RSU is a promise that is not property until the shares are delivered, and a transaction under section 421 is outside section 83 (section 83(e)(1)). Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 83 - (b)(1) the election and the no-deduction sentence, (b)(2) irrevocability, (h) the employer deduction",
+   "url": "https://www.law.cornell.edu/uscode/text/26/83"
+  },
+  {
+   "label": "Office of the Law Revision Counsel - 26 U.S.C. 83 as amended",
+   "url": "https://uscode.house.gov/us/usc/119-149/t26/s83/"
+  },
+  {
+   "label": "Form 15620 (Rev. April 2025) - election under section 83(b)",
+   "url": "https://www.irs.gov/pub/irs-pdf/f15620.pdf"
+  },
+  {
+   "label": "Publication 525 (2025) - restricted property, the 30-day window",
+   "url": "https://www.irs.gov/pub/irs-pdf/p525.pdf"
+  },
+  {
+   "label": "26 U.S.C. 7503 - a due date on a weekend or holiday moves to the next business day",
+   "url": "https://www.law.cornell.edu/uscode/text/26/7503"
+  },
+  {
+   "label": "26 U.S.C. 1 and Rev. Proc. 2025-32 - the 2026 rate structure",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1"
+  },
+  {
+   "label": "Rev. Proc. 2025-32 - 2026 brackets and capital gain thresholds",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+  },
+  {
+   "label": "26 U.S.C. 1411 - the 3.8% net investment income tax",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1411"
+  },
+  {
+   "label": "Rev. Proc. 2006-31 - when the IRS will consent to revoke an 83(b) election",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-06-31.pdf"
+  },
+  {
+   "label": "26 U.S.C. 162 - the deduction section 83(h) hangs the employer's timing on",
+   "url": "https://www.law.cornell.edu/uscode/text/26/162"
+  },
+  {
+   "label": "26 U.S.C. 1211 - the $3,000 capital loss limit against ordinary income",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1211"
+  }
+ ],
+ "footnote": "The 30-day window runs from the transfer and moves to the next business day under section 7503 when it ends on a weekend or holiday. The election cannot be revoked without IRS consent (Rev. Proc. 2006-31), and a forfeiture allows no deduction (section 83(b)(1)). RSUs and options are outside it. The $3,000 capital loss limit is not applied here. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 100,000 shares: $9,000 now against $499,000 at vesting",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 64680,
+    "values": {
+     "spread": 9000,
+     "tax_at_grant": 3330,
+     "income_at_vest": 499000,
+     "tax_at_vest": 184630,
+     "total_with": 119950,
+     "total_without": 184630,
+     "savings": 64680,
+     "cash_with": 380050,
+     "cash_without": 315370,
+     "cap_rate_used": 0.238,
+     "ltcg_with": 1,
+     "ltcg_without": 1
+    },
+    "tolerance": 0.005
+   },
+   "note": "The spread is 9 cents a share, so $9,000 of income and $3,330 of tax; waiting taxes $499,000 at 37%. The capital gain is $490,000 either way at 23.8%, so the election saves the difference on the compensation."
+  },
+  {
+   "name": "V2 A 24% bracket: the election saves $980, not $64,680",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 24,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 980,
+    "values": {
+     "tax_at_grant": 2160,
+     "tax_at_vest": 119760,
+     "total_with": 118780,
+     "savings": 980
+    },
+    "tolerance": 0.005
+   },
+   "note": "Both the grant-year and the vesting-year tax fall with the rate, and the capital gain does not change, so almost all of the advantage disappears."
+  },
+  {
+   "name": "V3 Grant at $5.00 and vesting at $1.00: the election loses $148,000",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 5.0,
+    "price_paid": 0.01,
+    "value_at_vest": 1.0,
+    "sale_price": 1.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": -148000,
+    "values": {
+     "spread": 499000,
+     "total_with": 184630,
+     "total_without": 36630,
+     "savings": -148000,
+     "forfeit_cost": 184630
+    },
+    "tolerance": 0.005
+   },
+   "note": "The spread is measured at the grant, so a falling share price leaves the tax paid on value that never arrived, and the loss is only recoverable as a capital loss."
+  },
+  {
+   "name": "V4 Forfeited before vesting: $3,330 that cannot be deducted",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 64680,
+    "values": {
+     "forfeit_cost": 3330
+    },
+    "tolerance": 0.005
+   },
+   "note": "Section 83(b)(1) gives no deduction for the income included when the property is forfeited; the $3,330 is gone."
+  },
+  {
+   "name": "V5 Sale at $10.00: the saving is unchanged",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 10.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 64680,
+    "values": {
+     "gain_with": 990000,
+     "total_with": 238950,
+     "total_without": 303630,
+     "savings": 64680
+    },
+    "tolerance": 0.005
+   },
+   "note": "Both routes hold the same basis spread apart by the same $499,000 of compensation, so the exit price moves both totals and leaves the difference alone."
+  },
+  {
+   "name": "V6 Without the net investment income tax: 20% on the gain",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 83300,
+    "values": {
+     "cap_rate_used": 0.2,
+     "total_with": 101330,
+     "savings": 83300
+    },
+    "tolerance": 0.005
+   },
+   "note": "The 3.8% surtax applies to the capital slice only, so removing it cuts both totals by $18,620 and leaves the election looking $18,620 better."
+  },
+  {
+   "name": "V7 Paying full value: no spread, same holding-period advantage",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.1,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 64680,
+    "values": {
+     "spread": 0,
+     "tax_at_grant": 0,
+     "income_at_vest": 490000,
+     "total_with": 116620,
+     "savings": 64680
+    },
+    "tolerance": 0.005
+   },
+   "note": "With nothing to elect, the election still starts the clock at the grant: the gain is long-term and the vesting-year compensation is $490,000 instead of $499,000."
+  },
+  {
+   "name": "V8 Six months to vest and six months after: still long-term with the election",
+   "inputs": {
+    "shares": 100000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 0.5,
+    "years_vest_to_sale": 0.5,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 64680,
+    "values": {
+     "ltcg_with": 1,
+     "ltcg_without": 0,
+     "rate_without": 0.37
+    },
+    "tolerance": 0.005
+   },
+   "note": "One year in total only works with the election, because the clock starts at the grant. Without it the sale is short-term."
+  },
+  {
+   "name": "V9 A tenth of the shares",
+   "inputs": {
+    "shares": 10000,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 6468,
+    "values": {
+     "spread": 900,
+     "total_with": 11995,
+     "total_without": 18463,
+     "savings": 6468
+    },
+    "tolerance": 0.005
+   },
+   "note": "Every figure scales with the share count, so the comparison holds at any size."
+  },
+  {
+   "name": "V10 No shares: refused",
+   "inputs": {
+    "shares": 0,
+    "fmv_at_grant": 0.1,
+    "price_paid": 0.01,
+    "value_at_vest": 5.0,
+    "sale_price": 5.0,
+    "vesting_years": 4,
+    "years_vest_to_sale": 1,
+    "ordinary_rate": 37,
+    "cap_gain_rate": 20,
+    "niit": true
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "no_shares"
+   },
+   "note": "A percentage of no shares is not a tax question; the calculator refuses rather than print a zero."
+  }
+ ]
+}

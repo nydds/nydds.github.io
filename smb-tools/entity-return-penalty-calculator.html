@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Late 1065 or 1120-S in 2027: $260 a Partner, a Month, Up to Twelve</title>
+<meta name="description" content="A late Form 1065 or 1120-S costs $260 for each person and each month or part of a month on a 2027 filing ($255 on a 2026 filing), capped at twelve months. The clock starts after any Form 7004 extension, a return filed one day late costs a full month, and section 162(f)(1) denies the deduction.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Late entity returns: $260 a person a month, and the extension does move the clock">
+<meta property="og:description" content="Section 6698 and 6699 read line by line: who counts, one day late is one month, the Form 7004 extension, reasonable cause, and why the penalty is not deductible.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html",
+      "name": "A Late 1065 or 1120-S in 2027: $260 a Partner, a Month, Up to Twelve",
+      "description": "A late Form 1065 or 1120-S costs $260 for each person and each month or part of a month on a 2027 filing ($255 on a 2026 filing), capped at twelve months. The clock starts after any Form 7004 extension, a return filed one day late costs a full month, and section 162(f)(1) denies the deduction.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does filing Form 7004 stop the late-filing penalty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it moves the clock. Section 6698(a)(1) measures the delay against the time prescribed with regard to any extension of time for filing, so a Form 7004 filed by March 15 means nothing is charged before September 15 and the months start again from September 16. The extension has to be filed by the original due date to do that, and it does not extend the time to pay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a return filed one day late really charged a whole month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Section 6698(a) charges each month or fraction of a month, so a return filed on March 16 is one month late and costs a full month's figure: $3,120 for twelve partners on a 2027 filing. Fifteen days past the due date costs the same as thirty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do partners who left during the year still count?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Section 6698(b)(2) counts every person who was a partner during any part of the taxable year, whatever their share. A partner who resigned in February, a partner admitted in December and a 1% holder each add one to the multiplier for the whole calculation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the penalty charged if the partnership had no income?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The base is people multiplied by months, not tax, so a partnership with a loss and a zero K-1 for every partner is charged the same as a profitable one with the same headcount. An S corporation that shows tax on its return can also face section 6651, which is charged on the tax shown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the partnership deduct the penalty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Section 162(f)(1) denies a deduction for an amount paid to a government in relation to the violation of a law, so the penalty comes out of after-tax money: $6,240 at a 21% rate costs $4,929.60. The cost lands on the partners through smaller distributions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the penalty be argued before it is paid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Section 6698(d) disapplies the deficiency procedures of subchapter B of chapter 63, so the penalty is assessed and paid first and disputed in a refund suit afterwards. Section 6698(a) also makes it additional to the penalty under section 7203 for a willful failure to file."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html#app",
+      "name": "Late entity return penalty calculator",
+      "url": "https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the rates, the limits and the sources are in the HTML.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://nydds.github.io/smb-tools/entity-return-penalty-calculator.html#webpage"
+      },
+      "description": "A section 6698 and 6699 calculator: the per-person rate for the filing year, the headcount for the year, the months charged with the twelve-month ceiling, the extension rule and the after-tax cost."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; credits</p>
+  <h1>One day late on a 1065 costs a full month — and 2027 raises it to $260 a partner</h1>
+  <p class="lede">The 2026 partnership and S corporation returns are due <strong>March 15, 2027</strong>, and the penalty for missing that date does not depend on tax at all: it is <strong>$260 per person per month</strong>, charged for any part of a month, for up to twelve months. It counts everyone who was a partner or shareholder at any point in the year, and a <strong>Form 7004</strong> filed on time moves the start of the clock to September 15 rather than removing it.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The statute, the IRS forms and the revenue procedures behind every figure were read on November 30, 2026, and each one is dated in the sources at the bottom.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>Section 6698 charges a partnership, and section 6699 an S corporation, <strong>$260 for each month or part of a month</strong> a return is late, multiplied by the number of people who held an interest at any time during the year. Twelve months is the ceiling, so the most is <strong>$3,120 a person</strong>. Twelve partners two months late is <strong>$6,240</strong>. A return filed one day late is charged a whole month, a Form 7004 extension restarts the clock at the extended date instead of the original one, and the penalty is charged even when the entity owes no tax.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> This is the rare penalty whose base has nothing to do with money owed, which is why it surprises well-run partnerships with a zero-income year: the bill is a headcount multiplied by a calendar. Two sentences in the statute do most of the work. Section 6698(a)(1) measures the delay against the time prescribed <em>with regard to any extension</em>, so the extension really does move the clock — the opposite of what most summary articles say. And section 6698(b)(2) counts anyone who was a partner <em>during any part of the taxable year</em>, so the partner who left in February and the one who joined in December both multiply the monthly figure. Section 6698(d) also switches off the deficiency procedures that would let the entity argue the penalty before paying it, and section 162(f)(1) means none of it is deductible.</div>
+
+
+  <h2>The numbers that decide it in 2026 and 2027</h2>
+  <table>
+    <thead><tr><th>Item</th><th class="num">Rule</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Rate in the statute</strong></td><td class="num">$195 a person a month</td><td>Section 6698(b), section 6699(b)</td></tr>
+      <tr><td><strong>Indexing</strong></td><td class="num">Adjusted in $5 steps, rounded down</td><td>Section 6698(e)(1) and (e)(2), section 6699(e)</td></tr>
+      <tr><td><strong>A return due in 2026</strong></td><td class="num">$255 a person a month</td><td>Rev. Proc. 2024-40, sections .56 and .57</td></tr>
+      <tr><td><strong>A return due in 2027</strong></td><td class="num">$260 a person a month</td><td>Rev. Proc. 2025-32, sections .55 and .56</td></tr>
+      <tr><td><strong>Charging unit</strong></td><td class="num">A month or part of a month</td><td>Section 6698(a), section 6699(a)</td></tr>
+      <tr><td><strong>Ceiling</strong></td><td class="num">12 months &mdash; $3,060 or $3,120 a person</td><td>Section 6698(a), section 6699(a)</td></tr>
+      <tr><td><strong>Clock starts</strong></td><td class="num">The due date, as extended</td><td>Section 6698(a)(1) &mdash; "determined with regard to any extension of time for filing"</td></tr>
+      <tr><td><strong>Due date</strong></td><td class="num">March 15, 2027</td><td>Section 6072(b): the 15th day of the third month</td></tr>
+      <tr><td><strong>Extension</strong></td><td class="num">Six months, to September 15, 2027</td><td>Section 6081; Form 7004 instructions</td></tr>
+      <tr><td><strong>Who counts</strong></td><td class="num">Anyone who held an interest for any part of the year</td><td>Section 6698(b)(2), section 6699(b)(2)</td></tr>
+      <tr><td><strong>Incomplete return</strong></td><td class="num">The same rate as a late one</td><td>Section 6698(a)(2), section 6699(a)(2)</td></tr>
+      <tr><td><strong>Relief</strong></td><td class="num">Reasonable cause only</td><td>Section 6698(a), section 6699(a)</td></tr>
+      <tr><td><strong>Charged to</strong></td><td class="num">The partnership or S corporation itself</td><td>Section 6698(c), section 6699(c)</td></tr>
+      <tr><td><strong>Deficiency procedures</strong></td><td class="num">Do not apply</td><td>Section 6698(d), section 6699(d)</td></tr>
+      <tr><td><strong>Criminal exposure</strong></td><td class="num">Section 7203 applies in addition</td><td>Section 6698(a) &mdash; "in addition to the penalty imposed by section 7203"</td></tr>
+      <tr><td><strong>Deduction</strong></td><td class="num">None</td><td>Section 162(f)(1) &mdash; an amount paid to a government in relation to a violation of law</td></tr>
+      <tr><td><strong>An S corporation that owes tax</strong></td><td class="num">Section 6651 also applies</td><td>5% a month, 25% ceiling, $525 minimum for 2026 returns</td></tr>
+      <tr><td><strong>Where it is reported</strong></td><td class="num">Form 1065 or Form 1120-S</td><td>Section 6698(c), section 6699(c)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Two returns, two sections, one arithmetic: people multiplied by months</h2>
+  <p>Section 6698 covers the Form 1065 and section 6699 covers the Form 1120-S, and they are worded the same way: the amount is the product of the statutory dollar figure and the number of people who were partners or shareholders during any part of the taxable year, multiplied by the number of months, or parts of months, the return is late. There is no reference to the tax shown on the return.</p>
+  <p>That is the sentence to keep. A partnership with a loss, a K-1 at zero for every partner, and no cash to distribute is charged exactly the same as a profitable one with the same headcount, because the base is not money. The penalty is assessed on the entity, and it is paid out of the cash that would otherwise have been distributed, so each partner bears it in proportion to the interest they hold.</p>
+
+  <h2>The numbers: $195 in the statute, $255 on a 2026 filing, $260 on a 2027 filing</h2>
+  <p>The statute still prints $195. The figure that applies is that amount adjusted for inflation, rounded down to the next $5, for the calendar year in which the return is required to be filed. A return for 2025 that is due in March 2026 carries <strong>$255</strong>; a return for 2026 that is due in March 2027 carries <strong>$260</strong>. The rate follows the filing year, not the tax year.</p>
+  <p>At twelve months that is a ceiling of <strong>$3,060</strong> a person on a 2026 return and <strong>$3,120</strong> on a 2027 one. For a fund-style LLC with 100 partners, the ceiling is <strong>$312,000</strong> — which is why this penalty is a governance problem and not a filing one.</p>
+
+  <h2>One day late is one month — how the fraction rule works</h2>
+  <p>The statute charges "month or fraction thereof". A return filed on March 16 is late by a day and is charged a month. A return filed on April 15 is charged two months, because the second month runs to April 15 and there is no grace day. Fifteen days past the due date costs the same as thirty.</p>
+  <p>That is why the calculator asks for the month count directly instead of dividing days by thirty. March 15 to May 15 is two calendar months; a day-count divided by thirty would make it three, and the difference is a whole month of penalty. Count the months on a calendar, and if any part of a month is left over, count it as one.</p>
+
+  <h2>The extension sentence most articles get backwards</h2>
+  <p>Section 6698(a)(1) describes the failure as not filing "at the time prescribed therefor (determined with regard to any extension of time for filing)". The parenthetical is the whole rule: a Form 7004 filed by March 15 means nothing is charged before September 15, and the months start again from September 16. The extension moves the clock; it does not forgive the delay before it, and it does not shorten anything after it.</p>
+  <p>Two details follow. The Form 7004 has to be filed by the original due date to do this — an extension requested after March 15 has nothing to extend. And an extension of time to file is not an extension of time to pay: for an S corporation that owes tax, the section 6651 addition starts at the original due date on the unpaid amount, whether or not a Form 7004 went in.</p>
+
+  <h2>Who counts: partners who left in February, partners who arrived in December</h2>
+  <p>The base is the number of persons who were partners at any time during the taxable year. A partner who was admitted on December 20 is one person. A partner who resigned in February is one person. A 1% interest is one person.</p>
+  <p>Count on the K-1s the return actually issues plus anyone who held an interest during the year but did not receive one. An old K-1 schedule and a current ownership table disagree often enough that the smaller number is usually the wrong one.</p>
+
+  <h2>An incomplete return is a late return: the second trigger</h2>
+  <p>Section 6698(a)(2) charges the same rate where the return "fails to show the information required". A return filed on time with a partner's K-1 information missing — a share of liabilities, a section 704(b) allocation, a section 743(b) adjustment — is exposed on the same arithmetic, with the clock running from the date the information should have been shown.</p>
+  <p>A return showing zero for every partner is not automatically incomplete; a return that omits the information the form requires is. The distinction matters because the second one starts a penalty clock while the first may not.</p>
+
+  <h2>Twelve months and no more: the ceiling for a 100-partner fund</h2>
+  <p>The penalty stops at twelve months per person. For the 100-partner fund on a 2027 filing, that is $260 × 100 × 12 = <strong>$312,000</strong>, and a year of delay costs exactly as much as two years. The ceiling is the reason some entities file a placeholder return rather than wait for final K-1s: past the twelfth month the arithmetic stops moving, but the interest under section 6601 does not.</p>
+
+  <h2>Reasonable cause, and why it is not a filing-status question</h2>
+  <p>The only relief in the statute is a showing that the failure was due to reasonable cause. It is not the same as having an extension, being a small entity, or filing before the IRS noticed. The decisions that grant it turn on what the entity did when it discovered the problem, and the request is made in writing with the return or in answer to the notice.</p>
+  <p>The calculator keeps the amount before relief on screen when the switch is on, because a request that is refused leaves the full figure standing.</p>
+
+  <h2>Where section 6698 meets section 6651, and where it does not</h2>
+  <p>The two penalties have different bases. Section 6698 is charged on the number of people; section 6651(a)(1) is charged on "the amount required to be shown as tax" on the return. A partnership with no tax liability is exposed to section 6698 alone. An S corporation that shows tax on Form 1120-S — the excess net passive income or LIFO recapture tax on line 23a, or the built-in gains tax from Schedule D on line 23b — can be exposed to both.</p>
+  <p>They are not added here, and this page does not claim they are always both assessed. What it does say is that the second one runs at 5% a month up to 25% of the unpaid tax, with a minimum that the 2025 Form 1120-S instructions put at $525 for a return more than 60 days late.</p>
+
+  <h2>Cannot be argued before paying</h2>
+  <p>Section 6698(d) disapplies subchapter B of chapter 63, the deficiency procedures that let a taxpayer take a dispute to the Tax Court before paying. A penalty assessed under section 6698 is paid first and challenged in a refund suit afterwards. Section 6698(a) also makes the penalty additional to the section 7203 penalty for a willful failure to file, so writing the check does not settle a wilful case.</p>
+
+  <div class="card">
+    <h2>Calculator: what a late 1065 or 1120-S costs</h2>
+    <p>Enter the entity type, the headcount for the year and how late the return is. The calculator applies the right year's rate, the twelve-month ceiling, the extension rule and the after-tax cost.</p>
+    <label for="c-entity">Entity type</label>
+    <select id="c-entity">
+      <option value="partnership" selected>Partnership &mdash; Form 1065, section 6698</option>
+      <option value="s_corp">S corporation &mdash; Form 1120-S, section 6699</option>
+    </select>
+    <label for="c-persons">Partners or shareholders at any time in the year</label>
+    <input type="number" id="c-persons" min="0" max="100000" step="1" value="12">
+    <label for="c-year">Year the return is required to be filed</label>
+    <select id="c-year">
+      <option value="2026">2026 &mdash; a 2025 return, $255 a person a month</option>
+      <option value="2027" selected>2027 &mdash; a 2026 return, $260 a person a month</option>
+    </select>
+    <label for="c-ext">Form 7004 filed by the original due date</label>
+    <select id="c-ext">
+      <option value="yes" selected>Yes &mdash; the clock starts at the extended date</option>
+      <option value="no">No &mdash; the clock starts at the original date</option>
+    </select>
+    <label for="c-duedate">Original due date</label>
+    <input type="date" id="c-duedate" value="2027-03-15">
+    <label for="c-extdate">Extended due date</label>
+    <input type="date" id="c-extdate" value="2027-09-15">
+    <label for="c-filing">Date filed, or planned</label>
+    <input type="date" id="c-filing" value="2027-10-20">
+    <label for="c-months">Months late, counting any part of a month</label>
+    <input type="number" id="c-months" min="0" max="200" step="1" value="2">
+    <label for="c-cause">Reasonable cause can be shown</label>
+    <select id="c-cause">
+      <option value="no" selected>No</option>
+      <option value="yes">Yes &mdash; the failure was due to reasonable cause</option>
+    </select>
+    <label for="c-incomplete">Return filed but required information missing</label>
+    <select id="c-incomplete">
+      <option value="no" selected>No &mdash; the return is complete</option>
+      <option value="yes">Yes &mdash; K-1 information or similar is missing</option>
+    </select>
+    <label for="c-rate">Entity tax rate for the after-tax view (%)</label>
+    <input type="number" id="c-rate" min="0" max="50" step="1" value="21">
+    <div class="result" id="c-out" aria-live="polite"></div>
+    <p class="hint">A section 6651 addition on tax shown on an S corporation return is separate and is not added here. Interest under section 6601 runs on top of both.</p>
+  </div>
+
+  <h2>Worked example: twelve partners, two months late, $6,240</h2>
+  <p>A 2026 calendar-year partnership files a Form 7004 by March 15, 2027 and files the return on October 20, 2027, two months after the extended date, with twelve partners during the year.</p>
+  <ul class="checklist">
+    <li><strong>The rate.</strong> A return due in 2027 carries $260 a person a month, not the $255 that applied to the 2026 filing season.</li>
+    <li><strong>The monthly figure.</strong> $260 × 12 partners = <strong>$3,120</strong>. Two months or parts of months is <strong>$6,240</strong>.</li>
+    <li><strong>What the extension did.</strong> Without the Form 7004 the clock would have started on March 15, and October 20 is the eighth month: the same return would have cost $3,120 × 8 = <strong>$24,960</strong>.</li>
+    <li><strong>What one day would have cost.</strong> A return filed on September 16, still with twelve partners, is $3,120 for a single day of delay.</li>
+    <li><strong>After tax.</strong> Section 162(f)(1) denies the deduction, so at a 21% rate the $6,240 costs <strong>$4,929.60</strong> of after-tax money. At the twelve-month ceiling the same entity would pay $37,440.</li>
+  </ul>
+
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>Does filing Form 7004 stop the late-filing penalty?</dt>
+    <dd>No, it moves the clock. Section 6698(a)(1) measures the delay against the time prescribed with regard to any extension of time for filing, so a Form 7004 filed by March 15 means nothing is charged before September 15 and the months start again from September 16. The extension has to be filed by the original due date to do that, and it does not extend the time to pay.</dd>
+    <dt>Is a return filed one day late really charged a whole month?</dt>
+    <dd>Yes. Section 6698(a) charges each month or fraction of a month, so a return filed on March 16 is one month late and costs a full month's figure: $3,120 for twelve partners on a 2027 filing. Fifteen days past the due date costs the same as thirty.</dd>
+    <dt>Do partners who left during the year still count?</dt>
+    <dd>Yes. Section 6698(b)(2) counts every person who was a partner during any part of the taxable year, whatever their share. A partner who resigned in February, a partner admitted in December and a 1% holder each add one to the multiplier for the whole calculation.</dd>
+    <dt>Is the penalty charged if the partnership had no income?</dt>
+    <dd>Yes. The base is people multiplied by months, not tax, so a partnership with a loss and a zero K-1 for every partner is charged the same as a profitable one with the same headcount. An S corporation that shows tax on its return can also face section 6651, which is charged on the tax shown.</dd>
+    <dt>Can the partnership deduct the penalty?</dt>
+    <dd>No. Section 162(f)(1) denies a deduction for an amount paid to a government in relation to the violation of a law, so the penalty comes out of after-tax money: $6,240 at a 21% rate costs $4,929.60. The cost lands on the partners through smaller distributions.</dd>
+    <dt>Can the penalty be argued before it is paid?</dt>
+    <dd>No. Section 6698(d) disapplies the deficiency procedures of subchapter B of chapter 63, so the penalty is assessed and paid first and disputed in a refund suit afterwards. Section 6698(a) also makes it additional to the penalty under section 7203 for a willful failure to file.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the statute, the form or the instructions listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6698">26 U.S.C. 6698 — failure to file a partnership return, the per-person rate, the twelve-month ceiling and (d) the bar on deficiency procedures</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6699">26 U.S.C. 6699 — the same penalty for an S corporation return</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6031">26 U.S.C. 6031 — the partnership return requirement</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6037">26 U.S.C. 6037 — the S corporation return requirement</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6072">26 U.S.C. 6072(b) — the 15th day of the third month</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6081">26 U.S.C. 6081 — the extension of time to file</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 — the 2027 filing-year figure of $260 a person a month</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-24-40.pdf">Rev. Proc. 2024-40 — the 2026 filing-year figure of $255 a person a month</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/f7004.pdf">Form 7004 — the automatic extension, six months for Form 1065 and Form 1120-S</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i7004.pdf">Instructions for Form 7004 — the six-month period and the payment requirement</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i1065.pdf">Instructions for Form 1065 (2025) — late filing penalties and reasonable cause</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/i1120s.pdf">Instructions for Form 1120-S (2025) — late filing, the $525 minimum and section 6651</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/6651">26 U.S.C. 6651 — the separate late-filing addition on tax shown on the return</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/162">26 U.S.C. 162 — (f)(1) denies a deduction for a penalty paid to a government</a> (read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Verified 2026-11-30 against the statute, the forms and the revenue procedures above. This page is general information, not tax or legal advice: whether a particular person counts as a partner for the year, and whether reasonable cause can be shown, are questions of fact that need the entity's records. Affiliate disclosure: this page carries no affiliate links and no sponsored placements.</p>
+    <p><a href="./">&larr; Back to the hub</a> <a href="section-163j-interest-limit-calculator.html">The 30% business interest limit</a> · <a href="built-in-gains-tax-calculator.html">Built-in gains tax on an S corporation sale</a> · <a href="quarterly-tax-penalty-calculator.html">The estimated tax penalty</a> · <a href="https://nydds.github.io/smartcalc/en/?spec=EN-6698-001">Run it in SmartCalc</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function cents(n) { return Math.round(n * 100) / 100; }
+  function pct(rate) {
+    return String(Math.round(rate * 1000000) / 10000) + "%";
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+  function sel(id, fallback) {
+    var el = document.getElementById(id);
+    return (el && el.value) ? el.value : fallback;
+  }
+  function on(id, fallback) {
+    var el = document.getElementById(id);
+    if (!el) { return fallback; }
+    return el.checked === true || el.value === "yes" || el.value === "on";
+  }
+  function bind(ids, fn) {
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) { return; }
+      el.addEventListener("input", fn);
+      el.addEventListener("change", fn);
+    });
+  }
+  function warn(html) { return '<div class="warn">' + html + "</div>"; }
+  function money2(n) { return money(cents(n)); }
+
+(function () {
+  var IDS = ["c-entity", "c-persons", "c-year", "c-ext", "c-duedate", "c-extdate", "c-filing",
+             "c-months", "c-cause", "c-incomplete", "c-rate"];
+
+  function dayValue(id, fallback) {
+    var el = document.getElementById(id);
+    var v = el ? String(el.value || "") : "";
+    var ms = Date.parse(v + "T00:00:00Z");
+    if (!isFinite(ms)) { ms = Date.parse(fallback + "T00:00:00Z"); }
+    return ms;
+  }
+
+  function calc() {
+    var entity = sel("c-entity", "partnership");
+    var persons = num("c-persons", 12);
+    var year = sel("c-year", "2027");
+    var extended = sel("c-ext", "yes") === "yes";
+    var monthsLate = num("c-months", 2);
+    var cause = sel("c-cause", "no") === "yes";
+    var incomplete = sel("c-incomplete", "no") === "yes";
+    var corpRate = num("c-rate", 21);
+    var out = document.getElementById("c-out");
+
+    if (persons <= 0) {
+      out.innerHTML = warn("<strong>No partners or shareholders.</strong> The penalty is a per-person rate multiplied by months, so with no people there is nothing to multiply. Count everyone who held an interest for any part of the year.");
+      return;
+    }
+
+    var rate = year === "2027" ? 260 : 255;
+    var months = Math.min(monthsLate, 12);
+    var perMonth = cents(persons * rate);
+    var gross = cents(perMonth * months);
+    var penalty = cause ? 0 : gross;
+    var maxPerPerson = cents(rate * 12);
+    var maxTotal = cents(persons * rate * 12);
+    var afterTax = cents(penalty * (1 - corpRate / 100));
+    var capped = monthsLate > 12;
+    var clockDate = extended ? dayValue("c-extdate", "2027-09-15") : dayValue("c-duedate", "2027-03-15");
+    var filed = dayValue("c-filing", "2027-10-20");
+    var days = Math.max(0, Math.round((filed - clockDate) / 86400000));
+    var entityLabel = entity === "s_corp" ? "S corporation (Form 1120-S)" : "Partnership (Form 1065)";
+
+    var notes = [];
+    if (extended) {
+      notes.push("Form 7004 was filed, so the clock starts at the extended due date, not at the original one. The extension moved the clock; it did not remove it.");
+    } else {
+      notes.push("No extension was filed, so the clock starts at the original due date. One day past it is a full month.");
+    }
+    notes.push("Twelve months is the ceiling: " + money(maxPerPerson) + " a person and " + money(maxTotal) + " for this entity. Nothing beyond twelve months is charged.");
+    if (capped) {
+      notes.push("The delay entered is longer than twelve months, so the penalty is held at the ceiling and the extra months cost nothing further.");
+    }
+    if (cause) {
+      notes.push("Reasonable cause is on, so the penalty shown is zero. The figure before relief, " + money(gross) + ", is still what the IRS will assess if the explanation is rejected.");
+    }
+    if (incomplete) {
+      notes.push("A return that leaves out required information is charged at the same rate as a late one, starting from the date the information should have been shown.");
+    }
+    if (monthsLate <= 0) {
+      notes.push("The return is not late on the month count entered. A part of a month still counts as a whole month — one day late is one month.");
+    }
+    notes.push("Section 162(f)(1) forbids deducting a penalty paid to a government, so at " + corpRate + "% the penalty costs " + money(afterTax) + " of after-tax money.");
+
+    out.innerHTML =
+      '<p class="k">Section 6698 / 6699 penalty</p>' +
+      '<p class="v">' + money(penalty) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' + money(perMonth) + " a month, " + months + " month(s) counted, ceiling " + money(maxTotal) + "." + '</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">Amount</th></tr></thead><tbody>' +
+      '<tr><td>Entity and return</td><td class="num">' + entityLabel + '</td></tr>' +
+      '<tr><td>Rate per person per month</td><td class="num">' + money(rate) + '</td></tr>' +
+      '<tr><td>People counted</td><td class="num">' + persons + '</td></tr>' +
+      '<tr><td>Per month for this entity</td><td class="num">' + money(perMonth) + '</td></tr>' +
+      '<tr><td>Months counted, part of a month included</td><td class="num">' + months + '</td></tr>' +
+      '<tr><td>Penalty before any relief</td><td class="num">' + money(gross) + '</td></tr>' +
+      '<tr><td>Ceiling per person at twelve months</td><td class="num">' + money(maxPerPerson) + '</td></tr>' +
+      '<tr><td>Ceiling for this entity at twelve months</td><td class="num">' + money(maxTotal) + '</td></tr>' +
+      '<tr><td>Clock starts at</td><td class="num">' + (extended ? "extended due date" : "original due date") + '</td></tr>' +
+      '<tr><td>Days from that date to the filing date</td><td class="num">' + days + '</td></tr>' +
+      '<tr><td>Cost after the deduction you cannot take</td><td class="num">' + money(afterTax) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul><li>' + notes.join("</li><li>") + '</li></ul>';
+  }
+
+  bind(IDS, calc);
+  calc();
+})();
+
+</script>
+</body>
+</html>
