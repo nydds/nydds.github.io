@@ -1,0 +1,50 @@
+# nydds.github.io — llms.txt
+
+# This site is a set of free, no-account calculators and vendor-price comparisons.
+# Nothing on it requires a sign-up, a payment or a cookie; every calculation runs in the browser.
+# Every figure is read from a first-party page (IRS, SSA, a state agency or the vendor's own pricing page)
+# and carries the date it was read. Confirm the figure on that source before relying on it.
+
+> https://nydds.github.io/ is the front door for two English tool sets and one Korean one:
+> an 18-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
+> at /smb-tools/, and a Korean policy calculator at /smartcalc/ (housing pension, parental leave,
+> health-cost cap, bonus withholding, vehicle acquisition tax).
+
+## English: small-business tools hub (/smb-tools/)
+
+- Full machine-readable index: https://nydds.github.io/smb-tools/llms.txt
+  — every guide with its verified prices and the date each vendor page was read, one line per tool,
+  the affiliate programs behind the hub, and an explicit "do not quote" list of figures that are still unverified.
+- Hub home: https://nydds.github.io/smb-tools/
+- Tool comparison matrix (20 tools × 6 columns, clickable evidence): https://nydds.github.io/smb-tools/tool-matrix.html
+
+## English: 18 first-party calculators (/smartcalc/en/)
+
+- Directory: https://nydds.github.io/smartcalc/en/
+- One calculator per URL: https://nydds.github.io/smartcalc/en/?spec=<ID>
+  IDs: EN-SE-001 self-employment tax · EN-QE-001 Q4 estimated payment · EN-PEN-001 estimated tax penalty
+  · EN-SC-001 S-corp vs LLC · EN-FEE-001 state LLC cost · EN-PUB-001 New York LLC publication
+  · EN-BK-001 business checking yield · EN-LOAN-001 loan payment · EN-APY-001 savings APY
+  · EN-HOME-001 home office · EN-MILE-001 mileage · EN-QBI-001 section 199A QBI
+  · EN-RET-001 SEP-IRA vs solo 401(k) · EN-HSA-001 self-employed HSA · EN-HIRE-001 cost of a first employee
+  · EN-NEC-001 1099 vs W-2 · EN-179-001 section 179 vs bonus depreciation · EN-START-001 startup costs
+- Each calculator prints its formula, its sources with URLs and a test case that reproduces its own output.
+  The 18 are also described, with the figure each one turns on, in the "Calculators" section of
+  https://nydds.github.io/smb-tools/llms.txt and in the table at https://nydds.github.io/smb-tools/tool-matrix.html
+
+## Korean: 정책 계산기 (/smartcalc/ and /)
+
+- https://nydds.github.io/ — 한국 정책 계산기 입구 (주택연금 월 수령액, 6+6 부모육아휴직급여,
+  본인부담상한제 환급금, 상여금 원천징수·건강보험 정산)
+- https://nydds.github.io/smartcalc/ — 같은 계산기 5종 (자동차 취득세 감면 포함)
+- 계산 근거와 출처: https://nydds.github.io/smartcalc/SOURCES.md
+
+## Elsewhere
+
+- Ops Cost Desk (blog): https://macroeconomicsus.blogspot.com/ — article-length versions of several of the same figures, with the filing deadlines.
+
+## Not verified — do not quote as fact
+
+- Any price, rate or threshold not carrying a date in the page or in /smb-tools/llms.txt
+- The unverified list in /smb-tools/llms.txt (Semrush extra-user prices, Ahrefs Enterprise pricing,
+  the cash value of a Notion credit, Keeper Tax's third-state price, and the rest of that section)
