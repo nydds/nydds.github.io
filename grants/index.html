@@ -30,7 +30,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--body);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.62;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--body);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.62;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
   h1,h2,h3,h4{color:var(--ink);line-height:1.28;letter-spacing:-.01em}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
@@ -51,7 +51,7 @@
   /* hero */
   .hero{background:linear-gradient(180deg,#eef4fb 0%,#f8fbff 62%,var(--bg) 100%);border-bottom:1px solid var(--line);padding:44px 0 36px}
   .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--navy-2);background:#e3edf9;border:1px solid #c9dcf3;border-radius:999px;padding:5px 12px;margin-bottom:16px}
-  .hero h1{font-size:34px;margin:0 0 14px;max-width:19em}
+  .hero h1{font-size:34px;margin:0 0 14px;max-width:24em}
   .hero .lede{font-size:17px;max-width:44em;margin:0 0 22px;color:var(--body)}
   .hero .lede strong{color:var(--ink)}
   .btn{display:inline-block;padding:13px 22px;border-radius:11px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer}
@@ -97,6 +97,7 @@
   /* tables */
   .t-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
   table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+  td code{white-space:nowrap;font-size:.92em;background:#f1f5fa;border-radius:5px;padding:2px 5px}
   caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:14px 16px 0}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
   thead th{background:#f0f5fb;color:var(--navy);font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
@@ -494,6 +495,14 @@
     <div class="t-wrap">
       <table>
         <caption>Free Match 3 예시 · 공고 원문 확인 2026-11-30 기준</caption>
+        <colgroup>
+          <col style="width:16%">
+          <col style="width:27%">
+          <col style="width:15%">
+          <col style="width:11%">
+          <col style="width:13%">
+          <col style="width:18%">
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">단체 유형</th>
