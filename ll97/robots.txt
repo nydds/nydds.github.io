@@ -1,0 +1,7 @@
+# LL97 Screening Desk is indexed. The crawl rules that actually apply are in the site-root
+# https://nydds.github.io/robots.txt ; this file is kept so the directory mirrors the
+# convention used by /fixproof/ and /grants/.
+User-agent: *
+Allow: /
+
+Sitemap: https://nydds.github.io/sitemap.xml
