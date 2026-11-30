@@ -440,7 +440,8 @@
 
   function setMeta(spec) {
     try {
-      document.title = spec.title + " (2026) — SmartCalc";
+      var titleTail = /20\d\d/.test(spec.title) ? spec.title : spec.title + " (2026)";
+      document.title = titleTail + " — SmartCalc";
       var canonical = document.querySelector('link[rel=canonical]');
       if (canonical) canonical.setAttribute("href", BASE + "?spec=" + spec.id);
       var og = document.querySelector('meta[property="og:url"]');
