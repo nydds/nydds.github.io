@@ -1754,7 +1754,7 @@
    }
   ],
   "caution": {
-   "text": "Interest is charged day by day on the unpaid balance, no compounding inside the year, and each payment is applied to the oldest installment first. Two things can lower this number and are not modelled here: the annualized income installment method on Schedule AI for income that arrived late in the year, and the 66 2/3% test for farmers and fishermen. The IRS usually does this arithmetic itself and sends a notice; this is the figure to check that notice against, not a replacement for Form 2210."
+   "text": "Interest is charged day by day on the unpaid balance, no compounding inside the year, and each payment is applied to the oldest installment first. Days are counted from the due date up to the day before the money arrives, over a 365-day year. Two things can lower this number and are not modelled here: the annualized income installment method on Schedule AI for income that arrived late in the year, and the 66 2/3% test for farmers and fishermen. The IRS usually does this arithmetic itself and sends a notice; this is the figure to check that notice against, not a replacement for Form 2210."
   }
  },
  "sources": [
@@ -1802,7 +1802,7 @@
     "values": {"required": 33000, "inst": 8250, "need": 8250, "bal_d2": 8250, "bal_d3": 0},
     "tolerance": 0.005
    },
-   "note": "min(90% x 40,000 = 36,000, 110% x 30,000 = 33,000) = 33,000; 8,250 a quarter. The June 15 shortfall of 8,250 is cured on September 15: 15 days at 6% plus 76 days at 7% = 8,250 x 6.22/365 = 141.95 (16 days counting the day it was paid)."
+   "note": "min(90% x 40,000 = 36,000, 110% x 30,000 = 33,000) = 33,000; 8,250 a quarter. The June 15 shortfall of 8,250 is cured on September 15: 16 days at 6% plus 76 days at 7% = 8,250 x 6.28/365 = 141.95."
   },
   {
    "name": "V2 nothing paid all year, balance paid with the return",
@@ -1829,7 +1829,7 @@
     "values": {"bal_d4": 33000, "bal_settle": 33000, "one_day": 6.328767},
     "tolerance": 0.005
    },
-   "note": "Four installments of 8,250 each accrue from their own due date to April 15, 2027: 302.51 + 255.94 + 179.52 + 77.32."
+   "note": "Four installments of 8,250 each accrue from their own due date to April 15, 2027: 560.10 + 477.37 + 335.42 + 142.40 = 1,515.29."
   },
   {
    "name": "V3 nothing paid, filed and paid February 1, 2027",
