@@ -1,0 +1,1133 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-8881-001",
+ "title": "Form 8881 in 2026: what a new retirement plan pays back",
+ "tab_label": "Form 8881 credits",
+ "description": "Four credits on one form: the section 45E startup credit with its $500-or-$250-per-employee cap, the SECURE 2.0 contribution credit with the $110,000 wage line, the $500 auto-enrollment credit and the military spouse credit, less the deduction the credit takes away.",
+ "inputs": [
+  {
+   "key": "headcount_prev_year",
+   "type": "number",
+   "label": "Employees paid $5,000 or more in the prior year",
+   "default": 8,
+   "min": 1,
+   "max": 100,
+   "step": 1,
+   "hint": "Over 100 and section 45E does not apply at all."
+  },
+  {
+   "key": "nhce_eligible",
+   "type": "number",
+   "label": "Non-highly-compensated employees eligible to join",
+   "default": 8,
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "hint": "The $250-per-employee cap multiplier."
+  },
+  {
+   "key": "startup_costs",
+   "type": "number",
+   "label": "Plan setup, administration and employee education costs ($)",
+   "default": 3000,
+   "min": 0,
+   "max": 100000,
+   "step": 100
+  },
+  {
+   "key": "employer_contrib_per_emp",
+   "type": "number",
+   "label": "Your contribution per employee, excluding their own deferrals ($)",
+   "default": 1000,
+   "min": 0,
+   "max": 10000,
+   "step": 100
+  },
+  {
+   "key": "plan_year",
+   "type": "select",
+   "label": "Which year of the plan is this?",
+   "default": "1",
+   "options": [
+    {
+     "value": "1",
+     "label": "Year 1 — 100% of contributions"
+    },
+    {
+     "value": "2",
+     "label": "Year 2 — 100%"
+    },
+    {
+     "value": "3",
+     "label": "Year 3 — 75%"
+    },
+    {
+     "value": "4",
+     "label": "Year 4 — 50%"
+    },
+    {
+     "value": "5",
+     "label": "Year 5 — 25% (last year)"
+    }
+   ]
+  },
+  {
+   "key": "employees_over_110k",
+   "type": "number",
+   "label": "Employees paid more than $110,000 in 2026",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "auto_enrollment",
+   "type": "toggle",
+   "label": "Plan includes eligible automatic enrollment (section 45T)",
+   "default": true
+  },
+  {
+   "key": "military_spouses",
+   "type": "number",
+   "label": "Military spouses hired into the plan",
+   "default": 0,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "prior_plan_3yrs",
+   "type": "toggle",
+   "label": "A plan for substantially the same employees in the prior three years",
+   "default": false
+  },
+  {
+   "key": "startup_3yr_years",
+   "type": "number",
+   "label": "Startup credit years still ahead of you",
+   "default": 3,
+   "min": 0,
+   "max": 3,
+   "step": 1,
+   "hint": "The startup credit runs for the first credit year and the next two."
+  },
+  {
+   "key": "fed_rate",
+   "type": "number",
+   "label": "Your marginal federal rate (%)",
+   "default": 24,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "prior_plan",
+   "reason": "A retirement plan for substantially the same employees in any of the three prior tax years takes the section 45E credits to zero, including the contribution credit.",
+   "alternative": "The auto-enrollment and military spouse credits follow the plan, not the restart rule; check those separately.",
+   "when": {
+    "op": "var",
+    "name": "prior_plan_3yrs"
+   }
+  }
+ ],
+ "tables": {
+  "plan_year_pct": {
+   "type": "map",
+   "rows": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.75,
+    "4": 0.5,
+    "5": 0.25
+   }
+  }
+ },
+ "steps": {
+  "plan_year_num": {
+   "op": "lookup",
+   "table": "plan_year_pct",
+   "key": {
+    "op": "var",
+    "name": "plan_year"
+   }
+  },
+  "employees_paid": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "headcount_prev_year"
+     },
+     "right": {
+      "op": "var",
+      "name": "employees_over_110k"
+     }
+    }
+   ]
+  },
+  "startup_rate": {
+   "op": "if",
+   "cond": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "headcount_prev_year"
+    },
+    "right": {
+     "op": "const",
+     "value": 50
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0.5
+   }
+  },
+  "startup_cap": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 500
+    },
+    {
+     "op": "min",
+     "values": [
+      {
+       "op": "mul",
+       "left": {
+        "op": "const",
+        "value": 250
+       },
+       "right": {
+        "op": "var",
+        "name": "nhce_eligible"
+       }
+      },
+      {
+       "op": "const",
+       "value": 5000
+      }
+     ]
+    }
+   ]
+  },
+  "startup_credit": {
+   "op": "min",
+   "values": [
+    {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "startup_costs"
+     },
+     "right": {
+      "op": "var",
+      "name": "startup_rate"
+     }
+    },
+    {
+     "op": "var",
+     "name": "startup_cap"
+    }
+   ]
+  },
+  "pct_reduction": {
+   "op": "mul",
+   "left": {
+    "op": "const",
+    "value": 0.02
+   },
+   "right": {
+    "op": "max",
+    "values": [
+     {
+      "op": "const",
+      "value": 0
+     },
+     {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "headcount_prev_year"
+      },
+      "right": {
+       "op": "const",
+       "value": 50
+      }
+     }
+    ]
+   }
+  },
+  "pct_y1": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "lookup",
+      "table": "plan_year_pct",
+      "key": {
+       "op": "const",
+       "value": "1"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "pct_reduction"
+     }
+    }
+   ]
+  },
+  "pct_y2": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "lookup",
+      "table": "plan_year_pct",
+      "key": {
+       "op": "const",
+       "value": "2"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "pct_reduction"
+     }
+    }
+   ]
+  },
+  "pct_y3": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "lookup",
+      "table": "plan_year_pct",
+      "key": {
+       "op": "const",
+       "value": "3"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "pct_reduction"
+     }
+    }
+   ]
+  },
+  "pct_y4": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "lookup",
+      "table": "plan_year_pct",
+      "key": {
+       "op": "const",
+       "value": "4"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "pct_reduction"
+     }
+    }
+   ]
+  },
+  "pct_y5": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "lookup",
+      "table": "plan_year_pct",
+      "key": {
+       "op": "const",
+       "value": "5"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "pct_reduction"
+     }
+    }
+   ]
+  },
+  "per_emp": {
+   "op": "min",
+   "values": [
+    {
+     "op": "var",
+     "name": "employer_contrib_per_emp"
+    },
+    {
+     "op": "const",
+     "value": 1000
+    }
+   ]
+  },
+  "contrib_credit": {
+   "op": "mul",
+   "left": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "per_emp"
+    },
+    "right": {
+     "op": "var",
+     "name": "plan_year_num"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "employees_paid"
+   }
+  },
+  "contrib_5yr": {
+   "op": "mul",
+   "left": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "per_emp"
+    },
+    "right": {
+     "op": "var",
+     "name": "employees_paid"
+    }
+   },
+   "right": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "pct_y1"
+       },
+       "right": {
+        "op": "var",
+        "name": "pct_y2"
+       }
+      },
+      "right": {
+       "op": "add",
+       "left": {
+        "op": "var",
+        "name": "pct_y3"
+       },
+       "right": {
+        "op": "var",
+        "name": "pct_y4"
+       }
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "pct_y5"
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  },
+  "auto_credit": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "auto_enrollment"
+   },
+   "then": {
+    "op": "const",
+    "value": 500
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "milspouse_credit": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "military_spouses"
+   },
+   "right": {
+    "op": "const",
+    "value": 500
+   }
+  },
+  "total_credit": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "var",
+      "name": "startup_credit"
+     },
+     "right": {
+      "op": "var",
+      "name": "contrib_credit"
+     }
+    },
+    "right": {
+     "op": "var",
+     "name": "auto_credit"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "milspouse_credit"
+   }
+  },
+  "startup_3yr": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "startup_credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "startup_3yr_years"
+   }
+  },
+  "gross_cost": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "startup_costs"
+   },
+   "right": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "employer_contrib_per_emp"
+    },
+    "right": {
+     "op": "var",
+     "name": "employees_paid"
+    }
+   }
+  },
+  "net_cost": {
+   "op": "sub",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "startup_costs"
+    },
+    "right": {
+     "op": "mul",
+     "left": {
+      "op": "var",
+      "name": "employer_contrib_per_emp"
+     },
+     "right": {
+      "op": "var",
+      "name": "employees_paid"
+     }
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "total_credit"
+   }
+  },
+  "deduction_lost": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "total_credit"
+   },
+   "right": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "fed_rate"
+    },
+    "right": {
+     "op": "const",
+     "value": 100
+    }
+   }
+  },
+  "credit_after_deduction": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "total_credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "deduction_lost"
+   }
+  },
+  "startup_num": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "prior_plan_3yrs"
+   },
+   "then": {
+    "op": "const",
+    "value": 0
+   },
+   "else": {
+    "op": "const",
+    "value": 1
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Total credit on Form 8881 this year",
+   "value": {
+    "op": "var",
+    "name": "total_credit"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Startup credit (section 45E, line 5)",
+    "value": {
+     "op": "var",
+     "name": "startup_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Startup credit cap from your NHCE count",
+    "value": {
+     "op": "var",
+     "name": "startup_cap"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Contribution credit at this year's percentage",
+    "value": {
+     "op": "var",
+     "name": "contrib_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Auto-enrollment credit (section 45T)",
+    "value": {
+     "op": "var",
+     "name": "auto_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Military spouse credit (section 45AA)",
+    "value": {
+     "op": "var",
+     "name": "milspouse_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Total credit",
+    "value": {
+     "op": "var",
+     "name": "total_credit"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Startup credit across the three years",
+    "value": {
+     "op": "var",
+     "name": "startup_3yr"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Contribution credit across the five years at this rate",
+    "value": {
+     "op": "var",
+     "name": "contrib_5yr"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cost and contribution before credits",
+    "value": {
+     "op": "var",
+     "name": "gross_cost"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Deduction the credit removes",
+    "value": {
+     "op": "var",
+     "name": "deduction_lost"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Credit after the deduction it removes",
+    "value": {
+     "op": "var",
+     "name": "credit_after_deduction"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Cash cost after the credit",
+    "value": {
+     "op": "var",
+     "name": "net_cost"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "The startup credit is {startup_credit|usd}: {startup_costs|usd} of costs at {startup_rate|pct}% for a {headcount_prev_year|raw}-employee employer, capped at {startup_cap|usd} by the {nhce_eligible|raw} eligible non-highly-compensated employees."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "headcount_prev_year"
+     },
+     "right": {
+      "op": "const",
+      "value": 50
+     }
+    },
+    "text": "Above 50 employees the startup rate halves to 50% and the contribution rate drops two points for every employee past 50, so this employer's year-{plan_year|raw} contribution credit runs at {plan_year_num|pct}%."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "headcount_prev_year"
+     },
+     "right": {
+      "op": "const",
+      "value": 50
+     }
+    },
+    "text": "At exactly 50 employees the full 100% startup rate and the full contribution rate still apply: the cut starts at 51."
+   },
+   {
+    "text": "The contribution credit is {contrib_credit|usd}: {employees_paid|raw} employees under the $110,000 wage line at up to $1,000 each, at {plan_year_num|pct}% in plan year {plan_year|raw}."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "employees_over_110k"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{employees_over_110k|raw} employees earn more than $110,000 in 2026, so their contributions are outside the credit even though they still count toward the headcount test."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "auto_enrollment"
+    },
+    "text": "Adding an eligible automatic contribution arrangement is worth $500 a year for three years, starting in the year it is first included in the plan."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "military_spouses"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{military_spouses|raw} military spouses can add $200 each for joining plus up to $300 of your contribution for each of them, $500 per person per year for three consecutive years."
+   },
+   {
+    "text": "All four credits together come to {total_credit|usd} against {gross_cost|usd} of cost and contribution, leaving {net_cost|usd} of cash cost before tax."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "deduction_lost"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "Because the credit reduces the deduction for the same costs, at {fed_rate|raw}% the {total_credit|usd} credit gives back {deduction_lost|usd} of deduction: the real saving is {credit_after_deduction|usd}, not the headline number."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "contrib_5yr"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "Over the five contribution years the percentages add up to this employer's schedule, and the credit on the same contribution rate totals {contrib_5yr|usd} if the headcount and the contribution stay put."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "prior_plan_3yrs"
+    },
+    "text": "A plan for substantially the same employees in any of the three prior years removes the startup credit entirely; changing providers or plan types does not restart the clock."
+   }
+  ],
+  "caution": {
+   "text": "Estimates use the 2026 federal rules for Form 8881 (sections 45E, 45T and 45AA) and the $110,000 wage limit in Notice 2025-67. The credits are nonrefundable and reduce the deduction for the same costs. Controlled groups and predecessor plans are added together as one employer. Your plan document and your facts decide eligibility; confirm with your tax preparer."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS — Retirement plans startup costs tax credit (100% up to 50 employees, 50% for 51-100, the $500 / $250-per-NHCE cap, three years)",
+   "url": "https://www.irs.gov/retirement-plans/retirement-plans-startup-costs-tax-credit"
+  },
+  {
+   "label": "IRS — Instructions for Form 8881 (contribution credit 100/100/75/50/25%, $1,000 per employee cap, 2 points per employee over 50, 45T $500 for three years, 45AA $200 + $300)",
+   "url": "https://www.irs.gov/instructions/i8881"
+  },
+  {
+   "label": "IRS — Form 8881 (Rev. December 2025)",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8881.pdf"
+  },
+  {
+   "label": "IRS — About Form 8881",
+   "url": "https://www.irs.gov/forms-pubs/about-form-8881"
+  },
+  {
+   "label": "IRS Notice 2025-67 — the 2026 section 45E(f)(2)(C) wage limit rises from $105,000 to $110,000",
+   "url": "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+  },
+  {
+   "label": "U.S. Code — section 45E, Small employer pension plan startup cost credit",
+   "url": "https://uscode.house.gov/us/usc/119-118/t26/s45E/"
+  }
+ ],
+ "footnote": "2026 rules: startup credit 100% to 50 employees and 50% for 51-100, capped at the greater of $500 or the lesser of $250 per eligible NHCE or $5,000, for three years. Contribution credit 100/100/75/50/25% on up to $1,000 per employee, less two points per employee over 50, with wages above $110,000 excluded. All credits are nonrefundable and reduce the deduction for the same costs.",
+ "test_vectors": [
+  {
+   "name": "V1 Eight employees, year 1, $3,000 of costs, $1,000 each, auto-enrollment",
+   "inputs": {
+    "headcount_prev_year": 8,
+    "nhce_eligible": 8,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1000,
+    "plan_year": "1",
+    "employees_over_110k": 0,
+    "auto_enrollment": true,
+    "military_spouses": 0,
+    "prior_plan_3yrs": false,
+    "startup_3yr_years": 3,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "startup_rate": 1.0,
+     "startup_cap": 2000.0,
+     "startup_credit": 2000,
+     "pct_reduction": 0.0,
+     "plan_year_num": 1.0,
+     "per_emp": 1000,
+     "contrib_credit": 8000.0,
+     "contrib_5yr": 28000.0,
+     "auto_credit": 500.0,
+     "milspouse_credit": 0.0,
+     "total_credit": 10500.0,
+     "startup_3yr": 6000,
+     "gross_cost": 11000,
+     "net_cost": 500.0,
+     "deduction_lost": 2520.0,
+     "credit_after_deduction": 7980.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Startup is capped at $2,000 by 8 x $250, contributions are $8,000, auto-enrollment $500: $10,500."
+  },
+  {
+   "name": "V2 The same plan in year 3: the contribution credit falls to 75%",
+   "inputs": {
+    "headcount_prev_year": 8,
+    "nhce_eligible": 8,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1000,
+    "plan_year": "3",
+    "employees_over_110k": 0,
+    "auto_enrollment": true,
+    "military_spouses": 0,
+    "prior_plan_3yrs": false,
+    "startup_3yr_years": 1,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "startup_rate": 1.0,
+     "startup_cap": 2000.0,
+     "startup_credit": 2000,
+     "pct_reduction": 0.0,
+     "plan_year_num": 0.75,
+     "per_emp": 1000,
+     "contrib_credit": 6000.0,
+     "contrib_5yr": 28000.0,
+     "auto_credit": 500.0,
+     "milspouse_credit": 0.0,
+     "total_credit": 8500.0,
+     "startup_3yr": 2000,
+     "gross_cost": 11000,
+     "net_cost": 2500.0,
+     "deduction_lost": 2040.0,
+     "credit_after_deduction": 6460.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "$6,000 of contributions plus the $2,000 startup credit and $500 for auto-enrollment."
+  },
+  {
+   "name": "V3 Sixty employees: startup rate halves and the contribution rate loses 20 points",
+   "inputs": {
+    "headcount_prev_year": 60,
+    "nhce_eligible": 60,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1000,
+    "plan_year": "1",
+    "employees_over_110k": 0,
+    "auto_enrollment": false,
+    "military_spouses": 0,
+    "prior_plan_3yrs": false,
+    "startup_3yr_years": 3,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "startup_rate": 0.5,
+     "startup_cap": 5000.0,
+     "startup_credit": 1500.0,
+     "pct_reduction": 0.2,
+     "plan_year_num": 0.8,
+     "per_emp": 1000,
+     "contrib_credit": 48000.0,
+     "contrib_5yr": 150000.0,
+     "auto_credit": 0.0,
+     "milspouse_credit": 0.0,
+     "total_credit": 49500.0,
+     "startup_3yr": 4500.0,
+     "gross_cost": 63000,
+     "net_cost": 13500.0,
+     "deduction_lost": 11880.0,
+     "credit_after_deduction": 37620.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "50% of $3,000 is $1,500; the contribution rate is 100% - 20 = 80% on 60 employees."
+  },
+  {
+   "name": "V4 Two eligible NHCEs: the $500 floor beats $250 x 2",
+   "inputs": {
+    "headcount_prev_year": 2,
+    "nhce_eligible": 2,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1000,
+    "plan_year": "1",
+    "employees_over_110k": 0,
+    "auto_enrollment": true,
+    "military_spouses": 0,
+    "prior_plan_3yrs": false,
+    "startup_3yr_years": 3,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "startup_rate": 1.0,
+     "startup_cap": 500.0,
+     "startup_credit": 500,
+     "pct_reduction": 0.0,
+     "plan_year_num": 1.0,
+     "per_emp": 1000,
+     "contrib_credit": 2000.0,
+     "contrib_5yr": 7000.0,
+     "auto_credit": 500.0,
+     "milspouse_credit": 0.0,
+     "total_credit": 3000.0,
+     "startup_3yr": 1500,
+     "gross_cost": 5000,
+     "net_cost": 2000.0,
+     "deduction_lost": 720.0,
+     "credit_after_deduction": 2280.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "The cap is max(500, min(500, 5000)) = 500, so only $500 of the $3,000 counts."
+  },
+  {
+   "name": "V5 Two owners above $110,000 of wages: contributions on six employees only",
+   "inputs": {
+    "headcount_prev_year": 8,
+    "nhce_eligible": 6,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1000,
+    "plan_year": "1",
+    "employees_over_110k": 2,
+    "auto_enrollment": true,
+    "military_spouses": 0,
+    "prior_plan_3yrs": false,
+    "startup_3yr_years": 3,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "startup_rate": 1.0,
+     "startup_cap": 1500.0,
+     "startup_credit": 1500,
+     "pct_reduction": 0.0,
+     "plan_year_num": 1.0,
+     "per_emp": 1000,
+     "contrib_credit": 6000.0,
+     "contrib_5yr": 21000.0,
+     "auto_credit": 500.0,
+     "milspouse_credit": 0.0,
+     "total_credit": 8000.0,
+     "startup_3yr": 4500,
+     "gross_cost": 9000,
+     "net_cost": 1000.0,
+     "deduction_lost": 1920.0,
+     "credit_after_deduction": 6080.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "The high earners still count toward headcount and the NHCE cap, but not toward the contributions credited."
+  },
+  {
+   "name": "V6 Year 5 with two military spouses: the last contribution year at 25%",
+   "inputs": {
+    "headcount_prev_year": 8,
+    "nhce_eligible": 8,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1200,
+    "plan_year": "5",
+    "employees_over_110k": 0,
+    "auto_enrollment": true,
+    "military_spouses": 2,
+    "prior_plan_3yrs": false,
+    "startup_3yr_years": 0,
+    "fed_rate": 32
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "startup_rate": 1.0,
+     "startup_cap": 2000.0,
+     "startup_credit": 2000,
+     "pct_reduction": 0.0,
+     "plan_year_num": 0.25,
+     "per_emp": 1000,
+     "contrib_credit": 2000.0,
+     "contrib_5yr": 28000.0,
+     "auto_credit": 500.0,
+     "milspouse_credit": 1000.0,
+     "total_credit": 5500.0,
+     "startup_3yr": 0,
+     "gross_cost": 12600,
+     "net_cost": 7100.0,
+     "deduction_lost": 1760.0,
+     "credit_after_deduction": 3740.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Contributions cap at $1,000 each, 25% in year five, plus $1,000 of military spouse credit."
+  },
+  {
+   "name": "V7 A plan for the same employees two years ago: the gate closes",
+   "inputs": {
+    "headcount_prev_year": 8,
+    "nhce_eligible": 8,
+    "startup_costs": 3000,
+    "employer_contrib_per_emp": 1000,
+    "plan_year": "1",
+    "employees_over_110k": 0,
+    "auto_enrollment": true,
+    "military_spouses": 0,
+    "prior_plan_3yrs": true,
+    "startup_3yr_years": 3,
+    "fed_rate": 24
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "prior_plan"
+   },
+   "note": "prior_plan_3yrs returns the gate instead of a number."
+  }
+ ]
+}

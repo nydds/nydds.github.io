@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Tax Nexus 2026: Nine States, Four Clocks and the Illinois 15% Rule</title>
+<meta name="description" content="Nine states that actually enforce an economic-nexus threshold, each on its own measurement window: $250,000 in Alabama and Mississippi, $500,000 in California, New York and Texas, $100,000 in six others. New York also needs 100 sales, and Illinois taxes an unknown address at 15%.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sales tax nexus 2026: the state line is not one number and it is not one clock">
+<meta property="og:description" content="Nine verified thresholds, four measurement windows and five different registration clocks — plus the Illinois 15% rule that starts January 1, 2026.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html",
+      "name": "Sales Tax Nexus 2026: Nine States, Four Clocks and the Illinois 15% Rule",
+      "description": "Economic sales-tax nexus in 2026 for remote sellers: the nine states whose thresholds were read on the department of revenue page, the measurement window each one uses, what counts as a sale, the registration clock, and the Illinois 15% undetermined-destination rate.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a federal sales tax threshold of $100,000?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. There is no federal sales tax and therefore no federal threshold. South Dakota v. Wayfair (2018) only held that a state may require collection from a seller with no physical presence; each state then wrote its own dollar figure, its own measurement window and its own rules on what counts. Alabama and Mississippi use $250,000, California, New York and Texas use $500,000, and the rest of the nine states checked here use $100,000." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does selling only through Amazon or another marketplace protect me?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the state. Alabama leaves marketplace sales that the marketplace collects under its Simplified Sellers Use Tax out of the $250,000 base, so a seller who only sells there may never cross it. New York, South Dakota and Utah include marketplace sales in the base, so the same revenue counts toward the threshold even though the marketplace remits the tax. Mississippi and Texas count gross receipts, so those sales count too." }
+        },
+        {
+          "@type": "Question",
+          "name": "New York: do I need both $500,000 and 100 sales?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. New York requires more than $500,000 of receipts from sales of tangible personal property delivered in the state AND more than 100 sales in the same four sales-tax quarters. A seller with $520,000 and 90 sales has no collection duty; a seller with $480,000 and 300 sales does not either. Registration is due within 30 days of the quarter that meets both, and collection starts 20 days after registering." }
+        },
+        {
+          "@type": "Question",
+          "name": "What changed in Illinois on January 1, 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Illinois removed its 200-separate-transactions test, leaving the $100,000 receipts test on a rolling four-quarter basis. From January 1, 2026 it also taxes a sale whose destination cannot be determined at 15%, and the bulletin says that rate can reach earlier audit periods too. A checkout that does not capture the delivery address is now a tax exposure, not just a data-quality problem." }
+        },
+        {
+          "@type": "Question",
+          "name": "When does collection have to start once I cross the line?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each state runs a different clock. South Dakota requires registration by the first day of the month at least 30 days after the threshold is crossed, so a May 28 crossing collects on July 1. Colorado starts on the first day of the month at least 90 days after. Texas wants the permit by the first day of the fourth month after the month of the crossing. New York is 30 days to register plus 20 days before collection. Illinois starts at the beginning of the next quarter after the rolling period ends. Sales in the gap are uncollected tax." }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html#app",
+      "name": "Sales tax economic nexus calculator",
+      "url": "https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the thresholds, windows and sources are in the HTML.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "isPartOf": { "@id": "https://nydds.github.io/smb-tools/sales-tax-nexus-calculator.html#webpage" },
+      "description": "An in-browser calculator that runs one sales figure against the published economic-nexus threshold of nine states at once, on each state's own measurement window, with the marketplace and resale treatment that differs by state."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; 1099</p>
+  <h1>Sales tax nexus in 2026: nine thresholds, four clocks, and the state that taxes an unknown address at 15%</h1>
+  <p class="lede">Wayfair did not create one national threshold; it allowed fifty. A remote seller today has to answer the question nine different ways, because the dollar figure, the window it is measured over, the sales that count and the date collection begins all differ. This page runs one year of sales against the rules of the nine states whose thresholds were read on the state's own page on November 30, 2026, and shows where a seller crosses the line and where the same revenue stays under it.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> Some links on this page may earn us a commission at no extra cost to you. Every threshold, window and date below was read on the state department of revenue page, the regulation or the statute named in the sources list on November 30, 2026.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>Economic nexus is a dollar figure set by each state, measured over a window that state chooses. Of the nine states checked here, Alabama and Mississippi use <strong>$250,000</strong>; California, New York and Texas use <strong>$500,000</strong>; Colorado, Illinois, South Dakota and Utah use <strong>$100,000</strong>. The windows differ: Alabama and Texas look only at the prior year, California, Colorado, South Dakota and Utah at the prior or current year, New York at the prior four sales-tax quarters, Illinois at a rolling four quarters, Mississippi at any twelve months. New York adds a second leg — more than 100 separate sales — so $520,000 across 90 orders creates no duty there. And from January 1, 2026 Illinois taxes a sale whose destination cannot be determined at 15%, which turns an address field into a tax decision.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> Work the states in the order of your own sales, not alphabetically, and check the window before the number. A seller at $180,000 into a state is comfortably under a $250,000 Mississippi threshold but already over Illinois's $100,000 — and Illinois measures a rolling four quarters, so a strong quarter is enough. The two things that most often go wrong are the includable-sales definition (Alabama and Illinois let you take resale-certificate wholesale out; Mississippi, New York and Texas count everything) and the gap between crossing the line and the date collection must start, which is where the uncollected tax accumulates. If you sell into more than about five states, a marketplace-facilitator strategy plus a registration calendar is worth more than any single calculation here.</div>
+
+  <h2>The nine thresholds, as the states write them</h2>
+  <p>Each row was read on the state's own page on 2026-11-30. Where a state changed its rule recently, the change is in the row: Illinois removed its 200-transaction test on 2026-01-01, and Utah removed its own on 2025-07-01.</p>
+  <table>
+    <thead><tr><th>State</th><th class="num">Threshold</th><th>Window measured</th><th>What counts</th><th>When collection starts</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Alabama</strong></td><td class="num">$250,000</td><td>Prior calendar year</td><td>Direct retail sales only; resale-certificate wholesale and marketplace sales collected under the SSUT program come out</td><td>On crossing; SSUT pays a flat 8% with a 2% discount, by the 20th of the month</td></tr>
+      <tr><td><strong>California</strong></td><td class="num">$500,000</td><td>Prior or current year</td><td>Total combined sales of tangible personal property, including sales by related persons under IRC 267(b)</td><td>On crossing; district taxes use the same $500,000</td></tr>
+      <tr><td><strong>Colorado</strong></td><td class="num">$100,000</td><td>Current and prior year — under both means exempt</td><td>Retail sales, taxable or not</td><td>First day of the month at least 90 days after the crossing; unregistered sellers still owe the notice rules</td></tr>
+      <tr><td><strong>Illinois</strong></td><td class="num">$100,000 or more</td><td>Rolling four quarters</td><td>Gross receipts from tangible personal property, less resale sales</td><td>First day of the next quarter; a 200-transaction test no longer exists, and an undetermined destination is taxed at 15% from 2026-01-01</td></tr>
+      <tr><td><strong>Mississippi</strong></td><td class="num">$250,000</td><td>Any twelve months</td><td>Gross receipts including wholesale and exempt sales</td><td>On crossing</td></tr>
+      <tr><td><strong>New York</strong></td><td class="num">$500,000 <em>and</em> 100 sales</td><td>Prior four sales-tax quarters</td><td>Gross receipts, taxable or exempt, with marketplace sales included; "sales" counts an invoice</td><td>Register within 30 days, collect 20 days after registering</td></tr>
+      <tr><td><strong>South Dakota</strong></td><td class="num">$100,000</td><td>Prior or current year</td><td>Gross sales of goods, electronic products and services, marketplace sales included</td><td>First day of the month at least 30 days after the crossing</td></tr>
+      <tr><td><strong>Texas</strong></td><td class="num">$500,000</td><td>Prior twelve months</td><td>Total Texas revenue, including shipping, installation and handling, and resale or exempt sales</td><td>Permit by the first day of the fourth month after the month of the crossing; a single 1.75% local rate is available</td></tr>
+      <tr><td><strong>Utah</strong></td><td class="num">$100,000</td><td>Prior or current year</td><td>Gross sales including marketplace sales; the 200-transaction test ended 2025-07-01</td><td>On crossing</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Nine states, verified one by one. This is not a fifty-state table: the states not listed here were not read from a first-party page in this pass, and a threshold quoted from a blog is exactly how a seller ends up registered in the wrong state. There is no federal sales-tax threshold to fall back on.</p>
+
+  <div class="card">
+    <h2>Calculator: one year of sales, nine state rules</h2>
+    <p>Enter sales into the states you ship to. The calculator measures each state on the window that state uses, takes out marketplace and resale sales where that state allows it, applies New York's second leg, and shows how much room is left before the line — or how far past it you are.</p>
+    <label for="nx-prior">Sales into the states, prior calendar year ($)</label>
+    <input type="number" id="nx-prior" min="0" max="50000000" step="1000" value="180000">
+    <label for="nx-current">Sales into the states, current year or last four quarters ($)</label>
+    <input type="number" id="nx-current" min="0" max="50000000" step="1000" value="210000">
+    <label for="nx-txn">Separate sales in the same window</label>
+    <input type="number" id="nx-txn" min="0" max="1000000" step="1" value="260">
+    <label for="nx-mp">Share of sales made through a marketplace that collects tax (%)</label>
+    <input type="number" id="nx-mp" min="0" max="100" step="1" value="45">
+    <label for="nx-resale">Share sold wholesale with a resale certificate (%)</label>
+    <input type="number" id="nx-resale" min="0" max="100" step="1" value="10">
+    <label for="nx-phys">Warehouse, 3PL stock, office or employee in the state</label>
+    <select id="nx-phys">
+      <option value="no" selected>No — remote sales only</option>
+      <option value="yes">Yes — physical presence</option>
+    </select>
+    <label for="nx-untaxed">Sales taken since you crossed a line without collecting ($)</label>
+    <input type="number" id="nx-untaxed" min="0" max="50000000" step="1000" value="25000">
+    <label for="nx-rate">Average combined state and local rate you would charge (%)</label>
+    <input type="number" id="nx-rate" min="0" max="12" step="0.1" value="8">
+    <div class="result" id="nx-out" aria-live="polite"></div>
+    <p class="hint">The same figure is run through every state, so a row that says "under" is a state where this revenue does not trigger. Alabama counts the prior year only and drops both marketplace and resale sales; Mississippi and Texas keep wholesale and exempt sales in the base; New York and Utah keep marketplace sales in it. The exposure column is an estimate at the rate you typed, before lookback periods, penalties and voluntary-disclosure relief.</p>
+  </div>
+
+  <h2>Four windows, and why the same revenue lands differently</h2>
+  <ul class="checklist">
+    <li><strong>Prior year only: Alabama, Texas.</strong> Growth this year does not count yet. A seller at $520,000 in the current year with $480,000 last year is not over Texas's line until the next measurement, which is the opposite of what most spreadsheet checks assume.</li>
+    <li><strong>Prior or current year: California, Colorado, South Dakota, Utah.</strong> The higher of the two is compared with the threshold, so a good year triggers immediately.</li>
+    <li><strong>Rolling or quarterly windows: Illinois (four quarters), New York (four sales-tax quarters), Mississippi (any twelve months).</strong> There is no calendar-year reset: the window moves, and a single strong quarter can put a seller over in a month that a January-to-December total would hide.</li>
+    <li><strong>The count leg: New York only, of these nine.</strong> $500,000 <em>and</em> more than 100 sales. Illinois and Utah have both removed their transaction tests, so an article that tells you "200 orders triggers nexus" is describing a rule that has already been repealed in two states.</li>
+  </ul>
+
+  <h2>What counts as a sale is the other half of the test</h2>
+  <p>Two sellers with identical revenue can be over the line in one state and under it in another, because the states define the base differently. Alabama and Illinois allow resale-certificate wholesale to come out; Mississippi, New York and Texas put exempt and resale sales in. Alabama leaves marketplace sales collected under its SSUT program out of the base; New York, South Dakota and Utah count marketplace sales even though the marketplace remits. California adds sales made by related persons under IRC 267(b), so a spouse's store on the same product line is part of the number.</p>
+  <p>The practical consequence: a seller who sells only through a marketplace that collects tax may never reach a threshold in the states that exclude those sales, and can cross one immediately in a state that includes them. "Amazon collects it, so we are fine" is true in some states and wrong in others — which of the two you are in is a column in the table above, not a general rule.</p>
+
+  <h2>Illinois, 2026: the 15% rule nobody budgeted for</h2>
+  <p>Illinois's FY 2026-12 bulletin does two things at once. It removes the 200-transaction test, leaving the $100,000 receipts test on a rolling four-quarter basis. And from January 1, 2026 it treats a sale whose destination cannot be determined as taxable at 15%, and the bulletin says that rate may be applied to earlier audit periods as well. That makes the delivery-address field on a checkout a tax control: an order that ships with no usable address is not merely hard to tax, it is taxed at a punitive rate.</p>
+  <p>For a small seller the fix is unglamorous — require a street address, refuse to accept a PO box as the destination for taxable goods, and keep the address on the invoice rather than only in the fulfillment system. The seller who cannot show where a 2025 order went is the one exposed when a 2026 auditor asks.</p>
+
+  <h2>The clocks: crossing the line is not the day you start collecting</h2>
+  <ul class="checklist">
+    <li><strong>South Dakota: at least 30 days, then the first of the month.</strong> Cross on May 28 and collection begins July 1. Sales in June are uncollected tax that the state still expects.</li>
+    <li><strong>Colorado: at least 90 days, then the first of the month.</strong> The longest wait of the nine, and the state also expects an unregistered seller to give customers the notice the law requires.</li>
+    <li><strong>New York: 30 days to register, then 20 days.</strong> Two separate deadlines, and the second starts when the certificate is issued, not when the quarter ended.</li>
+    <li><strong>Texas: the first day of the fourth month after the month of the crossing.</strong> A July crossing means an October 1 start, which leaves August and September exposed.</li>
+    <li><strong>Illinois: the first day of the next quarter after the rolling period closes.</strong> Registration and the first return then follow the state's normal calendar.</li>
+  </ul>
+  <p>None of those gaps is a grace period on the tax. They are deadlines for registering; a sale made after the duty arises and before collection begins is still a sale on which tax was due, and it is the item a voluntary-disclosure agreement is designed to clean up. South Dakota, for example, waives penalties for a seller who comes forward before it is contacted.</p>
+
+  <h2>Physical presence still beats every dollar line</h2>
+  <p>Economic nexus was added on top of physical presence, not in place of it. A warehouse, inventory held by a 3PL or an FBA seller, an employee, a contractor installing equipment or an office in the state creates a duty with no threshold at all. A seller at $40,000 into a state with a 3PL holding stock there has a registration obligation that no calculator's dollar test will surface, which is why the calculator asks the question separately and flags it.</p>
+
+  <h2>Where this page stops</h2>
+  <p>Rates are not published here. The exposure estimate uses the average combined rate you type, because a state rate alone understates every state that has local tax, and this hub has not verified local rates. Nothing here covers the lookback period a state may apply, the penalty and interest schedule, or the voluntary-disclosure programmes that several states run for sellers who come forward first. Those are the numbers a tax professional adds, and they are usually larger than the tax itself.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> The link below is an affiliate link and we may earn a commission if you sign up through it, at no extra cost to you.</div>
+  <p><a class="cta" data-aff-program="keepertax" href="https://www.keepertax.com/pricing">Keeper Tax — bookkeeping and the federal return, from $199/yr</a> <a class="cta secondary" href="https://nydds.github.io/smartcalc/en/?spec=EN-NEX-001">Run one state through the SmartCalc version</a></p>
+  <p class="hint">Keeper Tax's plans and what each one files are on <a href="keepertax-pricing.html">our pricing page</a>. Nexus registration itself is not something a bookkeeping subscription files for you; the state registration is yours to make.</p>
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>Is there a federal sales tax threshold of $100,000?</dt>
+    <dd>No. There is no federal sales tax, so there is nothing for a federal threshold to apply to. Wayfair only removed the physical-presence requirement; each state then set its own figure. In the nine states here, $250,000 applies in Alabama and Mississippi, $500,000 in California, New York and Texas, and $100,000 in Colorado, Illinois, South Dakota and Utah.</dd>
+    <dt>Does selling only through Amazon or another marketplace protect me?</dt>
+    <dd>Only in the states that leave marketplace sales out of the base. Alabama does, for sales collected under its SSUT program. New York, South Dakota and Utah include marketplace sales, and Mississippi and Texas count gross receipts, so those sales count toward the threshold even though the marketplace remits the tax. Check the state, not the channel.</dd>
+    <dt>Do I need both $500,000 and 100 sales in New York?</dt>
+    <dd>Yes — more than $500,000 of receipts and more than 100 sales in the prior four sales-tax quarters. $520,000 across 90 orders creates no duty; $480,000 across 300 sales does not either. That is the only state of the nine with a count leg left, because Illinois and Utah repealed theirs.</dd>
+    <dt>What changed in Illinois on January 1, 2026?</dt>
+    <dd>The 200-transaction test was removed, leaving the $100,000 receipts test on a rolling four quarters. From the same date, an undetermined destination is taxed at 15%, and the bulletin says that rate can reach earlier periods too. Collect the delivery address and keep it.</dd>
+    <dt>When does collection actually have to start?</dt>
+    <dd>South Dakota: the first day of the month at least 30 days after the crossing. Colorado: 90 days. Texas: the first day of the fourth month after the month of the crossing. New York: 30 days to register plus 20 days. Illinois: the first day of the next quarter. Sales in the gap are still owed, which is why the date matters more than the threshold.</dd>
+  </dl>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.revenue.alabama.gov/faqs/are-all-remote-sellers-required-to-register-in-alabama/">Alabama Department of Revenue — remote seller FAQ</a> ($250,000 of total retail sales in the previous calendar year; wholesale and SSUT marketplace sales excluded from the base; read 2026-11-30)</li>
+    <li><a href="https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-2-.90.03.pdf">Alabama Rule 810-6-2-.90.03</a> ($250,000 per year based on the previous calendar year's sales; read 2026-11-30)</li>
+    <li><a href="https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/">Alabama — Simplified Sellers Use Tax</a> (flat 8%, 2% discount, payment by the 20th; read 2026-11-30)</li>
+    <li><a href="https://cdtfa.ca.gov/industry/wayfair/general-information.htm">California CDTFA — Wayfair, AB 147 and the $500,000 threshold</a> (operative April 1, 2019; related-person sales; read 2026-11-30)</li>
+    <li><a href="https://cdtfa.ca.gov/lawguides/vol1/sutl/6203.html">California RTC 6203(c)(4)(A)</a> ($500,000 of total combined sales; read 2026-11-30)</li>
+    <li><a href="https://tax.colorado.gov/out-of-state-businesses">Colorado Department of Revenue — out-of-state businesses</a> ($100,000; the 90-day rule; notice duties and the January 31 and March 1 reports; read 2026-11-30)</li>
+    <li><a href="https://tax.illinois.gov/research/publications/bulletins/fy-2026-12.html">Illinois FY 2026-12 bulletin</a> (200-transaction test removed; 15% undetermined rate from 2026-01-01; Public Act 104-0006; read 2026-11-30)</li>
+    <li><a href="https://tax.illinois.gov/content/dam/soi/en/web/taxarchive/research/legal/letter-rulings/sales-tax/2026/st26-0019-gil.pdf">Illinois GIL ST 26-0019</a> (35 ILCS 120/2(b-1); rolling four quarters; resale sales excluded; read 2026-11-30)</li>
+    <li><a href="https://www.dor.ms.gov/business/business-tax-frequently-asked-questions">Mississippi Department of Revenue — business tax FAQ</a> ($250,000 over any twelve-month period; gross receipts including wholesale and exempt sales; read 2026-11-30)</li>
+    <li><a href="https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm">New York Department of Taxation and Finance — nexus and registration</a> ($500,000 and more than 100 sales; four sales-tax quarters; 30 days to register and 20 days to collect; marketplace sales included; read 2026-11-30)</li>
+    <li><a href="https://dor.sd.gov/businesses/taxes/sales-use-tax/">South Dakota Department of Revenue — sales and use tax</a> ($100,000; SDCL chapter 10-64; the 30-day rule; read 2026-11-30)</li>
+    <li><a href="https://comptroller.texas.gov/taxes/sales/remote-sellers.php">Texas Comptroller — remote sellers</a> ($500,000; first day of the fourth month; shipping and installation included; 1.75% single local rate; read 2026-11-30)</li>
+    <li><a href="https://tax.utah.gov/business/sales-tax/other-sales-tax/out-of-state-remote-sellers/">Utah State Tax Commission — out-of-state sellers</a> ($100,000; 200-transaction test ended July 1, 2025 under 2025 SB 47; read 2026-11-30)</li>
+    <li><a href="https://www.govinfo.gov/content/pkg/USREPORTS-138/pdf/USREPORTS-138-2080.pdf">South Dakota v. Wayfair, Inc., 138 S. Ct. 2080 (2018)</a></li>
+  </ul>
+
+  <div class="foot">
+    <p>State pages read 2026-11-30; confirm every figure on the state's own page before you register. Affiliate disclosure: some links may earn us a commission at no extra cost to you. This page is general information, not tax or legal advice for your situation — nexus turns on facts about your sales, your inventory and your contracts.</p>
+    <p><a href="./">← Back to the hub</a> · <a href="retirement-plan-tax-credit-calculator.html">Form 8881: four retirement credits</a> · <a href="flsa-overtime-exemption-calculator.html">The 2026 overtime salary level</a> · <a href="s-corp-vs-llc-tax-calculator.html">S-corp vs LLC</a> · <a href="https://nydds.github.io/smartcalc/en/">All the first-party calculators</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+(function () {
+  var STATES = [
+    { code: "AL", name: "Alabama", threshold: 250000, window: "prior year", priorOnly: true, inclusive: false, mpOut: true, resaleOut: true, txnMin: 0, clock: "on crossing" },
+    { code: "CA", name: "California", threshold: 500000, window: "prior or current year", priorOnly: false, inclusive: false, mpOut: false, resaleOut: false, txnMin: 0, clock: "on crossing" },
+    { code: "CO", name: "Colorado", threshold: 100000, window: "current and prior year", priorOnly: false, inclusive: true, mpOut: false, resaleOut: false, txnMin: 0, clock: "90 days, then the 1st" },
+    { code: "IL", name: "Illinois", threshold: 100000, window: "rolling four quarters", priorOnly: false, inclusive: true, mpOut: false, resaleOut: true, txnMin: 0, clock: "next quarter" },
+    { code: "MS", name: "Mississippi", threshold: 250000, window: "any twelve months", priorOnly: false, inclusive: false, mpOut: false, resaleOut: false, txnMin: 0, clock: "on crossing" },
+    { code: "NY", name: "New York", threshold: 500000, window: "four sales-tax quarters", priorOnly: false, inclusive: false, mpOut: false, resaleOut: false, txnMin: 100, clock: "30 days + 20 days" },
+    { code: "SD", name: "South Dakota", threshold: 100000, window: "prior or current year", priorOnly: false, inclusive: false, mpOut: false, resaleOut: false, txnMin: 0, clock: "30 days, then the 1st" },
+    { code: "TX", name: "Texas", threshold: 500000, window: "prior twelve months", priorOnly: true, inclusive: false, mpOut: false, resaleOut: false, txnMin: 0, clock: "4th month" },
+    { code: "UT", name: "Utah", threshold: 100000, window: "prior or current year", priorOnly: false, inclusive: false, mpOut: false, resaleOut: false, txnMin: 0, clock: "on crossing" }
+  ];
+
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "−" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+
+  function calc() {
+    var prior = num("nx-prior", 180000);
+    var current = num("nx-current", 210000);
+    var txn = num("nx-txn", 260);
+    var mp = num("nx-mp", 45);
+    var resale = num("nx-resale", 10);
+    var untaxed = num("nx-untaxed", 25000);
+    var rate = num("nx-rate", 8);
+    var physEl = document.getElementById("nx-phys");
+    var physical = physEl && physEl.value === "yes";
+
+    var rows = "";
+    var over = 0;
+    var windows = {};
+    for (var i = 0; i < STATES.length; i++) {
+      var s = STATES[i];
+      windows[s.window] = true;
+      var measured = s.priorOnly ? prior : Math.max(prior, current);
+      var mpDed = s.mpOut ? measured * mp / 100 : 0;
+      var resaleDed = s.resaleOut ? measured * resale / 100 : 0;
+      var incl = Math.max(0, measured - mpDed - resaleDed);
+      var amountOk = s.inclusive ? incl >= s.threshold : incl > s.threshold;
+      var txnOk = s.txnMin === 0 ? true : txn > s.txnMin;
+      var triggered = amountOk && txnOk;
+      var headroom = Math.max(0, s.threshold - incl);
+      var overBy = Math.max(0, incl - s.threshold);
+      if (triggered) { over++; }
+      var status = triggered
+        ? '<strong>Register</strong>'
+        : (amountOk && !txnOk ? "Money over, count under" : "Under the line");
+      rows +=
+        '<tr><td><strong>' + s.name + '</strong><br><span class="hint">' + s.window + '</span></td>' +
+        '<td class="num">' + money(s.threshold) + '</td>' +
+        '<td class="num">' + money(incl) + '</td>' +
+        '<td>' + status + '</td>' +
+        '<td class="num">' + (triggered ? money(overBy) : money(headroom)) + '</td>' +
+        '<td>' + (triggered ? "yes" : "no") + '</td>' +
+        '<td>' + s.clock + '</td></tr>';
+    }
+
+    var headline = over === 0
+      ? "No state in this list is triggered by these numbers"
+      : over + (over === 1 ? " state needs registration now" : " states need registration now");
+
+    document.getElementById("nx-out").innerHTML =
+      '<p class="k">' + headline + '</p>' +
+      '<p class="v">' + over + ' of ' + STATES.length + '</p>' +
+      '<table><thead><tr><th>State</th><th class="num">Threshold</th><th class="num">Includable sales</th><th>Status</th><th class="num">Room / over</th><th>Test met</th><th>Collection clock</th></tr></thead><tbody>' +
+      rows + '</tbody></table>' +
+      '<ul>' +
+      '<li>The two windows: ' + (prior === current ? 'prior year and current year are equal here.' : 'prior year ' + money(prior) + ', current-year window ' + money(current) + '. Alabama and Texas use the prior year alone.') + '</li>' +
+      '<li>Exposure estimate if a duty exists: ' + money(untaxed) + ' of untaxed sales at ' + rate.toFixed(2) + '% is about ' + money(untaxed * rate / 100) + ', before penalties and lookback.</li>' +
+      (physical ? '<li class="warn">Physical presence is set to yes: a warehouse, 3PL stock, an office or an employee in a state creates a duty there with no dollar threshold at all, in every state, regardless of the rows above.</li>' : '') +
+      '<li>Not modelled: local rates, district taxes, the lookback period, penalties and any voluntary-disclosure relief.</li>' +
+      '</ul>';
+  }
+
+  ["nx-prior", "nx-current", "nx-txn", "nx-mp", "nx-resale", "nx-phys", "nx-untaxed", "nx-rate"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

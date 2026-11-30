@@ -1,0 +1,1023 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-OT-001",
+ "title": "Is this salary exempt from overtime in 2026, and what does a mistake cost?",
+ "tab_label": "Overtime exemption",
+ "description": "Compare an annual salary with the 2026 federal salary level of $684 a week ($35,568 a year) and the California and New York lines, price the overtime under the two regular-rate methods, and add back pay, liquidated damages and the civil penalty.",
+ "inputs": [
+  {
+   "key": "state",
+   "type": "select",
+   "label": "Where the employee works",
+   "default": "federal",
+   "options": [
+    {
+     "value": "federal",
+     "label": "Any state — federal $684/week"
+    },
+    {
+     "value": "ca",
+     "label": "California — $70,304/year"
+    },
+    {
+     "value": "ny_down",
+     "label": "New York City, Nassau, Suffolk, Westchester — $1,275/week"
+    },
+    {
+     "value": "ny_up",
+     "label": "New York, rest of the state — $1,199.10/week"
+    }
+   ]
+  },
+  {
+   "key": "annual_salary",
+   "type": "number",
+   "label": "Annual salary ($)",
+   "default": 55000,
+   "min": 0,
+   "max": 1000000,
+   "step": 1000
+  },
+  {
+   "key": "hours_per_week",
+   "type": "number",
+   "label": "Hours actually worked in a week",
+   "default": 50,
+   "min": 1,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "nondiscretionary_bonus_year",
+   "type": "number",
+   "label": "Nondiscretionary bonus and commissions in the year ($)",
+   "default": 0,
+   "min": 0,
+   "max": 500000,
+   "step": 500,
+   "hint": "These enter the regular rate; a discretionary bonus does not."
+  },
+  {
+   "key": "duties",
+   "type": "select",
+   "label": "The duties test the job is claimed under",
+   "default": "eap",
+   "options": [
+    {
+     "value": "eap",
+     "label": "Executive, administrative or professional"
+    },
+    {
+     "value": "hce",
+     "label": "Highly compensated employee"
+    },
+    {
+     "value": "computer",
+     "label": "Computer employee ($27.63/hour alternative)"
+    },
+    {
+     "value": "outside",
+     "label": "Outside sales — no salary test at all"
+    }
+   ]
+  },
+  {
+   "key": "exposure_years",
+   "type": "select",
+   "label": "Years of exposure to price",
+   "default": "2",
+   "options": [
+    {
+     "value": "2",
+     "label": "2 years — the ordinary lookback"
+    },
+    {
+     "value": "3",
+     "label": "3 years — a wilful violation"
+    }
+   ]
+  },
+  {
+   "key": "employees",
+   "type": "number",
+   "label": "Employees in this position",
+   "default": 1,
+   "min": 1,
+   "max": 500,
+   "step": 1
+  }
+ ],
+ "eligibility_gates": [],
+ "tables": {
+  "state_label": {
+   "type": "map",
+   "rows": {
+    "federal": "the federal rule",
+    "ca": "California",
+    "ny_down": "downstate New York",
+    "ny_up": "upstate New York"
+   }
+  },
+  "weekly_threshold": {
+   "type": "map",
+   "rows": {
+    "federal": 684,
+    "ca": 1352.0,
+    "ny_down": 1275.0,
+    "ny_up": 1199.1
+   }
+  }
+ },
+ "steps": {
+  "state_label": {
+   "op": "lookup",
+   "table": "state_label",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "threshold_week": {
+   "op": "lookup",
+   "table": "weekly_threshold",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "threshold_year": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "threshold_week"
+   },
+   "right": {
+    "op": "const",
+    "value": 52
+   }
+  },
+  "salary_test": {
+   "op": "if",
+   "cond": {
+    "op": "ge",
+    "left": {
+     "op": "var",
+     "name": "annual_salary"
+    },
+    "right": {
+     "op": "var",
+     "name": "threshold_year"
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "shortfall": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "threshold_year"
+     },
+     "right": {
+      "op": "var",
+      "name": "annual_salary"
+     }
+    }
+   ]
+  },
+  "ot_hours": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "hours_per_week"
+     },
+     "right": {
+      "op": "const",
+      "value": 40
+     }
+    }
+   ]
+  },
+  "salary_plus_bonus": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "annual_salary"
+   },
+   "right": {
+    "op": "var",
+    "name": "nondiscretionary_bonus_year"
+   }
+  },
+  "rate_a": {
+   "op": "div",
+   "left": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "salary_plus_bonus"
+    },
+    "right": {
+     "op": "const",
+     "value": 52
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "hours_per_week"
+   }
+  },
+  "premium_a": {
+   "op": "mul",
+   "left": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "ot_hours"
+    },
+    "right": {
+     "op": "var",
+     "name": "rate_a"
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 0.5
+   }
+  },
+  "rate_b": {
+   "op": "div",
+   "left": {
+    "op": "div",
+    "left": {
+     "op": "var",
+     "name": "annual_salary"
+    },
+    "right": {
+     "op": "const",
+     "value": 52
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 40
+   }
+  },
+  "premium_b": {
+   "op": "mul",
+   "left": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "ot_hours"
+    },
+    "right": {
+     "op": "var",
+     "name": "rate_b"
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 1.5
+   }
+  },
+  "annual_a": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "premium_a"
+   },
+   "right": {
+    "op": "const",
+    "value": 52
+   }
+  },
+  "annual_b": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "premium_b"
+   },
+   "right": {
+    "op": "const",
+    "value": 52
+   }
+  },
+  "years": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "exposure_years"
+    },
+    "right": {
+     "op": "const",
+     "value": "3"
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 3
+   },
+   "else": {
+    "op": "const",
+    "value": 2
+   }
+  },
+  "back_pay": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "annual_b"
+   },
+   "right": {
+    "op": "var",
+    "name": "years"
+   }
+  },
+  "liquidated": {
+   "op": "mul",
+   "left": {
+    "op": "var",
+    "name": "annual_b"
+   },
+   "right": {
+    "op": "var",
+    "name": "years"
+   }
+  },
+  "penalty": {
+   "op": "mul",
+   "left": {
+    "op": "const",
+    "value": 2515
+   },
+   "right": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "employees"
+    },
+    "right": {
+     "op": "var",
+     "name": "years"
+    }
+   }
+  },
+  "exposure_total": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "back_pay"
+    },
+    "right": {
+     "op": "var",
+     "name": "liquidated"
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "penalty"
+   }
+  },
+  "hce": {
+   "op": "if",
+   "cond": {
+    "op": "and",
+    "values": [
+     {
+      "op": "ge",
+      "left": {
+       "op": "var",
+       "name": "annual_salary"
+      },
+      "right": {
+       "op": "const",
+       "value": 107432
+      }
+     },
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "duties"
+      },
+      "right": {
+       "op": "const",
+       "value": "hce"
+      }
+     }
+    ]
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "hce_short": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "const",
+      "value": 107432
+     },
+     "right": {
+      "op": "var",
+      "name": "annual_salary"
+     }
+    }
+   ]
+  },
+  "ca_daily_note": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "state"
+    },
+    "right": {
+     "op": "const",
+     "value": "ca"
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Two years of overtime plus liquidated damages, conservative method",
+   "value": {
+    "op": "var",
+    "name": "exposure_total"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Weekly salary level in this place",
+    "value": {
+     "op": "var",
+     "name": "threshold_week"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Annual equivalent of that level",
+    "value": {
+     "op": "var",
+     "name": "threshold_year"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Salary above the line (1 = yes)",
+    "value": {
+     "op": "var",
+     "name": "salary_test"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Salary short of the line",
+    "value": {
+     "op": "var",
+     "name": "shortfall"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Overtime hours a week",
+    "value": {
+     "op": "var",
+     "name": "ot_hours"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Regular rate if the salary covers every hour worked",
+    "value": {
+     "op": "var",
+     "name": "rate_a"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Premium a week on that method (half time)",
+    "value": {
+     "op": "var",
+     "name": "premium_a"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Regular rate on a 40-hour salary basis",
+    "value": {
+     "op": "var",
+     "name": "rate_b"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Premium a week on that method (time and a half)",
+    "value": {
+     "op": "var",
+     "name": "premium_b"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "A year at the half-time method",
+    "value": {
+     "op": "var",
+     "name": "annual_a"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "A year at the time-and-a-half method",
+    "value": {
+     "op": "var",
+     "name": "annual_b"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Back pay over the exposure period",
+    "value": {
+     "op": "var",
+     "name": "back_pay"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Liquidated damages, an equal amount",
+    "value": {
+     "op": "var",
+     "name": "liquidated"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Civil penalties at $2,515 a violation",
+    "value": {
+     "op": "var",
+     "name": "penalty"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Highly compensated employee test met (1 = yes)",
+    "value": {
+     "op": "var",
+     "name": "hce"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Compensation short of the $107,432 HCE level",
+    "value": {
+     "op": "var",
+     "name": "hce_short"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "In {state_label|raw} the salary level is {threshold_year|usd} a year ({threshold_week|usd} a week). At {annual_salary|usd} the salary-level test returns {salary_test|raw}, where 1 means at or above the line."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "federal"
+     }
+    },
+    "text": "The federal level has been $684 a week ($35,568 a year) since the 2024 rule was vacated; the $844 and $1,128 levels in older articles are not in force in 2026."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "shortfall"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "The salary is {shortfall|usd} below the line, which loses the exemption whatever the job duties are — the salary level is one of three tests and all three must pass."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "ca"
+     }
+    },
+    "text": "California's line is $70,304 a year, twice the federal $35,568, because the state's exemption tracks twice the $16.90 minimum wage. Daily overtime also applies: 1.5x past eight hours and 2x past twelve, whatever the week totals."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "ny_down"
+     }
+    },
+    "text": "New York City, Nassau, Suffolk and Westchester use $1,275.00 a week from January 1, 2026; the rest of the state uses $1,199.10."
+   },
+   {
+    "text": "Working {hours_per_week|raw} hours gives {ot_hours|raw} overtime hours a week. Read the two methods: {premium_a|usd} a week if the salary is treated as covering every hour worked, {premium_b|usd} if it covers only the first 40. That is {annual_a|usd} against {annual_b|usd} a year."
+   },
+   {
+    "text": "Two years of the conservative method is {back_pay|usd} of back pay, the same amount again as liquidated damages under 29 U.S.C. 216(b), and up to $2,515 per violation for a repeat or wilful one: {exposure_total|usd} at stake."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "hce"
+     },
+     "right": {
+      "op": "const",
+      "value": 1
+     }
+    },
+    "text": "Total compensation of $107,432 or more with at least one exempt duty makes this a highly compensated employee, and the salary level for that test is the same $684 a week."
+   },
+   {
+    "when": {
+     "op": "lt",
+     "left": {
+      "op": "var",
+      "name": "annual_salary"
+     },
+     "right": {
+      "op": "const",
+      "value": 35568
+     }
+    },
+    "text": "Below the federal $35,568 line a salary-basis exemption does not exist anywhere in the country, whatever the title or the duties."
+   }
+  ],
+  "caution": {
+   "text": "This compares a salary with the 2026 federal salary level of $684 a week and the published California and New York thresholds. It does not apply the duties test, it does not decide the salary-basis test, and it does not compute California daily overtime beyond the weekly figure. Classification is fact-specific; confirm with an employment attorney before changing pay or status."
+  }
+ },
+ "sources": [
+  {
+   "label": "Federal Register — 91 FR 27833, the 2026 technical amendment restoring $684 a week and $107,432 (effective May 15, 2026)",
+   "url": "https://www.federalregister.gov/documents/2026/05/15/2026-09839/defining-and-delimiting-the-exemptions-for-executive-administrative-professional-outside-sales-and-computer-employees"
+  },
+  {
+   "label": "U.S. Department of Labor — salary levels for white collar exemptions ($684 a week, $35,568 a year, HCE $107,432, $27.63 computer)",
+   "url": "https://www.dol.gov/agencies/whd/overtime/salary-levels"
+  },
+  {
+   "label": "U.S. Department of Labor — Fact Sheet 17G, overtime pay for white collar employees",
+   "url": "https://www.dol.gov/agencies/whd/fact-sheets/17g-overtime-salary"
+  },
+  {
+   "label": "29 U.S.C. 207(a)(1) — one and one-half times the regular rate past forty hours",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec207.htm"
+  },
+  {
+   "label": "29 U.S.C. 216(b) — liquidated damages in an additional equal amount",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec216.htm"
+  },
+  {
+   "label": "29 CFR 579.1 — civil money penalties, $2,515 for a repeated or wilful violation",
+   "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/parts-579"
+  },
+  {
+   "label": "Federal Register — 91 FR 31358, the 2026 penalty increase cancelled, so $2,515 stands",
+   "url": "https://www.federalregister.gov/documents/full_text/html/2026/05/27/2026-10456.html"
+  },
+  {
+   "label": "California DIR News 2025-118 — 2026 minimum wage $16.90 and the $70,304 exemption",
+   "url": "https://dir.ca.gov/DIRNews/2025/2025-118.html"
+  },
+  {
+   "label": "California IWC — Minimum Wage Order MW-2026 (daily overtime, $58.85 computer software rate)",
+   "url": "https://www.dir.ca.gov/iwc/MW-2026.pdf"
+  },
+  {
+   "label": "New York Department of Labor — Wage Order Part 142, $1,275.00 and $1,199.10 a week from 2026-01-01",
+   "url": "https://forms.labor.ny.gov/WP/Part142.pdf"
+  }
+ ],
+ "footnote": "2026 figures: federal $684 a week ($35,568 a year), HCE $107,432, $455 a week in Puerto Rico, Guam, the Virgin Islands and the CNMI, $380 in American Samoa, $27.63 an hour for computer employees. The 2024 rule's $844 and $1,128 levels were vacated and are not in force. Premiums here are estimates of one method each, not a legal opinion.",
+ "test_vectors": [
+  {
+   "name": "V1 $55,000 and 50 hours on the federal line: $5,500 or $20,625 a year",
+   "inputs": {
+    "state": "federal",
+    "annual_salary": 55000,
+    "hours_per_week": 50,
+    "nondiscretionary_bonus_year": 0,
+    "duties": "eap",
+    "exposure_years": "3",
+    "employees": 1
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 684,
+     "threshold_year": 35568,
+     "salary_test": 1,
+     "shortfall": 0.0,
+     "ot_hours": 10.0,
+     "rate_a": 21.153846153846153,
+     "premium_a": 105.76923076923077,
+     "rate_b": 26.44230769230769,
+     "premium_b": 396.63461538461536,
+     "annual_a": 5500.0,
+     "annual_b": 20625.0,
+     "back_pay": 61875.0,
+     "liquidated": 61875.0,
+     "penalty": 7545.0,
+     "exposure_total": 131295.0,
+     "hce": 0,
+     "hce_short": 52432
+    },
+    "tolerance": 0.02
+   },
+   "note": "The factpack example: $21.15 an hour at 50 hours against $26.44 at 40, and $123,750 plus $2,515 at stake over three years."
+  },
+  {
+   "name": "V2 $60,000 in California: $10,304 short of the $70,304 line",
+   "inputs": {
+    "state": "ca",
+    "annual_salary": 60000,
+    "hours_per_week": 45,
+    "nondiscretionary_bonus_year": 0,
+    "duties": "eap",
+    "exposure_years": "2",
+    "employees": 3
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 1352.0,
+     "threshold_year": 70304.0,
+     "salary_test": 0,
+     "shortfall": 10304.0,
+     "ot_hours": 5.0,
+     "rate_a": 25.64102564102564,
+     "premium_a": 64.1025641025641,
+     "rate_b": 28.846153846153847,
+     "premium_b": 216.34615384615384,
+     "annual_a": 3333.3333333333335,
+     "annual_b": 11250.0,
+     "back_pay": 22500.0,
+     "liquidated": 22500.0,
+     "penalty": 15090.0,
+     "exposure_total": 60090.0,
+     "hce": 0,
+     "hce_short": 47432
+    },
+    "tolerance": 0.02
+   },
+   "note": "The state line is what decides it: the same salary clears the federal $35,568 easily."
+  },
+  {
+   "name": "V3 $65,000 in downstate New York: $1,300 short of $1,275 a week",
+   "inputs": {
+    "state": "ny_down",
+    "annual_salary": 65000,
+    "hours_per_week": 40,
+    "nondiscretionary_bonus_year": 0,
+    "duties": "eap",
+    "exposure_years": "2",
+    "employees": 1
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 1275.0,
+     "threshold_year": 66300.0,
+     "salary_test": 0,
+     "shortfall": 1300.0,
+     "ot_hours": 0.0,
+     "rate_a": 31.25,
+     "premium_a": 0.0,
+     "rate_b": 31.25,
+     "premium_b": 0.0,
+     "annual_a": 0.0,
+     "annual_b": 0.0,
+     "back_pay": 0.0,
+     "liquidated": 0.0,
+     "penalty": 5030.0,
+     "exposure_total": 5030.0,
+     "hce": 0,
+     "hce_short": 42432
+    },
+    "tolerance": 0.02
+   },
+   "note": "40 hours means no premium, but the salary still fails the level test."
+  },
+  {
+   "name": "V4 $120,000 with $10,000 of bonus at 45 hours: the bonus lifts the regular rate",
+   "inputs": {
+    "state": "federal",
+    "annual_salary": 120000,
+    "hours_per_week": 45,
+    "nondiscretionary_bonus_year": 10000,
+    "duties": "hce",
+    "exposure_years": "3",
+    "employees": 2
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 684,
+     "threshold_year": 35568,
+     "salary_test": 1,
+     "shortfall": 0.0,
+     "ot_hours": 5.0,
+     "rate_a": 55.55555555555556,
+     "premium_a": 138.88888888888889,
+     "rate_b": 57.69230769230769,
+     "premium_b": 432.6923076923077,
+     "annual_a": 7222.222222222222,
+     "annual_b": 22500.0,
+     "back_pay": 67500.0,
+     "liquidated": 67500.0,
+     "penalty": 15090.0,
+     "exposure_total": 150090.0,
+     "hce": 1,
+     "hce_short": 0.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "The half-time method uses salary plus bonus; the 40-hour method uses salary only."
+  },
+  {
+   "name": "V5 $40,000 at 52 hours: above the federal line, so the premium still runs",
+   "inputs": {
+    "state": "federal",
+    "annual_salary": 40000,
+    "hours_per_week": 52,
+    "nondiscretionary_bonus_year": 0,
+    "duties": "eap",
+    "exposure_years": "2",
+    "employees": 5
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 684,
+     "threshold_year": 35568,
+     "salary_test": 1,
+     "shortfall": 0.0,
+     "ot_hours": 12.0,
+     "rate_a": 14.792899408284025,
+     "premium_a": 88.75739644970415,
+     "rate_b": 19.230769230769234,
+     "premium_b": 346.1538461538462,
+     "annual_a": 4615.384615384615,
+     "annual_b": 18000.0,
+     "back_pay": 36000.0,
+     "liquidated": 36000.0,
+     "penalty": 25150.0,
+     "exposure_total": 97150.0,
+     "hce": 0,
+     "hce_short": 67432
+    },
+    "tolerance": 0.02
+   },
+   "note": "Four-fifths of US salaried jobs sit above $684 a week; the dollar exposure scales with the headcount."
+  },
+  {
+   "name": "V6 $30,000 at 40 hours: under the line with no overtime hours",
+   "inputs": {
+    "state": "federal",
+    "annual_salary": 30000,
+    "hours_per_week": 40,
+    "nondiscretionary_bonus_year": 0,
+    "duties": "outside",
+    "exposure_years": "2",
+    "employees": 1
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 684,
+     "threshold_year": 35568,
+     "salary_test": 0,
+     "shortfall": 5568,
+     "ot_hours": 0.0,
+     "rate_a": 14.423076923076923,
+     "premium_a": 0.0,
+     "rate_b": 14.423076923076923,
+     "premium_b": 0.0,
+     "annual_a": 0.0,
+     "annual_b": 0.0,
+     "back_pay": 0.0,
+     "liquidated": 0.0,
+     "penalty": 5030.0,
+     "exposure_total": 5030.0,
+     "hce": 0,
+     "hce_short": 77432
+    },
+    "tolerance": 0.02
+   },
+   "note": "Below $35,568 the exemption fails, but with no hours past 40 the premium is zero."
+  },
+  {
+   "name": "V7 $110,000 in upstate New York at 45 hours with a $4,000 bonus",
+   "inputs": {
+    "state": "ny_up",
+    "annual_salary": 110000,
+    "hours_per_week": 45,
+    "nondiscretionary_bonus_year": 4000,
+    "duties": "computer",
+    "exposure_years": "2",
+    "employees": 4
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold_week": 1199.1,
+     "threshold_year": 62353.2,
+     "salary_test": 1,
+     "shortfall": 0.0,
+     "ot_hours": 5.0,
+     "rate_a": 48.71794871794872,
+     "premium_a": 121.79487179487181,
+     "rate_b": 52.88461538461538,
+     "premium_b": 396.63461538461536,
+     "annual_a": 6333.333333333334,
+     "annual_b": 20625.0,
+     "back_pay": 41250.0,
+     "liquidated": 41250.0,
+     "penalty": 20120.0,
+     "exposure_total": 102620.0,
+     "hce": 0,
+     "hce_short": 0.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Clears $1,199.10 a week; the HCE test needs the HCE duty selected to come back true."
+  }
+ ]
+}

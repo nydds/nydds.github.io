@@ -6,7 +6,7 @@
 # and carries the date it was read. Confirm the figure on that source before relying on it.
 
 > https://nydds.github.io/ is the front door for two English tool sets and one Korean one:
-> an 18-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
+> a 21-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
 > at /smb-tools/, and a Korean policy calculator at /smartcalc/ (housing pension, parental leave,
 > health-cost cap, bonus withholding, vehicle acquisition tax).
 
@@ -18,7 +18,7 @@
 - Hub home: https://nydds.github.io/smb-tools/
 - Tool comparison matrix (20 tools × 6 columns, clickable evidence): https://nydds.github.io/smb-tools/tool-matrix.html
 
-## English: 18 first-party calculators (/smartcalc/en/)
+## English: 21 first-party calculators (/smartcalc/en/)
 
 - Directory: https://nydds.github.io/smartcalc/en/
 - One calculator per URL: https://nydds.github.io/smartcalc/en/?spec=<ID>
@@ -28,8 +28,10 @@
   · EN-HOME-001 home office · EN-MILE-001 mileage · EN-QBI-001 section 199A QBI
   · EN-RET-001 SEP-IRA vs solo 401(k) · EN-HSA-001 self-employed HSA · EN-HIRE-001 cost of a first employee
   · EN-NEC-001 1099 vs W-2 · EN-179-001 section 179 vs bonus depreciation · EN-START-001 startup costs
+  · EN-NEX-001 sales tax economic nexus in nine states · EN-8881-001 Form 8881 retirement credits
+  · EN-OT-001 FLSA overtime exemption salary level
 - Each calculator prints its formula, its sources with URLs and a test case that reproduces its own output.
-  The 18 are also described, with the figure each one turns on, in the "Calculators" section of
+  The 21 are also described, with the figure each one turns on, in the "Calculators" section of
   https://nydds.github.io/smb-tools/llms.txt and in the table at https://nydds.github.io/smb-tools/tool-matrix.html
 
 ## Korean: 정책 계산기 (/smartcalc/ and /)

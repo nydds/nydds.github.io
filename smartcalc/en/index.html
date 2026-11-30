@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small-business tax &amp; cost calculators (2026) — free, no sign-up</title>
-<meta name="description" content="18 free 2026 calculators for US small businesses: self-employment tax, estimated tax and penalty, S-corp vs LLC, LLC fees, home office, mileage, QBI, HSA.">
+<meta name="description" content="21 free 2026 calculators for US small businesses: self-employment tax, estimated tax and penalty, S-corp vs LLC, LLC fees, home office, mileage, QBI, HSA, sales-tax nexus, the Form 8881 retirement credits, the overtime salary level.">
 <link rel="canonical" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="en" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="ko" href="https://nydds.github.io/smartcalc/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartCalc">
 <meta property="og:title" content="Small-business tax &amp; cost calculators (2026)">
-<meta property="og:description" content="Eighteen free calculators that answer one money question each — self-employment tax, estimated tax, the underpayment penalty on a missed quarter, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179 and startup costs.">
+<meta property="og:description" content="Twenty-one free calculators that answer one money question each — self-employment tax, estimated tax, the underpayment penalty on a missed quarter, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179, startup costs, sales-tax nexus, Form 8881 credits and the overtime salary level.">
 <meta property="og:url" content="https://nydds.github.io/smartcalc/en/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -82,7 +82,7 @@
   <!-- ==================== directory ==================== -->
   <section class="panel" id="directory">
     <h2>Pick a question</h2>
-    <p class="desc">Eighteen calculators, 2026 rules. Open one and the numbers update as you type.</p>
+    <p class="desc">Twenty-one calculators, 2026 rules. Open one and the numbers update as you type.</p>
     <ul class="dir">
       <li><a href="?spec=EN-SE-001">
         <span class="badge">Self-employed</span>
@@ -174,6 +174,21 @@
         <span class="t">What can I deduct before I open?</span>
         <span class="d">$5,000 at once and 180 months of amortisation — and why the limit is not $50,000.</span>
       </a></li>
+      <li><a href="?spec=EN-NEX-001">
+        <span class="badge">Sales tax</span>
+        <span class="t">Do I have to collect sales tax in this state?</span>
+        <span class="d">Nine state thresholds, four different measurement windows, and New York's second leg of 100 sales.</span>
+      </a></li>
+      <li><a href="?spec=EN-8881-001">
+        <span class="badge">Retirement credit</span>
+        <span class="t">What does a new retirement plan pay back?</span>
+        <span class="d">Four credits on Form 8881: 45E startup, 45E contributions at the $110,000 wage line, $500 auto-enrollment, military spouses.</span>
+      </a></li>
+      <li><a href="?spec=EN-OT-001">
+        <span class="badge">Overtime</span>
+        <span class="t">Is this salary exempt — and what does a mistake cost?</span>
+        <span class="d">$684 a week federally, $70,304 in California, two ways to price the same overtime hour, and liquidated damages on top.</span>
+      </a></li>
     </ul>
   </section>
 
@@ -203,7 +218,7 @@
       "browserRequirements": "Requires JavaScript for live results; the formulas and sources are in the HTML.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "isAccessibleForFree": true,
-      "description": "Eighteen 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, the Form 2210 underpayment penalty on a missed quarter, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation and the startup-cost deduction.",
+      "description": "Twenty-one 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, the Form 2210 underpayment penalty on a missed quarter, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation, the startup-cost deduction, economic sales-tax nexus in nine states, the Form 8881 small-employer retirement credit stack and the 2026 FLSA salary level with its California and New York overlays.",
       "featureList": [
         "Self-employment tax estimator (2026 wage base $184,500)",
         "Q4 estimated tax safe harbor check",
@@ -222,7 +237,10 @@
         "Cost of a first employee: employer payroll taxes, FUTA and SUTA",
         "1099 against W-2: the contract rate that matches a salary",
         "Section 179 against 100% bonus depreciation",
-        "Startup cost deduction: $5,000 now and 180 months of amortisation"
+        "Startup cost deduction: $5,000 now and 180 months of amortisation",
+        "Sales-tax economic nexus in nine states, on each state's own measurement window",
+        "Form 8881 small-employer retirement credits: 45E startup and contributions, 45T, 45AA",
+        "2026 FLSA salary level: $684 a week federally against $70,304 in California and $1,275 in downstate New York"
       ]
     },
     {
@@ -246,7 +264,10 @@
         { "@type": "ListItem", "position": 15, "name": "Cost of a first employee", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HIRE-001" },
         { "@type": "ListItem", "position": 16, "name": "1099 vs W-2 rate", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-NEC-001" },
         { "@type": "ListItem", "position": 17, "name": "Section 179 vs bonus depreciation", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-179-001" },
-        { "@type": "ListItem", "position": 18, "name": "Startup cost deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-START-001" }
+        { "@type": "ListItem", "position": 18, "name": "Startup cost deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-START-001" },
+        { "@type": "ListItem", "position": 19, "name": "Sales tax economic nexus", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-NEX-001" },
+        { "@type": "ListItem", "position": 20, "name": "Form 8881 retirement plan credits", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-8881-001" },
+        { "@type": "ListItem", "position": 21, "name": "Overtime exemption salary level", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-OT-001" }
       ]
     },
     {
@@ -275,7 +296,10 @@
     "EN-PUB-001": "New York LLC formation + newspaper publication cost",
     "EN-BK-001": "Business checking net yield after fees (1099 owner)",
     "EN-LOAN-001": "Loan monthly-payment comparison calculator",
-    "EN-APY-001": "Savings APY comparison calculator"
+    "EN-APY-001": "Savings APY comparison calculator",
+    "EN-NEX-001": "Sales tax economic nexus: do I have to collect in this state?",
+    "EN-8881-001": "Form 8881 small-employer retirement credits (2026)",
+    "EN-OT-001": "Overtime exemption salary level and exposure (2026)"
   };
 
   function el(tag, cls, text) {

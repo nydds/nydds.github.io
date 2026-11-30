@@ -1,0 +1,1306 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-NEX-001",
+ "title": "Do I have to collect sales tax in this state? Economic nexus in 2026",
+ "tab_label": "Sales tax nexus",
+ "description": "Compare your sales with the published economic-nexus threshold in one of nine states, on the measurement window that state actually uses (prior year, prior or current year, rolling four quarters), with the marketplace and resale treatment that differs by state.",
+ "inputs": [
+  {
+   "key": "state",
+   "type": "select",
+   "label": "State",
+   "default": "NY",
+   "hint": "Nine states whose thresholds were read on the state's own page: AL, CA, CO, IL, MS, NY, SD, TX, UT.",
+   "options": [
+    {
+     "value": "AL",
+     "label": "Alabama — $250,000, prior year"
+    },
+    {
+     "value": "CA",
+     "label": "California — $500,000, prior or current year"
+    },
+    {
+     "value": "CO",
+     "label": "Colorado — $100,000, current and prior"
+    },
+    {
+     "value": "IL",
+     "label": "Illinois — $100,000, rolling four quarters"
+    },
+    {
+     "value": "MS",
+     "label": "Mississippi — $250,000, any twelve months"
+    },
+    {
+     "value": "NY",
+     "label": "New York — $500,000 and 100 sales, four quarters"
+    },
+    {
+     "value": "SD",
+     "label": "South Dakota — $100,000, prior or current year"
+    },
+    {
+     "value": "TX",
+     "label": "Texas — $500,000, prior twelve months"
+    },
+    {
+     "value": "UT",
+     "label": "Utah — $100,000, prior or current year"
+    }
+   ]
+  },
+  {
+   "key": "sales_prior_year",
+   "type": "number",
+   "label": "Sales into the state, prior calendar year ($)",
+   "default": 150000,
+   "min": 0,
+   "max": 50000000,
+   "step": 1000,
+   "hint": "Alabama and Texas use this year alone."
+  },
+  {
+   "key": "sales_current_year",
+   "type": "number",
+   "label": "Sales into the state, current year to date or last four quarters ($)",
+   "default": 180000,
+   "min": 0,
+   "max": 50000000,
+   "step": 1000,
+   "hint": "Used by every state that looks at the current year too."
+  },
+  {
+   "key": "txn_count",
+   "type": "number",
+   "label": "Separate sales in the same window",
+   "default": 250,
+   "min": 0,
+   "max": 1000000,
+   "step": 1,
+   "hint": "New York requires more than 100 as well as the $500,000."
+  },
+  {
+   "key": "marketplace_share_pct",
+   "type": "number",
+   "label": "Share of those sales made through a marketplace that collects tax (%)",
+   "default": 40,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "marketplace_collects",
+   "type": "toggle",
+   "label": "The marketplace collects and remits the tax",
+   "default": true
+  },
+  {
+   "key": "resale_share_pct",
+   "type": "number",
+   "label": "Share made as wholesale with a resale certificate (%)",
+   "default": 10,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "physical_presence",
+   "type": "toggle",
+   "label": "Warehouse, 3PL stock, office or employee in the state",
+   "default": false
+  },
+  {
+   "key": "untaxed_sales",
+   "type": "number",
+   "label": "Sales taken since the line was crossed without collecting ($)",
+   "default": 0,
+   "min": 0,
+   "max": 50000000,
+   "step": 1000
+  },
+  {
+   "key": "avg_rate_pct",
+   "type": "number",
+   "label": "Average combined state and local rate you would charge (%)",
+   "default": 7,
+   "min": 0,
+   "max": 12,
+   "step": 0.1
+  }
+ ],
+ "eligibility_gates": [],
+ "tables": {
+  "state_label": {
+   "type": "map",
+   "rows": {
+    "AL": "Alabama",
+    "CA": "California",
+    "CO": "Colorado",
+    "IL": "Illinois",
+    "MS": "Mississippi",
+    "NY": "New York",
+    "SD": "South Dakota",
+    "TX": "Texas",
+    "UT": "Utah"
+   }
+  },
+  "threshold": {
+   "type": "map",
+   "rows": {
+    "AL": 250000,
+    "CA": 500000,
+    "CO": 100000,
+    "IL": 100000,
+    "MS": 250000,
+    "NY": 500000,
+    "SD": 100000,
+    "TX": 500000,
+    "UT": 100000
+   }
+  },
+  "prior_only": {
+   "type": "map",
+   "rows": {
+    "AL": 1,
+    "CA": 0,
+    "CO": 0,
+    "IL": 0,
+    "MS": 0,
+    "NY": 0,
+    "SD": 0,
+    "TX": 1,
+    "UT": 0
+   }
+  },
+  "inclusive": {
+   "type": "map",
+   "rows": {
+    "AL": 0,
+    "CA": 0,
+    "CO": 1,
+    "IL": 1,
+    "MS": 0,
+    "NY": 0,
+    "SD": 0,
+    "TX": 0,
+    "UT": 0
+   }
+  },
+  "mp_out": {
+   "type": "map",
+   "rows": {
+    "AL": 1,
+    "CA": 0,
+    "CO": 0,
+    "IL": 0,
+    "MS": 0,
+    "NY": 0,
+    "SD": 0,
+    "TX": 0,
+    "UT": 0
+   }
+  },
+  "resale_out": {
+   "type": "map",
+   "rows": {
+    "AL": 1,
+    "CA": 0,
+    "CO": 0,
+    "IL": 1,
+    "MS": 0,
+    "NY": 0,
+    "SD": 0,
+    "TX": 0,
+    "UT": 0
+   }
+  },
+  "txn_min": {
+   "type": "map",
+   "rows": {
+    "AL": 0,
+    "CA": 0,
+    "CO": 0,
+    "IL": 0,
+    "MS": 0,
+    "NY": 100,
+    "SD": 0,
+    "TX": 0,
+    "UT": 0
+   }
+  }
+ },
+ "steps": {
+  "state_label": {
+   "op": "lookup",
+   "table": "state_label",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "threshold": {
+   "op": "lookup",
+   "table": "threshold",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "prior_only": {
+   "op": "lookup",
+   "table": "prior_only",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "inclusive": {
+   "op": "lookup",
+   "table": "inclusive",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "mp_out": {
+   "op": "lookup",
+   "table": "mp_out",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "resale_out": {
+   "op": "lookup",
+   "table": "resale_out",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "txn_min": {
+   "op": "lookup",
+   "table": "txn_min",
+   "key": {
+    "op": "var",
+    "name": "state"
+   }
+  },
+  "measured": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "prior_only"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "then": {
+    "op": "var",
+    "name": "sales_prior_year"
+   },
+   "else": {
+    "op": "max",
+    "values": [
+     {
+      "op": "var",
+      "name": "sales_prior_year"
+     },
+     {
+      "op": "var",
+      "name": "sales_current_year"
+     }
+    ]
+   }
+  },
+  "mp_ded": {
+   "op": "if",
+   "cond": {
+    "op": "and",
+    "values": [
+     {
+      "op": "eq",
+      "left": {
+       "op": "var",
+       "name": "mp_out"
+      },
+      "right": {
+       "op": "const",
+       "value": 1
+      }
+     },
+     {
+      "op": "var",
+      "name": "marketplace_collects"
+     }
+    ]
+   },
+   "then": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "measured"
+    },
+    "right": {
+     "op": "div",
+     "left": {
+      "op": "var",
+      "name": "marketplace_share_pct"
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "resale_ded": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "resale_out"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "then": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "measured"
+    },
+    "right": {
+     "op": "div",
+     "left": {
+      "op": "var",
+      "name": "resale_share_pct"
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "includable": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "measured"
+      },
+      "right": {
+       "op": "var",
+       "name": "mp_ded"
+      }
+     },
+     "right": {
+      "op": "var",
+      "name": "resale_ded"
+     }
+    }
+   ]
+  },
+  "amount_test": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "inclusive"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "then": {
+    "op": "ge",
+    "left": {
+     "op": "var",
+     "name": "includable"
+    },
+    "right": {
+     "op": "var",
+     "name": "threshold"
+    }
+   },
+   "else": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "includable"
+    },
+    "right": {
+     "op": "var",
+     "name": "threshold"
+    }
+   }
+  },
+  "txn_test": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "txn_min"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "txn_pass": {
+   "op": "if",
+   "cond": {
+    "op": "eq",
+    "left": {
+     "op": "var",
+     "name": "txn_min"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": true
+   },
+   "else": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "txn_count"
+    },
+    "right": {
+     "op": "var",
+     "name": "txn_min"
+    }
+   }
+  },
+  "meets_amount": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "amount_test"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "triggered": {
+   "op": "and",
+   "values": [
+    {
+     "op": "var",
+     "name": "amount_test"
+    },
+    {
+     "op": "var",
+     "name": "txn_pass"
+    }
+   ]
+  },
+  "triggered_num": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "triggered"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "duty": {
+   "op": "or",
+   "values": [
+    {
+     "op": "var",
+     "name": "triggered"
+    },
+    {
+     "op": "var",
+     "name": "physical_presence"
+    }
+   ]
+  },
+  "over_by": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "includable"
+     },
+     "right": {
+      "op": "var",
+      "name": "threshold"
+     }
+    }
+   ]
+  },
+  "headroom": {
+   "op": "max",
+   "values": [
+    {
+     "op": "const",
+     "value": 0
+    },
+    {
+     "op": "sub",
+     "left": {
+      "op": "var",
+      "name": "threshold"
+     },
+     "right": {
+      "op": "var",
+      "name": "includable"
+     }
+    }
+   ]
+  },
+  "exposure": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "triggered"
+   },
+   "then": {
+    "op": "mul",
+    "left": {
+     "op": "var",
+     "name": "untaxed_sales"
+    },
+    "right": {
+     "op": "div",
+     "left": {
+      "op": "var",
+      "name": "avg_rate_pct"
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "physical_num": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "physical_presence"
+   },
+   "then": {
+    "op": "const",
+    "value": 1
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Sales still allowed before this state's threshold",
+   "value": {
+    "op": "var",
+    "name": "headroom"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Threshold in this state",
+    "value": {
+     "op": "var",
+     "name": "threshold"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Sales the state measures (its own window)",
+    "value": {
+     "op": "var",
+     "name": "measured"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Marketplace sales taken out of the base",
+    "value": {
+     "op": "var",
+     "name": "mp_ded"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Resale sales taken out of the base",
+    "value": {
+     "op": "var",
+     "name": "resale_ded"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Includable sales",
+    "value": {
+     "op": "var",
+     "name": "includable"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Amount above the threshold (0 = under the line)",
+    "value": {
+     "op": "var",
+     "name": "over_by"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Dollar test met (1 = yes)",
+    "value": {
+     "op": "var",
+     "name": "meets_amount"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Transaction test met (1 = yes; only New York has one here)",
+    "value": {
+     "op": "var",
+     "name": "txn_test"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Collection duty this year (1 = yes)",
+    "value": {
+     "op": "var",
+     "name": "triggered_num"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Physical presence in the state (1 = yes)",
+    "value": {
+     "op": "var",
+     "name": "physical_num"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Estimated tax on sales taken since the line was crossed",
+    "value": {
+     "op": "var",
+     "name": "exposure"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "In {state_label|raw} this run compares {measured|usd} of sales with a {threshold|usd} threshold, and {includable|usd} of that counts after the marketplace and resale deductions this state allows."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "eq",
+       "left": {
+        "op": "var",
+        "name": "over_by"
+       },
+       "right": {
+        "op": "const",
+        "value": 0
+       }
+      },
+      {
+       "op": "eq",
+       "left": {
+        "op": "var",
+        "name": "headroom"
+       },
+       "right": {
+        "op": "const",
+        "value": 0
+       }
+      }
+     ]
+    },
+    "text": "Exactly at the line: this state measures 'more than' the threshold, so the same number that triggers in Illinois or Colorado is still under the line here."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "prior_only"
+     },
+     "right": {
+      "op": "const",
+      "value": 1
+     }
+    },
+    "text": "This state measures the prior calendar year (Texas: the prior twelve months), so growth in the current year does not count toward the line yet."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "NY"
+     }
+    },
+    "text": "New York needs both legs of the test: more than $500,000 of receipts and more than 100 sales in the four sales-tax quarters. A big order count decides it as much as revenue does, and registration is due within 30 days with collection starting 20 days after."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "IL"
+     }
+    },
+    "text": "Illinois removed its 200-transaction test on January 1, 2026 and measures a rolling four quarters; from that date an undetermined destination is taxed at 15%, which makes the address field on every order a tax risk."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "UT"
+     }
+    },
+    "text": "Utah dropped the 200-transaction test on July 1, 2025 (2025 SB 47), so a transaction count no longer triggers anything here."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "SD"
+     }
+    },
+    "text": "South Dakota gives at least 30 days: register by the first day of the month that starts 30 days after the line is crossed, so a May 28 crossing collects July 1."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "CO"
+     }
+    },
+    "text": "Colorado starts collection on the first day of the month at least 90 days after the line is crossed, and an unregistered seller still owes the notice rules."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "TX"
+     }
+    },
+    "text": "Texas requires the permit by the first day of the fourth month after the month the line was crossed, and a single local rate of 1.75% is available to remote sellers."
+   },
+   {
+    "when": {
+     "op": "eq",
+     "left": {
+      "op": "var",
+      "name": "state"
+     },
+     "right": {
+      "op": "const",
+      "value": "AL"
+     }
+    },
+    "text": "Alabama counts direct retail sales only: wholesale sales with a resale certificate and marketplace sales collected under the SSUT program come out of the $250,000 base."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "over_by"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "This business is {over_by|usd} above the line, so registration is due now even though a transaction count may still be low."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "eq",
+       "left": {
+        "op": "var",
+        "name": "over_by"
+       },
+       "right": {
+        "op": "const",
+        "value": 0
+       }
+      },
+      {
+       "op": "gt",
+       "left": {
+        "op": "var",
+        "name": "headroom"
+       },
+       "right": {
+        "op": "const",
+        "value": 0
+       }
+      }
+     ]
+    },
+    "text": "{headroom|usd} of additional sales would still fit under the line in this state for the measurement window shown."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "physical_presence"
+    },
+    "text": "A warehouse, a 3PL holding your inventory or an employee in the state creates a physical presence, and that duty does not wait for any dollar line."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "exposure"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "At {avg_rate_pct|raw}% average combined rate, {untaxed_sales|usd} of sales taken since the line was crossed puts about {exposure|usd} of tax at risk before penalties and interest."
+   }
+  ],
+  "caution": {
+   "text": "This compares your numbers with published state thresholds as of November 30, 2026. It is not tax advice. Measurement windows, includable sales, marketplace rules and registration dates differ by state and by facts, and the nine states here are the ones read from the department of revenue this run. Confirm with the state agency or a tax professional before you register or stop collecting."
+  }
+ },
+ "sources": [
+  {
+   "label": "Alabama Department of Revenue — remote seller FAQ ($250,000 of retail sales the previous calendar year)",
+   "url": "https://www.revenue.alabama.gov/faqs/are-all-remote-sellers-required-to-register-in-alabama/"
+  },
+  {
+   "label": "Alabama Rule 810-6-2-.90.03 — simplified sellers use tax ($250,000 previous-year base)",
+   "url": "https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-2-.90.03.pdf"
+  },
+  {
+   "label": "Alabama — Simplified Sellers Use Tax (flat 8%, 2% discount, payment by the 20th)",
+   "url": "https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/"
+  },
+  {
+   "label": "California CDTFA — Wayfair and the $500,000 threshold (AB 147)",
+   "url": "https://cdtfa.ca.gov/industry/wayfair/general-information.htm"
+  },
+  {
+   "label": "California RTC 6203(c)(4)(A) — $500,000 of total combined sales",
+   "url": "https://cdtfa.ca.gov/lawguides/vol1/sutl/6203.html"
+  },
+  {
+   "label": "Colorado Department of Revenue — out-of-state businesses ($100,000 and the 90-day rule)",
+   "url": "https://tax.colorado.gov/out-of-state-businesses"
+  },
+  {
+   "label": "Illinois FY 2026-12 — 200-transaction test removed, 15% undetermined rate from 2026-01-01",
+   "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-12.html"
+  },
+  {
+   "label": "Illinois GIL ST 26-0019 — rolling four quarters, resale sales excluded",
+   "url": "https://tax.illinois.gov/content/dam/soi/en/web/taxarchive/research/legal/letter-rulings/sales-tax/2026/st26-0019-gil.pdf"
+  },
+  {
+   "label": "Mississippi Department of Revenue — business tax FAQ ($250,000 over any twelve months)",
+   "url": "https://www.dor.ms.gov/business/business-tax-frequently-asked-questions"
+  },
+  {
+   "label": "New York Department of Taxation and Finance — nexus and registration ($500,000 and 100 sales)",
+   "url": "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm"
+  },
+  {
+   "label": "South Dakota Department of Revenue — sales and use tax ($100,000, 30 days)",
+   "url": "https://dor.sd.gov/businesses/taxes/sales-use-tax/"
+  },
+  {
+   "label": "Texas Comptroller — remote sellers ($500,000, first day of the fourth month)",
+   "url": "https://comptroller.texas.gov/taxes/sales/remote-sellers.php"
+  },
+  {
+   "label": "Utah State Tax Commission — out-of-state sellers ($100,000; 200-transaction test ended 2025-07-01)",
+   "url": "https://tax.utah.gov/business/sales-tax/other-sales-tax/out-of-state-remote-sellers/"
+  },
+  {
+   "label": "South Dakota v. Wayfair, 138 S. Ct. 2080 (2018)",
+   "url": "https://www.govinfo.gov/content/pkg/USREPORTS-138/pdf/USREPORTS-138-2080.pdf"
+  }
+ ],
+ "footnote": "Thresholds and measurement windows read from the nine state revenue pages above on 2026-11-30. No federal sales-tax threshold exists; a state that is not in this list is not covered here. The exposure figure uses the average rate you type and ignores lookback periods, penalties and voluntary disclosure.",
+ "test_vectors": [
+  {
+   "name": "V1 New York, $680,000 and 380 sales: both legs met",
+   "inputs": {
+    "state": "NY",
+    "sales_prior_year": 680000,
+    "sales_current_year": 710000,
+    "txn_count": 380,
+    "marketplace_share_pct": 40,
+    "marketplace_collects": true,
+    "resale_share_pct": 10,
+    "physical_presence": false,
+    "untaxed_sales": 40000,
+    "avg_rate_pct": 8.875
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 500000.0,
+     "measured": 710000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 710000.0,
+     "over_by": 210000.0,
+     "headroom": 0.0,
+     "meets_amount": 1,
+     "txn_test": 1,
+     "triggered_num": 1,
+     "physical_num": 0,
+     "exposure": 3550.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "NY counts marketplace sales in the base, so the $710,000 stands; 380 sales clears the 100-sale leg."
+  },
+  {
+   "name": "V2 New York, $520,000 but only 90 sales: the count leg fails",
+   "inputs": {
+    "state": "NY",
+    "sales_prior_year": 460000,
+    "sales_current_year": 520000,
+    "txn_count": 90,
+    "marketplace_share_pct": 0,
+    "marketplace_collects": false,
+    "resale_share_pct": 0,
+    "physical_presence": false,
+    "untaxed_sales": 0,
+    "avg_rate_pct": 8.875
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 500000.0,
+     "measured": 520000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 520000.0,
+     "over_by": 20000.0,
+     "headroom": 0.0,
+     "meets_amount": 1,
+     "txn_test": 0,
+     "triggered_num": 0,
+     "physical_num": 0,
+     "exposure": 0.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Over the money, under the count: no duty. This is the trap in New York."
+  },
+  {
+   "name": "V3 Alabama, $260,000 with 45% marketplace and 15% resale: base falls to $104,000",
+   "inputs": {
+    "state": "AL",
+    "sales_prior_year": 260000,
+    "sales_current_year": 240000,
+    "txn_count": 900,
+    "marketplace_share_pct": 45,
+    "marketplace_collects": true,
+    "resale_share_pct": 15,
+    "physical_presence": false,
+    "untaxed_sales": 0,
+    "avg_rate_pct": 9.29
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 250000.0,
+     "measured": 260000.0,
+     "mp_ded": 117000.0,
+     "resale_ded": 39000.0,
+     "includable": 104000.0,
+     "over_by": 0.0,
+     "headroom": 146000.0,
+     "meets_amount": 0,
+     "txn_test": 1,
+     "triggered_num": 0,
+     "physical_num": 0,
+     "exposure": 0.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Alabama measures the prior year, takes out SSUT marketplace sales and resale-certificate wholesale."
+  },
+  {
+   "name": "V4 Illinois, $100,000 exactly: the threshold is met at $100,000, not above it",
+   "inputs": {
+    "state": "IL",
+    "sales_prior_year": 80000,
+    "sales_current_year": 100000,
+    "txn_count": 40,
+    "marketplace_share_pct": 0,
+    "marketplace_collects": false,
+    "resale_share_pct": 0,
+    "physical_presence": false,
+    "untaxed_sales": 12000,
+    "avg_rate_pct": 8.85
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 100000.0,
+     "measured": 100000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 100000.0,
+     "over_by": 0.0,
+     "headroom": 0.0,
+     "meets_amount": 1,
+     "txn_test": 1,
+     "triggered_num": 1,
+     "physical_num": 0,
+     "exposure": 1062.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Illinois says $100,000 or more, so hitting the number triggers; the 200-sale test is gone."
+  },
+  {
+   "name": "V5 Texas, $480,000 prior year: under the $500,000 safe harbour",
+   "inputs": {
+    "state": "TX",
+    "sales_prior_year": 480000,
+    "sales_current_year": 620000,
+    "txn_count": 1200,
+    "marketplace_share_pct": 30,
+    "marketplace_collects": true,
+    "resale_share_pct": 5,
+    "physical_presence": false,
+    "untaxed_sales": 0,
+    "avg_rate_pct": 8.2
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 500000.0,
+     "measured": 480000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 480000.0,
+     "over_by": 0.0,
+     "headroom": 20000.0,
+     "meets_amount": 0,
+     "txn_test": 1,
+     "triggered_num": 0,
+     "physical_num": 0,
+     "exposure": 0.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Texas measures the prior twelve months, so a strong current year does not trigger yet."
+  },
+  {
+   "name": "V6 California, $500,000 exactly: the threshold is exceeded only above it",
+   "inputs": {
+    "state": "CA",
+    "sales_prior_year": 450000,
+    "sales_current_year": 500000,
+    "txn_count": 300,
+    "marketplace_share_pct": 20,
+    "marketplace_collects": true,
+    "resale_share_pct": 10,
+    "physical_presence": false,
+    "untaxed_sales": 0,
+    "avg_rate_pct": 9.5
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 500000.0,
+     "measured": 500000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 500000.0,
+     "over_by": 0.0,
+     "headroom": 0.0,
+     "meets_amount": 0,
+     "txn_test": 1,
+     "triggered_num": 0,
+     "physical_num": 0,
+     "exposure": 0.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "California is 'exceed $500,000', so $500,000 flat is under the line."
+  },
+  {
+   "name": "V7 Mississippi, $260,000 of total receipts including wholesale and exempt",
+   "inputs": {
+    "state": "MS",
+    "sales_prior_year": 260000,
+    "sales_current_year": 200000,
+    "txn_count": 150,
+    "marketplace_share_pct": 30,
+    "marketplace_collects": true,
+    "resale_share_pct": 20,
+    "physical_presence": false,
+    "untaxed_sales": 25000,
+    "avg_rate_pct": 7.0
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 250000.0,
+     "measured": 260000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 260000.0,
+     "over_by": 10000.0,
+     "headroom": 0.0,
+     "meets_amount": 1,
+     "txn_test": 1,
+     "triggered_num": 1,
+     "physical_num": 0,
+     "exposure": 1750.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Mississippi counts gross receipts, so the marketplace and resale shares stay in the base."
+  },
+  {
+   "name": "V8 Utah, $140,000 with 3PL stock: physical presence decides it",
+   "inputs": {
+    "state": "UT",
+    "sales_prior_year": 140000,
+    "sales_current_year": 90000,
+    "txn_count": 150,
+    "marketplace_share_pct": 10,
+    "marketplace_collects": true,
+    "resale_share_pct": 0,
+    "physical_presence": true,
+    "untaxed_sales": 10000,
+    "avg_rate_pct": 7.75
+   },
+   "expect": {
+    "eligible": true,
+    "values": {
+     "threshold": 100000.0,
+     "measured": 140000.0,
+     "mp_ded": 0.0,
+     "resale_ded": 0.0,
+     "includable": 140000.0,
+     "over_by": 40000.0,
+     "headroom": 0.0,
+     "meets_amount": 1,
+     "txn_test": 1,
+     "triggered_num": 1,
+     "physical_num": 1,
+     "exposure": 775.0
+    },
+    "tolerance": 0.02
+   },
+   "note": "Over the line on dollars, and the 3PL stock is a duty of its own."
+  }
+ ]
+}
