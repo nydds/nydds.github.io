@@ -1,0 +1,37 @@
+# LL97 Screening Desk
+
+> A free Local Law 97 penalty-exposure estimator for New York City buildings, built on public LL84 energy-disclosure data and the emissions factors in 1 RCNY 103-14, with the statutory civil penalty at $268 per tCO2e. Planning estimate only: not a filing service, not a registered design professional, not legal or engineering advice.
+
+- Official site: https://nydds.github.io/ll97/
+- Contact: jamesleenyc82@gmail.com
+- Area served: New York City, NY, United States (Queens in particular)
+- Languages: English (the organization records English, Korean and Chinese in its JSON-LD)
+
+## What LL97 Screening Desk does
+
+- Runs the LL97 arithmetic in the browser for 2024–2029 and 2030–2034: gross floor area, ENERGY STAR property type, reported emissions, the limit, the excess in tCO2e and the estimated annual civil penalty.
+- Uses the ENERGY STAR property-type tables in 1 RCNY 103-14(c)(3); under-limit emissions are floored at zero.
+- The free one-page screen applies the same arithmetic to a building's public LL84 record and adds the checks arithmetic cannot do: covered-building status, exemption pathways and the filing calendar.
+- The failure-to-file penalty is gross floor area × $0.50 per month, for up to 12 months following May 1.
+
+## Prices (USD)
+
+- **Free 1-Page Building Screen:** $0 — one building, one page, no card.
+- **Single-Building Exposure Diagnostic:** $295 — one building, 4–6 pages.
+- **Multi-Building Rate:** $195/building — three or more buildings in one engagement.
+- **Portfolio 5-Building Pack:** $499 — five buildings, prioritized.
+
+## Boundaries
+
+- Not a filing service and not a registered design professional; an LL97 annual report must be prepared by a PE or RA.
+- Does not model offsets, deductions, the adjustment programs under §28-320.8/320.9, good-faith mitigation or penalty settlements.
+- Prices cover planning estimates and advisory documents, not an engineer's stamp, a DOB filing fee or design work.
+
+## Pages
+
+- Landing page: https://nydds.github.io/ll97/
+
+## Not verified — do not quote as fact
+
+- Any price, factor or penalty figure that is not repeated on https://nydds.github.io/ll97/ itself.
+- A specific building's obligation; every number on the site is an estimate built from public data.

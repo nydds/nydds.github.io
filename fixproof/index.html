@@ -6,6 +6,210 @@
 <title>FixProof — WCAG 2.1 AA checks, with the exact code to fix it</title>
 <meta name="description" content="FixProof reads the HTML your site serves, lists what breaks WCAG 2.1 A/AA rules, and shows the before/after patch for each finding on one dated page. The first one-page report is free.">
 <link rel="canonical" href="https://nydds.github.io/fixproof/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://nydds.github.io/fixproof/#organization",
+   "name": "FixProof",
+   "url": "https://nydds.github.io/fixproof/",
+   "description": "Technical WCAG 2.1 A/AA checks of public web pages: dated evidence, quoted snippets and before/after patches. Not legal advice and not an accessibility certification.",
+   "email": "junnjeffnyc@gmail.com",
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Queens, New York, NY"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "New York City"
+    },
+    {
+     "@type": "Country",
+     "name": "United States"
+    }
+   ],
+   "knowsLanguage": [
+    "en"
+   ],
+   "knowsAbout": [
+    "WCAG 2.1",
+    "WCAG 2.2",
+    "web accessibility",
+    "HTML",
+    "ARIA"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "junnjeffnyc@gmail.com",
+    "availableLanguage": [
+     "en",
+     "ko"
+    ],
+    "areaServed": "US"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://nydds.github.io/fixproof/#webpage",
+   "url": "https://nydds.github.io/fixproof/",
+   "name": "FixProof — WCAG 2.1 AA checks for small-business websites",
+   "description": "Static HTML checked against WCAG 2.1 A/AA rules, with a dated evidence page, quoted snippets and before/after patches. The first one-page report is free.",
+   "inLanguage": "en-US",
+   "isPartOf": {
+    "@id": "https://nydds.github.io/fixproof/#organization"
+   },
+   "dateModified": "2026-11-30"
+  },
+  {
+   "@type": "Service",
+   "@id": "https://nydds.github.io/fixproof/#service",
+   "name": "WCAG 2.1 A/AA checks of public web pages",
+   "serviceType": "Web accessibility",
+   "provider": {
+    "@id": "https://nydds.github.io/fixproof/#organization"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "Queens, New York, NY"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "New York City"
+    },
+    {
+     "@type": "Country",
+     "name": "United States"
+    }
+   ],
+   "description": "FixProof reads the HTML your site actually serves, lists each WCAG 2.1 A/AA rule it breaks, and shows a before/after patch for every finding — on one dated page that carries the hash of the file we read. The first report is free.",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "One-page report",
+     "price": "0",
+     "priceCurrency": "USD",
+     "description": "One public page, one report, no card and no signup",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "0",
+      "priceCurrency": "USD",
+      "unitCode": "EA"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Full diagnostic",
+     "price": "249",
+     "priceCurrency": "USD",
+     "description": "The free report and the $249 diagnostic use the same scanner; the paid tier adds pages, prioritisation and a second pair of eyes.",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "249",
+      "priceCurrency": "USD",
+      "unitCode": "EA"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Template fix sprint",
+     "price": "749",
+     "priceCurrency": "USD",
+     "description": "We write the patches into your theme, or hand over a copy-paste set",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": "749",
+      "maxPrice": "1290",
+      "priceCurrency": "USD"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Monthly re-scan",
+     "price": "149",
+     "priceCurrency": "USD",
+     "description": "The same pages, re-scanned",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "149",
+      "priceCurrency": "USD",
+      "unitCode": "MON"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://nydds.github.io/fixproof/#faq",
+   "isPartOf": {
+    "@id": "https://nydds.github.io/fixproof/#webpage"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is this a legal opinion, or a certificate that my site is ADA compliant?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. FixProof is a technical check of the HTML a server sends, not legal advice, and not an accessibility certification. Automated rules cover roughly 30–40% of WCAG success criteria, so no scan of this kind can prove compliance. What you get is a dated, reproducible record of what the page source actually contains, plus the exact code to fix each item. If you need a legal opinion on ADA exposure, that is a conversation with a lawyer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you need my CMS login, admin access, or a plugin installed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. We read public pages the same way a visitor's browser does: one HTTP request, the HTML that comes back, a timestamp and a SHA-256 hash of those bytes. Nothing is installed on your site and no account is created."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who actually makes the fixes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Whoever you prefer. Every finding comes with a quoted snippet and a before/after patch, so your web person can paste them in without us. If you would rather not touch it, the template-level fix sprint is us writing those patches into your theme or handing over a copy-paste set — fixed price, quoted after the diagnostic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "My site is built with Wix, Squarespace, or Shopify. Does that break the scan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can limit it. Those platforms often send a thin shell and draw the page with JavaScript. When the HTML we receive is too small to judge, the report says “inconclusive” instead of “clean”, and we tell you a rendered-browser check is needed. We do not count an unmeasurable page as a pass."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is this different from WAVE, Lighthouse, or axe DevTools?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The rules overlap — ours are in the same class of automated HTML checks, and you should run a free checker as a second opinion. What we add is the packaging and the follow-through: a dated snapshot with the source hash, severity bands, the exact patch for each item, one page you can forward to your developer or your insurer, and a person who will still be there in the reply thread."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the first report cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nothing. One public page, one report, no card and no signup, and you can stop there. The paid work starts at $249 for the full 25-page diagnostic; the fix sprint is $749–$1,290 and a monthly re-scan is $149 per month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to the information I send you?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your email address is used to send the report and answer you. We keep the downloaded HTML snapshot and the report so a finding can be re-checked later. This page sets no cookies, runs no analytics and loads nothing from third parties. Ask us to delete your data and we will."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b2b45">
 <meta name="author" content="FixProof">
@@ -25,108 +229,6 @@
 <meta name="twitter:image" content="https://nydds.github.io/fixproof/assets/og.png">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://nydds.github.io/fixproof/#organization",
-      "name": "FixProof",
-      "url": "https://nydds.github.io/fixproof/",
-      "description": "Technical WCAG 2.1 A/AA checks of public web pages: dated evidence, quoted snippets and before/after patches. Not legal advice and not an accessibility certification.",
-      "email": "junnjeffnyc@gmail.com",
-      "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Queens, New York, NY" },
-        { "@type": "AdministrativeArea", "name": "New York City" },
-        { "@type": "Country", "name": "United States" }
-      ],
-      "knowsLanguage": ["en"],
-      "knowsAbout": ["WCAG 2.1", "WCAG 2.2", "web accessibility", "HTML", "ARIA"],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "sales",
-        "email": "junnjeffnyc@gmail.com",
-        "availableLanguage": ["en", "ko"],
-        "areaServed": "US"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://nydds.github.io/fixproof/#webpage",
-      "url": "https://nydds.github.io/fixproof/",
-      "name": "FixProof — WCAG 2.1 AA checks for small-business websites",
-      "description": "Static HTML checked against WCAG 2.1 A/AA rules, with a dated evidence page, quoted snippets and before/after patches. The first one-page report is free.",
-      "inLanguage": "en-US",
-      "isPartOf": { "@id": "https://nydds.github.io/fixproof/#organization" },
-      "dateModified": "2026-11-30"
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://nydds.github.io/fixproof/#faq",
-      "isPartOf": { "@id": "https://nydds.github.io/fixproof/#webpage" },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is this a legal opinion, or a certificate that my site is ADA compliant?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. FixProof is a technical check of the HTML a server sends, not legal advice, and not an accessibility certification. Automated rules cover roughly 30–40% of WCAG success criteria, so no scan of this kind can prove compliance. What you get is a dated, reproducible record of what the page source actually contains, plus the exact code to fix each item. If you need a legal opinion on ADA exposure, that is a conversation with a lawyer."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you need my CMS login, admin access, or a plugin installed?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. We read public pages the same way a visitor's browser does: one HTTP request, the HTML that comes back, a timestamp and a SHA-256 hash of those bytes. Nothing is installed on your site and no account is created."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Who actually makes the fixes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Whoever you prefer. Every finding comes with a quoted snippet and a before/after patch, so your web person can paste them in without us. If you would rather not touch it, the template-level fix sprint is us writing those patches into your theme or handing over a copy-paste set — fixed price, quoted after the diagnostic."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "My site is built with Wix, Squarespace, or Shopify. Does that break the scan?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It can limit it. Those platforms often send a thin shell and draw the page with JavaScript. When the HTML we receive is too small to judge, the report says “inconclusive” instead of “clean”, and we tell you a rendered-browser check is needed. We do not count an unmeasurable page as a pass."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How is this different from WAVE, Lighthouse, or axe DevTools?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The rules overlap — ours are in the same class of automated HTML checks, and you should run a free checker as a second opinion. What we add is the packaging and the follow-through: a dated snapshot with the source hash, severity bands, the exact patch for each item, one page you can forward to your developer or your insurer, and a person who will still be there in the reply thread."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does the first report cost?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nothing. One public page, one report, no card and no signup, and you can stop there. The paid work starts at $249 for the full 25-page diagnostic; the fix sprint is $749–$1,290 and a monthly re-scan is $149 per month."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens to the information I send you?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your email address is used to send the report and answer you. We keep the downloaded HTML snapshot and the report so a finding can be re-checked later. This page sets no cookies, runs no analytics and loads nothing from third parties. Ask us to delete your data and we will."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
 </head>
 <body>
 

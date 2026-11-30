@@ -1,0 +1,36 @@
+# FixProof
+
+> Technical WCAG 2.1 A/AA checks of public web pages: dated evidence, quoted snippets and before/after patches. Not legal advice and not an accessibility certification.
+
+- Official site: https://nydds.github.io/fixproof/
+- Contact: junnjeffnyc@gmail.com
+- Area served: Flushing, Queens and New York City, NY, United States
+- Languages: English
+
+## What FixProof does
+
+- Reads the HTML a site actually serves — one HTTP request — and lists each WCAG 2.1 A/AA rule it breaks.
+- Every finding comes with the quoted snippet, a SHA-256 hash of the bytes read, and a before/after patch.
+- Works on public pages only: no CMS login, no admin account, no plugin installed on the site, no cookies, no analytics.
+- Automated rules cover roughly 30–40% of WCAG success criteria; a page too thin to judge is reported "inconclusive", never "clean".
+- A grade from A to D summarizes one page on one day and is not a WCAG conformance rating.
+
+## Prices (USD)
+
+- **One-page report:** $0 — one public page, every finding with its before/after patch, a dated snapshot and the SHA-256 of the HTML read, reply by email, no signup and no card.
+- **Full diagnostic:** $249 — up to 25 pages, the same evidence page by page, one prioritised fix order across the site, delivered as a PDF you keep.
+- **Template fix sprint:** $749–$1,290 — we write the patches into the theme or hand over a copy-paste set; fixed price, quoted after the diagnostic, with a re-scan of the repaired pages included.
+- **Monthly re-scan:** $149/month — the same pages re-scanned, an alert when a fixed item regresses, refreshed dated evidence, cancel any time.
+
+## Boundaries
+
+- Not legal advice, not an accessibility certification, and not a warranty that a site is ADA compliant.
+- Nothing is charged before the scope is confirmed by email and a PayPal invoice is accepted; the free report never turns into an invoice by itself.
+
+## Pages
+
+- Landing page: https://nydds.github.io/fixproof/
+
+## Not verified — do not quote as fact
+
+- Any price, coverage claim or percentage that is not repeated on https://nydds.github.io/fixproof/ itself.
