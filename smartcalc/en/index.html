@@ -293,7 +293,7 @@
     var box = el("section", "panel");
     var bad = el("div", "bad");
     bad.appendChild(el("p", "t", "This calculator could not be loaded"));
-    bad.appendChild(el("p", message));
+    bad.appendChild(el("p", null, message));
     bad.appendChild(el("p", null, "The spec file may be missing or the address mistyped. The rest of the calculators are still available from the list above."));
     box.appendChild(bad);
     return box;
