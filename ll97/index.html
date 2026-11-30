@@ -6,14 +6,7 @@
 <title>LL97 Penalty Exposure Estimator — NYC Local Law 97 limit and fine, in one screen</title>
 <meta name="description" content="Enter gross floor area, property use and current emissions from your LL84 filing. Get the Local Law 97 emissions limit and the estimated annual civil penalty for 2024–2029 and 2030–2034, at the statutory $268 per tCO2e. Planning estimate screening, not a filing.">
 <link rel="canonical" href="https://nydds.github.io/ll97/">
-<!--
-  DRAFT BRANCH GATE (nina/ll97-landing-draft, 2026-11-30)
-  noindex,nofollow is deliberate: this page is not approved for search indexing until Jeff
-  confirms (1) the intake email address, (2) the public price list, (3) the merge of this
-  branch into main. To open indexing after that sign-off, change the content below to
-  "index,follow,max-image-preview:large" in the same commit that removes this comment.
--->
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b2b45">
 <meta name="author" content="LL97 Screening Desk">
 <meta property="og:type" content="website">
@@ -36,7 +29,7 @@
       "name": "LL97 Screening Desk",
       "url": "https://nydds.github.io/ll97/",
       "description": "Planning-estimate screening of New York City Local Law 97 emissions-limit exposure, calculated from public LL84 energy-disclosure data and the emissions factors in 1 RCNY 103-14. Not a filing service, not a registered design professional, not legal or engineering advice.",
-      "email": "intake@example-ll97-desk.invalid",
+      "email": "junnjeffnyc@gmail.com",
       "areaServed": [
         { "@type": "AdministrativeArea", "name": "New York City, NY" },
         { "@type": "AdministrativeArea", "name": "Queens, New York, NY" }
@@ -305,13 +298,10 @@
   .panel.no{border-top:4px solid var(--red)}
 
   /* faq */
-  details{border:1px solid var(--line); border-radius:8px; background:#fff; padding:0; margin:0 0 10px}
-  details summary{cursor:pointer; padding:14px 16px; font-weight:650; color:var(--navy); list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+"; float:right; color:var(--muted); font-weight:700}
-  details[open] summary::after{content:"–"}
-  details .body{padding:0 16px 15px; font-size:15.5px; color:#2c3a46}
-  details .body p{margin:0 0 8px}
+  dl.faq{margin:0}
+  dl.faq dt{background:#fff; border:1px solid var(--line); border-bottom:0; border-radius:8px 8px 0 0; padding:13px 16px; font-weight:650; color:var(--navy)}
+  dl.faq dd{background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 8px 8px; margin:0 0 10px; padding:12px 16px 15px; font-size:15.5px; color:#2c3a46}
+  dl.faq dd p{margin:0}
 
   /* sources + footer */
   .sources{font-size:14px; color:#33424e}
@@ -323,6 +313,8 @@
   .cta{background:var(--white); border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow)}
   .cta h2{margin-top:0}
   .cta .addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; background:#eef2f6; padding:2px 6px; border-radius:4px}
+  .cta .btn-email{display:inline-block; margin-top:2px; padding:11px 18px; background:var(--navy); color:#fff; border-radius:8px; text-decoration:none; font-weight:650}
+  .cta .btn-email:hover{background:var(--navy-2); color:#fff}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.92em; background:#eef2f6; padding:1px 4px; border-radius:3px}
   .muted{color:var(--muted)}
   .nowrap{white-space:nowrap}
@@ -480,6 +472,7 @@
         </div>
       </div>
       <p class="calc-note">Prices are for planning estimates and advisory documents. They do not include an engineer's stamp, a DOB filing fee, or design work — and no fee we charge gets your report filed. If you need the filing itself, we will tell you what to ask a PE/RA for and introduce you at no charge.</p>
+      <p class="calc-note"><strong>How you pay.</strong> Nothing is charged before you approve it. We confirm the scope by email, then send a PayPal invoice to that address; you pay from your PayPal account, or with a card that PayPal accepts on PayPal's own secure page. There is no card or bank form on this page, we never ask for a bank login or your DOB NOW credentials, and the free one-page screen stays $0.</p>
     </section>
 
     <!-- ================= DEADLINES ================= -->
@@ -536,7 +529,8 @@
       <div class="cta">
         <h2 id="req-h">Request the free one-page screen</h2>
         <p>Send the building address or borough-block-lot and the year you want screened (for example “CY2025, filed May 2026”). If you already have the LL84 figures, paste gross floor area, property type and total tCO2e and we will check our arithmetic against yours.</p>
-        <p>Intake: <span class="addr">intake@example-ll97-desk.invalid</span></p>
+        <p>Intake: <a class="addr" href="mailto:junnjeffnyc@gmail.com?subject=LL97%20free%20one-page%20screen%20request">junnjeffnyc@gmail.com</a> — or press the button, which opens a message with the address and the five fields already filled in.</p>
+        <p><a class="btn-email" href="mailto:junnjeffnyc@gmail.com?subject=LL97%20free%20one-page%20screen%20request&amp;body=Building%20address%20or%20BBL%3A%0AYear%20to%20screen%3A%0AGross%20floor%20area%20(sq%20ft)%3A%0AProperty%20use%3A%0AReported%20emissions%20(tCO2e)%3A%0A">Email the screen request</a></p>
         <p class="muted" style="font-size:14px">Two buildings or twenty, the first screen is free. We reply with the page, not with a meeting invitation.</p>
       </div>
     </section>
@@ -545,45 +539,24 @@
     <section id="faq">
       <h2>Questions owners actually ask</h2>
 
-      <details>
-        <summary>Are you filing my LL97 report, or certifying it?</summary>
-        <div class="body"><p>No. A NYC Local Law 97 annual emissions report must be prepared by a registered design professional (PE or RA), and we are neither. Everything on this page is a planning estimate built from public data. We do not file with DOB, we do not certify, and we do not represent you before the Department.</p></div>
-      </details>
-
-      <details>
-        <summary>Where do the limit factors and the penalty number come from?</summary>
-        <div class="body"><p>The emissions factors are the tables in 1 RCNY 103-14(c)(3): 2024–2029 in subparagraph (i), 2030–2034 in (iii), 2035–2039 in (iv). The civil penalty is the difference between the building emissions limit and reported emissions, multiplied by $268, as set out in the Administrative Code and restated in DOB's February 2026 enforcement presentation. The calculator applies those numbers exactly; it does not model offsets, deductions, adjustments or penalty mitigation.</p></div>
-      </details>
-
-      <details>
-        <summary>Which numbers do I type in?</summary>
-        <div class="body"><p>Three: gross floor area in square feet, the ENERGY STAR Portfolio Manager property type that best describes the building, and total location-based emissions in tCO2e for the reported year. All three are on your LL84 benchmarking submission, which you filed by May 1. If you only have intensity in kg CO2e per square foot, multiply it by the floor area and divide by 1,000.</p></div>
-      </details>
-
-      <details>
-        <summary>How accurate is the estimate?</summary>
-        <div class="body"><p>The arithmetic is exact; the inputs decide the rest. LL84 is self-reported and covers the prior calendar year, so a 2026 screen usually uses CY2024 or CY2025 data. A building's real limit also depends on how floor area is split between uses, on any DOB adjustments, and on whether the building is exempt. Treat the number as the size of the problem, not as a bill you have received.</p></div>
-      </details>
-
-      <details>
-        <summary>My building is rent-regulated, NYCHA, HDFC or a house of worship. Does this apply?</summary>
-        <div class="body"><p>Usually not the Article 320 annual limit. DOB's enforcement material lists exemptions and separate pathways: rent-regulated buildings above 35 percent regulated units, houses of worship, NYCHA, city buildings, HDFC and project-based federal housing follow other tracks, and buildings under 35 percent rent-regulated have a later first report. LL84 in particular carries no rent-regulation flag, so the exemption check has to be done by hand. That check is the first thing we do in the paid screen.</p></div>
-      </details>
-
-      <details>
-        <summary>What is the penalty if I simply do not file?</summary>
-        <div class="body"><p>Gross floor area multiplied by $0.50, for each month the report is not submitted within the 12 months following May 1, including the 60 days after the deadline. On a 25,000 square foot building that is $12,500 a month, up to $150,000 for a full year. This penalty runs separately from the over-limit penalty and does not require anyone to look at your energy use.</p></div>
-      </details>
-
-      <details>
-        <summary>What changes in 2030?</summary>
-        <div class="body"><p>The 2030–2034 factors are much tighter than the 2024–2029 ones: an office falls from 0.00758 to 0.002690852 tCO2e per square foot, multifamily from 0.00675 to 0.003346640. A building that is comfortably under today's limit can be over the 2030 limit without changing anything. The calculator shows both periods so you can see the gap rather than discover it in a filing year.</p></div>
-      </details>
-
-      <details>
-        <summary>What do I send you, and what do I get back?</summary>
-        <div class="body"><p>Your address or borough-block-lot, and the year you want screened. We pull the public LL84 record, check whether the building is covered and whether an exemption is likely, and return one page with the limit, the excess, the annual exposure for each compliance period and a short list of what to verify before spending money. The first page is free.</p></div>
-      </details>
+      <dl class="faq">
+        <dt>Are you filing my LL97 report, or certifying it?</dt>
+        <dd><p>No. A NYC Local Law 97 annual emissions report must be prepared by a registered design professional (PE or RA), and we are neither. Everything on this page is a planning estimate built from public data. We do not file with DOB, we do not certify, and we do not represent you before the Department.</p></dd>
+        <dt>Where do the limit factors and the penalty number come from?</dt>
+        <dd><p>The emissions factors are the tables in 1 RCNY 103-14(c)(3): 2024–2029 in subparagraph (i), 2030–2034 in (iii), 2035–2039 in (iv). The civil penalty is the difference between the building emissions limit and reported emissions, multiplied by $268, as set out in the Administrative Code and restated in DOB's February 2026 enforcement presentation. The calculator applies those numbers exactly; it does not model offsets, deductions, adjustments or penalty mitigation.</p></dd>
+        <dt>Which numbers do I type in?</dt>
+        <dd><p>Three: gross floor area in square feet, the ENERGY STAR Portfolio Manager property type that best describes the building, and total location-based emissions in tCO2e for the reported year. All three are on your LL84 benchmarking submission, which you filed by May 1. If you only have intensity in kg CO2e per square foot, multiply it by the floor area and divide by 1,000.</p></dd>
+        <dt>How accurate is the estimate?</dt>
+        <dd><p>The arithmetic is exact; the inputs decide the rest. LL84 is self-reported and covers the prior calendar year, so a 2026 screen usually uses CY2024 or CY2025 data. A building's real limit also depends on how floor area is split between uses, on any DOB adjustments, and on whether the building is exempt. Treat the number as the size of the problem, not as a bill you have received.</p></dd>
+        <dt>My building is rent-regulated, NYCHA, HDFC or a house of worship. Does this apply?</dt>
+        <dd><p>Usually not the Article 320 annual limit. DOB's enforcement material lists exemptions and separate pathways: rent-regulated buildings above 35 percent regulated units, houses of worship, NYCHA, city buildings, HDFC and project-based federal housing follow other tracks, and buildings under 35 percent rent-regulated have a later first report. LL84 in particular carries no rent-regulation flag, so the exemption check has to be done by hand. That check is the first thing we do in the paid screen.</p></dd>
+        <dt>What is the penalty if I simply do not file?</dt>
+        <dd><p>Gross floor area multiplied by $0.50, for each month the report is not submitted within the 12 months following May 1, including the 60 days after the deadline. On a 25,000 square foot building that is $12,500 a month, up to $150,000 for a full year. This penalty runs separately from the over-limit penalty and does not require anyone to look at your energy use.</p></dd>
+        <dt>What changes in 2030?</dt>
+        <dd><p>The 2030–2034 factors are much tighter than the 2024–2029 ones: an office falls from 0.00758 to 0.002690852 tCO2e per square foot, multifamily from 0.00675 to 0.003346640. A building that is comfortably under today's limit can be over the 2030 limit without changing anything. The calculator shows both periods so you can see the gap rather than discover it in a filing year.</p></dd>
+        <dt>What do I send you, and what do I get back?</dt>
+        <dd><p>Your address or borough-block-lot, and the year you want screened. We pull the public LL84 record, check whether the building is covered and whether an exemption is likely, and return one page with the limit, the excess, the annual exposure for each compliance period and a short list of what to verify before spending money. The first page is free.</p></dd>
+      </dl>
     </section>
 
     <!-- ================= SOURCES ================= -->
