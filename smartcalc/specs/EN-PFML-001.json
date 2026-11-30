@@ -161,6 +161,17 @@
  ],
  "tables": {},
  "steps": {
+  "rate_frac": {
+   "op": "div",
+   "left": {
+    "op": "var",
+    "name": "rate_pct"
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
   "app_raw": {
    "op": "min",
    "values": [
@@ -526,7 +537,7 @@
     "label": "Policy pay rate",
     "value": {
      "op": "var",
-     "name": "rate_pct"
+     "name": "rate_frac"
     },
     "format": "pct"
    },
@@ -621,7 +632,7 @@
   ],
   "applied": [
    {
-    "text": "A policy that pays {rate_pct|pct} of normal wages earns {app_pct|pct} of the leave it pays for: 12.5% at half pay, a quarter point for each point above 50%, and 25% at full pay."
+    "text": "A policy that pays {rate_pct|raw}% of normal wages earns {app_pct|pct}% of the leave it pays for: 12.5% at half pay, a quarter point for each point above 50%, and 25% at full pay."
    },
    {
     "when": {
@@ -635,14 +646,14 @@
      "op": "var",
      "name": "premium_mode"
     },
-    "text": "The premium method credits {app_pct|pct} of the premiums paid for the leave - {premium|usd} here - and needs no one to take leave for the credit to exist (section 45S(a)(3)). The same leave cannot be claimed under both methods (Notice 2026-28, Q-7)."
+    "text": "The premium method credits {app_pct|pct}% of the premiums paid for the leave - {premium|usd} here - and needs no one to take leave for the credit to exist (section 45S(a)(3)). The same leave cannot be claimed under both methods (Notice 2026-28, Q-7)."
    },
    {
     "when": {
      "op": "var",
      "name": "wage_mode"
     },
-    "text": "The wage method credits {app_pct|pct} of the leave wages, capped at the employee's normal hourly rate times the hours of leave."
+    "text": "The wage method credits {app_pct|pct}% of the leave wages, capped at the employee's normal hourly rate times the hours of leave."
    },
    {
     "text": "Section 280C, as amended, denies the deduction for the wages or premiums the credit is computed on, so at {fed_rate|raw}% the {credit|usd} credit costs {haircut|usd} of deduction and is worth {net_after|usd}."

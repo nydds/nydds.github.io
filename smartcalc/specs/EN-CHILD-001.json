@@ -137,7 +137,7 @@
   "recap": {
    "type": "map",
    "rows": {
-    "0": 1,
+    "0": 0.0,
     "1": 1,
     "2": 1,
     "3": 1,
@@ -181,17 +181,6 @@
    "else": {
     "op": "const",
     "value": 0.4
-   }
-  },
-  "rate_pct": {
-   "op": "mul",
-   "left": {
-    "op": "var",
-    "name": "rate"
-   },
-   "right": {
-    "op": "const",
-    "value": 100
    }
   },
   "cap": {
@@ -520,7 +509,7 @@
     "label": "Rate on child-care spending (40%, or 50% if small)",
     "value": {
      "op": "var",
-     "name": "rate_pct"
+     "name": "rate"
     },
     "format": "pct"
    },
@@ -607,7 +596,7 @@
   ],
   "applied": [
    {
-    "text": "A five-year average of {gross_receipts|usd} puts this business {esb_label} the $32,000,000 eligible small business line, so child care is credited at {rate_pct|pct} and the 2026 cap is {cap|usd}."
+    "text": "A five-year average of {gross_receipts|usd} puts this business {esb_label} the $32,000,000 eligible small business line, so child care is credited at {rate|pct}% and the 2026 cap is {cap|usd}."
    },
    {
     "when": {
@@ -628,7 +617,7 @@
      "op": "var",
      "name": "recapture_open"
     },
-    "text": "Ending the use of that facility in year {close_year|raw} leaves {recap_pct|pct} of its credit to repay, or {recapture|usd}."
+    "text": "Ending the use of that facility in year {close_year|raw} leaves {recap_pct|pct}% of its credit to repay, or {recapture|usd}."
    },
    {
     "when": {
