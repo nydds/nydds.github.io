@@ -51,7 +51,7 @@
         {
           "@type": "Question",
           "name": "Is the credit refundable, and does it reduce a deduction?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It is not refundable: it is part of the general business credit, so it reduces tax owed and what is left can be carried back one year and forward twenty. Unlike the tip credit, section 45F has no provision denying the deduction for the same spending, but it does reduce the basis of facility property by the credit computed on it, and it cannot be claimed on spending that has already earned another credit or deduction." }
+          "acceptedAnswer": { "@type": "Answer", "text": "It is not refundable: it is part of the general business credit, so it reduces tax owed and what is left can be carried back one year and forward twenty. Section 45F(f)(2) allows no other deduction or credit for the amount of the credit, so the deduction for the spending is reduced by the credit itself — the same haircut section 280C gives the tip credit, worth 79% of the credit at 21% — and section 45F(f)(1) reduces the basis of facility property by the credit computed on it." }
         }
       ]
     },
@@ -116,7 +116,7 @@
     <li><strong>Operate.</strong> Running a facility — the wages of the child-care workers, their training, and the consumable supplies they use. Operating spending is outside the recapture table.</li>
     <li><strong>Buy.</strong> Paying a licensed centre under a contract for guaranteed places for your employees. Since the 2025 amendment, the same is true of care bought <em>through an intermediary</em>, such as a concierge service that sources and bills care for your staff.</li>
   </ul>
-  <p>Two limits sit across all three. The spending must not exceed the <strong>fair market value</strong> of the care, so a $60,000 "consulting" invoice for two slots worth $28,000 is creditable at $28,000, not $60,000. And no dollar can earn two benefits: section 45F(f)(2) denies any deduction or other credit for amounts already taken into account, which is why a business claiming the credit on child-care wages cannot also deduct those wages.</p>
+  <p>Two limits sit across all three. The spending must not exceed the <strong>fair market value</strong> of the care, so a $60,000 "consulting" invoice for two slots worth $28,000 is creditable at $28,000, not $60,000. And no dollar can earn two benefits: section 45F(f)(2) allows no other deduction or credit for the amount of the credit, which is why a business that takes a $48,450 credit on child-care wages deducts only the rest of those wages — the credit is worth 79% of its face value at a 21% rate, the same haircut the tip credit takes.</p>
 
   <h2>40% or 50%? The $32 million line, measured over five years</h2>
   <p>The small-business rate turns on section 45F(c)(4), which imports the <strong>section 448(c)</strong> gross receipts test and applies it over five years rather than three. For 2026 the amount is <strong>$32,000,000</strong> of average annual gross receipts over the five preceding tax years, and the test is satisfied when receipts are <em>at or below</em> it. A business at exactly $32,000,000 gets 50% and the $600,000 cap; one dollar more gets 40% and $500,000.</p>
@@ -164,7 +164,7 @@
     <li><strong>The base.</strong> $96,000 &times; 50% = $48,000, plus $4,500 &times; 10% = $450. Base credit <strong>$48,450</strong>.</li>
     <li><strong>The cap.</strong> $600,000 for an eligible small business. Nothing is stranded; the practice is nowhere near it.</li>
     <li><strong>The recapture.</strong> There is no facility spending, so the table is irrelevant even if the contract ends.</li>
-    <li><strong>What it is worth.</strong> $48,450 against $100,500 of spending is a 48% subsidy, and the credit is not income — it reduces the tax bill rather than the income that produces it.</li>
+    <li><strong>What it is worth.</strong> $48,450 of credit against $100,500 of spending, less the $10,174.50 of deduction section 45F(f)(2) takes away at 21%: <strong>$38,275.50</strong>, about 38% of the spending. The credit is not income — it reduces the tax bill rather than the income that produces it.</li>
   </ul>
   <p>Now move the practice over the line: the same spending with $34,000,000 of average receipts earns 40%, or <strong>$38,400</strong>, which is $10,050 less for the same care. And if the same $96,000 had been spent building a room instead of buying slots, closing that room in year five would claw back 70% of the credit — <strong>$26,880</strong> of the $38,400.</p>
 
@@ -188,7 +188,7 @@
     <dt>What happens to credit above the cap?</dt>
     <dd>It is lost. Section 45F(b) caps the credit for the year and provides no carryforward, unlike most of the general business credit. Timing the spending is the only lever, and a controlled group shares one cap under section 45F(e)(1).</dd>
     <dt>Does taking the credit cost me a deduction?</dt>
-    <dd>Not directly — section 45F has no provision like the tip credit's denial of the deduction. It does reduce the basis of facility property by the credit computed on it, and section 45F(f)(2) bars a second benefit on the same dollars, so child-care wages claimed here cannot also be deducted.</dd>
+    <dd>Yes, by the amount of the credit. Section 45F(f)(2) allows no other deduction or credit for the amount of the credit, so child-care wages that earn a $48,450 credit are deductible only above that figure — the credit is worth 79% of its face value at 21%, the same haircut section 280C gives the tip credit. Facility spending also loses basis equal to the credit computed on it under section 45F(f)(1).</dd>
   </dl>
 
   <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the statute, the IRS page or the revenue procedure listed under Sources, read on 2026-11-30.</div>
@@ -254,6 +254,8 @@
     var recapPct = (closeYear >= 1 && closeYear <= 10) ? (RECAP[closeYear] || 0) : 0;
     var recapture = cents(facilityCredit * recapPct);
     var net = cents(credit - recapture);
+    var haircut = cents(net * rate);
+    var netAfter = cents(net - haircut);
     var profitEquiv = rate > 0 ? cents(net / rate) : 0;
 
     var notes = "";
@@ -273,6 +275,7 @@
     if (qcce === 0 && qcrre === 0) {
       notes += "<li>There is no qualifying spending, so the credit is zero however large the business is.</li>";
     }
+    notes += "<li>Section 45F(f)(2) allows no other deduction or credit for the amount of the credit, so " + money(net) + " of credit costs " + money(haircut) + " of deduction at " + Math.round(rate * 100) + "% and is worth " + money(netAfter) + ". Facility spending also loses basis equal to the credit on it.</li>";
 
     document.getElementById("cc-out").innerHTML =
       '<p class="k">Section 45F credit after any recapture</p>' +
@@ -293,6 +296,8 @@
       '<tr><td>Recapture percentage</td><td class="num">' + pct(recapPct) + '</td></tr>' +
       '<tr><td>Recapture due</td><td class="num">' + money(recapture) + '</td></tr>' +
       '<tr><td><strong>Credit kept</strong></td><td class="num"><strong>' + money(net) + '</strong></td></tr>' +
+      '<tr><td>Deduction the credit takes away (section 45F(f)(2))</td><td class="num">' + money(haircut) + '</td></tr>' +
+      '<tr><td>Worth after that deduction</td><td class="num">' + money(netAfter) + '</td></tr>' +
       '<tr><td>Pre-tax profit that owes the same tax</td><td class="num">' + money(profitEquiv) + '</td></tr>' +
       '</tbody></table>' +
       '<ul>' + notes + '</ul>';

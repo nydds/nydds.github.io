@@ -477,6 +477,83 @@
      }
     }
    ]
+  },
+  "net_after": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "net_credit"
+      },
+      "right": {
+       "op": "sub",
+       "left": {
+        "op": "const",
+        "value": 1
+       },
+       "right": {
+        "op": "div",
+        "left": {
+         "op": "var",
+         "name": "fed_rate"
+        },
+        "right": {
+         "op": "const",
+         "value": 100
+        }
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "haircut": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "net_credit"
+      },
+      "right": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "fed_rate"
+       },
+       "right": {
+        "op": "const",
+        "value": 100
+       }
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
   }
  },
  "outputs": {
@@ -586,6 +663,14 @@
     "format": "usd"
    },
    {
+    "label": "Worth after the deduction the credit removes (section 45F(f)(2))",
+    "value": {
+     "op": "var",
+     "name": "net_after"
+    },
+    "format": "usd"
+   },
+   {
     "label": "Pre-tax profit that owes the same tax as this credit",
     "value": {
      "op": "var",
@@ -654,10 +739,13 @@
    },
    {
     "text": "The 40% and 50% rates, the 10% resource and referral rate and the $500,000 and $600,000 caps apply to amounts paid or incurred after December 31, 2025, so 2026 is the first full tax year they can be claimed."
+   },
+   {
+    "text": "Section 45F(f)(2) allows no other deduction or credit for the amount of the credit, so at {fed_rate|raw}% the {net_credit|usd} the business keeps costs {haircut|usd} of deduction and is worth {net_after|usd}. Facility spending also loses basis equal to the credit computed on it (section 45F(f)(1))."
    }
   ],
   "caution": {
-   "text": "This follows section 45F as amended by Public Law 119-21 for amounts paid or incurred after December 31, 2025: 40% or 50% of qualifying child-care expenditure, 10% of resource and referral expenditure, the $500,000 or $600,000 cap, and the facility recapture table. The published Form 8882 is still the December 2017 revision, which prints 25% and a $150,000 limit; the stated-form draft for 2026 shows the new rates and a second line for the resource and referral amount, but a draft cannot be filed with. The credit is nonrefundable, it reduces the basis of facility property, and it cannot be taken on the same dollars as another credit or deduction. Not tax advice."
+   "text": "This follows section 45F as amended by Public Law 119-21 for amounts paid or incurred after December 31, 2025: 40% or 50% of qualifying child-care expenditure, 10% of resource and referral expenditure, the $500,000 or $600,000 cap, and the facility recapture table. The published Form 8882 is still the December 2017 revision, which prints 25% and a $150,000 limit; the stated-form draft for 2026 shows the new rates and a second line for the resource and referral amount, but a draft cannot be filed with. The credit is nonrefundable. Section 45F(f)(2) allows no other deduction or credit for the amount of the credit, so the deduction for the spending is reduced by the credit itself and the credit is worth (1 - tax rate) of its face value, and section 45F(f)(1) reduces the basis of facility property by the credit computed on it. Not tax advice."
   }
  },
  "sources": [
@@ -719,7 +807,8 @@
      "cap": 600000,
      "credit": 48450,
      "lost": 0,
-     "net_credit": 48450
+     "net_credit": 48450,
+     "net_after": 38275.5
     },
     "tolerance": 0.005
    },
