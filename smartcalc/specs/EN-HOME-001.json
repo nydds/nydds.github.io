@@ -110,7 +110,7 @@
    "min": 0,
    "max": 1000000,
    "step": 100,
-   "hint": "Form 8829 Part III line 42. Regular method only \u2014 the simplified option allows none."
+   "hint": "Whole-home figure: the business part of a home is 39-year nonresidential real property under Publication 587, so a $600,000 building excluding land gives $15,385 a year before the business percentage. Applied at the business percentage on Form 8829 Part III. Regular method only \u2014 the simplified option allows none."
   },
   {
    "key": "business_income",
@@ -664,7 +664,7 @@
    }
   ],
   "caution": {
-   "text": "Under the regular method only the business share of mortgage interest and real estate taxes moves to Schedule C; the rest stays on Schedule A, so if you already itemize, the interest-and-taxes part is not a brand-new deduction, only the self-employment-tax saving on it is. A part-year home office, a daycare calculation, direct expenses, and a carryover carried in from 2025 are outside this page. Depreciation taken under the regular method is recaptured when you sell. Not tax advice \u2014 check Form 8829 instructions and Publication 587 with your preparer."
+   "text": "Under the regular method only the business share of mortgage interest and real estate taxes moves to Schedule C; the rest stays on Schedule A, so if you already itemize, the interest-and-taxes part is not a brand-new deduction, only the self-employment-tax saving on it is. A part-year home office, a daycare calculation, direct expenses, and a carryover carried in from 2025 are outside this page. Depreciation on the business part runs 39 years as nonresidential real property under Publication 587 \u2014 not the 27.5 years of a residential rental \u2014 and it is recaptured when you sell. Not tax advice \u2014 check Form 8829 instructions and Publication 587 with your preparer."
   }
  },
  "sources": [
@@ -677,7 +677,7 @@
    "url": "https://www.irs.gov/pub/irs-pdf/f8829.pdf"
   },
   {
-   "label": "IRS \u2014 Publication 587, Business Use of Your Home",
+   "label": "IRS \u2014 Publication 587, Business Use of Your Home: the business part is nonresidential real property, straight-line over 39 years (Table 2 mid-month percentages); read 2026-11-30",
    "url": "https://www.irs.gov/forms-pubs/about-publication-587"
   }
  ],

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Office Deduction 2026: $5 a Square Foot Against the Actual Method — Which Pays More</title>
-<meta name="description" content="The simplified method is $5 per square foot capped at 300 square feet, so $1,500. The actual method on a 150 sq ft office in a $2,600-a-month apartment is $4,192. A 2026 calculator with the IRS rules, the carryover difference and Form 8829.">
+<meta name="description" content="The simplified method is $5 per square foot capped at 300 square feet, so $1,500. The actual method on a 150 sq ft office in a $2,600-a-month apartment is $4,192. A 2026 calculator with the IRS rules, the 39-year depreciation life, the carryover difference and Form 8829.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Home office deduction 2026: $5 a square foot, or the actual bills">
-<meta property="og:description" content="Simplified caps at $1,500 and never depreciates. Actual needs records, Form 8829 and brings depreciation recapture. Worked totals at three housing costs.">
+<meta property="og:description" content="Simplified caps at $1,500 and never depreciates. Actual needs records, Form 8829 and 39-year depreciation that comes back on sale. Worked totals at three housing costs.">
 <meta property="og:url" content="https://nydds.github.io/smb-tools/home-office-deduction-calculator.html">
 <link rel="canonical" href="https://nydds.github.io/smb-tools/home-office-deduction-calculator.html">
 <link rel="stylesheet" href="assets/style.css">
@@ -46,6 +46,11 @@
           "@type": "Question",
           "name": "What happens to a home office deduction larger than my business income?",
           "acceptedAnswer": { "@type": "Answer", "text": "Both methods limit the deduction to gross income from the business use of the home less other business expenses. Under the simplified method the excess is lost — it may not be carried over. Under the regular method the excess is carried forward to the next year, subject to the same gross income test." }
+        },
+        {
+          "@type": "Question",
+          "name": "Over how many years is a home office depreciated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "39 years, straight-line. Publication 587 treats the business part of a home as nonresidential real property under MACRS, so a $600,000 building excluding land gives $15,385 a year before the business percentage — not the 27.5 years used for residential rental property. The first year is a partial year under the mid-month convention: Form 8829 line 41 takes the percentage for the month you first used the home for business." }
         }
       ]
     }
@@ -75,7 +80,7 @@
       <tr><td><strong>How the space is measured</strong></td><td>Square feet, up to 300 — no home-size calculation</td><td>Business square feet as a percentage of the home</td></tr>
       <tr><td><strong>What goes into the figure</strong></td><td>$5 per square foot, and nothing else</td><td>Actual expenses, with records kept for each</td></tr>
       <tr><td><strong>Mortgage interest and property tax</strong></td><td>Claimed in full on Schedule A as itemized deductions</td><td>Apportioned between Schedule A and the business schedule</td></tr>
-      <tr><td><strong>Depreciation</strong></td><td>None</td><td>Deduction for the business portion of the home</td></tr>
+      <tr><td><strong>Depreciation</strong></td><td>None</td><td>The business portion of the home, straight-line over 39 years</td></tr>
       <tr><td><strong>Selling the home</strong></td><td>No depreciation recapture</td><td>Recapture of depreciation on the gain when you sell</td></tr>
       <tr><td><strong>Form</strong></td><td>No Form 8829; the figure goes on Schedule C</td><td>Form 8829 if you are self-employed</td></tr>
       <tr><td><strong>If the deduction exceeds business income</strong></td><td>Excess is not allowed and may not be carried over</td><td>Excess may be carried over to the next year</td></tr>
@@ -85,16 +90,16 @@
   <p class="hint">From the IRS simplified-option page, which prints the $5 rate, the 300-square-foot ceiling, the "no depreciation deduction or later recapture" rule and the carryover differences, and refers to Revenue Procedure 2013-13 and Publication 587. The regular method is the one described on the IRS home office deduction page and in Publication 587, with Form 8829 required for the self-employed.</p>
 
   <h2>What the difference is worth in three homes</h2>
-  <p>Each case below uses a 150-square-foot office in a 1,200-square-foot home — 12.5% business use — and the same $1,800 of utilities, $240 of insurance and $300 of repairs.</p>
+  <p>Each case below uses a 150-square-foot office in a 1,200-square-foot home — 12.5% business use. The two rentals carry the same $1,800 of utilities, $240 of insurance and $300 of repairs; the owner case uses its own bills, listed in the row.</p>
   <table>
-    <thead><tr><th>Housing situation</th><th class="num">Simplified</th><th class="num">Actual method</th><th class="num">Actual wins by</th><th class="num">Tax value at 26.1%</th></tr></thead>
+    <thead><tr><th>Housing situation</th><th class="num">Simplified</th><th class="num">Actual method</th><th class="num">Actual wins by</th><th class="num">Tax value at 26.13%</th></tr></thead>
     <tbody>
       <tr><td><strong>Renting at $1,400/mo</strong> — smaller town, smaller home<br><span class="hint">$16,800 rent + $2,340 bills = $19,140 × 12.5%</span></td><td class="num">$750</td><td class="num">$2,392.50</td><td class="num">$1,642.50</td><td class="num">$625 vs $196</td></tr>
       <tr><td><strong>Renting at $2,600/mo</strong> — the case in the summary<br><span class="hint">$31,200 rent + $2,340 bills = $33,540 × 12.5%</span></td><td class="num">$750</td><td class="num">$4,192.50</td><td class="num">$3,442.50</td><td class="num">$1,095 vs $196</td></tr>
-      <tr><td><strong>Owning</strong> — $24,000 interest, $9,600 property tax, $1,800 insurance, $2,400 utilities, $600 repairs, and $21,818 of depreciation on the building portion<br><span class="hint">$38,400 of expenses + $21,818 depreciation = $60,218 × 12.5%</span></td><td class="num">$750</td><td class="num">$7,527.25</td><td class="num">$6,777.25</td><td class="num">$1,967 vs $196</td></tr>
+      <tr><td><strong>Owning</strong> — $24,000 interest, $9,600 property tax, $1,800 insurance, $2,400 utilities, $600 repairs, and $15,385 of depreciation on the building portion<br><span class="hint">$38,400 of expenses + $15,385 depreciation = $53,785 × 12.5%</span></td><td class="num">$750</td><td class="num">$6,723.08</td><td class="num">$5,973.08</td><td class="num">$1,757 vs $196</td></tr>
     </tbody>
   </table>
-  <p class="hint">Derived arithmetic. Rent or interest, utilities, insurance and repairs are summed and multiplied by 12.5%; the owner case adds straight-line depreciation of a $600,000 building (excluding land) over 27.5 years = $21,818, apportioned the same way. Tax value assumes 15.3% self-employment tax on 92.35% of profit (14.13%) plus a 12% bracket, so 26.1 cents per dollar of deduction — the owner case also has to weigh depreciation recapture on sale, which is not in that figure.</p>
+  <p class="hint">Derived arithmetic. Rent or interest, property tax, utilities, insurance and repairs are summed and multiplied by 12.5%; the owner case adds straight-line depreciation of a $600,000 building excluding land over 39 years = $15,385, apportioned the same way. Publication 587 makes the business part of a home 39-year nonresidential real property, and the first year is a partial year under the mid-month convention, which these full-year figures leave out. Tax value assumes 15.3% self-employment tax on 92.35% of profit (14.13%) plus a 12% bracket, so 26.13 cents per dollar of deduction — the owner case also has to weigh depreciation recapture on sale, which is not in that figure.</p>
 
   <div class="card">
     <h2>Calculator: simplified against actual</h2>
@@ -124,7 +129,7 @@
       <option value="0.3613">36.13% — SE tax plus a 22% bracket</option>
     </select>
     <div class="result" id="ho-out" aria-live="polite"></div>
-    <p class="hint">Depreciation is straight-line over 27.5 years on the building value you enter, at the business percentage; real estate professionals and nonresidential use have different lives. The deduction is capped at the gross income from the business use of the home, which this does not test. Ask a preparer before you claim depreciation — it is the one part of the actual method that comes back on sale.</p>
+    <p class="hint">Depreciation is straight-line over 39 years on the value you enter — the lesser of cost basis or fair market value when business use began, excluding land — at the business percentage. The business part of a home is nonresidential real property under Publication 587, not the 27.5-year residential rental life. The figure is a full year: Form 8829 line 41 applies the mid-month percentage for the month you first used the home for business. The deduction is capped at the gross income from the business use of the home, which this does not test. Ask a preparer before you claim depreciation — it is the one part of the actual method that comes back on sale.</p>
   </div>
 
   <h2>Qualifying is the part people get wrong</h2>
@@ -161,14 +166,16 @@
     <dd>No. In low-cost housing $5 a square foot often beats the actual percentage, and it needs no receipts, no Form 8829 and creates no depreciation to recapture. In high-cost housing the $1,500 cap is what binds: a 150-square-foot office at $2,600 a month produces about $4,192 under the actual method.</dd>
     <dt>What happens when the deduction is bigger than my business income?</dt>
     <dd>Both methods cap the deduction at gross income from the business use of the home less other business expenses. Under the simplified method the excess may not be carried over; under the regular method it carries forward to the next year and is tested against that year's income.</dd>
+    <dt>Over how many years is a home office depreciated?</dt>
+    <dd>39 years, straight-line. Publication 587 treats the business part of a home as nonresidential real property under MACRS — not the 27.5 years used for residential rental property — so a $600,000 building excluding land gives $15,385 a year before the business percentage. The first year is a partial year under the mid-month convention: Form 8829 line 41 takes the percentage for the month you first used the home for business.</dd>
   </dl>
 
   <h2>Sources</h2>
   <ul class="sources">
     <li>IRS — Simplified option for home office deduction: $5 per square foot, maximum 300 square feet, no depreciation or recapture, mortgage interest and property tax claimed in full on Schedule A, method chosen by filing and not switchable for the same year, excess not carried over under the simplified option, Revenue Procedure 2013-13 (verified 2026-11-30)</li>
     <li>IRS — Home Office Deduction page: regular and exclusive use, principal place of business, separate structures, Publication 587, Form 8829 for the self-employed using the regular method, employee deduction eliminated for tax years after 2017 (verified 2026-11-30)</li>
-    <li>IRS — Publication 587, Business Use of Your Home (depreciation of the business portion of the home, carryover of excess deduction under the regular method) — referenced by both IRS pages above (verified 2026-11-30)</li>
-    <li>IRS — Form 8829, Expenses for Business Use of Your Home (required for the self-employed using the regular method) (verified 2026-11-30)</li>
+    <li>IRS — Publication 587, Business Use of Your Home (2025 edition: the business part of a home is depreciated as nonresidential real property, straight-line over 39 years under MACRS; the depreciable basis is the business percentage of the lesser of adjusted basis or fair market value; carryover of excess deduction under the regular method) (verified 2026-11-30)</li>
+    <li>IRS — Form 8829, Expenses for Business Use of Your Home, and its 2025 instructions (required for the self-employed using the regular method; line 41 is the mid-month percentage for the month the home was first used for business, from 2.461% for January down to 0.107% for December) (verified 2026-11-30)</li>
     <li>Keeper Tax — pricing page (Standard $199/yr with bookkeeping, federal return and mileage tracking; verified 2026-11-30)</li>
   </ul>
 
@@ -202,7 +209,7 @@
     var pct = Math.min(1, office / home);
     var simplifiedSqft = Math.min(office, 300);
     var simplified = 5 * simplifiedSqft;
-    var depreciation = value > 0 ? value / 27.5 : 0;
+    var depreciation = value > 0 ? value / 39 : 0;
     var expenses = rent + mort + ptax + ins + util + rep + depreciation;
     var actual = expenses * pct;
     var actualNoDep = (expenses - depreciation) * pct;
