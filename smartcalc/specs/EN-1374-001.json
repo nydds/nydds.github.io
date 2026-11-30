@@ -1,0 +1,1230 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-1374-001",
+ "title": "Built-in gains tax in 2026: 21% on the smallest of three numbers",
+ "tab_label": "Built-in gains tax",
+ "description": "When a C corporation elects S status, section 1374 taxes the gain that accrued before the election at 21 percent if the assets are sold within five years. The base is not the sale gain: it is the smallest of recognized built-in gain less built-in loss, the corporation's taxable income, and the net unrealized built-in gain still unused. For a corporation that elected effective January 1, 2022, the recognition period ends December 31, 2026.",
+ "inputs": [
+  {
+   "key": "conversion_year",
+   "type": "number",
+   "label": "Year the S election took effect",
+   "default": 2022,
+   "min": 1987,
+   "max": 2030,
+   "step": 1,
+   "hint": "The first S tax year. The recognition period is the first day of that year plus five years."
+  },
+  {
+   "key": "sale_year",
+   "type": "number",
+   "label": "Year of the asset sale",
+   "default": 2026,
+   "min": 1987,
+   "max": 2040,
+   "step": 1,
+   "hint": "The closing year, not the signing year. A sale in the year after the window closes carries no section 1374 tax."
+  },
+  {
+   "key": "fmv_at_conversion",
+   "type": "number",
+   "label": "Total fair market value of assets at conversion ($)",
+   "default": 4000000,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "Measured on day one of the first S year and fixed there. A valuation made five years later cannot replace it."
+  },
+  {
+   "key": "basis_at_conversion",
+   "type": "number",
+   "label": "Total adjusted basis at conversion ($)",
+   "default": 1000000,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "The same-day basis. Fair market value minus this is the net unrealized built-in gain, section 1374(d)(1)."
+  },
+  {
+   "key": "rb_gains",
+   "type": "number",
+   "label": "Recognized built-in gains this year ($)",
+   "default": 2200000,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "Only the gain that accrued before the election counts. Growth created after conversion is outside section 1374(d)(3)(B)."
+  },
+  {
+   "key": "rb_losses",
+   "type": "number",
+   "label": "Recognized built-in losses this year ($)",
+   "default": 100000,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "Symmetric to the gains, limited to the built-in loss that existed at conversion, section 1374(d)(4)."
+  },
+  {
+   "key": "taxable_income",
+   "type": "number",
+   "label": "Taxable income for the year, section 1375(b)(1)(B) ($)",
+   "default": 1900000,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "Taxable income without the part VIII deductions and without the section 172 net operating loss deduction. It is one of the three limits."
+  },
+  {
+   "key": "prior_nrbig",
+   "type": "number",
+   "label": "Net recognized built-in gain in earlier years of the period ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "Everything already taxed inside the five years comes off the net unrealized built-in gain, section 1374(c)(2)."
+  },
+  {
+   "key": "c_year_nol",
+   "type": "number",
+   "label": "C-year loss carryforward available ($)",
+   "default": 0,
+   "min": 0,
+   "max": 1000000000,
+   "step": 10000,
+   "hint": "A C-year net operating loss or capital loss carryforward is allowed against the built-in gain tax, section 1374(b)(2). The general bar in section 1371(b)(1) has this one exception."
+  },
+  {
+   "key": "c_year_credits",
+   "type": "number",
+   "label": "C-year business credit carryforwards ($)",
+   "default": 15000,
+   "min": 0,
+   "max": 1000000000,
+   "step": 1000,
+   "hint": "Only a C-year business credit carryforward reduces the tax, section 1374(b)(3)(B). No other credit may be used against it."
+  },
+  {
+   "key": "always_s",
+   "type": "toggle",
+   "label": "The corporation has always been an S corporation",
+   "default": false,
+   "hint": "A corporation that never was a C corporation has no built-in gain to recognise, section 1374(c)(1)."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "always_s",
+   "reason": "Section 1374(c)(1) applies the tax only to a corporation that was a C corporation at some point. A corporation that has always been an S corporation has no conversion, no built-in gain and no recognition period, so there is nothing to compute.",
+   "alternative": "Turn the switch off if the corporation ever filed a Form 1120. If it began as a C corporation and elected S status later, the year of that election belongs in the first box.",
+   "when": {
+    "op": "var",
+    "name": "always_s"
+   }
+  },
+  {
+   "id": "bad_order",
+   "reason": "The sale year is before the year the S election took effect, so the assets were still held by a C corporation and section 1374 cannot apply.",
+   "alternative": "Enter the year the sale closed and the year the first S tax year began. If the sale came first, this is an ordinary C corporation sale and section 1374 is not the provision that applies.",
+   "when": {
+    "op": "lt",
+    "left": {
+     "op": "var",
+     "name": "sale_year"
+    },
+    "right": {
+     "op": "var",
+     "name": "conversion_year"
+    }
+   }
+  }
+ ],
+ "steps": {
+  "nubig": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "fmv_at_conversion"
+      },
+      "right": {
+       "op": "var",
+       "name": "basis_at_conversion"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "remaining": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "max",
+      "values": [
+       {
+        "op": "sub",
+        "left": {
+         "op": "var",
+         "name": "nubig"
+        },
+        "right": {
+         "op": "var",
+         "name": "prior_nrbig"
+        }
+       },
+       {
+        "op": "const",
+        "value": 0
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line16": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "sub",
+      "left": {
+       "op": "var",
+       "name": "rb_gains"
+      },
+      "right": {
+       "op": "var",
+       "name": "rb_losses"
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line17": {
+   "op": "var",
+   "name": "taxable_income"
+  },
+  "line18": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "max",
+      "values": [
+       {
+        "op": "min",
+        "values": [
+         {
+          "op": "var",
+          "name": "line16"
+         },
+         {
+          "op": "var",
+          "name": "line17"
+         },
+         {
+          "op": "var",
+          "name": "remaining"
+         }
+        ]
+       },
+       {
+        "op": "const",
+        "value": 0
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line19": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "min",
+      "values": [
+       {
+        "op": "var",
+        "name": "c_year_nol"
+       },
+       {
+        "op": "var",
+        "name": "line18"
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line20": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "max",
+      "values": [
+       {
+        "op": "sub",
+        "left": {
+         "op": "var",
+         "name": "line18"
+        },
+        "right": {
+         "op": "var",
+         "name": "line19"
+        }
+       },
+       {
+        "op": "const",
+        "value": 0
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line21": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "mul",
+      "left": {
+       "op": "var",
+       "name": "line20"
+      },
+      "right": {
+       "op": "const",
+       "value": 0.21
+      }
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "line22": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "min",
+      "values": [
+       {
+        "op": "var",
+        "name": "c_year_credits"
+       },
+       {
+        "op": "var",
+        "name": "line21"
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "in_period": {
+   "op": "and",
+   "values": [
+    {
+     "op": "ge",
+     "left": {
+      "op": "var",
+      "name": "sale_year"
+     },
+     "right": {
+      "op": "var",
+      "name": "conversion_year"
+     }
+    },
+    {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "sale_year"
+     },
+     "right": {
+      "op": "add",
+      "left": {
+       "op": "var",
+       "name": "conversion_year"
+      },
+      "right": {
+       "op": "const",
+       "value": 4
+      }
+     }
+    }
+   ]
+  },
+  "period_end_year": {
+   "op": "add",
+   "left": {
+    "op": "var",
+    "name": "conversion_year"
+   },
+   "right": {
+    "op": "const",
+    "value": 4
+   }
+  },
+  "tax_due": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "max",
+      "values": [
+       {
+        "op": "sub",
+        "left": {
+         "op": "var",
+         "name": "line21"
+        },
+        "right": {
+         "op": "var",
+         "name": "line22"
+        }
+       },
+       {
+        "op": "const",
+        "value": 0
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  },
+  "big_tax": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "in_period"
+   },
+   "then": {
+    "op": "var",
+    "name": "tax_due"
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "next_year_in_period": {
+   "op": "le",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "var",
+     "name": "sale_year"
+    },
+    "right": {
+     "op": "const",
+     "value": 1
+    }
+   },
+   "right": {
+    "op": "var",
+    "name": "period_end_year"
+   }
+  },
+  "big_tax_next_year": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "next_year_in_period"
+   },
+   "then": {
+    "op": "var",
+    "name": "tax_due"
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "extra_rate": {
+   "op": "if",
+   "cond": {
+    "op": "gt",
+    "left": {
+     "op": "var",
+     "name": "rb_gains"
+    },
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "then": {
+    "op": "div",
+    "left": {
+     "op": "round",
+     "value": {
+      "op": "mul",
+      "left": {
+       "op": "div",
+       "left": {
+        "op": "var",
+        "name": "big_tax"
+       },
+       "right": {
+        "op": "var",
+        "name": "rb_gains"
+       }
+      },
+      "right": {
+       "op": "const",
+       "value": 10000
+      }
+     }
+    },
+    "right": {
+     "op": "const",
+     "value": 10000
+    }
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "period_text": {
+   "op": "if",
+   "cond": {
+    "op": "var",
+    "name": "in_period"
+   },
+   "then": {
+    "op": "const",
+    "value": "inside the recognition period"
+   },
+   "else": {
+    "op": "const",
+    "value": "outside the recognition period"
+   }
+  },
+  "limit_that_bites": {
+   "op": "if",
+   "cond": {
+    "op": "le",
+    "left": {
+     "op": "var",
+     "name": "line16"
+    },
+    "right": {
+     "op": "min",
+     "values": [
+      {
+       "op": "var",
+       "name": "line17"
+      },
+      {
+       "op": "var",
+       "name": "remaining"
+      }
+     ]
+    }
+   },
+   "then": {
+    "op": "const",
+    "value": "recognized built-in gain less loss"
+   },
+   "else": {
+    "op": "if",
+    "cond": {
+     "op": "le",
+     "left": {
+      "op": "var",
+      "name": "line17"
+     },
+     "right": {
+      "op": "var",
+      "name": "remaining"
+     }
+    },
+    "then": {
+     "op": "const",
+     "value": "taxable income"
+    },
+    "else": {
+     "op": "const",
+     "value": "remaining net unrealized built-in gain"
+    }
+   }
+  },
+  "tail_after_period": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {
+     "op": "mul",
+     "left": {
+      "op": "max",
+      "values": [
+       {
+        "op": "sub",
+        "left": {
+         "op": "var",
+         "name": "nubig"
+        },
+        "right": {
+         "op": "add",
+         "left": {
+          "op": "var",
+          "name": "prior_nrbig"
+         },
+         "right": {
+          "op": "var",
+          "name": "line18"
+         }
+        }
+       },
+       {
+        "op": "const",
+        "value": 0
+       }
+      ]
+     },
+     "right": {
+      "op": "const",
+      "value": 100
+     }
+    }
+   },
+   "right": {
+    "op": "const",
+    "value": 100
+   }
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Section 1374 built-in gains tax",
+   "value": {
+    "op": "var",
+    "name": "big_tax"
+   },
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Net unrealized built-in gain at conversion",
+    "value": {
+     "op": "var",
+     "name": "nubig"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Still available after earlier years",
+    "value": {
+     "op": "var",
+     "name": "remaining"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Recognized built-in gains less losses",
+    "value": {
+     "op": "var",
+     "name": "line16"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Taxable income, section 1375(b)(1)(B)",
+    "value": {
+     "op": "var",
+     "name": "line17"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Net recognized built-in gain (the smallest of the three)",
+    "value": {
+     "op": "var",
+     "name": "line18"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Which of the three limits applies",
+    "value": {
+     "op": "var",
+     "name": "limit_that_bites"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "C-year loss carryforward used",
+    "value": {
+     "op": "var",
+     "name": "line19"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Base after the C-year loss",
+    "value": {
+     "op": "var",
+     "name": "line20"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Tax at 21% before credits",
+    "value": {
+     "op": "var",
+     "name": "line21"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "C-year credit carryforward used",
+    "value": {
+     "op": "var",
+     "name": "line22"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Built-in gains tax in the sale year",
+    "value": {
+     "op": "var",
+     "name": "big_tax"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "The same sale one year later",
+    "value": {
+     "op": "var",
+     "name": "big_tax_next_year"
+    },
+    "format": "usd"
+   },
+   {
+    "label": "Extra tax per dollar of built-in gain",
+    "value": {
+     "op": "var",
+     "name": "extra_rate"
+    },
+    "format": "pct"
+   },
+   {
+    "label": "Recognition period ends",
+    "value": {
+     "op": "var",
+     "name": "period_end_year"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Sale year against the recognition period",
+    "value": {
+     "op": "var",
+     "name": "period_text"
+    },
+    "format": "raw"
+   },
+   {
+    "label": "Built-in gain left for later years",
+    "value": {
+     "op": "var",
+     "name": "tail_after_period"
+    },
+    "format": "usd"
+   }
+  ],
+  "applied": [
+   {
+    "text": "Fair market value of {fmv_at_conversion|usd} against a basis of {basis_at_conversion|usd} freezes {nubig|usd} of built-in gain at conversion. After {prior_nrbig|usd} already taxed in earlier years, {remaining|usd} is still available."
+   },
+   {
+    "text": "This year's recognized gains of {rb_gains|usd} less {rb_losses|usd} of built-in losses is {line16|usd}. Taxable income is {line17|usd} and {remaining|usd} of built-in gain is unused, so the base is the smallest of the three: {line18|usd}, set by the {limit_that_bites}."
+   },
+   {
+    "text": "21% of {line20|usd} is {line21|usd}; the C-year credit carryforward takes {line22|usd} off it, leaving {big_tax|usd}."
+   },
+   {
+    "when": {
+     "op": "var",
+     "name": "in_period"
+    },
+    "text": "The election took effect in {conversion_year|raw} and the recognition period runs through the end of {period_end_year|raw}, so this sale is inside it. One year later the tax would be {big_tax_next_year|usd}."
+   },
+   {
+    "when": {
+     "op": "not",
+     "value": {
+      "op": "var",
+      "name": "in_period"
+     }
+    },
+    "text": "The election took effect in {conversion_year|raw} and the period ended at the close of {period_end_year|raw}, so a sale in {sale_year|raw} carries no section 1374 tax at all. The same gain a year earlier would have been taxed."
+   },
+   {
+    "when": {
+     "op": "gt",
+     "left": {
+      "op": "var",
+      "name": "tail_after_period"
+     },
+     "right": {
+      "op": "const",
+      "value": 0
+     }
+    },
+    "text": "{tail_after_period|usd} of built-in gain is left to be picked up by later sales inside the period, because the taxable-income limit cut this year's base."
+   },
+   {
+    "text": "The extra cost of the built-in gain is {extra_rate|pct} of each dollar of gain — 21% of the part that survives the three limits — and that sits on top of the shareholder's own tax on the same income."
+   }
+  ],
+  "caution": {
+   "text": "This is one asset pool and an election effective on the first day of a tax year. Mid-year elections, separate pools and the section 1374(d)(8) basis rule for assets acquired from a C corporation are outside it, and state tax is not included. LIFO recapture under section 1363(d) is a separate tax at conversion and moves the basis this figure starts from. Not tax advice."
+  }
+ },
+ "sources": [
+  {
+   "label": "26 U.S.C. 1374 - the built-in gains tax, the three limits, the five-year period and the credit bar",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1374"
+  },
+  {
+   "label": "Office of the Law Revision Counsel - 26 U.S.C. 1374 as amended",
+   "url": "https://uscode.house.gov/us/usc/119-149/t26/s1374/"
+  },
+  {
+   "label": "26 U.S.C. 11 - (b) the 21% corporate rate the tax is set at",
+   "url": "https://www.law.cornell.edu/uscode/text/26/11"
+  },
+  {
+   "label": "26 U.S.C. 1375 - (b)(1)(B), the taxable income definition the second limit uses",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1375"
+  },
+  {
+   "label": "26 U.S.C. 1363 - (d) LIFO recapture at conversion and the four installments",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1363"
+  },
+  {
+   "label": "26 U.S.C. 1371 - (b)(1) no carryover of a C-year loss into an S year, except as section 1374 allows",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1371"
+  },
+  {
+   "label": "26 U.S.C. 453 - installment sales, and why the sale year fixes the rule for later receipts",
+   "url": "https://www.law.cornell.edu/uscode/text/26/453"
+  },
+  {
+   "label": "26 U.S.C. 1362 - the S election itself, including the effective date",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1362"
+  },
+  {
+   "label": "Schedule D (Form 1120-S) - Part III, lines 16 to 23, where the three limits are worked",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1120ssd.pdf"
+  },
+  {
+   "label": "Form 1120-S - line 23b, the built-in gains tax",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1120s.pdf"
+  },
+  {
+   "label": "Instructions for Form 1120-S (2025) - Schedule B question 8 and the Schedule D Part III instructions",
+   "url": "https://www.irs.gov/pub/irs-pdf/i1120s.pdf"
+  },
+  {
+   "label": "26 U.S.C. 275 - (a)(1) no deduction for federal income taxes",
+   "url": "https://www.law.cornell.edu/uscode/text/26/275"
+  }
+ ],
+ "footnote": "The recognition period is five years from the first day of the first S tax year (section 1374(d)(7)(A)), so a 2022 election closes on December 31, 2026. The base is the smallest of three figures and the rate is 21% (section 11(b)). The tax is a corporate tax and is not deductible (section 275(a)(1)). LIFO recapture under section 1363(d) is separate. Estimates only, not tax advice.",
+ "test_vectors": [
+  {
+   "name": "V1 $4M of assets, $1M of basis, a $2.2M sale inside the period",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 384000,
+    "values": {
+     "nubig": 3000000,
+     "remaining": 3000000,
+     "line16": 2100000,
+     "line18": 1900000,
+     "line21": 399000,
+     "line22": 15000,
+     "big_tax": 384000,
+     "in_period": 1,
+     "period_end_year": 2026,
+     "extra_rate": 0.1745
+    },
+    "tolerance": 0.0005
+   },
+   "note": "Gains of $2.1M, taxable income of $1.9M and $3M of built-in gain: taxable income is the smallest, so 21% of $1.9M is $399,000 and the credit carryforward takes it to $384,000."
+  },
+  {
+   "name": "V2 Taxable income above the gain: the gain becomes the base",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 2500000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 426000,
+    "values": {
+     "line18": 2100000,
+     "line21": 441000,
+     "big_tax": 426000
+    },
+    "tolerance": 0.005
+   },
+   "note": "With enough taxable income, the recognized gain less loss is the smallest figure and the whole built-in gain is taxed."
+  },
+  {
+   "name": "V3 A $500,000 C-year loss carryforward",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 500000,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 279000,
+    "values": {
+     "line19": 500000,
+     "line20": 1400000,
+     "line21": 294000,
+     "big_tax": 279000
+    },
+    "tolerance": 0.005
+   },
+   "note": "The C-year loss is the one carryover section 1374 lets through the section 1371(b)(1) bar, and it comes off after the smallest-of-three base is set."
+  },
+  {
+   "name": "V4 A 2027 sale: the window has closed",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2027,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "in_period": 0,
+     "big_tax": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "A 2022 election closes at the end of 2026. The same sale in January 2027 carries no built-in gains tax."
+  },
+  {
+   "name": "V5 A 2023 election: the window runs through 2027",
+   "inputs": {
+    "conversion_year": 2023,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 384000,
+    "values": {
+     "in_period": 1,
+     "period_end_year": 2027,
+     "big_tax_next_year": 384000
+    },
+    "tolerance": 0.005
+   },
+   "note": "Everything shifts a year: the period ends in 2027, and the same sale one year later is still inside it."
+  },
+  {
+   "name": "V6 $2.9M already taxed: only $100,000 of built-in gain is left",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 2900000,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 6000,
+    "values": {
+     "remaining": 100000,
+     "line18": 100000,
+     "big_tax": 6000
+    },
+    "tolerance": 0.005
+   },
+   "note": "The net unrealized built-in gain is a lifetime ceiling: once earlier years have used $2.9M of the $3M, the base cannot exceed what is left."
+  },
+  {
+   "name": "V7 Always an S corporation: exempt",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": true
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "always_s"
+   },
+   "note": "Section 1374(c)(1) reaches only a corporation that was a C corporation; a corporation that was always an S corporation has no conversion to measure."
+  },
+  {
+   "name": "V8 Built-in losses exceed the gains",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 100000,
+    "rb_losses": 400000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "line16": -300000,
+     "line18": 0,
+     "line21": 0,
+     "big_tax": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "A net built-in loss produces no tax, and the base cannot go below zero."
+  },
+  {
+   "name": "V9 Basis above fair market value at conversion",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 1000000,
+    "basis_at_conversion": 1200000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 0,
+    "values": {
+     "nubig": -200000,
+     "remaining": 0,
+     "line18": 0,
+     "big_tax": 0
+    },
+    "tolerance": 0.005
+   },
+   "note": "With no net unrealized built-in gain at conversion there is nothing for section 1374 to tax, whatever the assets sell for."
+  },
+  {
+   "name": "V10 A $4M gain and $5M of taxable income: the built-in gain caps it",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2026,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 4000000,
+    "rb_losses": 100000,
+    "taxable_income": 5000000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 615000,
+    "values": {
+     "line18": 3000000,
+     "line21": 630000,
+     "big_tax": 615000
+    },
+    "tolerance": 0.005
+   },
+   "note": "The $3M net unrealized built-in gain is the smallest figure, so the tax stops there even though the sale is bigger."
+  },
+  {
+   "name": "V11 A sale before the election: refused",
+   "inputs": {
+    "conversion_year": 2022,
+    "sale_year": 2021,
+    "fmv_at_conversion": 4000000,
+    "basis_at_conversion": 1000000,
+    "rb_gains": 2200000,
+    "rb_losses": 100000,
+    "taxable_income": 1900000,
+    "prior_nrbig": 0,
+    "c_year_nol": 0,
+    "c_year_credits": 15000,
+    "always_s": false
+   },
+   "expect": {
+    "eligible": false,
+    "gate": "bad_order"
+   },
+   "note": "A C corporation sale is not a section 1374 event; the calculator refuses rather than invent a conversion."
+  }
+ ]
+}

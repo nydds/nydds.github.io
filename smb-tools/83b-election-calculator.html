@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 83(b) Election in 2026: $9,000 Now or $499,000 at Vesting</title>
+<meta name="description" content="A section 83(b) election is due 30 days after restricted stock is transferred, taxes the grant-date spread, and allows no deduction if the shares are forfeited. This compares the election with waiting until vesting: 100,000 shares at $0.10 vesting at $5.00 is $3,330 of tax now against $184,630 later.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Section 83(b): thirty days, the grant-date spread, and no deduction on forfeiture">
+<meta property="og:description" content="The 30-day window, Form 15620, the section 83(b)(1) sentence that denies a deduction when the shares are forfeited, and a calculator that compares the election with waiting until vesting.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/83b-election-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/83b-election-calculator.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/83b-election-calculator.html#webpage",
+      "url": "https://nydds.github.io/smb-tools/83b-election-calculator.html",
+      "name": "Section 83(b) Election in 2026: $9,000 Now or $499,000 at Vesting",
+      "description": "A section 83(b) election is due 30 days after restricted stock is transferred, taxes the grant-date spread, and allows no deduction if the shares are forfeited. This compares the election with waiting until vesting: 100,000 shares at $0.10 vesting at $5.00 is $3,330 of tax now against $184,630 later.",
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/83b-election-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can the 30-day 83(b) deadline be extended?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Section 83(b)(1) fixes the window at 30 days after the transfer, and section 7503 only moves the last day to the next business day when it falls on a weekend or holiday. There is no extension form and no late election, and the IRS consents to a revocation only in narrow cases under Rev. Proc. 2006-31."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the tax if I leave before the shares vest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tax already paid is not deductible. Section 83(b)(1) says that if the property is subsequently forfeited, no deduction is allowed for the amount included in income. The only recovery is a capital loss on the forfeited shares, and section 1211(b) limits that to $3,000 a year against ordinary income."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an 83(b) election work for RSUs or stock options?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No for both, and for different reasons. An RSU is a promise to deliver shares rather than a transfer of property, so there is no transfer to elect on: section 83(a) applies when the shares are delivered, and section 83(i) offers a separate five-year deferral for stock received in settlement of an RSU at an eligible private company. An option is outside section 83 where section 421 applies (section 83(e)(1)), and a nonqualified option is taxed when exercised. The one route in is an early exercise of an unvested option, which delivers restricted stock that can be elected on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Form 15620 be filed electronically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The April 2025 revision of Form 15620 directs the filer to the IRS office where the return is filed, by mail, and this page has not confirmed that an electronic route has been added since. Check the current revision of the form before choosing a method, and keep proof of the mailing date either way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the election still help if the share price falls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it makes things worse. On 100,000 shares granted at $5.00 and vesting at $1.00, the election taxes $499,000 of income on shares worth $100,000: $184,630 against $36,630 without the election, a $148,000 loss that can only come back as a capital loss at $3,000 a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the grant-date value the same as the 409A price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. A 409A valuation prices deferred compensation for section 409A purposes, while the section 83(b) figure is the fair market value of the property on the transfer date with the vesting restriction ignored. They are often close in a young company and should be documented separately, because the election is judged against the second figure."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://nydds.github.io/smb-tools/83b-election-calculator.html#app",
+      "name": "Section 83(b) election calculator",
+      "url": "https://nydds.github.io/smb-tools/83b-election-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "inLanguage": "en",
+      "browserRequirements": "Requires JavaScript for live results; the rates, the limits and the sources are in the HTML.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://nydds.github.io/smb-tools/83b-election-calculator.html#webpage"
+      },
+      "description": "A section 83(b) calculator: the grant-date spread, the tax now against the tax at vesting, the basis each route leaves, the holding period the election starts, and the tax that cannot be recovered on a forfeiture."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="./">Small Business Tools Hub</a> &rsaquo; Taxes &amp; credits</p>
+  <h1>A section 83(b) election in 2026: $9,000 of tax now against $499,000 at vesting</h1>
+  <p class="lede">A section 83(b) election moves the spread at the grant into this year's income and turns everything after it into capital gain, with a holding period that starts the day the shares were transferred. The window is <strong>30 days</strong>, it cannot be reopened, and <strong>if the shares are forfeited the tax you paid is not deductible</strong>. The calculator below prices both routes on the same grant.</p>
+
+  <div class="disclosure"><strong>Disclosure:</strong> This page carries no affiliate links and no sponsored placements. The statute, the IRS forms and the revenue procedures behind every figure were read on November 30, 2026, and each one is dated in the sources at the bottom.</div>
+
+  <div class="answer">
+    <p class="label">The short answer</p>
+    <p>An 83(b) election is worth making when the shares are worth almost nothing today and a lot at vesting. On <strong>100,000 shares</strong> granted at <strong>$0.10</strong> and vesting at <strong>$5.00</strong>, the election taxes <strong>$9,000</strong> this year instead of <strong>$499,000</strong> in four years, and the <strong>$490,000</strong> of later gain becomes long-term capital gain because the clock starts at the grant. Total federal tax: <strong>$119,950</strong> with the election against <strong>$184,630</strong> without it. The election is due <strong>30 days</strong> after the transfer, it cannot be revoked without IRS consent, and a forfeiture gives none of the tax back.</p>
+  </div>
+
+  <div class="verdict"><strong>Our take:</strong> The election is a bet on the spread, not on the exit price: it wins when the grant-date value is small relative to the vesting value, and it loses that entire difference when the share price falls before the restriction lapses. Two things decide it in practice. First, what the election actually costs is the tax on the grant-date spread — $3,330 in the example below — and what it can save is $181,300 of tax at vesting. Second, the 30-day clock is counted from the transfer and has no late-filing cure, so the decision has to be made in the week the shares are issued, before anyone knows what the company is worth. If the shares could be forfeited — a four-year vest with a one-year cliff — the money paid is gone with them, because section 83(b)(1) allows no deduction for the amount included in income.</div>
+
+
+  <h2>The numbers that decide it in 2026</h2>
+  <table>
+    <thead><tr><th>Item</th><th class="num">2026 rule</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Deadline to elect</strong></td><td class="num">30 days after the transfer</td><td>Section 83(b)(1); section 7503 moves a weekend or holiday to the next business day</td></tr>
+      <tr><td><strong>What the election taxes</strong></td><td class="num">Grant value minus price paid, times shares</td><td>Section 83(b)(1) &mdash; the excess of fair market value over the amount paid</td></tr>
+      <tr><td><strong>Basis afterwards</strong></td><td class="num">Price paid plus the income recognised</td><td>Treas. Reg. §1.83-4(b)</td></tr>
+      <tr><td><strong>Holding period</strong></td><td class="num">Begins just after the transfer</td><td>Treas. Reg. §1.83-4(a) &mdash; with the election the period starts at the transfer, not at vesting</td></tr>
+      <tr><td><strong>Revocable</strong></td><td class="num">No, not without IRS consent</td><td>Section 83(b)(2); Rev. Proc. 2006-31 sets the standard for consent</td></tr>
+      <tr><td><strong>Forfeited shares</strong></td><td class="num">No deduction for the tax paid</td><td>Section 83(b)(1) &mdash; "if such property is subsequently forfeited, no deduction shall be allowed"</td></tr>
+      <tr><td><strong>Top ordinary rate</strong></td><td class="num">37%</td><td>Section 1; 2026 brackets in Rev. Proc. 2025-32</td></tr>
+      <tr><td><strong>Top long-term rate</strong></td><td class="num">20%</td><td>Section 1(h) for 2026</td></tr>
+      <tr><td><strong>Net investment income tax</strong></td><td class="num">3.8% on the capital slice</td><td>Section 1411; MAGI above $200,000 single, $250,000 joint</td></tr>
+      <tr><td><strong>RSUs</strong></td><td class="num">Nothing to elect on until the shares arrive</td><td>An RSU is a promise, not a transfer of property; section 83(a) applies on delivery and section 83(i) is a separate deferral</td></tr>
+      <tr><td><strong>Options</strong></td><td class="num">Outside section 83 at grant</td><td>Section 83(e)(1) &mdash; a transaction under section 421 is not reached by section 83</td></tr>
+      <tr><td><strong>The form</strong></td><td class="num">Form 15620 (Rev. April 2025)</td><td>IRS form; the instructions require a copy to the person for whom the services were performed and to the transferee</td></tr>
+      <tr><td><strong>Employer's deduction</strong></td><td class="num">The same year you include the income</td><td>Section 83(h), which follows the section 83(b) year</td></tr>
+      <tr><td><strong>Capital loss limit</strong></td><td class="num">$3,000 a year</td><td>Section 1211(b), which governs any loss on forfeited shares</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What the election moves: the spread at the grant, not the stock</h2>
+  <p>Without an election, section 83(a) waits until the shares vest and then taxes the difference between what they are worth that day and what was paid for them. With an election, section 83(b) pulls that measurement forward to the day of transfer, and the later appreciation is capital gain rather than compensation.</p>
+  <p>That is the whole mechanism. The election does not defer anything, reduce a rate, or create a deduction: it changes the measuring date and the character of everything after it. On a grant priced at a penny a share with a fair market value of ten cents, the measuring date is worth about nine cents a share of ordinary income — and the exit value, whatever it turns out to be, is then a capital gain.</p>
+
+  <h2>Thirty days, counted the way section 7503 counts it</h2>
+  <p>The election is due within 30 days after the date the property is transferred. Section 7503 moves a deadline that falls on a Saturday, Sunday or legal holiday to the next business day, and that is the only relief the schedule has: there is no extension form, no amended election, and no late filing that the IRS accepts as a matter of course. An election filed on day 31 is not an election.</p>
+  <p>Count from the transfer date, not from the grant letter, the board consent or the day the shares appear in a cap-table system. For a grant made in late December the 30 days run into January, which is why the deadline is one of the few tax dates that lands in the middle of a holiday fortnight.</p>
+
+  <h2>Form 15620: one page, three destinations</h2>
+  <p>The IRS now provides Form 15620 for the election, revised in April 2025. Its instructions say to submit the completed and signed form to the IRS by mail, at the office with which the person performing the services files a return, and to give a copy to the person for whom the services were performed and another to the transferee of the property. That is three destinations for one page, and the set has to be assembled inside the 30 days. This page cannot confirm whether an electronic route has been added since the April 2025 revision, so check the form before choosing a method.</p>
+  <p>Attach the election to the return for the year of the transfer. An election that is never attached to a return still has to exist in the file, because the only time anyone looks for it is years later, when the shares are sold and the basis has to be proved.</p>
+
+  <h2>The sentence nobody quotes: forfeited shares, no deduction</h2>
+  <p>Section 83(b)(1) ends with a clause that most summaries leave out: if the property is subsequently forfeited, no deduction is allowed for the amount included in income. Pay $3,330 of tax on a grant and leave before the cliff, and the $3,330 does not come back as a deduction. The shares are gone, the income already taxed stays taxed, and the only route is a capital loss on the forfeited stock — which section 1211(b) caps at $3,000 a year against ordinary income.</p>
+  <p>This is why the election is a decision about the vesting schedule as much as about the valuation. A four-year vest with a one-year cliff makes the first twelve months the risky window, and a grant made to someone who might not stay through it is a grant where the election can cost more than it saves.</p>
+
+  <h2>Why the election wins or loses on the vesting value, not the exit price</h2>
+  <p>Both routes end up holding shares with a basis that differs by exactly the compensation taxed. If the election taxes $9,000 and waiting would have taxed $499,000, the elected route carries $490,000 more of gain into the sale — at the capital gains rate instead of the ordinary rate. The exit price moves both totals by the same amount and leaves the difference between them alone.</p>
+  <p>What changes the answer is the value at vesting. If the shares are worth <strong>$5.00</strong> at vesting and were granted at <strong>$5.00</strong> of fair market value, the election taxes $499,000 of income that would have been measured at close to nothing without it. The spread that looked so small at the grant becomes the entire loss.</p>
+
+  <h2>RSUs, options, and the early exercise that is the only exception</h2>
+  <p>An RSU is a promise to deliver shares, not a transfer of property, so there is no 30-day window to elect in: section 83(a) applies when the shares are delivered. Section 83(i) then does something different — for stock received in settlement of an RSU, or on exercise of an option, at an eligible private company, it defers the inclusion to the earliest of five events, including five years after the stock vests. It works by moving the year subsection (a) applies. An 83(b) election removes subsection (a) from the transfer altogether, so the two cannot do their work on the same shares; they are alternatives, not a pair.</p>
+  <p>Options are outside section 83 at grant: section 83(e)(1) takes every transaction to which section 421 applies out of the section, and a nonqualified option is taxed when it is exercised. The 30-day window attaches to the shares that come out of the exercise, not to the option.</p>
+  <p>That leads to the one route from a stock plan onto this page: the early exercise of an unvested option, which delivers restricted stock and therefore a real election. It carries the same forfeiture risk as any other unvested grant — exercise early, elect, and leave before vesting, and the shares go back while the tax stays paid.</p>
+
+  <h2>The employer's side: the section 83(h) deduction lands in the grant year</h2>
+  <p>Section 83(h) lets the employer deduct the amount the employee includes in income, in the same year the employee includes it. With an election that is the grant year, not the vesting year. A company that plans its deduction for the year the shares vest will have it in the wrong period, and the mismatch shows up when the return is examined rather than when it is filed.</p>
+
+  <h2>Valuation: a 409A price and a section 83(b) value are not the same number</h2>
+  <p>A 409A valuation answers a different question — whether a deferred compensation arrangement is priced at fair market value for the employee — and it uses its own assumptions about marketability and control. The section 83(b) figure is the fair market value of the property on the transfer date, with the vesting restriction ignored. The two are often close for a young company and rarely identical, and the file that survives an examination is the one that shows how each was reached.</p>
+
+  <div class="card">
+    <h2>Calculator: the election against waiting until vesting</h2>
+    <p>Enter the grant, the expected value at vesting and the sale price. The calculator prices the tax on both routes, including the basis each one leaves behind and the money lost if the shares are forfeited.</p>
+    <label for="b-shares">Shares granted</label>
+    <input type="number" id="b-shares" min="0" max="100000000" step="1000" value="100000">
+    <label for="b-fmv">Fair market value per share at grant ($)</label>
+    <input type="number" id="b-fmv" min="0" max="100000" step="0.01" value="0.10">
+    <label for="b-price">Price paid per share ($)</label>
+    <input type="number" id="b-price" min="0" max="100000" step="0.01" value="0.01">
+    <label for="b-vest">Expected value per share at vesting ($)</label>
+    <input type="number" id="b-vest" min="0" max="100000" step="0.01" value="5.00">
+    <label for="b-sale">Expected sale price per share ($)</label>
+    <input type="number" id="b-sale" min="0" max="100000" step="0.01" value="5.00">
+    <label for="b-vyears">Years from grant to full vesting</label>
+    <input type="number" id="b-vyears" min="0" max="40" step="1" value="4">
+    <label for="b-yvts">Years held after vesting before the sale</label>
+    <input type="number" id="b-yvts" min="0" max="40" step="1" value="1">
+    <label for="b-ord">Your marginal ordinary rate (%)</label>
+    <input type="number" id="b-ord" min="0" max="50" step="1" value="37">
+    <label for="b-cg">Long-term capital gains rate (%)</label>
+    <input type="number" id="b-cg" min="0" max="30" step="1" value="20">
+    <label for="b-niit">Net investment income tax applies (3.8%)</label>
+    <select id="b-niit">
+      <option value="yes" selected>Yes &mdash; MAGI above the section 1411 threshold</option>
+      <option value="no">No</option>
+    </select>
+    <div class="result" id="b-out" aria-live="polite"></div>
+    <p class="hint">State tax, the alternative minimum tax and withholding are outside this figure. A negative saving means the election costs money.</p>
+  </div>
+
+  <h2>Worked example: 100,000 shares at $0.10, vesting at $5.00</h2>
+  <p>A founder is granted 100,000 restricted shares at a penny each, with a grant-date fair market value of ten cents. The shares vest over four years and are expected to be worth $5.00 at vesting.</p>
+  <ul class="checklist">
+    <li><strong>The election.</strong> The spread is nine cents a share: <strong>$9,000</strong> of ordinary income and <strong>$3,330</strong> of tax at 37%. Basis becomes $10,000 for the whole position, and the holding period starts at the grant.</li>
+    <li><strong>Waiting until vesting.</strong> The compensation is $4.99 a share, or <strong>$499,000</strong>, taxed at 37%: <strong>$184,630</strong>. Basis is $500,000 and the clock starts at vesting.</li>
+    <li><strong>The sale.</strong> At $5.00 a share the proceeds are $500,000. With the election the gain is $490,000, long-term at 23.8% with the net investment income tax: $116,620. Without it there is no gain at all. Total tax is <strong>$119,950</strong> against <strong>$184,630</strong> — the election saves <strong>$64,680</strong>.</li>
+    <li><strong>If the price falls.</strong> Grant at $5.00 and vest at $1.00 and the election taxes $499,000 of income on shares now worth $100,000. The tax is $184,630 against $36,630, so the election costs <strong>$148,000</strong> — a loss that can only be recovered as capital loss at $3,000 a year.</li>
+    <li><strong>What breaks it.</strong> A forfeiture burns the tax paid with no deduction, and the 30-day window means there is no second attempt.</li>
+  </ul>
+
+
+  <h2>Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>Can the 30-day 83(b) deadline be extended?</dt>
+    <dd>No. Section 83(b)(1) fixes the window at 30 days after the transfer, and section 7503 only moves the last day to the next business day when it falls on a weekend or holiday. There is no extension form and no late election, and the IRS consents to a revocation only in narrow cases under Rev. Proc. 2006-31.</dd>
+    <dt>What happens to the tax if I leave before the shares vest?</dt>
+    <dd>The tax already paid is not deductible. Section 83(b)(1) says that if the property is subsequently forfeited, no deduction is allowed for the amount included in income. The only recovery is a capital loss on the forfeited shares, and section 1211(b) limits that to $3,000 a year against ordinary income.</dd>
+    <dt>Does an 83(b) election work for RSUs or stock options?</dt>
+    <dd>No for both, and for different reasons. An RSU is a promise to deliver shares rather than a transfer of property, so there is no transfer to elect on: section 83(a) applies when the shares are delivered, and section 83(i) offers a separate five-year deferral for stock received in settlement of an RSU at an eligible private company. An option is outside section 83 where section 421 applies (section 83(e)(1)), and a nonqualified option is taxed when exercised. The one route in is an early exercise of an unvested option, which delivers restricted stock that can be elected on.</dd>
+    <dt>Can Form 15620 be filed electronically?</dt>
+    <dd>The April 2025 revision of Form 15620 directs the filer to the IRS office where the return is filed, by mail, and this page has not confirmed that an electronic route has been added since. Check the current revision of the form before choosing a method, and keep proof of the mailing date either way.</dd>
+    <dt>Does the election still help if the share price falls?</dt>
+    <dd>No, it makes things worse. On 100,000 shares granted at $5.00 and vesting at $1.00, the election taxes $499,000 of income on shares worth $100,000: $184,630 against $36,630 without the election, a $148,000 loss that can only come back as a capital loss at $3,000 a year.</dd>
+    <dt>Is the grant-date value the same as the 409A price?</dt>
+    <dd>Not necessarily. A 409A valuation prices deferred compensation for section 409A purposes, while the section 83(b) figure is the fair market value of the property on the transfer date with the vesting restriction ignored. They are often close in a young company and should be documented separately, because the election is judged against the second figure.</dd>
+  </dl>
+
+  <div class="disclosure"><strong>Disclosure:</strong> No affiliate links, no sponsored placements, and no payment or account is accepted on this page. Every figure above comes from the statute, the form or the instructions listed under Sources, read on 2026-11-30.</div>
+
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/83">26 U.S.C. 83 — (b)(1) the election, the basis and the no-deduction sentence, (b)(2) irrevocability, (h) the employer deduction</a> (read 2026-11-30)</li>
+    <li><a href="https://uscode.house.gov/us/usc/119-149/t26/s83/">Office of the Law Revision Counsel — 26 U.S.C. 83 as amended</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/f15620.pdf">Form 15620 (Rev. April 2025) — election under section 83(b)</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-pdf/p525.pdf">Publication 525 (2025) — restricted property and the 30-day window</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/7503">26 U.S.C. 7503 — a due date on a weekend or holiday moves to the next business day</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1">26 U.S.C. 1 — the rate structure the ordinary rate comes from</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32 — the 2026 brackets and capital gain thresholds</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1411">26 U.S.C. 1411 — the 3.8% net investment income tax</a> (read 2026-11-30)</li>
+    <li><a href="https://www.irs.gov/pub/irs-drop/rp-06-31.pdf">Rev. Proc. 2006-31 — when the IRS will consent to revoke an 83(b) election</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/162">26 U.S.C. 162 — the deduction section 83(h) hangs the employer's timing on</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/uscode/text/26/1211">26 U.S.C. 1211 — the $3,000 capital loss limit against ordinary income</a> (read 2026-11-30)</li>
+    <li><a href="https://www.law.cornell.edu/cfr/text/26/1.83-4">Treas. Reg. §1.83-4 — (a) the holding period with an election and (b) the basis of the property</a> (read 2026-11-30)</li>
+  </ul>
+
+  <div class="foot">
+    <p>Verified 2026-11-30 against the statute, the forms and the revenue procedures above. This page is general information, not tax or legal advice: whether a grant is restricted stock, what its fair market value was on the transfer date, and whether the 30-day window has run are questions of fact that need the grant documents. Affiliate disclosure: this page carries no affiliate links and no sponsored placements.</p>
+    <p><a href="./">&larr; Back to the hub</a> <a href="qsbs-exclusion-calculator.html">QSBS: the same shares, a different section</a> · <a href="late-s-corp-election-calculator.html">The late S-corp election</a> · <a href="https://nydds.github.io/smartcalc/en/?spec=EN-83B-001">Run it in SmartCalc</a> · <a href="https://macroeconomicsus.blogspot.com/">Ops Cost Desk (blog)</a></p>
+  </div>
+</div>
+<script src="assets/aff.js"></script>
+<script>
+  function money(n) {
+    var neg = n < 0;
+    var parts = Math.abs(n).toFixed(2).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212" : "") + "$" + parts[0] + "." + parts[1];
+  }
+  function cents(n) { return Math.round(n * 100) / 100; }
+  function pct(rate) {
+    return String(Math.round(rate * 1000000) / 10000) + "%";
+  }
+  function num(id, fallback) {
+    var el = document.getElementById(id);
+    var v = parseFloat((el && el.value) || "");
+    return isFinite(v) ? Math.max(0, v) : fallback;
+  }
+  function sel(id, fallback) {
+    var el = document.getElementById(id);
+    return (el && el.value) ? el.value : fallback;
+  }
+  function on(id, fallback) {
+    var el = document.getElementById(id);
+    if (!el) { return fallback; }
+    return el.checked === true || el.value === "yes" || el.value === "on";
+  }
+  function bind(ids, fn) {
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) { return; }
+      el.addEventListener("input", fn);
+      el.addEventListener("change", fn);
+    });
+  }
+  function warn(html) { return '<div class="warn">' + html + "</div>"; }
+  function money2(n) { return money(cents(n)); }
+
+(function () {
+  var IDS = ["b-shares", "b-fmv", "b-price", "b-vest", "b-sale", "b-vyears", "b-yvts", "b-ord", "b-cg", "b-niit"];
+
+  function calc() {
+    var shares = num("b-shares", 100000);
+    var fmv = num("b-fmv", 0.10);
+    var price = num("b-price", 0.01);
+    var vestValue = num("b-vest", 5);
+    var sale = num("b-sale", 5);
+    var vyears = num("b-vyears", 4);
+    var yvts = num("b-yvts", 1);
+    var ord = num("b-ord", 37);
+    var cg = num("b-cg", 20);
+    var niit = sel("b-niit", "yes") === "yes";
+    var out = document.getElementById("b-out");
+
+    if (shares <= 0) {
+      out.innerHTML = warn("<strong>No shares, no election.</strong> The election is made per property; enter the restricted shares transferred this year. An option grant is not section 83(b) property — it is taxed when exercised.");
+      return;
+    }
+    if (vyears <= 0) {
+      out.innerHTML = warn("<strong>Already vested on transfer.</strong> Shares that vest on the transfer date are taxed under section 83(a) in that year with a basis equal to their value, and there is no 30-day window to elect in. Set the years to full vesting above zero.");
+      return;
+    }
+
+    var spread = cents(Math.max(0, fmv - price) * shares);
+    var taxGrant = cents(spread * ord / 100);
+    var vestIncome = cents(Math.max(0, vestValue - price) * shares);
+    var taxVest = cents(vestIncome * ord / 100);
+    var capRate = (cg + (niit ? 3.8 : 0)) / 100;
+    var ordRate = ord / 100;
+    var basisWith = cents(price * shares + spread);
+    var basisWithout = cents(vestValue * shares);
+    var proceeds = cents(sale * shares);
+    var gainWith = cents(proceeds - basisWith);
+    var gainWithout = cents(proceeds - basisWithout);
+    var ltcgWith = vyears + yvts >= 1;
+    var ltcgWithout = yvts >= 1;
+    var rateWith = ltcgWith ? capRate : ordRate;
+    var rateWithout = ltcgWithout ? capRate : ordRate;
+    var totalWith = cents(taxGrant + Math.max(0, gainWith) * rateWith);
+    var totalWithout = cents(taxVest + Math.max(0, gainWithout) * rateWithout);
+    var savings = cents(totalWithout - totalWith);
+    var cashWith = cents(proceeds - totalWith);
+    var cashWithout = cents(proceeds - totalWithout);
+    var forfeitCost = cents(spread * ord / 100);
+
+    var notes = [];
+    if (spread <= 0) {
+      notes.push("The price paid is at or above the grant-date value, so the election brings in no income this year. It still starts the holding period at the grant, so every dollar of later growth is capital gain.");
+    }
+    if (ltcgWith) {
+      notes.push("With the election the holding period starts at the grant: " + vyears + " year(s) to vest plus " + yvts + " after it clears the one-year line, so the long-term rate applies.");
+    }
+    if (!ltcgWithout) {
+      notes.push("Without the election the clock starts at vesting, and " + yvts + " year(s) later is short of the one-year line — that gain is short-term and taxed at ordinary rates.");
+    }
+    if (niit) {
+      notes.push("The 3.8% net investment income tax is added to the " + cg + "% capital gains rate, so the long-term slice is taxed at " + pct(capRate) + ". It does not touch the compensation taxed either way.");
+    }
+    notes.push("If the shares are forfeited before vesting, the " + money(forfeitCost) + " already paid is not deductible: section 83(b)(1) allows no deduction for the amount included in income, and a capital loss is the only route.");
+
+    out.innerHTML =
+      '<p class="k">' + (savings >= 0 ? "The election saves" : "The election costs") + '</p>' +
+      '<p class="v">' + money(Math.abs(savings)) + '</p>' +
+      '<p class="hint" style="margin:0 0 8px">' + money(totalWith) + " with the election against " + money(totalWithout) + " without it." + '</p>' +
+      '<table><thead><tr><th>Line</th><th class="num">With the election</th><th class="num">Without</th></tr></thead><tbody>' +
+      '<tr><td>Income taxed as compensation</td><td class="num">' + money(spread) + '</td><td class="num">' + money(vestIncome) + '</td></tr>' +
+      '<tr><td>Tax on that compensation</td><td class="num">' + money(taxGrant) + '</td><td class="num">' + money(taxVest) + '</td></tr>' +
+      '<tr><td>Basis of the whole position</td><td class="num">' + money(basisWith) + '</td><td class="num">' + money(basisWithout) + '</td></tr>' +
+      '<tr><td>Capital gain on the sale</td><td class="num">' + money(gainWith) + '</td><td class="num">' + money(gainWithout) + '</td></tr>' +
+      '<tr><td>Rate on that gain</td><td class="num">' + pct(rateWith) + '</td><td class="num">' + pct(rateWithout) + '</td></tr>' +
+      '<tr><td><strong>Total federal tax</strong></td><td class="num"><strong>' + money(totalWith) + '</strong></td><td class="num"><strong>' + money(totalWithout) + '</strong></td></tr>' +
+      '<tr><td>Money left after tax</td><td class="num">' + money(cashWith) + '</td><td class="num">' + money(cashWithout) + '</td></tr>' +
+      '</tbody></table>' +
+      '<ul><li>' + notes.join("</li><li>") + '</li></ul>';
+  }
+
+  bind(IDS, calc);
+  calc();
+})();
+
+</script>
+</body>
+</html>

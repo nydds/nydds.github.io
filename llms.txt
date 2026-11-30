@@ -6,7 +6,7 @@
 # and carries the date it was read. Confirm the figure on that source before relying on it.
 
 > https://nydds.github.io/ is the front door for two English tool sets and one Korean one:
-> a 30-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
+> a 33-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
 > at /smb-tools/, and a Korean policy calculator at /smartcalc/ (housing pension, parental leave,
 > health-cost cap, bonus withholding, vehicle acquisition tax).
 > The same domain also hosts six service pages under their own brands and inboxes — FixProof at
@@ -22,7 +22,7 @@
 - Hub home: https://nydds.github.io/smb-tools/
 - Tool comparison matrix (20 tools × 6 columns, clickable evidence): https://nydds.github.io/smb-tools/tool-matrix.html
 
-## English: 30 first-party calculators (/smartcalc/en/)
+## English: 33 first-party calculators (/smartcalc/en/)
 
 - Directory: https://nydds.github.io/smartcalc/en/
 - One calculator per URL: https://nydds.github.io/smartcalc/en/?spec=<ID>
@@ -39,8 +39,10 @@
   · EN-RD-001 section 174A domestic R&E and software costs
   · EN-FTD-001 section 6656 late payroll deposits, 2% to 15% · EN-QSBS-001 section 1202 qualified small business stock
   · EN-163J-001 section 163(j) business interest limit, 30% of adjusted taxable income
+  · EN-83B-001 section 83(b) election on restricted stock, 30 days · EN-6698-001 section 6698 and 6699 late entity returns, $260 a person a month
+  · EN-1374-001 section 1374 built-in gains tax, 21% on the smallest of three numbers
 - Each calculator prints its formula, its sources with URLs and a test case that reproduces its own output.
-  The 30 are also described, with the figure each one turns on, in the "Calculators" section of
+  The 33 are also described, with the figure each one turns on, in the "Calculators" section of
   https://nydds.github.io/smb-tools/llms.txt and in the table at https://nydds.github.io/smb-tools/tool-matrix.html
 
 ## Korean: 정책 계산기 (/smartcalc/ and /)
