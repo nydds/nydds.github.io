@@ -407,7 +407,8 @@
   //
   // Spec shape:
   //   { schema, id, title, description, footnote,
-  //     inputs: [{key,type:number|select|toggle,label,default,min,max,step,hint,options}],
+  //     inputs: [{key,type:number|select|toggle|date,label,default,min,max,step,hint,options}],
+  //     A date input's value and default are "YYYY-MM-DD" strings.
   //     eligibility_gates: [{id,when,reason,alternative}],
   //     tables: {name: map | grid | brackets},
   //     steps: {name: node},            // evaluated in key order
@@ -420,15 +421,22 @@
   //   {op:"min|max|and|or",values:[...]} | {op:"not|round|floor|ceil|abs|neg",value} |
   //   {op:"if",cond,then,else} | {op:"lookup",table,key} |
   //   {op:"lookup2",table,row,col} | {op:"bracket",table,value} |
-  //   {op:"clamp",value,min,max}
+  //   {op:"clamp",value,min,max} | {op:"days_between",from,to}
+  //
+  // days_between takes two "YYYY-MM-DD" strings and returns the whole calendar
+  // days from the first to the second (negative when the second is earlier).
+  // Both are read as UTC midnight, so a daylight-saving change, a leap day or
+  // the machine's timezone can never move the result: from 2026-03-07 to
+  // 2026-03-09 is 2 days in every timezone.
   var SPEC_SCHEMA = "calc_spec/v1";
-  var SPEC_INPUT_TYPES = ["number", "select", "toggle"];
+  var SPEC_INPUT_TYPES = ["number", "select", "toggle", "date"];
   var SPEC_OPS = {
     const: 1, var: 1, add: 1, sub: 1, mul: 1, div: 1, pow: 1,
     lt: 1, le: 1, gt: 1, ge: 1, eq: 1, ne: 1,
     min: 1, max: 1, and: 1, or: 1,
     not: 1, round: 1, floor: 1, ceil: 1, abs: 1, neg: 1,
-    if: 1, lookup: 1, lookup2: 1, bracket: 1, clamp: 1
+    if: 1, lookup: 1, lookup2: 1, bracket: 1, clamp: 1,
+    days_between: 1
   };
   var SPEC_BINARY = { add: 1, sub: 1, mul: 1, div: 1, pow: 1, lt: 1, le: 1, gt: 1, ge: 1, eq: 1, ne: 1 };
   var SPEC_LIST = { min: 1, max: 1, and: 1, or: 1 };
@@ -458,6 +466,21 @@
     var p = Math.round(v * 1000000) / 10000;
     return String(p);
   }
+
+  // "YYYY-MM-DD" -> milliseconds at UTC midnight, or null when the string is
+  // not a real calendar date. Never uses a local-timezone or locale parse.
+  var SPEC_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+  function specDateMs(v) {
+    if (typeof v !== "string") return null;
+    var m = SPEC_DATE_RE.exec(v);
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var ms = Date.UTC(y, mo - 1, d);
+    var back = new Date(ms);
+    if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return null;
+    return ms;
+  }
+  function specIsDate(v) { return specDateMs(v) !== null; }
 
   function specTable(spec, name) {
     var tables = spec.tables || {};
@@ -557,6 +580,11 @@
       validateSpecNode(node.value, names, spec, where + ".value");
       if (node.min !== undefined) validateSpecNode(node.min, names, spec, where + ".min");
       if (node.max !== undefined) validateSpecNode(node.max, names, spec, where + ".max");
+      return;
+    }
+    if (op === "days_between") {
+      validateSpecNode(node.from, names, spec, where + ".from");
+      validateSpecNode(node.to, names, spec, where + ".to");
     }
   }
 
@@ -584,6 +612,8 @@
           seen[o.value] = true;
         });
         if (typeof inp["default"] !== "string" || !specHas(seen, inp["default"])) throw specError("select default is not an option: " + inp.key);
+      } else if (inp.type === "date") {
+        if (!specIsDate(inp["default"])) throw specError("date default must be YYYY-MM-DD: " + inp.key);
       } else if (inp.type === "number") {
         if (!specIsNum(inp["default"])) throw specError("number default required: " + inp.key);
         if (inp.min !== undefined && !specIsNum(inp.min)) throw specError("bad min for " + inp.key);
@@ -717,6 +747,12 @@
       if (node.max !== undefined) cv = Math.min(cv, specNum(evalSpecNode(node.max, scope, spec), op));
       return cv;
     }
+    if (op === "days_between") {
+      var dayFrom = specDateMs(evalSpecNode(node.from, scope, spec));
+      var dayTo = specDateMs(evalSpecNode(node.to, scope, spec));
+      if (dayFrom === null || dayTo === null) throw specError("days_between needs two YYYY-MM-DD dates");
+      return Math.round((dayTo - dayFrom) / 86400000);
+    }
     throw specError("unreachable op " + op);
   }
 
@@ -730,6 +766,10 @@
     }
     if (inp.type === "toggle") {
       return raw === true || raw === 1 || raw === "1" || raw === "true" || raw === "on" || raw === "yes";
+    }
+    if (inp.type === "date") {
+      var day = raw === undefined || raw === null ? "" : String(raw).trim();
+      return specIsDate(day) ? day : inp["default"];
     }
     var val = raw === undefined || raw === null ? "" : String(raw);
     for (var i = 0; i < inp.options.length; i++) {
@@ -864,6 +904,12 @@
     computeBonusWithholding: computeBonusWithholding,
     fmtKRW: fmtKRW, fmtUSD: fmtUSD, fmtCompact: fmtCompact,
     SPEC_SCHEMA: SPEC_SCHEMA,
+    specIsDate: specIsDate,
+    daysBetween: function (a, b) {
+      var ma = specDateMs(a), mb = specDateMs(b);
+      if (ma === null || mb === null) throw specError("daysBetween needs two YYYY-MM-DD dates");
+      return Math.round((mb - ma) / 86400000);
+    },
     validateSpec: validateSpec,
     evaluateSpec: evaluateSpec,
     computeFromSpec: evaluateSpec,

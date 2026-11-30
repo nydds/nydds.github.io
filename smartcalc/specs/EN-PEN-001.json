@@ -1,0 +1,2065 @@
+{
+ "schema": "calc_spec/v1",
+ "version": 1,
+ "id": "EN-PEN-001",
+ "title": "Estimated tax penalty for 2026: what a missed quarterly payment really costs",
+ "tab_label": "Estimated tax penalty",
+ "description": "Enter what you paid for each 2026 installment and the day it was paid. This walks the Form 2210 worksheet: the required annual payment (90% of this year, or 100%/110% of last year), four installments, withholding credited a quarter at each due date, and the 2026 underpayment rates of 7%, 6%, 7% and 7% charged day by day until the balance is paid.",
+ "inputs": [
+  {
+   "key": "tax_2026",
+   "type": "number",
+   "label": "Total tax you expect to owe for 2026 ($)",
+   "default": 40000,
+   "min": 0,
+   "max": 10000000,
+   "step": 500,
+   "hint": "Line 11c of Form 1040-ES: income tax plus self-employment tax for the year."
+  },
+  {
+   "key": "prior_tax",
+   "type": "number",
+   "label": "Total tax on your 2025 return ($)",
+   "default": 30000,
+   "min": 0,
+   "max": 10000000,
+   "step": 500,
+   "hint": "Form 1040 line 24 of the return you filed for 2025."
+  },
+  {
+   "key": "prior_agi",
+   "type": "number",
+   "label": "Adjusted gross income on your 2025 return ($)",
+   "default": 180000,
+   "min": 0,
+   "max": 10000000,
+   "step": 1000,
+   "hint": "Over $150,000 ($75,000 married filing separately) lifts the prior-year safe harbor from 100% to 110%."
+  },
+  {
+   "key": "filing_status",
+   "type": "select",
+   "label": "Filing status for 2026",
+   "default": "single",
+   "options": [
+    {"value": "single", "label": "Single"},
+    {"value": "mfj", "label": "Married filing jointly"},
+    {"value": "mfs", "label": "Married filing separately"},
+    {"value": "hoh", "label": "Head of household"}
+   ]
+  },
+  {
+   "key": "prior_full_year",
+   "type": "toggle",
+   "label": "Your 2025 return covered a full 12-month year",
+   "default": true,
+   "hint": "A first-year or short-year 2025 return loses the prior-year safe harbor, so only the 90% test applies."
+  },
+  {
+   "key": "withholding",
+   "type": "number",
+   "label": "2026 withholding from paychecks, pensions and 1099s ($)",
+   "default": 0,
+   "min": 0,
+   "max": 10000000,
+   "step": 500,
+   "hint": "Withholding counts as paid one fourth on each due date, so it is credited before any estimated payment you made."
+  },
+  {
+   "key": "q1_paid",
+   "type": "number",
+   "label": "Paid for the April 15, 2026 installment ($)",
+   "default": 8250,
+   "min": 0,
+   "max": 10000000,
+   "step": 250
+  },
+  {"key": "q1_date", "type": "date", "label": "Date you paid it", "default": "2026-04-15"},
+  {
+   "key": "q2_paid",
+   "type": "number",
+   "label": "Paid for the June 15, 2026 installment ($)",
+   "default": 0,
+   "min": 0,
+   "max": 10000000,
+   "step": 250
+  },
+  {
+   "key": "q2_date",
+   "type": "date",
+   "label": "Date you paid it (leave the due date if you paid nothing)",
+   "default": "2026-06-15"
+  },
+  {
+   "key": "q3_paid",
+   "type": "number",
+   "label": "Paid for the September 15, 2026 installment ($)",
+   "default": 16500,
+   "min": 0,
+   "max": 10000000,
+   "step": 250,
+   "hint": "A catch-up payment counts here: enter the whole amount and the day it left your account."
+  },
+  {"key": "q3_date", "type": "date", "label": "Date you paid it", "default": "2026-09-15"},
+  {
+   "key": "q4_paid",
+   "type": "number",
+   "label": "Paid for the January 15, 2027 installment ($)",
+   "default": 8250,
+   "min": 0,
+   "max": 10000000,
+   "step": 250
+  },
+  {"key": "q4_date", "type": "date", "label": "Date you paid it", "default": "2027-01-15"},
+  {
+   "key": "settle_date",
+   "type": "date",
+   "label": "Date you will pay whatever is still owed",
+   "default": "2027-04-15",
+   "hint": "April 15, 2027 is paying the balance with the return. February 1, 2027 or earlier removes the January 15 installment under the early-filing rule. Put today's date to see what has piled up so far; the count stops at April 15, 2027."
+  }
+ ],
+ "eligibility_gates": [
+  {
+   "id": "small_balance",
+   "when": {
+    "op": "lt",
+    "left": {"op": "sub", "left": {"op": "var", "name": "tax_2026"}, "right": {"op": "var", "name": "withholding"}},
+    "right": {"op": "const", "value": 1000}
+   },
+   "reason": "No underpayment penalty: your 2026 tax minus withholding is under $1,000.",
+   "alternative": "The $1,000 test looks at the balance after withholding, not at total tax. Paying the rest with the return is enough."
+  },
+  {
+   "id": "no_prior_tax",
+   "when": {
+    "op": "and",
+    "values": [
+     {"op": "var", "name": "prior_full_year"},
+     {"op": "le", "left": {"op": "var", "name": "prior_tax"}, "right": {"op": "const", "value": 0}}
+    ]
+   },
+   "reason": "No underpayment penalty: you owed no tax for 2025 and filed for a full 12 months.",
+   "alternative": "A zero prior-year tax is a safe harbor of its own. If 2025 was a short year, turn the full-year switch off and the 90% test applies again."
+  },
+  {
+   "id": "covered_by_withholding",
+   "when": {
+    "op": "le",
+    "left": {
+     "op": "if",
+     "cond": {"op": "var", "name": "prior_full_year"},
+     "then": {
+      "op": "min",
+      "values": [
+       {"op": "mul", "left": {"op": "const", "value": 0.9}, "right": {"op": "var", "name": "tax_2026"}},
+       {
+        "op": "mul",
+        "left": {
+         "op": "if",
+         "cond": {
+          "op": "gt",
+          "left": {"op": "var", "name": "prior_agi"},
+          "right": {"op": "lookup", "table": "agi_threshold", "key": {"op": "var", "name": "filing_status"}}
+         },
+         "then": {"op": "const", "value": 1.1},
+         "else": {"op": "const", "value": 1.0}
+        },
+        "right": {"op": "var", "name": "prior_tax"}
+       }
+      ]
+     },
+     "else": {"op": "mul", "left": {"op": "const", "value": 0.9}, "right": {"op": "var", "name": "tax_2026"}}
+    },
+    "right": {"op": "var", "name": "withholding"}
+   },
+   "reason": "No underpayment to price: your withholding alone already covers each quarterly installment.",
+   "alternative": "Withholding is credited one fourth on each due date, so a quarter of it that reaches the installment leaves nothing to be late on."
+  }
+ ],
+ "tables": {"agi_threshold": {"type": "map", "rows": {"single": 150000, "mfj": 150000, "mfs": 75000, "hoh": 150000}}},
+ "steps": {
+  "o_d1": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2026-04-15"}},
+  "o_d2": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2026-06-15"}},
+  "o_d3": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2026-09-15"}},
+  "o_d4": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2027-01-15"}},
+  "o_end": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2027-04-15"}},
+  "o_feb1": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2027-02-01"}},
+  "o_six0": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2026-04-01"}},
+  "o_six1": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2026-07-01"}},
+  "o_y27": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "const", "value": "2027-01-01"}},
+  "rate27": {"op": "const", "value": 0.07},
+  "o_p1": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "var", "name": "q1_date"}},
+  "o_p2": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "var", "name": "q2_date"}},
+  "o_p3": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "var", "name": "q3_date"}},
+  "o_p4": {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "var", "name": "q4_date"}},
+  "settle": {
+   "op": "min",
+   "values": [
+    {"op": "days_between", "from": {"op": "const", "value": "2026-01-01"}, "to": {"op": "var", "name": "settle_date"}},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-04-15"}
+    }
+   ]
+  },
+  "threshold": {"op": "lookup", "table": "agi_threshold", "key": {"op": "var", "name": "filing_status"}},
+  "safe_rate": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "prior_agi"}, "right": {"op": "var", "name": "threshold"}},
+   "then": {"op": "const", "value": 1.1},
+   "else": {"op": "const", "value": 1.0}
+  },
+  "req90": {"op": "mul", "left": {"op": "const", "value": 0.9}, "right": {"op": "var", "name": "tax_2026"}},
+  "req_prior": {"op": "mul", "left": {"op": "var", "name": "safe_rate"}, "right": {"op": "var", "name": "prior_tax"}},
+  "required": {
+   "op": "if",
+   "cond": {"op": "var", "name": "prior_full_year"},
+   "then": {"op": "min", "values": [{"op": "var", "name": "req90"}, {"op": "var", "name": "req_prior"}]},
+   "else": {"op": "var", "name": "req90"}
+  },
+  "inst": {"op": "div", "left": {"op": "var", "name": "required"}, "right": {"op": "const", "value": 4}},
+  "wh_q": {"op": "div", "left": {"op": "var", "name": "withholding"}, "right": {"op": "const", "value": 4}},
+  "need": {"op": "sub", "left": {"op": "var", "name": "inst"}, "right": {"op": "var", "name": "wh_q"}},
+  "q4_waived": {
+   "op": "le",
+   "left": {"op": "var", "name": "settle"},
+   "right": {
+    "op": "days_between",
+    "from": {"op": "const", "value": "2026-01-01"},
+    "to": {"op": "const", "value": "2027-02-01"}
+   }
+  },
+  "need4": {
+   "op": "if",
+   "cond": {"op": "var", "name": "q4_waived"},
+   "then": {"op": "const", "value": 0},
+   "else": {"op": "var", "name": "need"}
+  },
+  "r1": {"op": "var", "name": "need"},
+  "r2": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "const", "value": 2}},
+  "r3": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "const", "value": 3}},
+  "r4": {
+   "op": "add",
+   "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "const", "value": 3}},
+   "right": {"op": "var", "name": "need4"}
+  },
+  "p1": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_p1"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-15"}
+    }
+   ]
+  },
+  "p2": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_p2"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-15"}
+    }
+   ]
+  },
+  "p3": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_p3"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-15"}
+    }
+   ]
+  },
+  "p4": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_p4"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-15"}
+    }
+   ]
+  },
+  "c1": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "var", "name": "q1_paid"},
+     "right": {
+      "op": "if",
+      "cond": {"op": "lt", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "p1"}},
+      "then": {"op": "var", "name": "q2_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "lt", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "p1"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "lt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "p1"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "c2": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "var", "name": "q2_paid"},
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "p2"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "lt", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "p2"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "lt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "p2"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "c3": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "var", "name": "q3_paid"},
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "p3"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "p3"}},
+     "then": {"op": "var", "name": "q2_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "lt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "p3"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "c4": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "var", "name": "q4_paid"},
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "p4"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "p4"}},
+     "then": {"op": "var", "name": "q2_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "le", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "p4"}},
+    "then": {"op": "var", "name": "q3_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "settle_six": {
+   "op": "min",
+   "values": [
+    {"op": "var", "name": "settle"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-07-01"}
+    }
+   ]
+  },
+  "settle_end": {
+   "op": "min",
+   "values": [
+    {"op": "var", "name": "settle"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-04-15"}
+    }
+   ]
+  },
+  "cure_11": {"op": "max", "values": [{"op": "var", "name": "p1"}, {"op": "var", "name": "o_d1"}]},
+  "cure_12": {"op": "max", "values": [{"op": "var", "name": "p2"}, {"op": "var", "name": "o_d1"}]},
+  "cure_13": {"op": "max", "values": [{"op": "var", "name": "p3"}, {"op": "var", "name": "o_d1"}]},
+  "cure_14": {"op": "max", "values": [{"op": "var", "name": "p4"}, {"op": "var", "name": "o_d1"}]},
+  "cure_21": {"op": "max", "values": [{"op": "var", "name": "p1"}, {"op": "var", "name": "o_d2"}]},
+  "cure_22": {"op": "max", "values": [{"op": "var", "name": "p2"}, {"op": "var", "name": "o_d2"}]},
+  "cure_23": {"op": "max", "values": [{"op": "var", "name": "p3"}, {"op": "var", "name": "o_d2"}]},
+  "cure_24": {"op": "max", "values": [{"op": "var", "name": "p4"}, {"op": "var", "name": "o_d2"}]},
+  "cure_31": {"op": "max", "values": [{"op": "var", "name": "p1"}, {"op": "var", "name": "o_d3"}]},
+  "cure_32": {"op": "max", "values": [{"op": "var", "name": "p2"}, {"op": "var", "name": "o_d3"}]},
+  "cure_33": {"op": "max", "values": [{"op": "var", "name": "p3"}, {"op": "var", "name": "o_d3"}]},
+  "cure_34": {"op": "max", "values": [{"op": "var", "name": "p4"}, {"op": "var", "name": "o_d3"}]},
+  "cure_41": {"op": "max", "values": [{"op": "var", "name": "p1"}, {"op": "var", "name": "o_d4"}]},
+  "cure_42": {"op": "max", "values": [{"op": "var", "name": "p2"}, {"op": "var", "name": "o_d4"}]},
+  "cure_43": {"op": "max", "values": [{"op": "var", "name": "p3"}, {"op": "var", "name": "o_d4"}]},
+  "cure_44": {"op": "max", "values": [{"op": "var", "name": "p4"}, {"op": "var", "name": "o_d4"}]},
+  "wd1_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d1"}}
+   ]
+  },
+  "wd1_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d1"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wd1_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d1"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wd1_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wd1_six_from"}}
+   ]
+  },
+  "wd1_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wd1_y27_from"}}
+   ]
+  },
+  "wd1_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wd1_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wd1_six"}, "right": {"op": "var", "name": "wd1_y27"}}
+  },
+  "wd1_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wd1_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wd1_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wd1_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wd2_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d2"}}
+   ]
+  },
+  "wd2_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d2"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wd2_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d2"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wd2_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wd2_six_from"}}
+   ]
+  },
+  "wd2_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wd2_y27_from"}}
+   ]
+  },
+  "wd2_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wd2_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wd2_six"}, "right": {"op": "var", "name": "wd2_y27"}}
+  },
+  "wd2_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wd2_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wd2_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wd2_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wd3_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d3"}}
+   ]
+  },
+  "wd3_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d3"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wd3_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d3"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wd3_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wd3_six_from"}}
+   ]
+  },
+  "wd3_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wd3_y27_from"}}
+   ]
+  },
+  "wd3_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wd3_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wd3_six"}, "right": {"op": "var", "name": "wd3_y27"}}
+  },
+  "wd3_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wd3_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wd3_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wd3_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wd4_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d4"}}
+   ]
+  },
+  "wd4_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d4"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wd4_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "o_d4"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wd4_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wd4_six_from"}}
+   ]
+  },
+  "wd4_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wd4_y27_from"}}
+   ]
+  },
+  "wd4_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wd4_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wd4_six"}, "right": {"op": "var", "name": "wd4_y27"}}
+  },
+  "wd4_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wd4_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wd4_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wd4_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wp1_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "p1"}}
+   ]
+  },
+  "wp1_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p1"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wp1_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p1"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wp1_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wp1_six_from"}}
+   ]
+  },
+  "wp1_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wp1_y27_from"}}
+   ]
+  },
+  "wp1_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wp1_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wp1_six"}, "right": {"op": "var", "name": "wp1_y27"}}
+  },
+  "wp1_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wp1_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wp1_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wp1_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wp2_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "p2"}}
+   ]
+  },
+  "wp2_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p2"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wp2_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p2"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wp2_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wp2_six_from"}}
+   ]
+  },
+  "wp2_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wp2_y27_from"}}
+   ]
+  },
+  "wp2_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wp2_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wp2_six"}, "right": {"op": "var", "name": "wp2_y27"}}
+  },
+  "wp2_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wp2_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wp2_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wp2_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wp3_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "p3"}}
+   ]
+  },
+  "wp3_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p3"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wp3_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p3"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wp3_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wp3_six_from"}}
+   ]
+  },
+  "wp3_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wp3_y27_from"}}
+   ]
+  },
+  "wp3_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wp3_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wp3_six"}, "right": {"op": "var", "name": "wp3_y27"}}
+  },
+  "wp3_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wp3_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wp3_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wp3_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "wp4_days": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "p4"}}
+   ]
+  },
+  "wp4_six_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p4"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2026-04-01"}
+    }
+   ]
+  },
+  "wp4_y27_from": {
+   "op": "max",
+   "values": [
+    {"op": "var", "name": "p4"},
+    {
+     "op": "days_between",
+     "from": {"op": "const", "value": "2026-01-01"},
+     "to": {"op": "const", "value": "2027-01-01"}
+    }
+   ]
+  },
+  "wp4_six": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_six"}, "right": {"op": "var", "name": "wp4_six_from"}}
+   ]
+  },
+  "wp4_y27": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {"op": "sub", "left": {"op": "var", "name": "settle_end"}, "right": {"op": "var", "name": "wp4_y27_from"}}
+   ]
+  },
+  "wp4_rest": {
+   "op": "sub",
+   "left": {"op": "var", "name": "wp4_days"},
+   "right": {"op": "add", "left": {"op": "var", "name": "wp4_six"}, "right": {"op": "var", "name": "wp4_y27"}}
+  },
+  "wp4_w": {
+   "op": "div",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {"op": "mul", "left": {"op": "const", "value": 0.07}, "right": {"op": "var", "name": "wp4_rest"}},
+     "right": {"op": "mul", "left": {"op": "const", "value": 0.06}, "right": {"op": "var", "name": "wp4_six"}}
+    },
+    "right": {"op": "mul", "left": {"op": "var", "name": "rate27"}, "right": {"op": "var", "name": "wp4_y27"}}
+   },
+   "right": {"op": "const", "value": 365}
+  },
+  "w_11": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d1"}},
+   "then": {"op": "var", "name": "wp1_w"},
+   "else": {"op": "var", "name": "wd1_w"}
+  },
+  "w_12": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d1"}},
+   "then": {"op": "var", "name": "wp2_w"},
+   "else": {"op": "var", "name": "wd1_w"}
+  },
+  "w_13": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d1"}},
+   "then": {"op": "var", "name": "wp3_w"},
+   "else": {"op": "var", "name": "wd1_w"}
+  },
+  "w_14": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d1"}},
+   "then": {"op": "var", "name": "wp4_w"},
+   "else": {"op": "var", "name": "wd1_w"}
+  },
+  "w_21": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d2"}},
+   "then": {"op": "var", "name": "wp1_w"},
+   "else": {"op": "var", "name": "wd2_w"}
+  },
+  "w_22": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d2"}},
+   "then": {"op": "var", "name": "wp2_w"},
+   "else": {"op": "var", "name": "wd2_w"}
+  },
+  "w_23": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d2"}},
+   "then": {"op": "var", "name": "wp3_w"},
+   "else": {"op": "var", "name": "wd2_w"}
+  },
+  "w_24": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d2"}},
+   "then": {"op": "var", "name": "wp4_w"},
+   "else": {"op": "var", "name": "wd2_w"}
+  },
+  "w_31": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d3"}},
+   "then": {"op": "var", "name": "wp1_w"},
+   "else": {"op": "var", "name": "wd3_w"}
+  },
+  "w_32": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d3"}},
+   "then": {"op": "var", "name": "wp2_w"},
+   "else": {"op": "var", "name": "wd3_w"}
+  },
+  "w_33": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d3"}},
+   "then": {"op": "var", "name": "wp3_w"},
+   "else": {"op": "var", "name": "wd3_w"}
+  },
+  "w_34": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d3"}},
+   "then": {"op": "var", "name": "wp4_w"},
+   "else": {"op": "var", "name": "wd3_w"}
+  },
+  "w_41": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d4"}},
+   "then": {"op": "var", "name": "wp1_w"},
+   "else": {"op": "var", "name": "wd4_w"}
+  },
+  "w_42": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d4"}},
+   "then": {"op": "var", "name": "wp2_w"},
+   "else": {"op": "var", "name": "wd4_w"}
+  },
+  "w_43": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d4"}},
+   "then": {"op": "var", "name": "wp3_w"},
+   "else": {"op": "var", "name": "wd4_w"}
+  },
+  "w_44": {
+   "op": "if",
+   "cond": {"op": "gt", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d4"}},
+   "then": {"op": "var", "name": "wp4_w"},
+   "else": {"op": "var", "name": "wd4_w"}
+  },
+  "slice_11": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c1"}, {"op": "var", "name": "r1"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c1"}, "right": {"op": "var", "name": "q1_paid"}},
+       {"op": "const", "value": 0}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_12": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c2"}, {"op": "var", "name": "r1"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c2"}, "right": {"op": "var", "name": "q2_paid"}},
+       {"op": "const", "value": 0}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_13": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c3"}, {"op": "var", "name": "r1"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c3"}, "right": {"op": "var", "name": "q3_paid"}},
+       {"op": "const", "value": 0}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_14": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c4"}, {"op": "var", "name": "r1"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c4"}, "right": {"op": "var", "name": "q4_paid"}},
+       {"op": "const", "value": 0}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_21": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c1"}, {"op": "var", "name": "r2"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c1"}, "right": {"op": "var", "name": "q1_paid"}},
+       {"op": "var", "name": "r1"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_22": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c2"}, {"op": "var", "name": "r2"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c2"}, "right": {"op": "var", "name": "q2_paid"}},
+       {"op": "var", "name": "r1"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_23": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c3"}, {"op": "var", "name": "r2"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c3"}, "right": {"op": "var", "name": "q3_paid"}},
+       {"op": "var", "name": "r1"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_24": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c4"}, {"op": "var", "name": "r2"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c4"}, "right": {"op": "var", "name": "q4_paid"}},
+       {"op": "var", "name": "r1"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_31": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c1"}, {"op": "var", "name": "r3"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c1"}, "right": {"op": "var", "name": "q1_paid"}},
+       {"op": "var", "name": "r2"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_32": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c2"}, {"op": "var", "name": "r3"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c2"}, "right": {"op": "var", "name": "q2_paid"}},
+       {"op": "var", "name": "r2"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_33": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c3"}, {"op": "var", "name": "r3"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c3"}, "right": {"op": "var", "name": "q3_paid"}},
+       {"op": "var", "name": "r2"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_34": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c4"}, {"op": "var", "name": "r3"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c4"}, "right": {"op": "var", "name": "q4_paid"}},
+       {"op": "var", "name": "r2"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_41": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c1"}, {"op": "var", "name": "r4"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c1"}, "right": {"op": "var", "name": "q1_paid"}},
+       {"op": "var", "name": "r3"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_42": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c2"}, {"op": "var", "name": "r4"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c2"}, "right": {"op": "var", "name": "q2_paid"}},
+       {"op": "var", "name": "r3"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_43": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c3"}, {"op": "var", "name": "r4"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c3"}, "right": {"op": "var", "name": "q3_paid"}},
+       {"op": "var", "name": "r3"}
+      ]
+     }
+    }
+   ]
+  },
+  "slice_44": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "min", "values": [{"op": "var", "name": "c4"}, {"op": "var", "name": "r4"}]},
+     "right": {
+      "op": "max",
+      "values": [
+       {"op": "sub", "left": {"op": "var", "name": "c4"}, "right": {"op": "var", "name": "q4_paid"}},
+       {"op": "var", "name": "r3"}
+      ]
+     }
+    }
+   ]
+  },
+  "penalty": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {
+      "op": "add",
+      "left": {
+       "op": "add",
+       "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "var", "name": "wd1_w"}},
+       "right": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "var", "name": "wd2_w"}}
+      },
+      "right": {
+       "op": "add",
+       "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "var", "name": "wd3_w"}},
+       "right": {"op": "mul", "left": {"op": "var", "name": "need4"}, "right": {"op": "var", "name": "wd4_w"}}
+      }
+     },
+     "right": {
+      "op": "add",
+      "left": {
+       "op": "add",
+       "left": {
+        "op": "add",
+        "left": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_11"}, "right": {"op": "var", "name": "w_11"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_12"}, "right": {"op": "var", "name": "w_12"}}
+        },
+        "right": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_13"}, "right": {"op": "var", "name": "w_13"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_14"}, "right": {"op": "var", "name": "w_14"}}
+        }
+       },
+       "right": {
+        "op": "add",
+        "left": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_21"}, "right": {"op": "var", "name": "w_21"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_22"}, "right": {"op": "var", "name": "w_22"}}
+        },
+        "right": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_23"}, "right": {"op": "var", "name": "w_23"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_24"}, "right": {"op": "var", "name": "w_24"}}
+        }
+       }
+      },
+      "right": {
+       "op": "add",
+       "left": {
+        "op": "add",
+        "left": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_31"}, "right": {"op": "var", "name": "w_31"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_32"}, "right": {"op": "var", "name": "w_32"}}
+        },
+        "right": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_33"}, "right": {"op": "var", "name": "w_33"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_34"}, "right": {"op": "var", "name": "w_34"}}
+        }
+       },
+       "right": {
+        "op": "add",
+        "left": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_41"}, "right": {"op": "var", "name": "w_41"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_42"}, "right": {"op": "var", "name": "w_42"}}
+        },
+        "right": {
+         "op": "add",
+         "left": {"op": "mul", "left": {"op": "var", "name": "slice_43"}, "right": {"op": "var", "name": "w_43"}},
+         "right": {"op": "mul", "left": {"op": "var", "name": "slice_44"}, "right": {"op": "var", "name": "w_44"}}
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "penalty_usd": {
+   "op": "div",
+   "left": {
+    "op": "round",
+    "value": {"op": "mul", "left": {"op": "var", "name": "penalty"}, "right": {"op": "const", "value": 100}}
+   },
+   "right": {"op": "const", "value": 100}
+  },
+  "paid_d1": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d1"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     },
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d1"}},
+      "then": {"op": "var", "name": "q2_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d1"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "le", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d1"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "bal_d1": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "const", "value": 1}},
+     "right": {"op": "var", "name": "paid_d1"}
+    }
+   ]
+  },
+  "paid_d2": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d2"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     },
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d2"}},
+      "then": {"op": "var", "name": "q2_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d2"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "le", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d2"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "bal_d2": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "const", "value": 2}},
+     "right": {"op": "var", "name": "paid_d2"}
+    }
+   ]
+  },
+  "paid_d3": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d3"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     },
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d3"}},
+      "then": {"op": "var", "name": "q2_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d3"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "le", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d3"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "bal_d3": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "const", "value": 3}},
+     "right": {"op": "var", "name": "paid_d3"}
+    }
+   ]
+  },
+  "paid_d4": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "o_d4"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     },
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "o_d4"}},
+      "then": {"op": "var", "name": "q2_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "o_d4"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "le", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "o_d4"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "bal_d4": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {
+      "op": "mul",
+      "left": {"op": "var", "name": "need"},
+      "right": {
+       "op": "if",
+       "cond": {"op": "var", "name": "q4_waived"},
+       "then": {"op": "const", "value": 3},
+       "else": {"op": "const", "value": 4}
+      }
+     },
+     "right": {"op": "var", "name": "paid_d4"}
+    }
+   ]
+  },
+  "k_asof_raw": {
+   "op": "if",
+   "cond": {"op": "lt", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d1"}},
+   "then": {"op": "const", "value": 0},
+   "else": {
+    "op": "if",
+    "cond": {"op": "lt", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d2"}},
+    "then": {"op": "const", "value": 1},
+    "else": {
+     "op": "if",
+     "cond": {"op": "lt", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d3"}},
+     "then": {"op": "const", "value": 2},
+     "else": {
+      "op": "if",
+      "cond": {"op": "lt", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d4"}},
+      "then": {"op": "const", "value": 3},
+      "else": {"op": "const", "value": 4}
+     }
+    }
+   }
+  },
+  "k_asof": {
+   "op": "sub",
+   "left": {"op": "var", "name": "k_asof_raw"},
+   "right": {
+    "op": "if",
+    "cond": {
+     "op": "and",
+     "values": [
+      {"op": "var", "name": "q4_waived"},
+      {"op": "ge", "left": {"op": "var", "name": "settle"}, "right": {"op": "var", "name": "o_d4"}}
+     ]
+    },
+    "then": {"op": "const", "value": 1},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "paid_asof": {
+   "op": "add",
+   "left": {
+    "op": "add",
+    "left": {
+     "op": "add",
+     "left": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p1"}, "right": {"op": "var", "name": "settle"}},
+      "then": {"op": "var", "name": "q1_paid"},
+      "else": {"op": "const", "value": 0}
+     },
+     "right": {
+      "op": "if",
+      "cond": {"op": "le", "left": {"op": "var", "name": "p2"}, "right": {"op": "var", "name": "settle"}},
+      "then": {"op": "var", "name": "q2_paid"},
+      "else": {"op": "const", "value": 0}
+     }
+    },
+    "right": {
+     "op": "if",
+     "cond": {"op": "le", "left": {"op": "var", "name": "p3"}, "right": {"op": "var", "name": "settle"}},
+     "then": {"op": "var", "name": "q3_paid"},
+     "else": {"op": "const", "value": 0}
+    }
+   },
+   "right": {
+    "op": "if",
+    "cond": {"op": "le", "left": {"op": "var", "name": "p4"}, "right": {"op": "var", "name": "settle"}},
+    "then": {"op": "var", "name": "q4_paid"},
+    "else": {"op": "const", "value": 0}
+   }
+  },
+  "bal_settle": {
+   "op": "max",
+   "values": [
+    {"op": "const", "value": 0},
+    {
+     "op": "sub",
+     "left": {"op": "mul", "left": {"op": "var", "name": "need"}, "right": {"op": "var", "name": "k_asof"}},
+     "right": {"op": "var", "name": "paid_asof"}
+    }
+   ]
+  },
+  "day_rate": {
+   "op": "if",
+   "cond": {
+    "op": "and",
+    "values": [
+     {
+      "op": "ge",
+      "left": {"op": "var", "name": "settle"},
+      "right": {
+       "op": "days_between",
+       "from": {"op": "const", "value": "2026-01-01"},
+       "to": {"op": "const", "value": "2026-04-01"}
+      }
+     },
+     {
+      "op": "le",
+      "left": {"op": "var", "name": "settle"},
+      "right": {
+       "op": "sub",
+       "left": {
+        "op": "days_between",
+        "from": {"op": "const", "value": "2026-01-01"},
+        "to": {"op": "const", "value": "2026-07-01"}
+       },
+       "right": {"op": "const", "value": 1}
+      }
+     }
+    ]
+   },
+   "then": {"op": "const", "value": 0.06},
+   "else": {"op": "var", "name": "rate27"}
+  },
+  "one_day": {
+   "op": "div",
+   "left": {"op": "mul", "left": {"op": "var", "name": "bal_settle"}, "right": {"op": "var", "name": "day_rate"}},
+   "right": {"op": "const", "value": 365}
+  }
+ },
+ "outputs": {
+  "headline": {
+   "label": "Underpayment penalty on your 2026 return",
+   "value": {"op": "var", "name": "penalty_usd"},
+   "format": "usd"
+  },
+  "rows": [
+   {
+    "label": "Required annual payment (90% or the prior-year harbor, whichever is less)",
+    "value": {"op": "var", "name": "required"},
+    "format": "usd"
+   },
+   {"label": "Each of the four installments", "value": {"op": "var", "name": "inst"}, "format": "usd"},
+   {"label": "Withholding credited at each due date", "value": {"op": "var", "name": "wh_q"}, "format": "usd"},
+   {"label": "Still unpaid after April 15, 2026", "value": {"op": "var", "name": "bal_d1"}, "format": "usd"},
+   {"label": "Still unpaid after June 15, 2026", "value": {"op": "var", "name": "bal_d2"}, "format": "usd"},
+   {"label": "Still unpaid after September 15, 2026", "value": {"op": "var", "name": "bal_d3"}, "format": "usd"},
+   {"label": "Still unpaid after January 15, 2027", "value": {"op": "var", "name": "bal_d4"}, "format": "usd"},
+   {
+    "label": "Still unpaid on the day you pay the balance",
+    "value": {"op": "var", "name": "bal_settle"},
+    "format": "usd"
+   },
+   {"label": "Interest added by waiting one more day", "value": {"op": "var", "name": "one_day"}, "format": "usd"},
+   {"label": "Rate charged on the day you pay", "value": {"op": "var", "name": "day_rate"}, "format": "pct"}
+  ],
+  "applied": [
+   {
+    "text": "The required annual payment is {required|usd}: 90% of your 2026 tax is {req90|usd}, the prior-year safe harbor is {req_prior|usd}, and the smaller one sets the target."
+   },
+   {
+    "when": {"op": "not", "value": {"op": "var", "name": "prior_full_year"}},
+    "text": "Because 2025 was not a full 12-month year, only the 90% test applies and the prior-year safe harbor is ignored."
+   },
+   {
+    "text": "Four installments of {inst|usd}. Withholding covers {wh_q|usd} of each, so {need|usd} was due on each of the four dates."
+   },
+   {
+    "text": "2026 rates: 7% for January-March, 6% for April-June, 7% for July-September, 7% for October-December. Days from January 1, 2027 are charged at 7%, the latest published rate, until the IRS announces the 2027 first-quarter rate."
+   },
+   {
+    "when": {"op": "var", "name": "q4_waived"},
+    "text": "The January 15, 2027 installment is waived: the whole balance is paid by February 1, 2027, the early-filing exception printed in the 2026 Form 1040-ES."
+   },
+   {
+    "when": {"op": "gt", "left": {"op": "var", "name": "bal_settle"}, "right": {"op": "const", "value": 0}},
+    "text": "Waiting adds about {one_day|usd} a day from here; the clock stops when the balance or the return is paid, whichever comes first."
+   },
+   {
+    "when": {
+     "op": "and",
+     "values": [
+      {"op": "le", "left": {"op": "var", "name": "bal_settle"}, "right": {"op": "const", "value": 0}},
+      {"op": "gt", "left": {"op": "var", "name": "penalty"}, "right": {"op": "const", "value": 0}}
+     ]
+    },
+    "text": "Nothing is still owed on the day you pay, so the count stops there; the penalty above is what the late installments already cost."
+   },
+   {
+    "when": {"op": "le", "left": {"op": "var", "name": "penalty"}, "right": {"op": "const", "value": 0}},
+    "text": "Nothing to add: withholding and payments covered every installment."
+   }
+  ],
+  "caution": {
+   "text": "Interest is charged day by day on the unpaid balance, no compounding inside the year, and each payment is applied to the oldest installment first. Two things can lower this number and are not modelled here: the annualized income installment method on Schedule AI for income that arrived late in the year, and the 66 2/3% test for farmers and fishermen. The IRS usually does this arithmetic itself and sends a notice; this is the figure to check that notice against, not a replacement for Form 2210."
+  }
+ },
+ "sources": [
+  {
+   "label": "IRS - Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts, with 2026 instructions",
+   "url": "https://www.irs.gov/forms-pubs/about-form-2210"
+  },
+  {
+   "label": "IRS - Quarterly interest rates: underpayment 7% (Q1 2026), 6% (Q2 2026), 7% (Q3 2026), 7% (Q4 2026)",
+   "url": "https://www.irs.gov/payments/quarterly-interest-rates"
+  },
+  {
+   "label": "IRS - Publication 505, Tax Withholding and Estimated Tax (safe harbors, withholding credited quarterly, the January 31 early-filing rule)",
+   "url": "https://www.irs.gov/publications/p505"
+  },
+  {
+   "label": "IRS - Form 1040-ES, Estimated Tax for Individuals (2026 due dates and the February 1, 2027 exception)",
+   "url": "https://www.irs.gov/forms-pubs/about-form-1040-es"
+  }
+ ],
+ "footnote": "2026 due dates are April 15, June 15, September 15 and January 15, 2027; a deadline that falls on a weekend or holiday moves to the next business day, which is why the early-filing cut-off is February 1, 2027 rather than January 31. Read from the IRS pages above on 2026-11-30.",
+ "test_vectors": [
+  {
+   "name": "V1 one quarter skipped, caught up on September 15",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 8250,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 16500,
+    "q3_date": "2026-09-15",
+    "q4_paid": 8250,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 141.95,
+    "values": {"required": 33000, "inst": 8250, "need": 8250, "bal_d2": 8250, "bal_d3": 0},
+    "tolerance": 0.005
+   },
+   "note": "min(90% x 40,000 = 36,000, 110% x 30,000 = 33,000) = 33,000; 8,250 a quarter. The June 15 shortfall of 8,250 is cured on September 15: 15 days at 6% plus 76 days at 7% = 8,250 x 6.22/365 = 141.95 (16 days counting the day it was paid)."
+  },
+  {
+   "name": "V2 nothing paid all year, balance paid with the return",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 1515.29,
+    "values": {"bal_d4": 33000, "bal_settle": 33000, "one_day": 6.328767},
+    "tolerance": 0.005
+   },
+   "note": "Four installments of 8,250 each accrue from their own due date to April 15, 2027: 302.51 + 255.94 + 179.52 + 77.32."
+  },
+  {
+   "name": "V3 nothing paid, filed and paid February 1, 2027",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-02-01"
+   },
+   "expect": {"eligible": true, "headline": 1026.39, "values": {"bal_d4": 24750, "bal_settle": 24750}, "tolerance": 0.005},
+   "note": "The January 15, 2027 installment is waived, and the clock stops on February 1: only the first three installments accrue, and only to February 1."
+  },
+  {
+   "name": "V4 prior-year safe harbor binds, June 15 installment five days late",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 20000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 5500,
+    "q1_date": "2026-04-15",
+    "q2_paid": 5500,
+    "q2_date": "2026-06-20",
+    "q3_paid": 5500,
+    "q3_date": "2026-09-15",
+    "q4_paid": 5500,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 4.52,
+    "values": {"required": 22000, "inst": 5500, "bal_d2": 5500, "bal_settle": 0},
+    "tolerance": 0.005
+   },
+   "note": "min(36,000, 100% x 20,000) = 22,000, so 5,500 a quarter; one hand-checkable line: 5,500 x 6% x 5/365 = 4.52."
+  },
+  {
+   "name": "V5 married filing separately, 2025 AGI over $75,000",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 80000,
+    "filing_status": "mfs",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {"eligible": true, "headline": 1515.29, "values": {"required": 33000, "inst": 8250}, "tolerance": 0.005},
+   "note": "The $150,000 line is $75,000 for married filing separately, so 80,000 already triggers 110% of last year's tax."
+  },
+  {
+   "name": "V6 same AGI filed single, 100% of last year",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 80000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {"eligible": true, "headline": 1377.53, "values": {"required": 30000, "inst": 7500}, "tolerance": 0.005},
+   "note": "Same facts as V5 but 100% of 30,000 = 30,000, which is below 90% of 40,000."
+  },
+  {
+   "name": "V7 balance after withholding under $1,000",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 39200,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {"eligible": false, "gate": "small_balance"},
+   "note": "The $1,000 test is on tax minus withholding, not on total tax."
+  },
+  {
+   "name": "V8 the whole year paid on June 15",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 33000,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {"eligible": true, "headline": 82.73, "values": {"bal_d1": 8250, "bal_d2": 0, "bal_settle": 0}, "tolerance": 0.005},
+   "note": "Only the April 15 installment was late, and paying it on June 15 means 61 days inside the 6% quarter: 8,250 x 6% x 61/365 = 82.73. The rest of the money arrives before it is due."
+  },
+  {
+   "name": "V9 partial catch-up of 4,000 on August 3",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 8250,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 4000,
+    "q3_date": "2026-08-03",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {
+    "eligible": true,
+    "headline": 759.58,
+    "values": {"bal_d2": 8250, "bal_d3": 12500, "bal_settle": 20750},
+    "tolerance": 0.005
+   },
+   "note": "4,000 of the June 15 shortfall is cured on August 3 (49 days at 6%), the remaining 4,250 keeps running, and the missed January 15 installment is added on top."
+  },
+  {
+   "name": "V10 withholding alone meets the requirement",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 33000,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {"eligible": false, "gate": "covered_by_withholding"},
+   "note": "8,250 of withholding is credited on each due date, which is exactly the installment."
+  },
+  {
+   "name": "V11 no tax at all for 2025",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 0,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2027-04-15"
+   },
+   "expect": {"eligible": false, "gate": "no_prior_tax"},
+   "note": "A zero 2025 tax with a full 12-month year is its own safe harbor."
+  },
+  {
+   "name": "V12 nothing paid, counted as of November 30, 2026",
+   "inputs": {
+    "tax_2026": 40000,
+    "prior_tax": 30000,
+    "prior_agi": 180000,
+    "filing_status": "single",
+    "prior_full_year": true,
+    "withholding": 0,
+    "q1_paid": 0,
+    "q1_date": "2026-04-15",
+    "q2_paid": 0,
+    "q2_date": "2026-06-15",
+    "q3_paid": 0,
+    "q3_date": "2026-09-15",
+    "q4_paid": 0,
+    "q4_date": "2027-01-15",
+    "settle_date": "2026-11-30"
+   },
+   "expect": {"eligible": true, "headline": 727.36, "values": {"bal_settle": 24750, "one_day": 4.746575}, "tolerance": 0.005},
+   "note": "Three installments have come due by November 30, 2026; the fourth is still ahead, so it adds nothing yet."
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small-business tax &amp; cost calculators (2026) — free, no sign-up</title>
-<meta name="description" content="Free 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, LLC state fees, New York publication cost, business checking net yield, loan payments, savings APY, home office, mileage, QBI, SEP vs solo 401(k), HSA, cost to hire, 1099 vs W-2, section 179 and startup costs. Every figure links to its first-party source.">
+<meta name="description" content="Free 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, the underpayment penalty a missed quarter costs, S-corp vs LLC breakeven, LLC state fees, New York publication cost, business checking net yield, loan payments, savings APY, home office, mileage, QBI, SEP vs solo 401(k), HSA, cost to hire, 1099 vs W-2, section 179 and startup costs. Every figure links to its first-party source.">
 <link rel="canonical" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="en" href="https://nydds.github.io/smartcalc/en/">
 <link rel="alternate" hreflang="ko" href="https://nydds.github.io/smartcalc/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartCalc">
 <meta property="og:title" content="Small-business tax &amp; cost calculators (2026)">
-<meta property="og:description" content="Seventeen free calculators that answer one money question each — self-employment tax, estimated tax, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179 and startup costs.">
+<meta property="og:description" content="Eighteen free calculators that answer one money question each — self-employment tax, estimated tax, the underpayment penalty on a missed quarter, S-corp vs LLC, state LLC fees, home office, mileage across two 2026 rates, QBI, SEP vs solo 401(k), HSA, the first hire, 1099 vs W-2, section 179 and startup costs.">
 <meta property="og:url" content="https://nydds.github.io/smartcalc/en/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -37,7 +37,7 @@
   .dir .badge { display:inline-block; font-size:11px; font-weight:700; color:var(--accent); background:var(--tint);
                 border:1px solid #c7d7f7; border-radius:999px; padding:1px 7px; margin-bottom:6px; }
   label { display:block; font-size:13px; font-weight:700; margin:14px 0 4px; }
-  input[type=number], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;
+  input[type=number], input[type=date], select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;
                                font-size:16px; background:#fff; color:var(--ink); }
   .hint { font-size:12px; color:var(--muted); margin:4px 0 0; }
   .check { display:flex; gap:8px; align-items:flex-start; margin-top:14px; font-size:14px; }
@@ -82,7 +82,7 @@
   <!-- ==================== directory ==================== -->
   <section class="panel" id="directory">
     <h2>Pick a question</h2>
-    <p class="desc">Seventeen calculators, 2026 rules. Open one and the numbers update as you type.</p>
+    <p class="desc">Eighteen calculators, 2026 rules. Open one and the numbers update as you type.</p>
     <ul class="dir">
       <li><a href="?spec=EN-SE-001">
         <span class="badge">Self-employed</span>
@@ -93,6 +93,11 @@
         <span class="badge">Deadline</span>
         <span class="t">What do I still owe on January 15?</span>
         <span class="d">The 90% / 100% / 110% safe harbors minus what you have already paid.</span>
+      </a></li>
+      <li><a href="?spec=EN-PEN-001">
+        <span class="badge">Penalty</span>
+        <span class="t">What does the quarter I skipped cost me?</span>
+        <span class="d">Form 2210 day by day: 90% or 100%/110% safe harbor, 7% and 6% rates, the February 1 escape.</span>
       </a></li>
       <li><a href="?spec=EN-SC-001">
         <span class="badge">Entity choice</span>
@@ -197,10 +202,11 @@
       "browserRequirements": "Requires JavaScript for live results; the formulas and sources are in the HTML.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "isAccessibleForFree": true,
-      "description": "Seventeen 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation and the startup-cost deduction.",
+      "description": "Eighteen 2026 calculators for US small-business owners: self-employment tax, Q4 estimated tax safe harbor, the Form 2210 underpayment penalty on a missed quarter, S-corp vs LLC breakeven, state LLC fees, New York LLC publication cost, business checking net yield, loan rate and savings APY comparison, home office deduction against Form 8829, standard mileage at both 2026 rates, the section 199A QBI deduction with the $400 floor, SEP-IRA against a solo 401(k), the self-employed HSA, the cost of a first employee, 1099 against W-2, section 179 against bonus depreciation and the startup-cost deduction.",
       "featureList": [
         "Self-employment tax estimator (2026 wage base $184,500)",
         "Q4 estimated tax safe harbor check",
+        "Form 2210 underpayment penalty on a missed 2026 installment, day by day at 7% and 6%",
         "S-corp vs LLC breakeven",
         "State LLC first-year and annual cost",
         "New York LLC formation and publication cost",
@@ -224,21 +230,22 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Self-employment tax estimator", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-SE-001" },
         { "@type": "ListItem", "position": 2, "name": "Q4 estimated tax helper", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-QE-001" },
-        { "@type": "ListItem", "position": 3, "name": "S-corp vs LLC breakeven", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-SC-001" },
-        { "@type": "ListItem", "position": 4, "name": "State LLC cost estimator", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-FEE-001" },
-        { "@type": "ListItem", "position": 5, "name": "New York LLC publication cost", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-PUB-001" },
-        { "@type": "ListItem", "position": 6, "name": "Business checking net yield", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-BK-001" },
-        { "@type": "ListItem", "position": 7, "name": "Loan payment comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-LOAN-001" },
-        { "@type": "ListItem", "position": 8, "name": "Savings APY comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-APY-001" },
-        { "@type": "ListItem", "position": 9, "name": "Home office deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HOME-001" },
-        { "@type": "ListItem", "position": 10, "name": "Mileage deduction at both 2026 rates", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-MILE-001" },
-        { "@type": "ListItem", "position": 11, "name": "QBI deduction with the $400 floor", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-QBI-001" },
-        { "@type": "ListItem", "position": 12, "name": "SEP-IRA vs solo 401(k)", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-RET-001" },
-        { "@type": "ListItem", "position": 13, "name": "Self-employed HSA", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HSA-001" },
-        { "@type": "ListItem", "position": 14, "name": "Cost of a first employee", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HIRE-001" },
-        { "@type": "ListItem", "position": 15, "name": "1099 vs W-2 rate", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-NEC-001" },
-        { "@type": "ListItem", "position": 16, "name": "Section 179 vs bonus depreciation", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-179-001" },
-        { "@type": "ListItem", "position": 17, "name": "Startup cost deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-START-001" }
+        { "@type": "ListItem", "position": 3, "name": "Underpayment penalty on a missed quarter", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-PEN-001" },
+        { "@type": "ListItem", "position": 4, "name": "S-corp vs LLC breakeven", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-SC-001" },
+        { "@type": "ListItem", "position": 5, "name": "State LLC cost estimator", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-FEE-001" },
+        { "@type": "ListItem", "position": 6, "name": "New York LLC publication cost", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-PUB-001" },
+        { "@type": "ListItem", "position": 7, "name": "Business checking net yield", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-BK-001" },
+        { "@type": "ListItem", "position": 8, "name": "Loan payment comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-LOAN-001" },
+        { "@type": "ListItem", "position": 9, "name": "Savings APY comparison", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-APY-001" },
+        { "@type": "ListItem", "position": 10, "name": "Home office deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HOME-001" },
+        { "@type": "ListItem", "position": 11, "name": "Mileage deduction at both 2026 rates", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-MILE-001" },
+        { "@type": "ListItem", "position": 12, "name": "QBI deduction with the $400 floor", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-QBI-001" },
+        { "@type": "ListItem", "position": 13, "name": "SEP-IRA vs solo 401(k)", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-RET-001" },
+        { "@type": "ListItem", "position": 14, "name": "Self-employed HSA", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HSA-001" },
+        { "@type": "ListItem", "position": 15, "name": "Cost of a first employee", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-HIRE-001" },
+        { "@type": "ListItem", "position": 16, "name": "1099 vs W-2 rate", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-NEC-001" },
+        { "@type": "ListItem", "position": 17, "name": "Section 179 vs bonus depreciation", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-179-001" },
+        { "@type": "ListItem", "position": 18, "name": "Startup cost deduction", "url": "https://nydds.github.io/smartcalc/en/?spec=EN-START-001" }
       ]
     },
     {
@@ -363,6 +370,12 @@
           ctrl.appendChild(opt);
         });
         ctrl.value = input.default;
+        ctrl.addEventListener("change", onChange);
+      } else if (input.type === "date") {
+        ctrl = el("input");
+        ctrl.type = "date";
+        ctrl.value = String(input.default);
+        ctrl.addEventListener("input", onChange);
         ctrl.addEventListener("change", onChange);
       } else {
         ctrl = el("input");
