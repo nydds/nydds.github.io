@@ -1,5 +1,7 @@
-# Grant Window is a draft, not indexed. The meta robots noindex tag in index.html is
-# what search engines actually honor; this file documents the intent for crawlers that
-# fetch a directory-level robots.txt.
+# Grant Window is indexed. The crawl rules that actually apply are in the site-root
+# https://nydds.github.io/robots.txt ; this file is kept so the directory mirrors the
+# convention used by /fixproof/.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://nydds.github.io/sitemap.xml

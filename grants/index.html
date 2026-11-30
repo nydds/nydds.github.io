@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grant Window · 연방 그랜트 적격 사전 판정</title>
 <meta name="description" content="grants.gov 공고 원문과 ProPublica 990 공시를 대조해, 한인·아시아계 비영리 단체가 지금 창에서 신청할 만한 연방 공고를 신청·보류·제외로 판정합니다. 신청서 대필·제출 대행이 아닙니다.">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="googlebot" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://nydds.github.io/grants/">
 <meta name="theme-color" content="#12304f">
 <meta property="og:type" content="website">
@@ -16,12 +15,6 @@
 <meta property="og:description" content="공고 원문의 신청자 자격 문장과 단체의 990을 대조해 신청·보류·제외로 판정합니다. 무료 Match 3부터.">
 <meta property="og:url" content="https://nydds.github.io/grants/">
 <meta name="twitter:card" content="summary">
-<!--
-  Grant Window landing draft. Branch: nina/grant-window-draft
-  Intake channel is NOT wired yet. Before any publication, set INTAKE_EMAIL in the
-  script at the bottom of this file. The CareMyShop intake address is not used for
-  this product; do not reuse it here.
--->
 <style>
   :root{
     --ink:#0f1c2e; --body:#2b3a4c; --muted:#5c6c7e;
@@ -456,13 +449,13 @@
         <a class="btn btn-primary" href="#contact">신청하기</a>
       </div>
       <div class="price">
-        <h3>3-Cycle Pack</h3>
-        <div class="amt">$499 <small>/ 3회</small></div>
-        <p class="who">1년 운영을 보는 단체</p>
+        <h3>Federal Fit 12mo</h3>
+        <div class="amt">$499 <small>/ 12개월</small></div>
+        <p class="who">1년치 판정을 미리 확보하려는 단체</p>
         <ul>
-          <li>Audit 3회 (가을·겨울·봄 창)</li>
+          <li>Audit 1건 (공고 5~8건 판정)</li>
           <li>12개월 연방 마감 캘린더</li>
-          <li>분기 1회 갱신</li>
+          <li>분기 갱신 4회 (연 4회)</li>
           <li>제출서류 체크리스트</li>
         </ul>
         <a class="btn btn-ghost" href="#contact">신청하기</a>
@@ -474,13 +467,16 @@
         <ul>
           <li>자격 필터를 통과한 신규 공고만 알림</li>
           <li>마감 D-30 / D-7 알림</li>
-          <li>3-Cycle Pack에 포함 (단독 $99/월)</li>
+          <li>Federal Fit 12mo에 포함 (단독 $99/월)</li>
         </ul>
         <a class="btn btn-ghost" href="#contact">문의하기</a>
       </div>
     </div>
     <div class="why">
       <b>왜 구독이 아니라 건당인가.</b> 연방 그랜트 도구 시장에는 이미 $9~$47/월짜리 AI 검색 도구가 깔려 있습니다. 데이터베이스 접근을 $99/월에 파는 경쟁은 이길 수 없습니다. 반면 "판정 리포트 1건 $149~$299"는 실제로 거래되는 상품 형태이고, 이 가격대는 단체 예산(연 $2.8M~$16M 규모)에서 승인 부담이 작습니다. 그래서 우리는 접근권이 아니라 판정을 팝니다.
+    </div>
+    <div class="why">
+      <b>결제 방식.</b> 먼저 범위를 메일로 확정하고, 확정된 금액을 <b>PayPal 인보이스</b>로 보내 드립니다. 결제는 PayPal 계정으로 하거나, PayPal의 보안 결제 페이지에서 PayPal이 받는 카드로 하시면 됩니다. 이 페이지에는 카드·계좌를 직접 입력하는 폼이 없고, 저희는 카드번호나 은행 로그인 정보를 요구하지 않습니다. 인보이스를 승인하기 전에는 아무것도 결제되지 않고, Free Match 3는 $0입니다.
     </div>
   </div>
 </section>
@@ -662,6 +658,7 @@
     <div class="contact">
       <h2>무료 Match 3부터 시작합니다</h2>
       <p>단체 이름, EIN(있으면), 관심 분야만 주시면 공고 3건을 판정해 1페이지로 보내 드립니다. 비용도 결제 정보도 없습니다.</p>
+      <p>접수 메일: <a href="mailto:junnjeffnyc@gmail.com" style="color:#fff;font-weight:700">junnjeffnyc@gmail.com</a> — 이 페이지는 서버로 아무것도 보내지 않습니다. 아래 요청서는 그 주소로 가는 메일 초안으로 열립니다.</p>
       <form id="intakeForm" novalidate>
         <div class="field">
           <label for="cOrg">단체 이름</label>
@@ -695,6 +692,7 @@
           <label for="intakeText" style="font-size:13px;color:#e8f0f9;font-weight:700">아래 내용을 그대로 보내시면 됩니다</label>
           <textarea id="intakeText" readonly></textarea>
           <p class="intake-status" id="intakeStatus"></p>
+          <a class="btn btn-primary" id="intakeSend" href="mailto:junnjeffnyc@gmail.com" style="margin-top:10px">메일로 보내기</a>
         </div>
       </form>
     </div>
@@ -740,10 +738,10 @@
 (function(){
   "use strict";
 
-  /* Intake address is intentionally empty in this draft.
-     TODO before publication: put the Grant Window intake address here.
-     The CareMyShop intake address is not used for this product. */
-  var INTAKE_EMAIL = "";
+  /* Intake address: the Grant Window desk inbox (junnjeffnyc@gmail.com).
+     The CareMyShop address is not used for this product. The page posts nothing to a
+     server; the form only builds a mailto: draft for the visitor to send. */
+  var INTAKE_EMAIL = "junnjeffnyc@gmail.com";
 
   var FIELD_LABEL = {
     senior: "시니어·건강",
@@ -881,7 +879,7 @@
       bandClass = "b1";
       summary = "연방 신청의 기본 요건이 갖춰져 있습니다. 이제 남은 일은 이번 창에서 어느 공고가 실제로 맞는지 판정하는 것입니다.";
       next = (state.budget === "l" || state.budget === "m")
-        ? "Single Grant Window Audit($199)로 이번 창 공고 5~8건을 판정하고, 1년을 보려면 3-Cycle Pack($499)이 맞습니다."
+        ? "Single Grant Window Audit($199)로 이번 창 공고 5~8건을 판정하고, 1년치 판정을 미리 확보하려면 Federal Fit 12mo($499)가 맞습니다."
         : "Free Match 3($0)로 3건을 먼저 받아 보고, 맞는 공고가 있으면 Single Grant Window Audit($199)로 넓히세요.";
     } else if (s >= 45){
       band = "조건부 가능";
@@ -1037,8 +1035,14 @@
 
       ta.value = body;
       out.className = "intake-out on";
+      var send = document.getElementById("intakeSend");
+      if (send){
+        send.href = "mailto:" + INTAKE_EMAIL
+          + "?subject=" + encodeURIComponent("Grant Window 무료 Match 3 요청")
+          + "&body=" + encodeURIComponent(body);
+      }
       if (INTAKE_EMAIL){
-        status.textContent = "아래 내용을 " + INTAKE_EMAIL + " 로 보내 주세요.";
+        status.textContent = "아래 내용을 " + INTAKE_EMAIL + " 로 보내 주세요. '메일로 보내기'를 누르면 메일 앱에 초안이 열립니다.";
       } else {
         status.textContent = "접수 메일 주소를 연결하는 중입니다. 요청 내용은 위 칸에서 복사해 둘 수 있습니다.";
       }
