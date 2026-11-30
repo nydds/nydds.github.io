@@ -524,6 +524,17 @@
     "value": 100
    }
   },
+  "misread_cost": {
+   "op": "sub",
+   "left": {
+    "op": "var",
+    "name": "credit"
+   },
+   "right": {
+    "op": "var",
+    "name": "wrong_credit"
+   }
+  },
   "deduction_lost": {
    "op": "var",
    "name": "credit"
@@ -622,11 +633,11 @@
    "op": "days_between",
    "from": {
     "op": "var",
-    "name": "claim_deadline"
+    "name": "check_date"
    },
    "to": {
     "op": "var",
-    "name": "check_date"
+    "name": "claim_deadline"
    }
   },
   "claim_open": {
@@ -819,10 +830,10 @@
     "format": "usd"
    },
    {
-    "label": "Difference from the right floor (negative is money lost)",
+    "label": "What the $7.25 mistake costs you",
     "value": {
      "op": "var",
-     "name": "misread_delta"
+     "name": "misread_cost"
     },
     "format": "usd"
    },
@@ -837,7 +848,7 @@
   ],
   "applied": [
    {
-    "text": "{type_label} use a floor of {floor|usd} an hour: {total_hours|raw} hours need {floor_wages|usd} of cash wages before any tip counts, and {cash_wages|usd} was paid, leaving {shortfall|usd} for the tips to cover."
+    "text": "The floor here is {floor|usd} an hour for {type_label}: {total_hours|raw} hours need {floor_wages|usd} of cash wages before any tip counts, and {cash_wages|usd} was paid, leaving {shortfall|usd} for the tips to cover."
    },
    {
     "when": {
@@ -882,7 +893,7 @@
      "op": "var",
      "name": "misread"
     },
-    "text": "Using the current $7.25 minimum wage where the $5.15 floor applies would report {wrong_credit|usd} instead of {credit|usd} - a difference of {misread_delta|usd}."
+    "text": "Using the current $7.25 minimum wage where the $5.15 floor applies would report {wrong_credit|usd} instead of {credit|usd}, costing {misread_cost|usd} of credit."
    },
    {
     "when": {
