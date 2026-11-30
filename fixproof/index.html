@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixProof — WCAG 2.1 AA checks, with the exact code to fix it</title>
+<meta name="description" content="FixProof reads the HTML your site serves, lists what breaks WCAG 2.1 A/AA rules, and shows the before/after patch for each finding on one dated page. The first one-page report is free.">
+<link rel="canonical" href="https://nydds.github.io/fixproof/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b2b45">
+<meta name="author" content="FixProof">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FixProof">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="FixProof — WCAG 2.1 AA checks, with the exact code to fix them">
+<meta property="og:description" content="A dated, reproducible one-page report of what your site's HTML breaks under WCAG 2.1 A/AA — with the before/after patch for every finding. First report free.">
+<meta property="og:url" content="https://nydds.github.io/fixproof/">
+<meta property="og:image" content="https://nydds.github.io/fixproof/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FixProof: WCAG 2.1 AA evidence for your existing site — free one-page report.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FixProof — WCAG 2.1 AA checks, with the exact code to fix them">
+<meta name="twitter:description" content="One dated page: what your site's HTML breaks under WCAG 2.1 A/AA, quoted with the before/after patch. First report free.">
+<meta name="twitter:image" content="https://nydds.github.io/fixproof/assets/og.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nydds.github.io/fixproof/#organization",
+      "name": "FixProof",
+      "url": "https://nydds.github.io/fixproof/",
+      "description": "Technical WCAG 2.1 A/AA checks of public web pages: dated evidence, quoted snippets and before/after patches. Not legal advice and not an accessibility certification.",
+      "email": "caremyshop.team@gmail.com",
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Queens, New York, NY" },
+        { "@type": "AdministrativeArea", "name": "New York City" },
+        { "@type": "Country", "name": "United States" }
+      ],
+      "knowsLanguage": ["en"],
+      "knowsAbout": ["WCAG 2.1", "WCAG 2.2", "web accessibility", "HTML", "ARIA"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "caremyshop.team@gmail.com",
+        "availableLanguage": ["en", "ko"],
+        "areaServed": "US"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/fixproof/#webpage",
+      "url": "https://nydds.github.io/fixproof/",
+      "name": "FixProof — WCAG 2.1 AA checks for small-business websites",
+      "description": "Static HTML checked against WCAG 2.1 A/AA rules, with a dated evidence page, quoted snippets and before/after patches. The first one-page report is free.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://nydds.github.io/fixproof/#organization" },
+      "dateModified": "2026-11-30"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/fixproof/#faq",
+      "isPartOf": { "@id": "https://nydds.github.io/fixproof/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this a legal opinion, or a certificate that my site is ADA compliant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. FixProof is a technical check of the HTML a server sends, not legal advice, and not an accessibility certification. Automated rules cover roughly 30–40% of WCAG success criteria, so no scan of this kind can prove compliance. What you get is a dated, reproducible record of what the page source actually contains, plus the exact code to fix each item. If you need a legal opinion on ADA exposure, that is a conversation with a lawyer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need my CMS login, admin access, or a plugin installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We read public pages the same way a visitor's browser does: one HTTP request, the HTML that comes back, a timestamp and a SHA-256 hash of those bytes. Nothing is installed on your site and no account is created."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who actually makes the fixes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whoever you prefer. Every finding comes with a quoted snippet and a before/after patch, so your web person can paste them in without us. If you would rather not touch it, the template-level fix sprint is us writing those patches into your theme or handing over a copy-paste set — fixed price, quoted after the diagnostic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My site is built with Wix, Squarespace, or Shopify. Does that break the scan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can limit it. Those platforms often send a thin shell and draw the page with JavaScript. When the HTML we receive is too small to judge, the report says “inconclusive” instead of “clean”, and we tell you a rendered-browser check is needed. We do not count an unmeasurable page as a pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from WAVE, Lighthouse, or axe DevTools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rules overlap — ours are in the same class of automated HTML checks, and you should run a free checker as a second opinion. What we add is the packaging and the follow-through: a dated snapshot with the source hash, severity bands, the exact patch for each item, one page you can forward to your developer or your insurer, and a person who will still be there in the reply thread."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the first report cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing. One public page, one report, no card and no signup, and you can stop there. The paid work starts at $249 for the full 25-page diagnostic; the fix sprint is $749–$1,290 and a monthly re-scan is $149 per month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the information I send you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your email address is used to send the report and answer you. We keep the downloaded HTML snapshot and the report so a finding can be re-checked later. This page sets no cookies, runs no analytics and loads nothing from third parties. Ask us to delete your data and we will."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">FP</span>
+      FixProof
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#what">What you get</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#sample">Sample report</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">Web accessibility · WCAG 2.1 A/AA</p>
+        <h1 id="hero-title">Find what breaks WCAG on your site — and the exact code to fix it</h1>
+        <p class="lead">FixProof reads the HTML your site actually serves, lists each WCAG 2.1 A/AA rule it breaks, and shows a before/after patch for every finding — on one dated page that carries the hash of the file we read. The first report is free.</p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href="mailto:caremyshop.team@gmail.com?subject=Free%20one-page%20accessibility%20report%20request&amp;body=Site%20address%20to%20check%3A%20%0D%0A%0D%0AAnything%20we%20should%20know%3F%20%0D%0A">Get the free one-page report</a>
+          <a class="btn btn-ghost" href="#sample">See what is in the report</a>
+        </div>
+        <p style="font-size:0.92rem;color:#c9dced;margin-bottom:0">No signup, no account, no card. Email the site address and the report comes back to you.</p>
+      </div>
+      <div class="fact-card">
+        <h2>Three things worth knowing first</h2>
+        <ul class="fact-list">
+          <li><span class="dot" aria-hidden="true">1</span><span><strong style="color:#ffffff">No access needed.</strong> Public pages only — no CMS login, no admin account, no plugin installed on your site.</span></li>
+          <li><span class="dot" aria-hidden="true">2</span><span><strong style="color:#ffffff">The first report is free.</strong> One page, every finding, every patch. You can stop right there.</span></li>
+          <li><span class="dot" aria-hidden="true">3</span><span><strong style="color:#ffffff">No inflated promises.</strong> This is a technical report, not legal advice and not a compliance certificate.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The deliverable</span>
+        <h2 id="what-title">What is on the one-page report</h2>
+        <p>It is built to be forwarded. Your web person should be able to read it once and start fixing things — and a year from now, anyone should be able to check that the page we describe is the page that was served.</p>
+      </div>
+      <ul class="card-grid">
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">1</span>
+            <h3>The page as we saw it</h3>
+            <p>URL, HTTP status, scan time, byte count and the SHA-256 hash of the HTML we downloaded. That hash is what makes the report re-checkable rather than just persuasive.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">2</span>
+            <h3>Findings, by severity</h3>
+            <p>How many instances, how many rule types, and how many fall in the serious band. Advisory items are listed separately and never counted as violations.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">3</span>
+            <h3>The quoted snippet</h3>
+            <p>The exact start tag from the HTML we received, with a CSS selector pointing at it, so there is no argument about which element we mean.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">4</span>
+            <h3>The before/after patch</h3>
+            <p>The line as it is and the line as it should be. For the common cases — icon links, missing alt text, unlabeled form fields — it is a one-line change per component.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">5</span>
+            <h3>Method and limits</h3>
+            <p>What a static scan can see, what it cannot, and why “0 findings” on a JavaScript-heavy page means “not measurable this way”, not “accessible”.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">6</span>
+            <h3>A grade from A to D</h3>
+            <p>One letter for the page scanned, computed from serious findings only, with the rule stated on the page so nobody has to guess what it means.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Grades -->
+  <section class="section section--soft" id="grades" aria-labelledby="grades-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">How the grade is computed</span>
+        <h2 id="grades-title">Grades A to D, with the rule printed next to them</h2>
+        <p>A grade is a summary of one page on one day. It counts only the findings a static scan can call a violation, and the rule below is the whole calculation — there is no hidden scoring.</p>
+      </div>
+      <div class="table-wrap" role="region" aria-labelledby="grades-caption" tabindex="0">
+        <table>
+          <caption id="grades-caption">FixProof grade scale for a scanned page</caption>
+          <thead>
+            <tr>
+              <th scope="col">Grade</th>
+              <th scope="col">Serious findings</th>
+              <th scope="col">What it usually looks like</th>
+              <th scope="col">Typical next step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="grade grade--a">A</span></th>
+              <td>0 serious, up to 2 moderate</td>
+              <td>Clean server HTML: images carry alt text, fields have labels, no unnamed icon links.</td>
+              <td>Nothing required. Re-scan when the template changes.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade grade--b">B</span></th>
+              <td>1–3 serious</td>
+              <td>A handful of icon links, or one form field, usually inside a single component.</td>
+              <td>One small fix sprint normally clears the list.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade grade--c">C</span></th>
+              <td>4–9 serious</td>
+              <td>One pattern repeated across the header, the footer, or a contact form.</td>
+              <td>Template-level sprint, scoped after the full diagnostic.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="grade grade--d">D</span></th>
+              <td>10 or more serious</td>
+              <td>A template defect repeated on every page — often the mobile menu or the booking form.</td>
+              <td>Full diagnostic first, then the sprint; one template change often fixes the whole site.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>What the letter does not mean.</strong> Grades count critical and serious findings on the page or pages scanned. Advisory items — heading order, inline contrast a static scan cannot resolve, video captions — are listed but do not change the letter. A grade describes the HTML we received that day; it is not a WCAG conformance rating. An <strong>A</strong> means “nothing checkable was broken this way”, not “accessible”.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample report -->
+  <section class="section" id="sample" aria-labelledby="sample-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The format</span>
+        <h2 id="sample-title">Inside the one-page report</h2>
+        <p>The PDF is one A4 page. Below is the same structure rebuilt in HTML so you can read it on a phone and with a screen reader. The numbers come from a demo page we built to show the layout — not from a client.</p>
+      </div>
+
+      <figure style="margin:0">
+        <div class="report">
+          <div class="report__bar">
+            <span class="report__brand">FixProof · Accessibility evidence snapshot</span>
+            <span>static HTML scan · not legal advice</span>
+          </div>
+          <div class="report__meta">
+            <p class="report__url">https://demo.example/sample-dental/</p>
+            <p style="margin:0.15rem 0 0;font-size:0.82rem;color:#566575">Page title: Sample Dental Studio (demo page)</p>
+            <dl>
+              <dt>Scanned</dt><dd>2026-11-30 01:37 ET</dd>
+              <dt>HTML sha256</dt><dd>4f1c9ab27de0</dd>
+              <dt>Tool</dt><dd>fixproof-scan v1.0.0 · page 1</dd>
+            </dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi__num">9</span>
+              <span class="kpi__label">violations found</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__num">4</span>
+              <span class="kpi__label">rule types</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__num kpi__num--alert">7</span>
+              <span class="kpi__label">serious or critical</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__num">C</span>
+              <span class="kpi__label">grade</span>
+            </div>
+          </div>
+          <div class="report__body">
+            <h3>Findings</h3>
+            <div class="mini-table-wrap" role="region" aria-label="Example findings table" tabindex="0">
+            <table class="mini-table">
+              <caption class="visually-hidden">Example findings table from the sample report</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Finding</th>
+                  <th scope="col">WCAG</th>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Count</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Link without an accessible name</td>
+                  <td>2.4.4, 4.1.2 (A)</td>
+                  <td>Serious</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>Image without a text alternative</td>
+                  <td>1.1.1 (A)</td>
+                  <td>Serious</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Form field without a label</td>
+                  <td>1.3.1, 4.1.2 (A)</td>
+                  <td>Serious</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Headings out of order <span style="color:#566575">(advisory)</span></td>
+                  <td>1.3.1 (A)</td>
+                  <td>Moderate</td>
+                  <td>2</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 style="margin-top:1.1rem">Fix patch — exact before / after</h3>
+            <div class="patch">
+              <div class="patch__line patch__line--before"><span class="patch__label">–</span> &lt;a href="https://www.facebook.com/…"&gt;&lt;img src="img/fb.png"&gt;&lt;/a&gt;</div>
+              <div class="patch__line patch__line--after"><span class="patch__label">+</span> &lt;a href="https://www.facebook.com/…" aria-label="Facebook"&gt;&lt;img src="img/fb.png" alt=""&gt;&lt;/a&gt;</div>
+            </div>
+            <p style="font-size:0.85rem;margin-top:0.7rem"><strong>Impact:</strong> a screen-reader user hears “link” with no destination. <strong>How to fix:</strong> name the link with <code>aria-label</code> and mark the decorative icon with an empty <code>alt</code> so it is not announced twice.</p>
+          </div>
+          <div class="report__note">
+            <p><strong>Method and limits.</strong> This is a static analysis of the single HTML document the server returned. Content drawn by JavaScript, real colour contrast from external CSS, keyboard order and focus visibility are not covered. Automated checks cover roughly 30–40% of WCAG success criteria, so this document is not a compliance certificate and not legal advice. Every snippet is quoted from the HTML we downloaded, unedited.</p>
+            <p style="margin-top:0.5rem"><strong>Next steps.</strong> $249 full 25-page diagnostic · $749–$1,290 template-level fix sprint · $149/month re-scan and refreshed evidence.</p>
+          </div>
+        </div>
+        <figcaption class="caption">Fig. 1 — Structure of the one-page report. Values are from a demo page, not a client. The real report is generated as a PDF by the same script that produced it.</figcaption>
+      </figure>
+
+      <div class="callout callout--warn">
+        <p><strong>About the missing testimonials.</strong> This is a new service and there are no customer quotes or client logos on this page, because we have not earned them yet. Inventing them would be the fastest way to lose the only thing this product sells: a version of your site's source you can trust.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section--soft" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Fixed prices</span>
+        <h2 id="pricing-title">What it costs</h2>
+        <p>Prices are in US dollars. There is no hourly billing and no charge without a written quote you accept. The free report never turns into an invoice by itself.</p>
+      </div>
+      <ul class="price-grid">
+        <li>
+          <div class="price price--free">
+            <span class="price__flag">Start here</span>
+            <span class="price__name">One-page report</span>
+            <p class="price__amount">$0</p>
+            <ul>
+              <li>One public page</li>
+              <li>Every finding with its before/after patch</li>
+              <li>Dated snapshot and SHA-256 of the HTML we read</li>
+              <li>Reply by email — no signup, no card</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="price">
+            <span class="price__name">Full diagnostic</span>
+            <p class="price__amount">$249</p>
+            <ul>
+              <li>Up to 25 pages</li>
+              <li>The same evidence, page by page</li>
+              <li>One prioritised fix order across the site</li>
+              <li>Delivered as a PDF you keep</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="price">
+            <span class="price__name">Template fix sprint</span>
+            <p class="price__amount">$749–$1,290</p>
+            <ul>
+              <li>We write the patches into your theme, or hand over a copy-paste set</li>
+              <li>Fixed price, quoted after the diagnostic</li>
+              <li>Re-scan of the repaired pages included</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="price">
+            <span class="price__name">Monthly re-scan</span>
+            <p class="price__amount">$149<small> /month</small></p>
+            <ul>
+              <li>The same pages, re-scanned</li>
+              <li>Alert when a fixed item regresses</li>
+              <li>Refreshed dated evidence for your file</li>
+              <li>Cancel any time</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <p class="caption">The free report and the $249 diagnostic use the same scanner; the paid tier adds pages, prioritisation and a second pair of eyes. If a site turns out to be unmeasurable by static scanning, we say so and do not charge for a report that cannot support a conclusion.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Process</span>
+        <h2 id="how-title">From an email to a fixed page</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Send the address</h3>
+          <p>Email the site address to <a href="mailto:caremyshop.team@gmail.com">caremyshop.team@gmail.com</a>. That is the entire intake — no account, no questionnaire.</p>
+        </li>
+        <li>
+          <h3>We scan and send the report</h3>
+          <p>One public page, one HTML snapshot, one dated PDF with the findings and the patches. Free, and there is no obligation attached to it.</p>
+        </li>
+        <li>
+          <h3>You choose who fixes it</h3>
+          <p>Your web person takes the patches, or the fix sprint does. The report is written so that either path works without another meeting.</p>
+        </li>
+        <li>
+          <h3>Re-scan to prove it</h3>
+          <p>The repaired pages are scanned again, and the new snapshot is dated the same way. If a fix slips back later, the monthly re-scan catches it.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Scope -->
+  <section class="section section--soft" id="scope" aria-labelledby="scope-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Honest scope</span>
+        <h2 id="scope-title">What a static scan can and cannot see</h2>
+        <p>This is the part most accessibility sales pages skip. A scan of the server's HTML is fast, cheap and reproducible — and it is a fraction of the picture.</p>
+      </div>
+      <div class="compare">
+        <div>
+          <h3><span class="tag tag--yes">Checked</span> In the report</h3>
+          <ul class="tick-list tick-list--yes">
+            <li>Missing or empty <code>lang</code> and page title</li>
+            <li>Images without a text alternative</li>
+            <li>Form fields without a label, <code>aria-label</code> or title</li>
+            <li>Links and icon buttons with no accessible name</li>
+            <li>Inline colour contrast below 4.5:1 (3:1 for large text)</li>
+            <li>Zoom blocked by the viewport meta tag</li>
+            <li><code>iframe</code> without a title</li>
+            <li>Heading order and video captions — listed as advisory only</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="tag tag--no">Not covered</span> Needs a rendered browser or a person</h3>
+          <ul class="tick-list tick-list--no">
+            <li>Anything drawn by JavaScript after the page loads</li>
+            <li>Real contrast from external stylesheets and images behind text</li>
+            <li>Keyboard order, focus traps and visible focus</li>
+            <li>What a screen reader actually announces</li>
+            <li>320px reflow, text spacing and motion settings</li>
+            <li>Login, checkout and anything behind a password</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>The number to remember:</strong> automated checks cover roughly 30–40% of WCAG success criteria. That is why this page says “technical report” and not “ADA compliant” — and why we will not sell you an audit we are not qualified to sign.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Questions</span>
+        <h2 id="faq-title">Frequently asked</h2>
+      </div>
+      <div class="faq">
+        <div class="faq__item">
+          <h3>Is this a legal opinion, or a certificate that my site is ADA compliant?</h3>
+          <p>No. FixProof is a technical check of the HTML a server sends, not legal advice, and not an accessibility certification. Automated rules cover roughly 30–40% of WCAG success criteria, so no scan of this kind can prove compliance. What you get is a dated, reproducible record of what the page source actually contains, plus the exact code to fix each item. If you need a legal opinion on ADA exposure, that is a conversation with a lawyer.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Do you need my CMS login, admin access, or a plugin installed?</h3>
+          <p>No. We read public pages the same way a visitor's browser does: one HTTP request, the HTML that comes back, a timestamp and a SHA-256 hash of those bytes. Nothing is installed on your site and no account is created.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Who actually makes the fixes?</h3>
+          <p>Whoever you prefer. Every finding comes with a quoted snippet and a before/after patch, so your web person can paste them in without us. If you would rather not touch it, the template-level fix sprint is us writing those patches into your theme or handing over a copy-paste set — fixed price, quoted after the diagnostic.</p>
+        </div>
+        <div class="faq__item">
+          <h3>My site is built with Wix, Squarespace, or Shopify. Does that break the scan?</h3>
+          <p>It can limit it. Those platforms often send a thin shell and draw the page with JavaScript. When the HTML we receive is too small to judge, the report says “inconclusive” instead of “clean”, and we tell you a rendered-browser check is needed. We do not count an unmeasurable page as a pass.</p>
+        </div>
+        <div class="faq__item">
+          <h3>How is this different from WAVE, Lighthouse, or axe DevTools?</h3>
+          <p>The rules overlap — ours are in the same class of automated HTML checks, and you should run a free checker as a second opinion. What we add is the packaging and the follow-through: a dated snapshot with the source hash, severity bands, the exact patch for each item, one page you can forward to your developer or your insurer, and a person who will still be there in the reply thread.</p>
+        </div>
+        <div class="faq__item">
+          <h3>What does the first report cost?</h3>
+          <p>Nothing. One public page, one report, no card and no signup, and you can stop there. The paid work starts at $249 for the full 25-page diagnostic; the fix sprint is $749–$1,290 and a monthly re-scan is $149 per month.</p>
+        </div>
+        <div class="faq__item">
+          <h3>What happens to the information I send you?</h3>
+          <p>Your email address is used to send the report and answer you. We keep the downloaded HTML snapshot and the report so a finding can be re-checked later. This page sets no cookies, runs no analytics and loads nothing from third parties. Ask us to delete your data and we will.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section--soft" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Start</span>
+        <h2 id="contact-title">Send one address, get one report</h2>
+        <p>Email is enough. If you would rather use the form, it fills in a draft for your own mail app — this page cannot send anything by itself.</p>
+      </div>
+      <div class="contact">
+        <form class="form" action="mailto:caremyshop.team@gmail.com" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="site-url">Website address to check</label>
+            <span class="hint" id="site-url-hint">The public page you want scanned, for example https://yourbusiness.com/</span>
+            <input type="url" id="site-url" name="site_url" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="site-url-hint" required placeholder="https://yourbusiness.com/">
+          </div>
+          <div class="field">
+            <label for="reply-email">Email to send the report to</label>
+            <span class="hint" id="reply-email-hint">Only used to send the report and reply to you.</span>
+            <input type="email" id="reply-email" name="reply_email" autocomplete="email" inputmode="email" aria-describedby="reply-email-hint" required placeholder="you@yourbusiness.com">
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know? <span style="font-weight:400;color:#566575">(optional)</span></label>
+            <span class="hint" id="notes-hint">A page you are worried about, a deadline, or a repair you already tried.</span>
+            <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Open email draft</button>
+          <p class="form__note">Submitting opens your own email app with these details filled in. If nothing opens, write to <a href="mailto:caremyshop.team@gmail.com">caremyshop.team@gmail.com</a> directly — the site address is all we need.</p>
+        </form>
+        <div class="contact-aside">
+          <h3>What happens next</h3>
+          <p>We scan the page from the public internet, write the one-page report, and email it back. No account is created, and the report is yours whether or not you buy anything.</p>
+          <h3 style="margin-top:1.2rem">What to include</h3>
+          <ul>
+            <li>The exact page address, if it is a subpage rather than the home page</li>
+            <li>An email you actually read</li>
+            <li>Optional: the platform your site is built on (WordPress, Squarespace, hand-coded)</li>
+          </ul>
+          <p style="margin-top:1rem"><strong>FixProof</strong><br>Flushing, Queens, New York, USA<br><a href="mailto:caremyshop.team@gmail.com">caremyshop.team@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section section--tight" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="privacy-title">Privacy and terms, in plain language</h2>
+        <h3>What we collect</h3>
+        <p>Only what you send us: the site address, your email address and any note you add. We also keep the HTML snapshot we download from the page you named, and the report generated from it, so a finding can be re-checked later.</p>
+        <h3>What this page does not do</h3>
+        <p>No cookies, no analytics, no advertising pixels, no third-party scripts, no embedded fonts. Nothing on this page talks to another server. We do not sell or share what you send us.</p>
+        <h3>Deletion</h3>
+        <p>Ask us to delete your snapshot, report and email thread and we will delete them, and confirm by reply.</p>
+        <h3>What the report is not</h3>
+        <p>It is a technical snapshot of what a page's HTML contains on the day it is scanned. It is not legal advice, not a compliance certificate and not a warranty that a site is accessible. Paid work begins only after a written quote you accept.</p>
+        <p style="margin-top:1rem;font-size:0.86rem;color:#566575">Last updated: November 30, 2026.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>FixProof</h2>
+        <p>WCAG 2.1 A/AA checks of public web pages: dated evidence, quoted snippets, before/after patches.</p>
+        <p>Flushing, Queens, New York, USA</p>
+      </div>
+      <div>
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What you get</a></li>
+          <li><a href="#grades">Grades</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#sample">Sample report</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#scope">Scope and limits</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#privacy">Privacy and terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:caremyshop.team@gmail.com">caremyshop.team@gmail.com</a></p>
+        <p><a href="#contact">Request the free report</a></p>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>FixProof is an independent technical service. This site is not legal advice and nothing here is an accessibility certification. WCAG is a standard of the W3C; whether a site meets a legal obligation under the ADA is a question for a lawyer.</p>
+      <p>© 2026 FixProof. All prices in US dollars.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
