@@ -7,6 +7,10 @@
  * reviewer clicking a CTA never hits a 404.
  * Verified 2026-11-26, additions for Stripe / Square / Bonsai verified 2026-11-29.
  * No link is fabricated; all are official pages.
+ *
+ * rel="sponsored" is set only for programs with a LIVE affiliate agreement
+ * (see APPROVED below). A pending or declined application is not an affiliate
+ * link, so those CTAs get rel="noopener" and point at the vendor's own page.
  * Only programs with a verified affiliate program (or a verified
  * official site) are listed. Podium / Birdeye / AudioEye are NOT
  * listed: no commission was verifiable from a 1st-party source.
@@ -33,15 +37,29 @@
     "userway":     { "url": "https://userway.org/",                           "label": "UserWay — official site" },
     "keepertax":   { "url": "https://keepertax.go2cloud.org/aff_c?offer_id=25&aff_id=2202",                     "label": "Keeper Tax — official site" },
     "flyfin":      { "url": "https://flyfin.tax/",                            "label": "FlyFin — official site" },
-    /* Newsletter: applications not approved as of 2026-11-30.
-     * Official URLs only until PartnerStack (Kit) or Dub (beehiiv) issues a link. */
-    "kit":         { "url": "https://kit.com/",                               "label": "Kit — official site (affiliate application pending)" },
-    "beehiiv":     { "url": "https://www.beehiiv.com/",                       "label": "beehiiv — official site (partner application pending)" },
+    /* Newsletter: no affiliate link yet as of 2026-11-30.
+     * Kit runs through PartnerStack, whose network profile was not approved
+     * (mail 2026-11-27: no new marketplace programs), so Kit has no link and
+     * nothing is pending. beehiiv's application sits with Dub. */
+    "kit":         { "url": "https://kit.com/",                               "label": "Kit — official site (no affiliate link: PartnerStack network profile not approved)" },
+    "beehiiv":     { "url": "https://www.beehiiv.com/",                       "label": "beehiiv — official site (partner application pending at Dub)" },
     /* Workspace: Notion's affiliate program is closed to new applicants (2026-11-30).
-     * ClickUp pays per free-workspace referral but our application is not approved. */
+     * ClickUp pays per free-workspace referral but runs through PartnerStack,
+     * which is not open to us (mail 2026-11-27). */
     "notion":      { "url": "https://www.notion.com/",                        "label": "Notion — official site (affiliate program closed to new applicants)" },
-    "clickup":     { "url": "https://clickup.com/",                           "label": "ClickUp — official site (affiliate application pending)" }
+    "clickup":     { "url": "https://clickup.com/",                           "label": "ClickUp — official site (no affiliate link: PartnerStack network profile not approved)" }
   };
+
+  /* Programs with a live affiliate agreement — the only links that are
+   * genuinely paid. Keeper Tax was activated 2026-11-26 (TUNE/HasOffers).
+   * Add a program here once its tracking link is issued and working. */
+  var APPROVED = {
+    "keepertax": true
+  };
+
+  function relFor(program) {
+    return APPROVED[program] ? "sponsored noopener" : "noopener";
+  }
 
   function applyLinks() {
     var links = document.querySelectorAll("a[data-aff-program]");
@@ -50,7 +68,7 @@
       var entry = AFF_LINKS[program];
       if (entry && entry.url) {
         links[i].setAttribute("href", entry.url);
-        links[i].setAttribute("rel", "sponsored noopener");
+        links[i].setAttribute("rel", relFor(program));
         links[i].setAttribute("target", "_blank");
       }
     }
@@ -62,6 +80,8 @@
     applyLinks();
   }
 
-  /* Exposed for debugging and for the future affiliate-link swap. */
+  /* Exposed for debugging, for the future affiliate-link swap, and so the
+   * evidence drawer on tool-matrix.html applies the same rel rule. */
   window.SMB_AFF_LINKS = AFF_LINKS;
+  window.SMB_AFF_APPROVED = APPROVED;
 })();
