@@ -32,7 +32,15 @@
     "accessibe":   { "url": "https://accessibe.com/",                         "label": "accessiBe — official site" },
     "userway":     { "url": "https://userway.org/",                           "label": "UserWay — official site" },
     "keepertax":   { "url": "https://keepertax.go2cloud.org/aff_c?offer_id=25&aff_id=2202",                     "label": "Keeper Tax — official site" },
-    "flyfin":      { "url": "https://flyfin.tax/",                            "label": "FlyFin — official site" }
+    "flyfin":      { "url": "https://flyfin.tax/",                            "label": "FlyFin — official site" },
+    /* Newsletter: applications not approved as of 2026-11-30.
+     * Official URLs only until PartnerStack (Kit) or Dub (beehiiv) issues a link. */
+    "kit":         { "url": "https://kit.com/",                               "label": "Kit — official site (affiliate application pending)" },
+    "beehiiv":     { "url": "https://www.beehiiv.com/",                       "label": "beehiiv — official site (partner application pending)" },
+    /* Workspace: Notion's affiliate program is closed to new applicants (2026-11-30).
+     * ClickUp pays per free-workspace referral but our application is not approved. */
+    "notion":      { "url": "https://www.notion.com/",                        "label": "Notion — official site (affiliate program closed to new applicants)" },
+    "clickup":     { "url": "https://clickup.com/",                           "label": "ClickUp — official site (affiliate application pending)" }
   };
 
   function applyLinks() {
