@@ -10,7 +10,7 @@
    "key": "effective_date",
    "type": "date",
    "label": "Date the S election was meant to take effect",
-   "default": "2024-01-01",
+   "default": "2025-01-01",
    "hint": "The date on the Form 2553 line I, not the day the form was signed or the day the mistake was found."
   },
   {
@@ -24,7 +24,7 @@
    "type": "toggle",
    "label": "A February 29 falls between that date and its third anniversary",
    "default": false,
-   "hint": "It makes the window 1,171 days instead of 1,170. True for a January 2023 or 2024 effective date, and for any date from 2027-01-01 to 2028-02-29."
+   "hint": "It makes the window 1,171 days instead of 1,170, so tick it for a January 2023 or 2024 effective date or any date from 2027-01-01 to 2028-02-29. The default 2025 date needs no tick."
   },
   {
    "key": "entity_type",
