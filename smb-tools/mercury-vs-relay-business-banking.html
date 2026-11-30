@@ -113,7 +113,7 @@
       <option value="scale">Scale — $90 (regularly $120), 3.21% APY, 1.5% cash back</option>
     </select>
     <div class="result" id="bk-out" aria-live="polite"></div>
-    <p class="hint">Mercury: $0 plan, ACH and domestic wires free, 1.5% card cash back, no yield on the plain account (Treasury's 4.31% needs a $250,000 balance and is an investment). Relay: printed wire fees $8 Starter / $5 Grow, same-day ACH $1 / $0.50 / $0, savings APY 1.19% / 1.87% / 3.21%. Wise: $0 subscription, 3.68% variable on USD in the interest feature, $6.11 per USD wire received, no cash back. Wire fees for Wise sending and Relay international wires are not modelled.</p>
+    <p class="hint">Mercury: $0 plan, ACH and domestic wires free, 1.5% card cash back, no yield on the plain account (Treasury's 4.31% needs a $250,000 balance and is an investment). Relay: printed wire fees $8 Starter / $5 Grow, same-day ACH $1 / $0.50 / $0, savings APY 1.19% / 1.87% / 3.21%. Wise: $0 subscription, 3.68% variable on USD in the interest feature, $6.11 per USD wire received, no cash back. Wise's conversion spread and Relay's international wire fees are not modelled.</p>
   </div>
 
   <div class="disclosure"><strong>Disclosure:</strong> The links below may earn us a commission at no extra cost to you. None of these three programs pays this site today, and the numbers above decide the recommendation.</div>
@@ -212,7 +212,7 @@
       '<li>Mercury pays no interest on a plain account' + (bal >= 250000 ? '; at this balance the calculator credits its 4.31% Treasury yield, which is an investment product, not a deposit.' : '; its Treasury yield needs a $250,000 balance.') + '</li>' +
       '<li>Relay at ' + (plan === "starter" ? "Starter" : plan === "grow" ? "Grow" : "Scale") + ' pays ' + (relayApy * 100).toFixed(2) + '% on savings and charges ' + money(relayFee) + ' a month plus ' + money(wires * relayWire) + ' of wire fees.</li>' +
       '<li>Wise pays 3.68% variable on USD in its interest feature and prices a wire sent from $1.13 (receiving a USD wire is $6.11). Conversion spread is not included.</li>' +
-      '<li>The break-even balance for Relay Grow against a free plan is about ' + money(30 / (relayApy / 12)) + ' of savings at this APY.</li>' +
+      '<li>The ' + money(relayFee) + ' subscription is covered by interest alone once savings pass about ' + money(relayFee / (relayApy / 12)) + ' at ' + (relayApy * 100).toFixed(2) + '%.</li>' +
       '</ul>';
   }
   ["bk-balance", "bk-cards", "bk-wires", "bk-ach", "bk-relay"].forEach(function (id) {
