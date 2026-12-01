@@ -264,6 +264,27 @@
   .unfile{margin-top:16px; padding:12px 14px; border:1px dashed #c3ced9; border-radius:8px; background:#fff; font-size:14.5px}
   .unfile strong{color:var(--navy)}
 
+  /* $14 board brief */
+  #board-brief{
+    margin:18px 0 0; padding:15px 16px 14px; background:#fff;
+    border:1px solid var(--line); border-left:4px solid var(--gold);
+    border-radius:8px; box-shadow:0 1px 2px rgba(11,43,69,.05);
+  }
+  #board-brief .pack-kicker{
+    margin:0 0 4px; font-size:11.5px; letter-spacing:.7px; text-transform:uppercase;
+    color:var(--gold-dark); font-weight:700;
+  }
+  #board-brief h2{
+    margin:0 0 7px; font-size:16.5px; line-height:1.3; letter-spacing:-.2px; color:var(--navy);
+  }
+  #board-brief p{margin:0 0 10px; font-size:14px; line-height:1.5; color:#2c3a46}
+  #board-brief .btn{
+    display:inline-block; padding:10px 16px; background:var(--gold); color:var(--navy);
+    border-radius:8px; text-decoration:none; font-weight:700; font-size:14.5px;
+  }
+  #board-brief .btn:hover{background:#f0c45e; color:var(--navy)}
+  #board-brief p.fine{margin:9px 0 0; font-size:12px; line-height:1.45; color:var(--muted)}
+
   /* pricing */
   .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
   .grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
@@ -419,6 +440,22 @@
           <div id="result-body">
             <p class="calc-note" style="margin-top:12px">Enter floor area, use and reported emissions to see the limit, the excess in tons, and the estimated annual penalty for each compliance period.</p>
           </div>
+
+          <section class="pack" id="board-brief">
+            <p class="pack-kicker">If this number is going to a board meeting</p>
+            <h2>LL97 Board Brief — 2026 filing year · $14</h2>
+            <p>The four pages you bring instead of a number nobody can act on: a decision memo with your
+               figures in it, the 2030 limit for all 60 property types (59 of them get tighter — Parking by
+               95%), the filing calendar with the $0.50/sq ft per month failure-to-file math, and the 12
+               questions to ask before you pay an engineer. PDF plus the factor table as a spreadsheet.
+               Delivered to the email on your payment, same business day.</p>
+            <p><a class="btn" href="https://paypal.me/nydds/14">Get the Board Brief — $14</a></p>
+            <p class="fine">PayPal or a card on PayPal’s page — no account needed to pay. Sent by email within
+               one business day (usually a few hours, 7am–11pm ET). Not a filing, not legal or engineering
+               advice, and not a substitute for the $295 diagnostic: it is the one-page version you can hand
+               to an owner who has not decided anything yet. If it is not useful, reply to the delivery email
+               within 7 days and it is refunded.</p>
+          </section>
         </div>
       </div>
       <p class="calc-note">The estimator applies the rule's factors and the penalty rate exactly, and nothing else. It does <strong>not</strong> model offsets, deductions, the adjustment programs under §28-320.8/320.9, good-faith mitigation, penalty settlements or any change in the rate. Your building's actual obligation depends on a report prepared by a registered design professional.</p>
