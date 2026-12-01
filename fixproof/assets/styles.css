@@ -769,6 +769,31 @@ td p:last-child { margin-bottom: 0; }
   margin-top: 0.9rem;
 }
 
+/* Shown only when the visitor's browser could not open a mail app after submit. */
+.draft-fallback {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 8px;
+  background: #fffdf5;
+}
+.draft-fallback p { font-size: 0.9rem; margin: 0 0 0.6rem; }
+.draft-fallback textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #c9d6e2;
+  border-radius: 6px;
+  background: #ffffff;
+  resize: vertical;
+}
+.draft-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.7rem 0 0 !important; }
+.draft-actions .btn-ghost { color: var(--navy); border-color: var(--navy); min-height: 2.6rem; padding: 0.5rem 1rem; }
+.draft-actions .btn-ghost:hover { background: rgba(11, 43, 69, 0.06); color: var(--navy); }
+#draft-status { font-size: 0.84rem; color: var(--muted); }
+
 .contact-aside {
   background: var(--soft);
   border: 1px solid var(--line-soft);

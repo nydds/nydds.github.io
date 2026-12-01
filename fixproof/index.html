@@ -676,7 +676,7 @@
         <!-- Intake address: the FixProof desk inbox (junnjeffnyc@gmail.com). The CareMyShop
              address is not used for this product. The page posts nothing to a server; the form
              only opens a mailto: draft in the visitor's own mail app. -->
-        <form class="form" action="mailto:junnjeffnyc@gmail.com" method="post" enctype="text/plain">
+        <form class="form" id="report-form" action="mailto:junnjeffnyc@gmail.com" method="post" enctype="text/plain" data-email="junnjeffnyc@gmail.com">
           <div class="field">
             <label for="site-url">Website address to check</label>
             <span class="hint" id="site-url-hint">The public page you want scanned, for example https://yourbusiness.com/</span>
@@ -694,6 +694,15 @@
           </div>
           <button class="btn btn-primary" type="submit">Open email draft</button>
           <p class="form__note">Submitting opens your own email app with these details filled in. If nothing opens, write to <a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a> directly — the site address is all we need.</p>
+          <div class="draft-fallback" id="draft-fallback" hidden>
+            <p><strong>Your mail app did not open.</strong> Copy this and send it to
+              <a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a> from any mail app or webmail.</p>
+            <textarea id="draft-text" rows="6" readonly aria-label="Draft request text to copy"></textarea>
+            <p class="draft-actions">
+              <button class="btn btn-ghost" type="button" id="draft-copy">Copy the text</button>
+              <span id="draft-status" role="status" aria-live="polite"></span>
+            </p>
+          </div>
         </form>
         <div class="contact-aside">
           <h3>What happens next</h3>
@@ -760,6 +769,16 @@
         <p><a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a></p>
         <p><a href="#contact">Request the free report</a></p>
       </div>
+      <div>
+        <h2>Other desks on this domain</h2>
+        <ul>
+          <li><a href="/ll97/">LL97 Screening Desk</a></li>
+          <li><a href="/summonsdesk/">SummonsDesk</a></li>
+          <li><a href="/caremyshop/">CareMyShop</a></li>
+          <li><a href="/recall-rescue/">Recall Rescue</a></li>
+          <li><a href="/grants/">Grant Window</a></li>
+        </ul>
+      </div>
     </div>
     <div class="footer-legal">
       <p>FixProof is an independent technical service. This site is not legal advice and nothing here is an accessibility certification. WCAG is a standard of the W3C; whether a site meets a legal obligation under the ADA is a question for a lawyer.</p>
@@ -767,6 +786,71 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* The form used to post straight to mailto:, which most browsers open with an empty body.
+   This builds a proper GET mailto: draft (subject + body) and, when no mail app is wired up
+   (desktop webmail, in-app browsers), shows the same text with a copy button. */
+(function () {
+  "use strict";
+  var form = document.getElementById("report-form");
+  if (!form) return;
+  var email = form.getAttribute("data-email") || "junnjeffnyc@gmail.com";
+  var fallback = document.getElementById("draft-fallback");
+  var draftText = document.getElementById("draft-text");
+  var copyBtn = document.getElementById("draft-copy");
+  var status = document.getElementById("draft-status");
+
+  function value(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function build() {
+    var site = value("site-url");
+    var reply = value("reply-email");
+    var notes = value("notes");
+    var subject = "Free one-page accessibility report request";
+    var body = [
+      "Site address to check: " + (site || "-"),
+      "Report email: " + (reply || "-"),
+      ""
+    ];
+    if (notes) body.push("Notes: " + notes, "");
+    body.push("(Sent from the FixProof request form.)");
+    return { subject: subject, body: body.join("\n"), text: body.join("\n") };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
+    var d = build();
+    var href = "mailto:" + email + "?subject=" + encodeURIComponent(d.subject) +
+               "&body=" + encodeURIComponent(d.body);
+    if (fallback && draftText) {
+      draftText.value = "To: " + email + "\nSubject: " + d.subject + "\n\n" + d.body;
+      fallback.hidden = false;
+    }
+    window.location.href = href;
+  });
+
+  if (copyBtn && draftText) {
+    copyBtn.addEventListener("click", function () {
+      var text = draftText.value;
+      function done() { if (status) status.textContent = "Copied."; }
+      function fail() {
+        draftText.focus(); draftText.select();
+        if (status) status.textContent = "Press Ctrl+C (or Cmd+C) to copy.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        fail();
+      }
+    });
+  }
+})();
+</script>
 
 </body>
 </html>

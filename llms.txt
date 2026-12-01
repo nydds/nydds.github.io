@@ -57,16 +57,22 @@
 
 - FixProof — WCAG 2.1 A/AA technical checks of public pages, with dated evidence and before/after patches. Free first one-page report; $249 full 25-page diagnostic; $749–$1,290 template-level fix sprint; $149/month re-scan. Not legal advice and not an accessibility certification.
   https://nydds.github.io/fixproof/
+  Machine-readable index: https://nydds.github.io/fixproof/llms.txt
 - LL97 Screening Desk — free Local Law 97 penalty-exposure estimator for New York City buildings (LL84 energy data and the 1 RCNY 103-14 factors, $268 per tCO2e); $295 single-building diagnostic, $195 per building for three or more, $499 five-building pack. Not a filing service and not a registered design professional.
   https://nydds.github.io/ll97/
+  Machine-readable index: https://nydds.github.io/ll97/llms.txt
 - Grant Window (Korean) — federal grant eligibility pre-screening for Korean and Asian-American nonprofits: the grants.gov applicantEligibilityDesc against the organization's 990. Free Match 3 ($0), Single Grant Window Audit $199, Federal Fit 12mo $499 for 12 months, Monthly Radar $99/month. Not an application-writing or submission service and not affiliated with grants.gov.
   https://nydds.github.io/grants/
+  Machine-readable index: https://nydds.github.io/grants/llms.txt
 - Recall Rescue — 21-day dental recall and no-show recovery for practices in Flushing and Queens, NY, in English and Korean. Reactivation sprint $249 (founding price for the first three practices, $349 after); Recall Care $149/month (founding price for the first three practices' first three months, $199 after).
   https://nydds.github.io/recall-rescue/ · Korean: https://nydds.github.io/recall-rescue/ko/
+  Machine-readable index: https://nydds.github.io/recall-rescue/llms.txt
 - SummonsDesk — NYC OATH/ECB summons defense for small businesses in Flushing and Queens, in Korean and English. Not a law firm and not legal advice; it acts under OATH's representative rules. Free summons review; written defense $89 (up to 3 tickets $149); written + phone hearing $189; default vacate $149 ($249 from day 76 to one year); monthly store watch $39/month (up to 5 stores $99).
   https://nydds.github.io/summonsdesk/ · Korean: https://nydds.github.io/summonsdesk/ko/
+  Machine-readable index: https://nydds.github.io/summonsdesk/llms.txt · intake: https://nydds.github.io/summonsdesk/intake.html
 - CareMyShop — Google Business Profile care for neighborhood shops in Queens and New York City: review replies within 48 hours, a weekly post, a monthly competitor snapshot, no password sharing. 30-day free pilot (founding 5 shops) then $39/month; Care Basic $59/month; Care Plus $99/month with a 3-month commitment or a $149 one-time setup.
   https://nydds.github.io/caremyshop/
+  Machine-readable index: https://nydds.github.io/caremyshop/llms.txt · live demo: https://nydds.github.io/caremyshop/demo.html
 
 ## Elsewhere
 

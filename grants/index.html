@@ -185,7 +185,14 @@
 <meta property="og:title" content="Grant Window · 연방 그랜트 적격 사전 판정">
 <meta property="og:description" content="공고 원문의 신청자 자격 문장과 단체의 990을 대조해 신청·보류·제외로 판정합니다. 무료 Match 3부터.">
 <meta property="og:url" content="https://nydds.github.io/grants/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://nydds.github.io/grants/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grant Window — 이 공고, 우리 단체가 신청할 수 있는 공고인가?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grant Window · 연방 그랜트 적격 사전 판정">
+<meta name="twitter:description" content="grants.gov 자격 문장과 단체 990을 대조해 신청·보류·제외로 판정합니다. 무료 Match 3부터.">
+<meta name="twitter:image" content="https://nydds.github.io/grants/assets/og-card.png">
 <style>
   :root{
     --ink:#0f1c2e; --body:#2b3a4c; --muted:#5c6c7e;
@@ -360,7 +367,7 @@
   .intake-status{font-size:12.5px;color:#a9c4dd;margin:8px 0 0}
 
   footer{padding:34px 0 46px;font-size:13px;color:var(--muted)}
-  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px}
   .foot-grid h2{font-size:14px;margin:0 0 8px;color:var(--ink)}
   .foot-grid ul{list-style:none;margin:0;padding:0}
   .foot-grid li{margin-bottom:6px}
@@ -378,7 +385,9 @@
     .tool form,.contact form{grid-template-columns:1fr}
     .two-col,.price-grid,.steps,.foot-grid{grid-template-columns:1fr}
     section{padding:38px 0}
-    .site-nav{display:none}
+    /* Keep the two jump links a phone visitor uses instead of dropping the whole nav. */
+    .site-nav{display:flex;gap:14px;font-size:14px}
+    .site-nav a:not([href="#check"]):not([href="#pricing"]){display:none}
   }
 </style>
 </head>
@@ -895,6 +904,16 @@
           <li><a href="#limits">범위와 한계</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">무료 Match 3</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>같은 도메인의 다른 데스크</h2>
+        <ul>
+          <li><a href="/fixproof/">FixProof</a></li>
+          <li><a href="/ll97/">LL97 Screening Desk</a></li>
+          <li><a href="/summonsdesk/">SummonsDesk</a></li>
+          <li><a href="/caremyshop/">CareMyShop</a></li>
+          <li><a href="/recall-rescue/">Recall Rescue</a></li>
         </ul>
       </div>
     </div>
