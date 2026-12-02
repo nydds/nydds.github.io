@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://nydds.github.io/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO Visibility — what crawlers and AI assistants can read from your site</title>
+<meta name="description" content="A dated nine-check audit of the machine-readable layer of your public pages: structured data, headings, description, canonical, robots.txt, llms.txt, sitemap.xml and indexability. First one-page audit free; fixes from $199.">
+<link rel="canonical" href="https://nydds.github.io/geo/">
+<link rel="alternate" hreflang="en" href="https://nydds.github.io/geo/">
+<link rel="alternate" hreflang="x-default" href="https://nydds.github.io/geo/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GEO Visibility">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GEO Visibility — what crawlers and AI assistants can read from your site">
+<meta property="og:description" content="Nine measurable checks of the layer a crawler reads. Dated evidence, the exact fix, and the same scan re-run afterwards. First one-page audit free.">
+<meta property="og:url" content="https://nydds.github.io/geo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GEO Visibility — a nine-check audit of what crawlers can read">
+<meta name="twitter:description" content="Structured data, headings, robots.txt, llms.txt, sitemap.xml, indexability — measured on one dated page. First one-page audit free.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nydds.github.io/geo/#organization",
+      "name": "NYDDS Digital",
+      "brand": {
+        "@type": "Brand",
+        "name": "GEO Visibility"
+      },
+      "url": "https://nydds.github.io/geo/",
+      "email": "junnjeffnyc@gmail.com",
+      "description": "An independent technical service that audits and repairs the machine-readable layer of public web pages: structured data, headings, meta description, canonical, robots.txt, llms.txt, sitemap.xml and indexability. Not a ranking service and not an advertising agency.",
+      "areaServed": [
+        { "@type": "Country", "name": "United States" }
+      ],
+      "knowsLanguage": ["en"],
+      "knowsAbout": [
+        "structured data",
+        "JSON-LD",
+        "schema.org",
+        "robots.txt",
+        "sitemap.xml",
+        "llms.txt",
+        "HTML headings",
+        "canonical URLs"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "junnjeffnyc@gmail.com",
+        "availableLanguage": ["en", "ko"],
+        "areaServed": "US"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/geo/#webpage",
+      "url": "https://nydds.github.io/geo/",
+      "name": "GEO Visibility — what crawlers and AI assistants can read from your site",
+      "description": "A nine-check audit of the machine-readable layer of public web pages, with a dated one-page report and a before/after re-scan.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://nydds.github.io/geo/#organization" },
+      "dateModified": "2026-12-02"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nydds.github.io/geo/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "nydds.github.io", "item": "https://nydds.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "GEO Visibility", "item": "https://nydds.github.io/geo/" }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://nydds.github.io/geo/#service",
+      "name": "GEO Visibility Audit and Fix",
+      "serviceType": "Machine-readable layer audit of public web pages",
+      "provider": { "@id": "https://nydds.github.io/geo/#organization" },
+      "areaServed": [
+        { "@type": "Country", "name": "United States" }
+      ],
+      "description": "Nine measured checks of a public page — JSON-LD, Organization/LocalBusiness completeness, H1, meta description, canonical, robots.txt, llms.txt, sitemap.xml, indexability — delivered as a dated one-page report with the SHA-256 of the HTML read, then repaired and re-scanned with the same method.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "G-0 Free one-page audit",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "One public page, all nine checks, dated values and the HTML hash, sent by email. No card and no account."
+        },
+        {
+          "@type": "Offer",
+          "name": "G-199 Single fix",
+          "price": "199",
+          "priceCurrency": "USD",
+          "description": "The one-page audit plus one repair implemented and re-verified, within 48 hours of payment confirmation."
+        },
+        {
+          "@type": "Offer",
+          "name": "G-349 Package",
+          "price": "349",
+          "priceCurrency": "USD",
+          "description": "One site, small: structured data, sitemap, meta description, canonical and H1, llms.txt — implemented and re-verified within 72 hours."
+        },
+        {
+          "@type": "Offer",
+          "name": "G-499 Multi-location",
+          "price": "499",
+          "priceCurrency": "USD",
+          "description": "Two to nineteen listed locations: one entity per location with address, phone and hours, location page markup, robots, sitemap and llms.txt — implemented and re-verified within five business days."
+        },
+        {
+          "@type": "Offer",
+          "name": "G-Care monthly re-scan",
+          "price": "99",
+          "priceCurrency": "USD",
+          "description": "Optional: one re-scan a month with a delta report. Cancel any time.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "99",
+            "priceCurrency": "USD",
+            "unitCode": "MON"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/geo/#faq",
+      "isPartOf": { "@id": "https://nydds.github.io/geo/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly, and only the part that can be measured. We work on the files and markup a crawler reads from your public pages: structured data, headings, description, canonical, robots.txt, llms.txt, sitemap.xml and whether a page may be indexed at all. We do not do keyword research, link building, content writing or paid search, and we do not sell rankings or traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will this make my business show up in AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No one can promise that, and we will not pretend to. What we can do is make sure the machine-readable version of your business — its name, address, phone, hours, the separate entities for each location — is present, complete and parseable, and that nothing on the page blocks a crawler. Whether a given assistant uses it is outside our control and outside what we sell."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need my CMS login or server access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We read public pages over the open web: one HTTP request, the bytes that come back, a timestamp and the SHA-256 of those bytes. Repairs are handed to you as files or snippets that your own web person pastes in. We never ask for a password, an admin account or a plugin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the audit finds nothing wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then the report says so, and there is nothing to buy from us. In a scan of ten US local-business sites on 2 December 2026, one had no defect on this list and we would have told its owner exactly that. A clean audit is still a dated document you can keep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who actually does the work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The scan is run by our own script and the findings, the written report and the repair files are drafted with AI tools and reviewed by a person before anything is sent to you. If you want to know which part of a deliverable was drafted that way, ask and we will tell you on the document. See the AI-assisted service disclosure on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from an accessibility audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Different checklist, different deliverable, different buyer. An accessibility audit tests whether people with disabilities can use the page against WCAG. This audit tests whether a machine can read what the page says about the business. A page can pass one and fail the other, so a quote for one is not a quote for the other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the information I send you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We use your email address to send the report and answer you, and we keep the HTML snapshot and the report so a finding can be re-checked later. This page sets no cookies, runs no analytics and loads nothing from third parties. Ask us to delete your snapshot, report and email thread and we will."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When do I pay, and what is refundable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing is charged before you approve that scope in writing. Then a PayPal invoice is sent from NYDDS Digital to the address you wrote from; you pay from PayPal or with a card PayPal accepts on PayPal's own page. If a scope item is not delivered, that item is refunded in full. Rankings, AI citations and revenue are not refund grounds because they are not part of what is sold."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">GV</span>
+      GEO Visibility
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#what">What you get</a></li>
+        <li><a href="#checks">The 9 checks</a></li>
+        <li><a href="#sample">Sample</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">Search and AI readability · nine measured checks</p>
+        <h1 id="hero-title">What crawlers and AI assistants can read from your site — and what they can't</h1>
+        <p class="lead">GEO Visibility reads your public pages the way a crawler does: structured data, headings, meta description, canonical, robots.txt, llms.txt, sitemap.xml, and whether the page may be indexed at all. You get one dated page of measured values, a fixed price to repair what is broken, and the same scan re-run afterwards as proof. The first one-page audit is free.</p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href="#contact">Get the free one-page audit</a>
+          <a class="btn btn-ghost" href="#checks">See the nine checks</a>
+        </div>
+        <p style="font-size:0.92rem;color:#c9dced;margin-bottom:0">No signup, no account, no card. One public URL and a reply address are enough to start.</p>
+      </div>
+      <div class="fact-card">
+        <h2>Three things worth knowing first</h2>
+        <ul class="fact-list">
+          <li><span class="dot" aria-hidden="true">1</span><span><strong style="color:#ffffff">No access needed.</strong> Public pages only — no CMS login, no admin account, nothing installed on your site.</span></li>
+          <li><span class="dot" aria-hidden="true">2</span><span><strong style="color:#ffffff">The first page is free.</strong> All nine checks, the values we read, and the hash of the HTML. Keep it and buy nothing.</span></li>
+          <li><span class="dot" aria-hidden="true">3</span><span><strong style="color:#ffffff">No visibility promises.</strong> Not a ranking, not traffic, not a mention in an AI answer. The repair and the re-scan are what is sold.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="section" id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The deliverable</span>
+        <h2 id="what-title">One page, four parts, built to be checked</h2>
+        <p>Your web person should be able to read it once and start working, and a year from now anyone should be able to confirm that the page we describe is the page that was served.</p>
+      </div>
+      <ul class="card-grid">
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">1</span>
+            <h3>The page as we read it</h3>
+            <p>URL, HTTP status, scan time in Eastern Time, byte count, and the SHA-256 of the HTML we downloaded. The hash is what makes the report re-checkable instead of merely persuasive.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">2</span>
+            <h3>The nine checks, with values</h3>
+            <p>Each check shows what we measured, not a score out of a hundred. “No <code>h1</code> element; the largest heading is an <code>h2</code> reading …” is a finding. “Your SEO is 62%” is not something this product produces, because it cannot be checked.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">3</span>
+            <h3>The fix, in your hands</h3>
+            <p>Repairs arrive as a file or a snippet your own web person pastes in, quoted against the line it replaces. There is no account for us on your site, and no plugin left behind.</p>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="card__num" aria-hidden="true">4</span>
+            <h3>The re-scan</h3>
+            <p>After a repair, the same nine checks run again on the same URL. Both hashes, both scan times, one page. That pair of documents is the entire evidence base of this service.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <p><strong>If nothing is broken, the report says so.</strong> This is a repair service, not a subscription trap. A page with no defect on the list gets a clean audit and no invoice, and we would rather say that than invent a finding to sell.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The nine checks -->
+  <section class="section section--soft" id="checks" aria-labelledby="checks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The checklist</span>
+        <h2 id="checks-title">The nine checks, and what counts as broken</h2>
+        <p>These are the only nine things this service measures. Each one is read from the public response — no inference, no estimation — so each can be re-run and compared.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="checks-table">
+          <caption>The nine checks and the pass condition for each</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Check</th>
+              <th scope="col">What we read</th>
+              <th scope="col">Counted as a defect when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1</th>
+              <td><strong>JSON-LD present and parses</strong></td>
+              <td>Number of <code>application/ld+json</code> blocks in the HTML, and whether each one parses as JSON.</td>
+              <td>Zero blocks, or a block that fails to parse.</td>
+            </tr>
+            <tr>
+              <th scope="row">2</th>
+              <td><strong>Organization or LocalBusiness completeness</strong></td>
+              <td>Whether <code>streetAddress</code>, <code>telephone</code> and <code>postalCode</code> appear inside the parsed payload.</td>
+              <td>No business entity, or an entity with no address or no phone.</td>
+            </tr>
+            <tr>
+              <th scope="row">3</th>
+              <td><strong>H1 order</strong></td>
+              <td>Count of <code>&lt;h1&gt;</code> elements on the page.</td>
+              <td>None at all, or four or more.</td>
+            </tr>
+            <tr>
+              <th scope="row">4</th>
+              <td><strong>Meta description</strong></td>
+              <td>The content of <code>&lt;meta name="description"&gt;</code>.</td>
+              <td>Missing, or left at a platform default (“Just another WordPress site”).</td>
+            </tr>
+            <tr>
+              <th scope="row">5</th>
+              <td><strong>Canonical</strong></td>
+              <td>Whether <code>&lt;link rel="canonical"&gt;</code> is present.</td>
+              <td>Absent.</td>
+            </tr>
+            <tr>
+              <th scope="row">6</th>
+              <td><strong>robots.txt</strong></td>
+              <td>Status, byte count, <code>User-agent</code> groups, and any <code>Sitemap:</code> declaration.</td>
+              <td>404, zero bytes, no <code>User-agent</code> line, or a crawler blocked.</td>
+            </tr>
+            <tr>
+              <th scope="row">7</th>
+              <td><strong>llms.txt</strong></td>
+              <td>Status, <code>Content-Type</code>, and whether a “200” is actually the site's HTML page.</td>
+              <td>404, or a 200 that returns an HTML page instead of the file.</td>
+            </tr>
+            <tr>
+              <th scope="row">8</th>
+              <td><strong>sitemap.xml</strong></td>
+              <td>Status and the number of <code>&lt;loc&gt;</code> entries.</td>
+              <td>404, zero entries, or a sitemap that is not the file <code>robots.txt</code> points at.</td>
+            </tr>
+            <tr>
+              <th scope="row">9</th>
+              <td><strong>Indexability</strong></td>
+              <td>The <code>&lt;meta name="robots"&gt;</code> directive and the HTTP status of the home page.</td>
+              <td><code>noindex</code>, a 4xx or 5xx, or a 403 that blocks the scan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="caption"><strong>Why these nine and not forty.</strong> They are the defects we actually found in the field. In a scan of 31 US local-business sites on 2 December 2026, not one of them blocked an AI crawler in <code>robots.txt</code> — so “crawler unblocking” is not a service we sell. What was common was missing structured data, a broken heading hierarchy and no <code>llms.txt</code>. In the next ten sites we scanned the same day, seven of the eight we could read had at least one defect on this list, one had none, and two refused the scan with a 403 or no connection at all. Those two get no report: a scan we cannot complete is not a finding.</p>
+      <p class="caption"><strong>One exception, stated plainly.</strong> Check 2 asks for a street address and a phone because the businesses we audit have a place customers come to. This page's own business entity carries an email and a service area instead: the work is delivered remotely and we do not publish a home address. Run the nine checks on this URL and you will see that one difference for yourself.</p>
+    </div>
+  </section>
+
+  <!-- Sample report -->
+  <section class="section" id="sample" aria-labelledby="sample-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">The format</span>
+        <h2 id="sample-title">Inside the one-page audit</h2>
+        <p>The PDF is one page. Below is the same structure rebuilt in HTML so you can read it on a phone and with a screen reader. The values are made up to show the layout — the domain is reserved for examples and is not a client.</p>
+      </div>
+
+      <figure style="margin:0">
+        <div class="report">
+          <div class="report__bar">
+            <span class="report__brand">GEO Visibility · machine-readability snapshot</span>
+            <span>static scan of one public page · illustration</span>
+          </div>
+          <div class="report__meta">
+            <p class="report__url">https://example-dental.example/</p>
+            <p style="margin:0.15rem 0 0;font-size:0.82rem;color:#566575">Page title: Northgate Dental Studio — three locations (illustration)</p>
+            <dl>
+              <dt>Scanned</dt><dd>2026-12-02 09:41 ET</dd>
+              <dt>HTTP status</dt><dd>200 · 48,112 bytes</dd>
+              <dt>HTML sha256</dt><dd>3f9c2a… (illustration, not a real hash)</dd>
+              <dt>Method</dt><dd>geo-scan · nine checks · page 1</dd>
+            </dl>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi__num">9</span>
+              <span class="kpi__label">checks run</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__num">6</span>
+              <span class="kpi__label">passed</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__num kpi__num--alert">3</span>
+              <span class="kpi__label">items to fix</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__num">3</span>
+              <span class="kpi__label">locations listed</span>
+            </div>
+          </div>
+          <div class="report__body">
+            <h3>Findings</h3>
+            <div class="mini-table-wrap" role="region" aria-label="Example findings table" tabindex="0">
+            <table class="mini-table">
+              <caption class="visually-hidden">Example findings table from the sample audit</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Check</th>
+                  <th scope="col">Value we read</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>JSON-LD</td><td>2 blocks, both parse</td><td><span class="chip chip--pass">pass</span></td></tr>
+                <tr><td>2</td><td>Organization</td><td><code>name</code> and <code>url</code> only — no <code>streetAddress</code>, no <code>telephone</code></td><td><span class="chip chip--fail">fix</span></td></tr>
+                <tr><td>3</td><td>H1</td><td>0 <code>h1</code>; largest heading is an <code>h2</code>, “Welcome to Northgate Dental”</td><td><span class="chip chip--fail">fix</span></td></tr>
+                <tr><td>4</td><td>Meta description</td><td>present, 148 characters</td><td><span class="chip chip--pass">pass</span></td></tr>
+                <tr><td>5</td><td>Canonical</td><td>present, points at the home page</td><td><span class="chip chip--pass">pass</span></td></tr>
+                <tr><td>6</td><td>robots.txt</td><td>200 · 412 bytes · <code>Sitemap:</code> declared</td><td><span class="chip chip--pass">pass</span></td></tr>
+                <tr><td>7</td><td>llms.txt</td><td>404 — file does not exist</td><td><span class="chip chip--fail">fix</span></td></tr>
+                <tr><td>8</td><td>sitemap.xml</td><td>200 · 41 <code>loc</code> · matches robots.txt</td><td><span class="chip chip--pass">pass</span></td></tr>
+                <tr><td>9</td><td>Indexability</td><td>200 · <code>index,follow</code></td><td><span class="chip chip--pass">pass</span></td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 style="margin-top:1.1rem">Repair — exact before / after</h3>
+            <div class="patch">
+              <div class="patch__line patch__line--before"><span class="patch__label">–</span> "name": "Northgate Dental", "url": "https://example-dental.example/"</div>
+              <div class="patch__line patch__line--after"><span class="patch__label">+</span> "name": "Northgate Dental", "url": "https://example-dental.example/", "telephone": "+1-000-000-0000", "address": {"@type": "PostalAddress", "streetAddress": "…", "addressLocality": "…", "addressRegion": "AZ", "postalCode": "…"}</div>
+            </div>
+            <p style="font-size:0.85rem;margin-top:0.7rem"><strong>Why it matters:</strong> an assistant reading this block learns the business name and its website, and nothing about where it is. With three listed locations and one addressless entity, two of those places have no machine-readable existence of their own. <strong>How it is fixed:</strong> the organisation block gets its address and phone, and each location gets its own entity and its own marked-up page.</p>
+          </div>
+          <div class="report__note">
+            <p><strong>Method and limits.</strong> A static read of the HTML and files the server returned, from the public internet. Nothing rendered by JavaScript after load, no CMS, no server log. Every value is quoted from the bytes we downloaded, and the hash at the top lets anyone confirm they are looking at the same bytes.</p>
+            <p style="margin-top:0.5rem"><strong>Next step in the document.</strong> The same nine checks will run again after a repair, with both hashes on one page.</p>
+          </div>
+        </div>
+        <figcaption class="caption">Fig. 1 — Structure of the one-page audit. Values and domain are illustrative; the real report is generated from the scan output of the page you name.</figcaption>
+      </figure>
+
+      <div class="callout callout--warn">
+        <p><strong>About the missing customer quotes.</strong> There are no customer quotes, star ratings or client logos on this page, because this service has not earned them yet. Making them up would cost the only thing it sells: a version of your site's source that you can check yourself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section--soft" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Fixed prices</span>
+        <h2 id="pricing-title">What it costs</h2>
+        <p>US dollars, fixed, no hourly billing. Nothing is charged before you approve the scope in writing, and the free audit never turns into an invoice by itself.</p>
+      </div>
+      <ul class="price-grid">
+        <li>
+          <div class="price price--free">
+            <span class="price__flag">Start here</span>
+            <span class="price__name">G-0 · One-page audit</span>
+            <p class="price__amount">$0</p>
+            <ul>
+              <li>One public page, all nine checks</li>
+              <li>The values we read, not a score</li>
+              <li>Scan time and SHA-256 of the HTML</li>
+              <li>Reply by email within 24 hours</li>
+              <li>No account, no card, no follow-up sales call</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="price">
+            <span class="price__name">G-199 · Single fix</span>
+            <p class="price__amount">$199</p>
+            <ul>
+              <li>The one-page audit, delivered as PDF or HTML</li>
+              <li>One repair implemented — the item you pick first</li>
+              <li>Re-scanned with the same nine checks</li>
+              <li>Both hashes on the closing page</li>
+              <li>Within 48 hours of payment confirmation</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="price">
+            <span class="price__name">G-349 · Package (one site)</span>
+            <p class="price__amount">$349</p>
+            <ul>
+              <li>Structured data for the business entity</li>
+              <li>Sitemap, meta description, canonical, H1 hierarchy</li>
+              <li><code>llms.txt</code> written and served</li>
+              <li>Implementation and re-verification</li>
+              <li>Within 72 hours of payment confirmation</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="price">
+            <span class="price__name">G-499 · Multi-location</span>
+            <p class="price__amount">$499</p>
+            <ul>
+              <li>Two to nineteen listed locations</li>
+              <li>One entity per location: address, phone, hours</li>
+              <li>Location pages marked up</li>
+              <li><code>robots.txt</code>, sitemap and <code>llms.txt</code> brought into line</li>
+              <li>Within five business days of payment confirmation</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+
+      <div class="price-addon">
+        <h3>G-Care · optional</h3>
+        <p class="price__amount">$99<small> /month</small></p>
+        <p>One re-scan a month on the same nine checks, with a delta report of what changed and what broke again. It is not a subscription you need in order to get a fix, and it can be turned on or off whenever you like.</p>
+      </div>
+
+      <div class="price-foot">
+        <p><strong>Which tier you get is decided by one thing: how many locations are listed.</strong> If <code>/contact/</code> or the footer lists one address, it is G-199 or G-349. Two or more listed addresses make it G-499, which covers two to nineteen locations; above that the honest answer is that it is out of scope, not a bigger invoice. There are no discounts and no custom quotes — the free audit replaces haggling. If a request falls outside this list (a 25-page audit, a content rewrite, an ad campaign), the answer is that it is out of scope, not a new price.</p>
+      </div>
+
+      <p class="caption"><strong>How you pay.</strong> We confirm the scope by email, then send a PayPal invoice from NYDDS Digital to the address you wrote from. You pay from PayPal, or with a card PayPal accepts on PayPal's own secure page. This page takes no card number and no bank login, and never asks for your CMS password. <strong>Refunds:</strong> if a scope item is not delivered, that item is refunded in full. Rankings, AI citations and revenue are not refund grounds because they are not part of what is sold.</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Process</span>
+        <h2 id="how-title">From one URL to a re-scanned page</h2>
+        <p>The free step is the whole of the sales pitch. Everything after it happens only if you ask.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Send one URL</h3>
+          <p>The public page you care about, plus an address you read. That is the entire intake — no questionnaire, no account, no call.</p>
+        </li>
+        <li>
+          <h3>We scan within 24 hours</h3>
+          <p>Business hours 09:00–23:00 ET. Up to ten free audits a day, and a site that refuses the scan gets an honest “we could not read it” instead of a guess.</p>
+        </li>
+        <li>
+          <h3>You get the one-page audit</h3>
+          <p>Nine values, three things to fix first, and the hash. It is yours whether or not you buy anything, and nothing follows it unless you reply.</p>
+        </li>
+        <li>
+          <h3>You pick one item</h3>
+          <p>Reply with what you want fixed first. We quote from the table above, you approve in writing, and the fix comes back as a file for your web person.</p>
+        </li>
+        <li>
+          <h3>The same scan, again</h3>
+          <p>After the fix the nine checks run on the same URL. Two hashes, two timestamps, one page — the proof, not a promise.</p>
+        </li>
+      </ol>
+
+      <div class="table-wrap" style="margin-top:1.5rem">
+        <table>
+          <caption>What is promised, and how it is measured</caption>
+          <thead>
+            <tr>
+              <th scope="col">Step</th>
+              <th scope="col">What we promise</th>
+              <th scope="col">How it is measured</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Free audit</th>
+              <td>Reply within 24 hours</td>
+              <td>Request time to reply time, business hours 09:00–23:00 ET</td>
+            </tr>
+            <tr>
+              <th scope="row">G-199</th>
+              <td>Delivered within 48 hours of payment</td>
+              <td>Payment timestamp to delivery timestamp</td>
+            </tr>
+            <tr>
+              <th scope="row">G-349</th>
+              <td>Delivered within 72 hours of payment</td>
+              <td>Payment timestamp to delivery timestamp</td>
+            </tr>
+            <tr>
+              <th scope="row">G-499</th>
+              <td>Delivered within five business days</td>
+              <td>Payment timestamp to delivery timestamp</td>
+            </tr>
+            <tr>
+              <th scope="row">Re-verification</th>
+              <td>Same nine checks, both HTML hashes</td>
+              <td>The scan script's output, attached to the deliverable</td>
+            </tr>
+            <tr>
+              <th scope="row">Revisions</th>
+              <td>One round free, within the agreed scope</td>
+              <td>The item list on the original quote</td>
+            </tr>
+            <tr>
+              <th scope="row">Data</th>
+              <td>Public GET requests only; no CMS or server access</td>
+              <td>Repairs are delivered as files for you to apply</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope -->
+  <section class="section section--soft" id="scope" aria-labelledby="scope-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Scope and limits</span>
+        <h2 id="scope-title">What is checked, and what is deliberately not sold</h2>
+        <p>A short list on each side. The right-hand column is the part most services leave out of the page.</p>
+      </div>
+      <div class="compare">
+        <div>
+          <h3><span class="tag tag--yes">In the audit</span> Measurable from a public page</h3>
+          <ul class="tick-list tick-list--yes">
+            <li>JSON-LD structured data: <code>Organization</code>, <code>LocalBusiness</code>, <code>Dentist</code>, <code>MedicalClinic</code> and similar types</li>
+            <li>Business entity completeness: name, street address, phone, postal code, hours</li>
+            <li>H1 hierarchy and the heading that actually carries the page's subject</li>
+            <li>Meta description and canonical URL</li>
+            <li><code>robots.txt</code>, <code>sitemap.xml</code> and <code>llms.txt</code> — presence, status, content and whether they agree with each other</li>
+            <li>Whether the page may be indexed at all</li>
+            <li>For multi-location businesses: one entity and one marked-up page per listed address</li>
+            <li>Before-and-after re-scan with both HTML hashes</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="tag tag--no">Not covered</span> Not measurable, or not our trade</h3>
+          <ul class="tick-list tick-list--no">
+            <li>Rankings, positions or “where will I show up”</li>
+            <li>Traffic, conversions or revenue — no estimates, no projections</li>
+            <li>A mention, citation or recommendation in any AI answer</li>
+            <li>Paid search, social advertising, or managing an ad account</li>
+            <li>Writing or rewriting your content</li>
+            <li>Buying links or mentioning competitors</li>
+            <li>CMS login, admin access, or work done inside your server</li>
+            <li>Accessibility (WCAG) conformance — a separate audit with a separate checklist</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>We only sell what we can measure twice.</strong> Every item on the left is read from public bytes and can be re-read by anyone with the URL and the hash. Every item on the right is either unmeasurable from outside or a different trade, so it is not on the price list at any price. If a request needs something on the right, the honest answer is that you want a different vendor — and we would rather say it before you pay than after.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Questions</span>
+        <h2 id="faq-title">The ones that decide whether this is worth $199</h2>
+      </div>
+      <div class="faq">
+        <div class="faq__item">
+          <h3>Is this SEO?</h3>
+          <p>Partly, and only the part that can be measured. We work on the files and markup a crawler reads from your public pages: structured data, headings, description, canonical, <code>robots.txt</code>, <code>llms.txt</code>, <code>sitemap.xml</code> and whether a page may be indexed at all. We do not do keyword research, link building, content writing or paid search, and we do not sell rankings or traffic.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Will this make my business show up in AI answers?</h3>
+          <p>No one can promise that, and we will not pretend to. What we can do is make sure the machine-readable version of your business — its name, address, phone, hours, and the separate entities for each location — is present, complete and parseable, and that nothing on the page blocks a crawler. Whether a given assistant uses it is outside our control and outside what we sell.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Do you need my CMS login or server access?</h3>
+          <p>No. We read public pages over the open web: one HTTP request, the bytes that come back, a timestamp and the SHA-256 of those bytes. Repairs are handed to you as files or snippets that your own web person pastes in. We never ask for a password, an admin account or a plugin.</p>
+        </div>
+        <div class="faq__item">
+          <h3>What if the audit finds nothing wrong?</h3>
+          <p>Then the report says so, and there is nothing to buy from us. In a scan of ten US local-business sites on 2 December 2026, one had no defect on this list and we would have told its owner exactly that. A clean audit is still a dated document you can keep.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Who actually does the work?</h3>
+          <p>The scan is run by our own script and the findings, the written report and the repair files are drafted with AI tools and reviewed by a person before anything is sent to you. If you want to know which part of a deliverable was drafted that way, ask and we will tell you on the document. See the <a href="#ai-disclosure">AI-assisted service disclosure</a>.</p>
+        </div>
+        <div class="faq__item">
+          <h3>How is this different from an accessibility audit?</h3>
+          <p>Different checklist, different deliverable, different buyer. An accessibility audit tests whether people with disabilities can use the page against WCAG. This audit tests whether a machine can read what the page says about the business. A page can pass one and fail the other, so a quote for one is not a quote for the other.</p>
+        </div>
+        <div class="faq__item">
+          <h3>What happens to the information I send you?</h3>
+          <p>We use your email address to send the report and answer you, and we keep the HTML snapshot and the report so a finding can be re-checked later. This page sets no cookies, runs no analytics and loads nothing from third parties. Ask us to delete your snapshot, report and email thread and we will.</p>
+        </div>
+        <div class="faq__item">
+          <h3>When do I pay, and what is refundable?</h3>
+          <p>Nothing is charged before you approve that scope in writing. Then a PayPal invoice is sent from NYDDS Digital to the address you wrote from; you pay from PayPal or with a card PayPal accepts on PayPal's own page. If a scope item is not delivered, that item is refunded in full. Rankings, AI citations and revenue are not refund grounds because they are not part of what is sold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section--soft" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Start</span>
+        <h2 id="contact-title">Send one address, get one audit</h2>
+        <p>Email is enough. The form below fills in a draft for your own mail app — this page cannot send anything by itself, and it does not store what you type.</p>
+      </div>
+      <div class="contact">
+        <!-- Intake address for this desk is junnjeffnyc@gmail.com. Nothing is posted to a server:
+             the form builds a mailto: draft in the visitor's own mail app. -->
+        <form class="form" id="audit-form" action="mailto:junnjeffnyc@gmail.com" method="post" enctype="text/plain" data-email="junnjeffnyc@gmail.com">
+          <div class="field">
+            <label for="site-url">Website address to check</label>
+            <span class="hint" id="site-url-hint">The public page you want read — the home page is fine. For example https://yourbusiness.com/</span>
+            <input type="url" id="site-url" name="site_url" autocomplete="url" inputmode="url" spellcheck="false" aria-describedby="site-url-hint" required placeholder="https://yourbusiness.com/">
+          </div>
+          <div class="field">
+            <label for="reply-email">Email to send the audit to</label>
+            <span class="hint" id="reply-email-hint">Used only to send the audit and reply to you.</span>
+            <input type="email" id="reply-email" name="reply_email" autocomplete="email" inputmode="email" aria-describedby="reply-email-hint" required placeholder="you@yourbusiness.com">
+          </div>
+          <div class="field">
+            <label for="locations">How many locations are listed on the site? <span style="font-weight:400;color:#566575">(optional)</span></label>
+            <span class="hint" id="locations-hint">One address means a single-site price; two or more means the multi-location build.</span>
+            <input type="number" id="locations" name="locations" min="1" max="99" step="1" inputmode="numeric" aria-describedby="locations-hint" placeholder="1">
+          </div>
+          <div class="field">
+            <label for="notes">Anything we should know? <span style="font-weight:400;color:#566575">(optional)</span></label>
+            <span class="hint" id="notes-hint">A subpage you care about, a deadline, or a platform you can't change (Squarespace, WordPress, hand-coded).</span>
+            <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Open email draft</button>
+          <p class="form__note">Submitting opens your own email app with these details filled in. If nothing opens, write to <a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a> directly — the address of the page is all we need to start.</p>
+          <div class="draft-fallback" id="draft-fallback" hidden>
+            <p><strong>Your mail app did not open.</strong> Copy this and send it to
+              <a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a> from any mail app or webmail.</p>
+            <textarea id="draft-text" rows="7" readonly aria-label="Draft request text to copy"></textarea>
+            <p class="draft-actions">
+              <button class="btn btn-ghost" type="button" id="draft-copy">Copy the text</button>
+              <span id="draft-status" role="status" aria-live="polite"></span>
+            </p>
+          </div>
+        </form>
+        <div class="contact-aside">
+          <h3>What happens next</h3>
+          <p>We read the page from the public internet, run the nine checks, write the one-page audit and email it back. No account is created. If the page refuses the scan, we tell you that instead of guessing.</p>
+          <h3 style="margin-top:1.2rem">What to include</h3>
+          <ul>
+            <li>The exact page address, if it is a subpage rather than the home page</li>
+            <li>An email you actually read</li>
+            <li>Optional: how many locations are listed, and what the site is built on</li>
+          </ul>
+          <p style="margin-top:1rem"><strong>GEO Visibility</strong> — a service of <strong>NYDDS Digital</strong><br>Queens, New York, USA<br><a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="disclosure" id="ai-disclosure">
+        <h3>AI-assisted service disclosure</h3>
+        <p><strong>This is an AI-assisted service, and it says so on every deliverable.</strong> The scan itself is run by our own script — the numbers are machine output, not a language model's opinion. The written findings, the repair snippets and the re-scan narrative are drafted with AI tools and reviewed and edited by a person before they reach you. We do not use AI to invent findings, quotes, case studies or numbers: every value on your audit comes from the bytes we read, and the hash is on the page so you can check that. If you would rather receive a deliverable with no AI-drafted prose, say so when you write and we will send the scan output on its own.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section section--tight" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="prose">
+        <h2 id="privacy-title">Privacy and terms, in plain language</h2>
+        <h3>What we collect</h3>
+        <p>Only what you send us: the page address, your email address, the location count if you give it, and any note you add. We also keep the HTML snapshot we download from the page you named and the audit generated from it, so a finding can be re-checked later. We do not sell or share what you send us.</p>
+        <h3>What this page does not do</h3>
+        <p>No cookies, no analytics, no advertising pixels, no third-party scripts, no embedded fonts. Nothing on this page talks to another server, and the form does not post to one.</p>
+        <h3>Deletion</h3>
+        <p>Ask us to delete your snapshot, audit and email thread and we will delete them and confirm by reply.</p>
+        <h3>What the audit is not</h3>
+        <p>It is a technical snapshot of what a public page's HTML and files contain on the day it is read. It is not legal advice, not an accessibility conformance report, and not a statement about rankings, traffic or how any AI product will treat your site. Paid work begins only after a written scope you accept, and is paid through a PayPal invoice sent from NYDDS Digital — this page never takes a card number or a bank login.</p>
+        <h3>AI assistance</h3>
+        <p>See the <a href="#ai-disclosure">AI-assisted service disclosure</a> above. In short: values come from the scan script, prose is drafted with AI tools and reviewed by a person, and no finding, quote or case study is invented.</p>
+        <p style="margin-top:1rem;font-size:0.86rem;color:#566575">Last updated: December 2, 2026.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>GEO Visibility</h2>
+        <p>The machine-readable layer of public pages: structured data, headings, robots, sitemap, llms.txt — measured, repaired, measured again.</p>
+        <p>A service of NYDDS Digital · Queens, New York, USA</p>
+      </div>
+      <div>
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#what">What you get</a></li>
+          <li><a href="#checks">The 9 checks</a></li>
+          <li><a href="#sample">Sample audit</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#scope">Scope and limits</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#ai-disclosure">AI-assisted disclosure</a></li>
+          <li><a href="#privacy">Privacy and terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:junnjeffnyc@gmail.com">junnjeffnyc@gmail.com</a></p>
+        <p><a href="#contact">Request the free audit</a></p>
+      </div>
+      <div>
+        <h2>Other desks on this domain</h2>
+        <ul>
+          <li><a href="/ll97/">LL97 Screening Desk</a></li>
+          <li><a href="/grants/">Grant Window</a></li>
+          <li><a href="/summonsdesk/">SummonsDesk</a></li>
+          <li><a href="/caremyshop/">CareMyShop</a></li>
+          <li><a href="/recall-rescue/">Recall Rescue</a></li>
+          <li><a href="/">Free tools and calculators</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>GEO Visibility is an independent technical service. It audits and repairs the machine-readable layer of public web pages. It does not sell rankings, traffic, advertising or mentions in AI answers, and it makes no estimate of revenue lost or gained. Nothing here is legal advice. AI-assisted work is disclosed on this page and on every deliverable.</p>
+      <p>© 2026 NYDDS Digital. All prices in US dollars.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* The form builds a mailto: draft with a subject and body. Most browsers open mailto: with an
+   empty body, so the draft is assembled here; when no mail app is wired up (desktop webmail,
+   in-app browsers) the same text is shown with a copy button. Nothing is posted anywhere. */
+(function () {
+  "use strict";
+  var form = document.getElementById("audit-form");
+  if (!form) return;
+  var email = form.getAttribute("data-email") || "junnjeffnyc@gmail.com";
+  var fallback = document.getElementById("draft-fallback");
+  var draftText = document.getElementById("draft-text");
+  var copyBtn = document.getElementById("draft-copy");
+  var status = document.getElementById("draft-status");
+
+  function value(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function build() {
+    var site = value("site-url");
+    var reply = value("reply-email");
+    var locations = value("locations");
+    var notes = value("notes");
+    var subject = "Free one-page GEO audit request";
+    var body = [
+      "Page address to check: " + (site || "-"),
+      "Reply email: " + (reply || "-"),
+      "Locations listed on the site: " + (locations || "-"),
+      ""
+    ];
+    if (notes) body.push("Notes: " + notes, "");
+    body.push("(Sent from the GEO Visibility request form.)");
+    return { subject: subject, body: body.join("\n") };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
+    var d = build();
+    var href = "mailto:" + email + "?subject=" + encodeURIComponent(d.subject) +
+               "&body=" + encodeURIComponent(d.body);
+    if (fallback && draftText) {
+      draftText.value = "To: " + email + "\nSubject: " + d.subject + "\n\n" + d.body;
+      fallback.hidden = false;
+    }
+    window.location.href = href;
+  });
+
+  if (copyBtn && draftText) {
+    copyBtn.addEventListener("click", function () {
+      var text = draftText.value;
+      function done() { if (status) status.textContent = "Copied."; }
+      function fail() {
+        draftText.focus(); draftText.select();
+        if (status) status.textContent = "Press Ctrl+C (or Cmd+C) to copy.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        fail();
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
