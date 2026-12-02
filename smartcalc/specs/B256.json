@@ -1,0 +1,401 @@
+{
+ "description": "월 근로소득·기타 소득·재산 환산액을 넣으면 2026년 기초연금 소득인정액을 계산하고 단독·부부 선정기준액과 비교해 수급 자격과 기준 월 수령액(349,700원)을 확인합니다. 근로소득 기본공제 월 116만 원을 반영합니다.",
+ "eligibility_gates": [
+  {
+   "alternative": "소득·재산 구성을 다시 확인하거나 복지로 모의계산에서 감액 여부를 확인하세요.",
+   "condition": {
+    "any": [
+     {
+      "all": [
+       {
+        "a": {
+         "input": "household"
+        },
+        "b": {
+         "const": "single"
+        },
+        "op": "eq"
+       },
+       {
+        "a": {
+         "a": {
+          "a": {
+           "a": {
+            "a": {
+             "input": "earned"
+            },
+            "b": {
+             "const": 1160000
+            },
+            "op": "sub"
+           },
+           "b": {
+            "const": 0
+           },
+           "op": "max"
+          },
+          "b": {
+           "input": "other_income"
+          },
+          "op": "add"
+         },
+         "b": {
+          "input": "property_monthly"
+         },
+         "op": "add"
+        },
+        "b": {
+         "const": 2470000
+        },
+        "op": "gt"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "a": {
+         "input": "household"
+        },
+        "b": {
+         "const": "couple"
+        },
+        "op": "eq"
+       },
+       {
+        "a": {
+         "a": {
+          "a": {
+           "a": {
+            "a": {
+             "input": "earned"
+            },
+            "b": {
+             "const": 1160000
+            },
+            "op": "sub"
+           },
+           "b": {
+            "const": 0
+           },
+           "op": "max"
+          },
+          "b": {
+           "input": "other_income"
+          },
+          "op": "add"
+         },
+         "b": {
+          "input": "property_monthly"
+         },
+         "op": "add"
+        },
+        "b": {
+         "const": 3952000
+        },
+        "op": "gt"
+       }
+      ]
+     }
+    ]
+   },
+   "fail_reason": "소득인정액이 2026년 선정기준액을 초과해 기초연금 수급 대상이 아닙니다.",
+   "id": "over_threshold"
+  }
+ ],
+ "id": "B256",
+ "inputs": [
+  {
+   "default": "single",
+   "key": "household",
+   "label": "가구 유형",
+   "options": [
+    {
+     "label": "단독 가구",
+     "value": "single"
+    },
+    {
+     "label": "부부 가구",
+     "value": "couple"
+    }
+   ],
+   "type": "select"
+  },
+  {
+   "default": 1500000,
+   "key": "earned",
+   "label": "월 근로소득 (원)",
+   "max": 100000000,
+   "min": 0,
+   "step": 10000,
+   "type": "number"
+  },
+  {
+   "default": 0,
+   "key": "other_income",
+   "label": "월 기타 소득 (사업·금융·연금소득 등, 원)",
+   "max": 100000000,
+   "min": 0,
+   "step": 10000,
+   "type": "number"
+  },
+  {
+   "default": 0,
+   "key": "property_monthly",
+   "label": "재산 환산 월액 (원)",
+   "max": 100000000,
+   "min": 0,
+   "step": 10000,
+   "type": "number"
+  }
+ ],
+ "outputs": {
+  "applied": [
+   "소득인정액 {income_recog} · 선정기준액 {threshold} · 공제 후 근로소득 {earned_after}",
+   "기준 월 수령액 349,700원 — 소득 수준에 따라 실제 수령액은 감액될 수 있습니다"
+  ],
+  "caution": "참고용 계산입니다. 실제 수급 여부와 최종 금액은 복지로 모의계산과 보건복지부 기초연금 안내에서 확인하세요.",
+  "headline": {
+   "format": "krw",
+   "label": "예상 기준 월 수령액",
+   "value": {
+    "var": "monthly_amount"
+   }
+  },
+  "rows": [
+   {
+    "format": "krw",
+    "label": "소득인정액",
+    "value": {
+     "var": "income_recog"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "선정기준액",
+    "value": {
+     "var": "threshold"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "공제 후 근로소득",
+    "value": {
+     "var": "earned_after"
+    }
+   }
+  ]
+ },
+ "sources": [
+  {
+   "label": "보건복지부 기초연금 안내",
+   "url": "https://basicpension.mohw.go.kr/"
+  }
+ ],
+ "steps": [
+  {
+   "a": {
+    "a": {
+     "input": "earned"
+    },
+    "b": {
+     "const": 1160000
+    },
+    "op": "sub"
+   },
+   "b": {
+    "const": 0
+   },
+   "id": "earned_after",
+   "op": "max",
+   "out": "earned_after"
+  },
+  {
+   "a": {
+    "a": {
+     "var": "earned_after"
+    },
+    "b": {
+     "input": "other_income"
+    },
+    "op": "add"
+   },
+   "b": {
+    "input": "property_monthly"
+   },
+   "id": "income_recog",
+   "op": "add",
+   "out": "income_recog"
+  },
+  {
+   "id": "threshold",
+   "out": "threshold",
+   "set": true,
+   "value": {
+    "key": {
+     "input": "household"
+    },
+    "lookup": "threshold_map"
+   }
+  },
+  {
+   "id": "monthly_amount",
+   "out": "monthly_amount",
+   "set": true,
+   "value": {
+    "const": 349700
+   }
+  }
+ ],
+ "tables": {
+  "threshold_map": {
+   "entries": {
+    "couple": 3952000,
+    "single": 2470000
+   },
+   "kind": "map"
+  }
+ },
+ "test_vectors": [
+  {
+   "applied_contains": [
+    "소득인정액 340,000"
+   ],
+   "expected": {
+    "earned_after": 340000,
+    "income_recog": 340000,
+    "monthly_amount": 349700,
+    "threshold": 2470000
+   },
+   "inputs": {
+    "earned": 1500000,
+    "household": "single",
+    "other_income": 0,
+    "property_monthly": 0
+   },
+   "name": "V1 단독 · 근로소득 150만 원",
+   "note": "근로소득 150만 - 공제 116만 = 34만, 선정기준액 247만 이하로 수급"
+  },
+  {
+   "applied_contains": [
+    "소득인정액 2,340,000"
+   ],
+   "expected": {
+    "earned_after": 1840000,
+    "income_recog": 2340000,
+    "monthly_amount": 349700,
+    "threshold": 2470000
+   },
+   "inputs": {
+    "earned": 3000000,
+    "household": "single",
+    "other_income": 500000,
+    "property_monthly": 0
+   },
+   "name": "V2 단독 · 근로소득 300만 + 기타 50만 원",
+   "note": "공제 후 184만 + 50만 = 234만, 247만 이하로 수급"
+  },
+  {
+   "expected_eligible": false,
+   "gate_id": "over_threshold",
+   "inputs": {
+    "earned": 4000000,
+    "household": "single",
+    "other_income": 0,
+    "property_monthly": 0
+   },
+   "name": "V3 단독 · 근로소득 400만 원 (초과)",
+   "note": "공제 후 284만 > 247만, 수급 대상 아님"
+  },
+  {
+   "applied_contains": [
+    "소득인정액 3,840,000"
+   ],
+   "expected": {
+    "earned_after": 2840000,
+    "income_recog": 3840000,
+    "monthly_amount": 349700,
+    "threshold": 3952000
+   },
+   "inputs": {
+    "earned": 4000000,
+    "household": "couple",
+    "other_income": 1000000,
+    "property_monthly": 0
+   },
+   "name": "V4 부부 · 근로소득 400만 + 기타 100만 원",
+   "note": "공제 후 284만 + 100만 = 384만, 부부 기준 395.2만 이하로 수급"
+  },
+  {
+   "expected_eligible": false,
+   "gate_id": "over_threshold",
+   "inputs": {
+    "earned": 5000000,
+    "household": "couple",
+    "other_income": 1000000,
+    "property_monthly": 0
+   },
+   "name": "V5 부부 · 근로소득 500만 + 기타 100만 원 (초과)",
+   "note": "공제 후 384만 + 100만 = 484만 > 395.2만, 수급 대상 아님"
+  },
+  {
+   "applied_contains": [
+    "소득인정액 2,470,000"
+   ],
+   "expected": {
+    "earned_after": 2470000,
+    "income_recog": 2470000,
+    "monthly_amount": 349700,
+    "threshold": 2470000
+   },
+   "inputs": {
+    "earned": 3630000,
+    "household": "single",
+    "other_income": 0,
+    "property_monthly": 0
+   },
+   "name": "V6 단독 · 경계값 소득인정액 정확히 247만 원",
+   "note": "공제 후 247만 = 기준액과 동일, 이하이므로 수급"
+  },
+  {
+   "applied_contains": [
+    "소득인정액 0"
+   ],
+   "expected": {
+    "earned_after": 0,
+    "income_recog": 0,
+    "monthly_amount": 349700,
+    "threshold": 2470000
+   },
+   "inputs": {
+    "earned": 1160000,
+    "household": "single",
+    "other_income": 0,
+    "property_monthly": 0
+   },
+   "name": "V7 단독 · 근로소득 정확히 공제액 116만 원",
+   "note": "공제 후 0원, 수급"
+  },
+  {
+   "applied_contains": [
+    "소득인정액 500,000"
+   ],
+   "expected": {
+    "earned_after": 0,
+    "income_recog": 500000,
+    "monthly_amount": 349700,
+    "threshold": 3952000
+   },
+   "inputs": {
+    "earned": 0,
+    "household": "couple",
+    "other_income": 0,
+    "property_monthly": 500000
+   },
+   "name": "V8 부부 · 재산 환산 월액 50만 원만",
+   "note": "근로소득 0 + 재산 환산 50만 = 50만, 부부 기준 이하로 수급"
+  }
+ ],
+ "title": "2026년 기초연금 수급 자격·월 수령액 계산기",
+ "version": 1
+}
