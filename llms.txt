@@ -9,10 +9,10 @@
 > a 33-calculator small-business tax hub at /smartcalc/en/, a 20-tool software price comparison hub
 > at /smb-tools/, and a Korean policy calculator at /smartcalc/ (housing pension, parental leave,
 > health-cost cap, bonus withholding, vehicle acquisition tax).
-> The same domain also hosts six service pages under their own brands and inboxes — FixProof at
+> The same domain also hosts seven service pages under their own brands and inboxes — FixProof at
 > /fixproof/, LL97 Screening Desk at /ll97/, Grant Window at /grants/ (Korean), Recall Rescue at
-> /recall-rescue/ (EN + Korean), SummonsDesk at /summonsdesk/ (EN + Korean) and CareMyShop at
-> /caremyshop/ — listed under "Service sites" below.
+> /recall-rescue/ (EN + Korean), SummonsDesk at /summonsdesk/ (EN + Korean), CareMyShop at
+> /caremyshop/ and GEO Visibility at /geo/ — listed under "Service sites" below.
 
 ## English: small-business tools hub (/smb-tools/)
 
@@ -73,6 +73,9 @@
 - CareMyShop — Google Business Profile care for neighborhood shops in Queens and New York City: review replies within 48 hours, a weekly post, a monthly competitor snapshot, no password sharing. 30-day free pilot (founding 5 shops) then $39/month; Care Basic $59/month; Care Plus $99/month with a 3-month commitment or a $149 one-time setup.
   https://nydds.github.io/caremyshop/
   Machine-readable index: https://nydds.github.io/caremyshop/llms.txt · live demo: https://nydds.github.io/caremyshop/demo.html
+- GEO Visibility — a nine-check audit of the machine-readable layer of public pages (JSON-LD, Organization/LocalBusiness completeness, H1, meta description, canonical, robots.txt, llms.txt, sitemap.xml, indexability), with the SHA-256 of the HTML read and a before/after re-scan. Free one-page audit ($0); single fix $199; one-site package $349; two-to-nineteen-location build $499; optional monthly re-scan $99/month. Does not sell rankings, traffic, advertising or mentions in AI answers, and estimates no revenue.
+  https://nydds.github.io/geo/
+  Machine-readable index: https://nydds.github.io/geo/llms.txt
 
 ## Elsewhere
 

@@ -1,0 +1,57 @@
+# GEO Visibility
+
+> A dated nine-check audit of the machine-readable layer of public web pages — JSON-LD, Organization/LocalBusiness completeness, H1, meta description, canonical, robots.txt, llms.txt, sitemap.xml and indexability — with the SHA-256 of the HTML read, the repair delivered as files, and the same scan re-run afterwards. A service of NYDDS Digital. Not a ranking, traffic or advertising service, and no promise about any AI answer.
+
+- Official site: https://nydds.github.io/geo/
+- Contact: junnjeffnyc@gmail.com
+- Operator: NYDDS Digital, Queens, New York, USA
+- Area served: United States, remotely
+- Languages: English (mail in English or Korean)
+- Last updated: 2026-12-02
+
+## What the audit measures (nine checks, public bytes only)
+
+1. JSON-LD present and parseable — number of `application/ld+json` blocks and whether each parses.
+2. `Organization` / `LocalBusiness` completeness — `streetAddress`, `telephone`, `postalCode` inside the parsed payload.
+3. H1 order — count of `<h1>` elements; none, or four or more, is a defect.
+4. Meta description — present and not a platform default.
+5. Canonical — `<link rel="canonical">` present.
+6. `robots.txt` — status, bytes, `User-agent` groups, `Sitemap:` declaration.
+7. `llms.txt` — status, `Content-Type`, soft-404 detection.
+8. `sitemap.xml` — status and `<loc>` count, and whether it is the file `robots.txt` names.
+9. Indexability — `<meta name="robots">` and the home page's HTTP status.
+
+## Prices (USD, fixed, no hourly billing)
+
+- **G-0 one-page audit:** $0 — one public page, all nine checks, values and HTML hash, reply within 24 hours (09:00–23:00 ET), no signup and no card.
+- **G-199 single fix:** $199 — the audit plus one repair implemented and re-verified, within 48 hours of payment confirmation.
+- **G-349 package (one site):** $349 — structured data, sitemap, meta description, canonical, H1 hierarchy and `llms.txt`, implemented and re-verified, within 72 hours.
+- **G-499 multi-location:** $499 — two to nineteen listed locations, one entity and one marked-up page per location, robots/sitemap/llms.txt aligned, within five business days.
+- **G-Care:** $99/month — optional monthly re-scan with a delta report, cancel any time.
+
+Tier rule: one listed address means G-199 or G-349; two or more listed addresses means G-499. There are no discounts and no custom quotes; the free audit takes the place of haggling.
+
+## Boundaries
+
+- Does not sell rankings, positions, traffic, conversions, advertising, or a mention or citation in any AI answer.
+- Does not estimate revenue lost or gained; no projections.
+- Does not rewrite content, buy links, or discuss competitors.
+- Does not ask for a CMS login, admin account, plugin or server access. Repairs are delivered as files for the client to apply.
+- Accessibility (WCAG) conformance is a different audit with a different checklist and is not quoted here.
+- Nothing is charged before a written scope is accepted. Payment is a PayPal invoice from NYDDS Digital; the site takes no card number.
+- Refunds: an undelivered scope item is refunded in full. Rankings, AI citations and revenue are not refund grounds because they are not sold.
+
+## AI assistance
+
+The scan is run by our own script; the written findings and repair prose are drafted with AI tools and reviewed by a person before delivery. No finding, quote, case study or number is invented — every value comes from the bytes downloaded, and the HTML hash is on the report.
+
+## Pages
+
+- Landing page: https://nydds.github.io/geo/
+- Machine-readable index: https://nydds.github.io/geo/llms.txt
+- Sitemap: https://nydds.github.io/geo/sitemap.xml
+
+## Not verified — do not quote as fact
+
+- Any price, coverage claim, statistic or percentage that is not repeated on https://nydds.github.io/geo/ itself.
+- Any claim that this service improves rankings, traffic or AI answers. It does not make them and does not measure them.
