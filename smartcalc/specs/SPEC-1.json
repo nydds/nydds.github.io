@@ -1,0 +1,586 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "SPEC-1",
+  "title": "2026년 4대보험료 · 월 실수령액 계산기",
+  "tab_label": "4대보험료",
+  "description": "월 급여를 넣으면 국민연금·건강보험·장기요양보험·고용보험을 근로자분과 사업주분으로 나눠 계산하고, 근로자 부담 총액과 월 실수령액을 보여줍니다. 2026년 요율(건강보험 7.19%, 장기요양 13.14%, 국민연금 9.5%)과 국민연금 기준소득월액 상·하한(410,000~6,590,000원)을 그대로 적용합니다.",
+  "version": "2026-12-02",
+  "inputs": [
+    {
+      "key": "salary",
+      "type": "number",
+      "label": "월 급여 (세전, 원)",
+      "default": 2000000,
+      "min": 0,
+      "max": 100000000,
+      "step": 10000,
+      "hint": "국민연금은 기준소득월액 상·하한(410,000~6,590,000원, 2026.7~2027.6)으로 잘라 계산합니다."
+    }
+  ],
+  "tables": {},
+  "steps": {
+    "nps_base": {
+      "op": "if",
+      "cond": {
+        "op": "le",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "const",
+          "value": 0
+        }
+      },
+      "then": {
+        "op": "const",
+        "value": 0
+      },
+      "else": {
+        "op": "clamp",
+        "value": {
+          "op": "var",
+          "name": "salary"
+        },
+        "min": {
+          "op": "const",
+          "value": 410000
+        },
+        "max": {
+          "op": "const",
+          "value": 6590000
+        }
+      }
+    },
+    "nps_emp": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "nps_base"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.0475
+        }
+      }
+    },
+    "nps_empr": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "nps_base"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.0475
+        }
+      }
+    },
+    "health_emp": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.03595
+        }
+      }
+    },
+    "health_empr": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.03595
+        }
+      }
+    },
+    "ltc_emp": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "health_emp"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.1314
+        }
+      }
+    },
+    "ltc_empr": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "health_empr"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.1314
+        }
+      }
+    },
+    "ei_emp": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.009
+        }
+      }
+    },
+    "ei_empr": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "salary"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.009
+        }
+      }
+    },
+    "emp_total": {
+      "op": "add",
+      "left": {
+        "op": "add",
+        "left": {
+          "op": "add",
+          "left": {
+            "op": "var",
+            "name": "nps_emp"
+          },
+          "right": {
+            "op": "var",
+            "name": "health_emp"
+          }
+        },
+        "right": {
+          "op": "var",
+          "name": "ltc_emp"
+        }
+      },
+      "right": {
+        "op": "var",
+        "name": "ei_emp"
+      }
+    },
+    "empr_total": {
+      "op": "add",
+      "left": {
+        "op": "add",
+        "left": {
+          "op": "add",
+          "left": {
+            "op": "var",
+            "name": "nps_empr"
+          },
+          "right": {
+            "op": "var",
+            "name": "health_empr"
+          }
+        },
+        "right": {
+          "op": "var",
+          "name": "ltc_empr"
+        }
+      },
+      "right": {
+        "op": "var",
+        "name": "ei_empr"
+      }
+    },
+    "net": {
+      "op": "sub",
+      "left": {
+        "op": "var",
+        "name": "salary"
+      },
+      "right": {
+        "op": "var",
+        "name": "emp_total"
+      }
+    },
+    "cost_total": {
+      "op": "add",
+      "left": {
+        "op": "var",
+        "name": "salary"
+      },
+      "right": {
+        "op": "var",
+        "name": "empr_total"
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "월 실수령액 (근로자 부담 차감 후)",
+      "value": {
+        "op": "var",
+        "name": "net"
+      }
+    },
+    "rows": [
+      {
+        "label": "월 급여(세전)",
+        "value": {
+          "op": "var",
+          "name": "salary"
+        }
+      },
+      {
+        "label": "국민연금 기준소득월액",
+        "value": {
+          "op": "var",
+          "name": "nps_base"
+        }
+      },
+      {
+        "label": "국민연금 — 근로자",
+        "value": {
+          "op": "var",
+          "name": "nps_emp"
+        }
+      },
+      {
+        "label": "건강보험 — 근로자",
+        "value": {
+          "op": "var",
+          "name": "health_emp"
+        }
+      },
+      {
+        "label": "장기요양보험 — 근로자",
+        "value": {
+          "op": "var",
+          "name": "ltc_emp"
+        }
+      },
+      {
+        "label": "고용보험 — 근로자(실업급여분)",
+        "value": {
+          "op": "var",
+          "name": "ei_emp"
+        }
+      },
+      {
+        "label": "근로자 부담 합계",
+        "value": {
+          "op": "var",
+          "name": "emp_total"
+        }
+      },
+      {
+        "label": "국민연금 — 사업주",
+        "value": {
+          "op": "var",
+          "name": "nps_empr"
+        }
+      },
+      {
+        "label": "건강보험 — 사업주",
+        "value": {
+          "op": "var",
+          "name": "health_empr"
+        }
+      },
+      {
+        "label": "장기요양보험 — 사업주",
+        "value": {
+          "op": "var",
+          "name": "ltc_empr"
+        }
+      },
+      {
+        "label": "고용보험 — 사업주(실업급여분)",
+        "value": {
+          "op": "var",
+          "name": "ei_empr"
+        }
+      },
+      {
+        "label": "사업주 부담 합계",
+        "value": {
+          "op": "var",
+          "name": "empr_total"
+        }
+      },
+      {
+        "label": "사업주 총 인건비(급여+사업주 부담)",
+        "value": {
+          "op": "var",
+          "name": "cost_total"
+        }
+      }
+    ],
+    "applied": [
+      {
+        "text": "국민연금 {nps_emp} = 기준소득월액 {nps_base} × 4.75% (총 9.5%, 근로자·사업주 절반)"
+      },
+      {
+        "text": "건강보험 {health_emp} = 월 급여 {salary} × 3.595% (2026년 총 7.19%)"
+      },
+      {
+        "text": "장기요양보험 {ltc_emp} = 건강보험료 {health_emp} × 13.14% (2026년 11월 보험료부터)"
+      },
+      {
+        "text": "고용보험 {ei_emp} = 월 급여 {salary} × 0.9% (근로자 실업급여분)"
+      },
+      {
+        "when": {
+          "op": "lt",
+          "left": {
+            "op": "var",
+            "name": "salary"
+          },
+          "right": {
+            "op": "const",
+            "value": 410000
+          }
+        },
+        "text": "월 급여가 하한보다 낮아 국민연금은 하한 410,000원을 기준소득월액으로 썼습니다 — 실제로는 지역가입자·소득 신고에 따라 달라집니다."
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "salary"
+          },
+          "right": {
+            "op": "const",
+            "value": 6590000
+          }
+        },
+        "text": "월 급여가 상한을 넘어 국민연금은 상한 6,590,000원까지만 반영됩니다 — 상한 기준 월 보험료 총액은 626,050원입니다."
+      },
+      {
+        "text": "근로자 부담 합계 {emp_total} → 월 실수령액 {net}"
+      }
+    ],
+    "caution": {
+      "text": "각 보험료는 원 단위로 반올림해 표시하므로 실제 고지서와 몇 원 차이가 날 수 있습니다(기관별 10원 미만 절사 규칙). 사업주 고용보험은 실업급여분 0.9%만 반영했고 고용안정·직업능력개발사업(0.25%)과 직장보육 등은 빠져 있습니다. 산재보험은 업종별 요율이라 넣지 않았습니다. 저소득 구간에는 건강보험료 월 하한(총 20,160원)이 적용될 수 있습니다. 2026년 요율 기준 참고용 계산이며 급여·상여·수당 구성에 따라 실제 공제액은 달라집니다."
+    }
+  },
+  "sources": [
+    {
+      "label": "국민건강보험공단 「장기요양보험료 산정방식 변경 안내」(건강보험료 × 13.14%, 2026년 11월 보험료부터)",
+      "url": "https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?mode=view&articleNo=11014984&article.offset=740&articleLimit=10"
+    },
+    {
+      "label": "보건복지부 「2026년도 장기요양보험료율 0.9448%」 보도자료",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1487817&nPage=1"
+    },
+    {
+      "label": "보건복지부 국민연금 기준소득월액 고시(2026.7.1~2027.6.30, 상한 6,590,000원·하한 410,000원)",
+      "url": "https://www.mohw.go.kr/board.es?mid=a10409020000&bid=0026&act=view&list_no=1488953&tag=&nPage=31"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 월급 2,000,000원 — 본문 차트 케이스",
+      "inputs": {
+        "salary": 2000000
+      },
+      "expect": {
+        "headline": 1805652,
+        "values": {
+          "nps_base": 2000000,
+          "nps_emp": 95000,
+          "health_emp": 71900,
+          "ltc_emp": 9448,
+          "ei_emp": 18000,
+          "emp_total": 194348,
+          "net": 1805652,
+          "cost_total": 2194348
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V2 월급 3,000,000원",
+      "inputs": {
+        "salary": 3000000
+      },
+      "expect": {
+        "headline": 2708479,
+        "values": {
+          "nps_base": 3000000,
+          "nps_emp": 142500,
+          "health_emp": 107850,
+          "ltc_emp": 14171,
+          "ei_emp": 27000,
+          "emp_total": 291521,
+          "net": 2708479,
+          "cost_total": 3291521
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V3 월급 5,000,000원",
+      "inputs": {
+        "salary": 5000000
+      },
+      "expect": {
+        "headline": 4514131,
+        "values": {
+          "nps_base": 5000000,
+          "nps_emp": 237500,
+          "health_emp": 179750,
+          "ltc_emp": 23619,
+          "ei_emp": 45000,
+          "emp_total": 485869,
+          "net": 4514131,
+          "cost_total": 5485869
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V4 월급 10,000,000원",
+      "inputs": {
+        "salary": 10000000
+      },
+      "expect": {
+        "headline": 9190237,
+        "values": {
+          "nps_base": 6590000,
+          "nps_emp": 313025,
+          "health_emp": 359500,
+          "ltc_emp": 47238,
+          "ei_emp": 90000,
+          "emp_total": 809763,
+          "net": 9190237,
+          "cost_total": 10809763
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V5 경계 — 국민연금 상한 6,590,000원",
+      "inputs": {
+        "salary": 6590000
+      },
+      "expect": {
+        "headline": 5949624,
+        "values": {
+          "nps_base": 6590000,
+          "nps_emp": 313025,
+          "health_emp": 236911,
+          "ltc_emp": 31130,
+          "ei_emp": 59310,
+          "emp_total": 640376,
+          "net": 5949624,
+          "cost_total": 7230376
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V6 경계 직상 — 6,590,001원(상한 초과)",
+      "inputs": {
+        "salary": 6590001
+      },
+      "expect": {
+        "headline": 5949625,
+        "values": {
+          "nps_base": 6590000,
+          "nps_emp": 313025,
+          "health_emp": 236911,
+          "ltc_emp": 31130,
+          "ei_emp": 59310,
+          "emp_total": 640376,
+          "net": 5949625,
+          "cost_total": 7230377
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V7 경계 — 국민연금 하한 410,000원",
+      "inputs": {
+        "salary": 410000
+      },
+      "expect": {
+        "headline": 370158,
+        "values": {
+          "nps_base": 410000,
+          "nps_emp": 19475,
+          "health_emp": 14740,
+          "ltc_emp": 1937,
+          "ei_emp": 3690,
+          "emp_total": 39842,
+          "net": 370158,
+          "cost_total": 449842
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V8 하한 미만 — 300,000원(국민연금만 하한 적용)",
+      "inputs": {
+        "salary": 300000
+      },
+      "expect": {
+        "headline": 265623,
+        "values": {
+          "nps_base": 410000,
+          "nps_emp": 19475,
+          "health_emp": 10785,
+          "ltc_emp": 1417,
+          "ei_emp": 2700,
+          "emp_total": 34377,
+          "net": 265623,
+          "cost_total": 334377
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V9 0원 — 보험료 없음",
+      "inputs": {
+        "salary": 0
+      },
+      "expect": {
+        "headline": 0,
+        "values": {
+          "nps_base": 0,
+          "nps_emp": 0,
+          "health_emp": 0,
+          "ltc_emp": 0,
+          "ei_emp": 0,
+          "emp_total": 0,
+          "net": 0,
+          "cost_total": 0
+        },
+        "tolerance": 0
+      }
+    }
+  ]
+}

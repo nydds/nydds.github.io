@@ -1,0 +1,1661 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "SPEC-3",
+  "title": "주택연금 월지급금 계산기 (2026-03-01 기준)",
+  "tab_label": "주택연금",
+  "description": "부부 중 연소자 나이와 집 시세를 넣으면 한국주택금융공사 월지급금 예시표(2026-03-01, 종신지급·정액형)에서 매달 받는 금액을 찾아 줍니다. 일반주택·노인복지주택·주거목적 오피스텔을 함께 비교하고, 표의 칸 사이 값은 예시표 네 칸으로 직선 보간한 추정치로 보여줍니다. 가입 가능 여부는 부부합산 공시가격 12억 원이 갈라줍니다.",
+  "version": "2026-12-02",
+  "inputs": [
+    {
+      "key": "age",
+      "type": "number",
+      "label": "연소자 나이 (부부 중 어린 쪽, 만 나이)",
+      "default": 70,
+      "min": 55,
+      "max": 90,
+      "step": 1,
+      "hint": "예시표는 55~80세 구간입니다. 표에 없는 나이는 위아래 5세 칸으로 보간한 추정치입니다."
+    },
+    {
+      "key": "price",
+      "type": "number",
+      "label": "주택가격 — 시세·감정평가액 (원)",
+      "default": 300000000,
+      "min": 100000000,
+      "max": 3000000000,
+      "step": 10000000,
+      "hint": "월지급금은 시세 기준이고, 12억 원을 넘으면 12억 원으로 계산합니다."
+    },
+    {
+      "key": "declared",
+      "type": "number",
+      "label": "부부합산 공시가격 (원)",
+      "default": 300000000,
+      "min": 0,
+      "max": 3000000000,
+      "step": 10000000,
+      "hint": "가입 여부만 판단합니다. 12억 원을 넘으면 가입이 안 됩니다."
+    },
+    {
+      "key": "house",
+      "type": "select",
+      "label": "주택 종류",
+      "default": "general",
+      "options": [
+        {
+          "value": "general",
+          "label": "일반주택 (아파트·단독·다세대)"
+        },
+        {
+          "value": "senior",
+          "label": "노인복지주택"
+        },
+        {
+          "value": "officetel",
+          "label": "주거목적 오피스텔"
+        }
+      ],
+      "hint": "같은 집값이라도 노인복지주택·오피스텔은 일반주택보다 적게 나옵니다."
+    }
+  ],
+  "tables": {
+    "general": {
+      "type": "grid",
+      "rows": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "cols": [
+        100000000,
+        200000000,
+        300000000,
+        400000000,
+        500000000,
+        600000000,
+        700000000,
+        800000000,
+        900000000,
+        1000000000,
+        1100000000,
+        1200000000
+      ],
+      "values": [
+        [
+          156000,
+          312000,
+          468000,
+          624000,
+          780000,
+          936000,
+          1092000,
+          1248000,
+          1404000,
+          1560000,
+          1716000,
+          1872000
+        ],
+        [
+          210000,
+          421000,
+          632000,
+          842000,
+          1053000,
+          1264000,
+          1475000,
+          1685000,
+          1896000,
+          2107000,
+          2318000,
+          2528000
+        ],
+        [
+          252000,
+          505000,
+          758000,
+          1011000,
+          1264000,
+          1517000,
+          1770000,
+          2023000,
+          2276000,
+          2529000,
+          2782000,
+          3035000
+        ],
+        [
+          307000,
+          615000,
+          923000,
+          1231000,
+          1539000,
+          1847000,
+          2155000,
+          2462000,
+          2770000,
+          3078000,
+          3386000,
+          3414000
+        ],
+        [
+          381000,
+          762000,
+          1143000,
+          1525000,
+          1906000,
+          2287000,
+          2669000,
+          3050000,
+          3431000,
+          3666000,
+          3666000,
+          3666000
+        ],
+        [
+          483000,
+          966000,
+          1449000,
+          1932000,
+          2416000,
+          2899000,
+          3382000,
+          3865000,
+          4060000,
+          4060000,
+          4060000,
+          4060000
+        ]
+      ]
+    },
+    "senior": {
+      "type": "grid",
+      "rows": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "cols": [
+        100000000,
+        200000000,
+        300000000,
+        400000000,
+        500000000,
+        600000000,
+        700000000,
+        800000000,
+        900000000,
+        1000000000,
+        1100000000,
+        1200000000
+      ],
+      "values": [
+        [
+          122000,
+          245000,
+          368000,
+          491000,
+          613000,
+          736000,
+          859000,
+          982000,
+          1104000,
+          1227000,
+          1350000,
+          1473000
+        ],
+        [
+          170000,
+          341000,
+          512000,
+          682000,
+          853000,
+          1024000,
+          1195000,
+          1365000,
+          1536000,
+          1707000,
+          1877000,
+          2048000
+        ],
+        [
+          211000,
+          422000,
+          633000,
+          844000,
+          1055000,
+          1266000,
+          1477000,
+          1688000,
+          1899000,
+          2110000,
+          2321000,
+          2532000
+        ],
+        [
+          263000,
+          526000,
+          789000,
+          1052000,
+          1316000,
+          1579000,
+          1842000,
+          2105000,
+          2368000,
+          2632000,
+          2895000,
+          3158000
+        ],
+        [
+          334000,
+          669000,
+          1004000,
+          1338000,
+          1673000,
+          2008000,
+          2343000,
+          2677000,
+          3012000,
+          3347000,
+          3658000,
+          3658000
+        ],
+        [
+          434000,
+          869000,
+          1303000,
+          1738000,
+          2172000,
+          2607000,
+          3041000,
+          3476000,
+          3910000,
+          4054000,
+          4054000,
+          4054000
+        ]
+      ]
+    },
+    "officetel": {
+      "type": "grid",
+      "rows": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "cols": [
+        100000000,
+        200000000,
+        300000000,
+        400000000,
+        500000000,
+        600000000,
+        700000000,
+        800000000,
+        900000000,
+        1000000000,
+        1100000000,
+        1200000000
+      ],
+      "values": [
+        [
+          112000,
+          225000,
+          338000,
+          451000,
+          564000,
+          677000,
+          790000,
+          903000,
+          1016000,
+          1128000,
+          1241000,
+          1354000
+        ],
+        [
+          158000,
+          316000,
+          475000,
+          633000,
+          792000,
+          950000,
+          1109000,
+          1267000,
+          1426000,
+          1584000,
+          1742000,
+          1901000
+        ],
+        [
+          197000,
+          394000,
+          591000,
+          788000,
+          985000,
+          1183000,
+          1380000,
+          1577000,
+          1774000,
+          1971000,
+          2169000,
+          2366000
+        ],
+        [
+          248000,
+          497000,
+          746000,
+          994000,
+          1243000,
+          1492000,
+          1741000,
+          1989000,
+          2238000,
+          2487000,
+          2735000,
+          2984000
+        ],
+        [
+          319000,
+          638000,
+          957000,
+          1276000,
+          1596000,
+          1915000,
+          2234000,
+          2553000,
+          2872000,
+          3192000,
+          3511000,
+          3655000
+        ],
+        [
+          418000,
+          836000,
+          1254000,
+          1672000,
+          2090000,
+          2508000,
+          2926000,
+          3344000,
+          3762000,
+          4052000,
+          4052000,
+          4052000
+        ]
+      ]
+    }
+  },
+  "eligibility_gates": [
+    {
+      "id": "over_age_table",
+      "when": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "age"
+        },
+        "right": {
+          "op": "const",
+          "value": 80
+        }
+      },
+      "reason": "공개된 월지급금 예시표는 55·60·65·70·75·80세 구간만 있습니다. 80세를 넘는 나이는 이 표로 계산할 수 없습니다.",
+      "alternative": "한국주택금융공사 예상연금조회(hf.go.kr)나 고객센터 1688-8114에서 본인 나이로 직접 확인하세요. 나이가 많을수록 월지급금은 더 커집니다."
+    },
+    {
+      "id": "price_over_12eok",
+      "when": {
+        "op": "gt",
+        "left": {
+          "op": "var",
+          "name": "declared"
+        },
+        "right": {
+          "op": "const",
+          "value": 1200000000
+        }
+      },
+      "reason": "부부합산 공시가격이 12억 원을 넘어 주택연금 가입 대상이 아닙니다.",
+      "alternative": "2주택자라면 비거주 주택을 3년 안에 처분하는 조건부 약정으로 가입할 수 있습니다. 시세가 12억 원을 넘어도 공시가격이 12억 원 이하면 가입됩니다."
+    }
+  ],
+  "steps": {
+    "age_lo": {
+      "op": "clamp",
+      "value": {
+        "op": "add",
+        "left": {
+          "op": "const",
+          "value": 55
+        },
+        "right": {
+          "op": "mul",
+          "left": {
+            "op": "floor",
+            "value": {
+              "op": "div",
+              "left": {
+                "op": "sub",
+                "left": {
+                  "op": "var",
+                  "name": "age"
+                },
+                "right": {
+                  "op": "const",
+                  "value": 55
+                }
+              },
+              "right": {
+                "op": "const",
+                "value": 5
+              }
+            }
+          },
+          "right": {
+            "op": "const",
+            "value": 5
+          }
+        }
+      },
+      "min": {
+        "op": "const",
+        "value": 55
+      },
+      "max": {
+        "op": "const",
+        "value": 80
+      }
+    },
+    "age_hi": {
+      "op": "min",
+      "values": [
+        {
+          "op": "add",
+          "left": {
+            "op": "var",
+            "name": "age_lo"
+          },
+          "right": {
+            "op": "const",
+            "value": 5
+          }
+        },
+        {
+          "op": "const",
+          "value": 80
+        }
+      ]
+    },
+    "age_f": {
+      "op": "if",
+      "cond": {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "age_hi"
+        },
+        "right": {
+          "op": "var",
+          "name": "age_lo"
+        }
+      },
+      "then": {
+        "op": "const",
+        "value": 0
+      },
+      "else": {
+        "op": "div",
+        "left": {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "age"
+          },
+          "right": {
+            "op": "var",
+            "name": "age_lo"
+          }
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "age_hi"
+          },
+          "right": {
+            "op": "var",
+            "name": "age_lo"
+          }
+        }
+      }
+    },
+    "price_lo": {
+      "op": "clamp",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "floor",
+          "value": {
+            "op": "div",
+            "left": {
+              "op": "var",
+              "name": "price"
+            },
+            "right": {
+              "op": "const",
+              "value": 100000000
+            }
+          }
+        },
+        "right": {
+          "op": "const",
+          "value": 100000000
+        }
+      },
+      "min": {
+        "op": "const",
+        "value": 100000000
+      },
+      "max": {
+        "op": "const",
+        "value": 1200000000
+      }
+    },
+    "price_hi": {
+      "op": "min",
+      "values": [
+        {
+          "op": "add",
+          "left": {
+            "op": "var",
+            "name": "price_lo"
+          },
+          "right": {
+            "op": "const",
+            "value": 100000000
+          }
+        },
+        {
+          "op": "const",
+          "value": 1200000000
+        }
+      ]
+    },
+    "price_f": {
+      "op": "if",
+      "cond": {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "price_hi"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_lo"
+        }
+      },
+      "then": {
+        "op": "const",
+        "value": 0
+      },
+      "else": {
+        "op": "div",
+        "left": {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "price"
+          },
+          "right": {
+            "op": "var",
+            "name": "price_lo"
+          }
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "price_hi"
+          },
+          "right": {
+            "op": "var",
+            "name": "price_lo"
+          }
+        }
+      }
+    },
+    "exact": {
+      "op": "and",
+      "values": [
+        {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "age"
+          },
+          "right": {
+            "op": "var",
+            "name": "age_lo"
+          }
+        },
+        {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "price"
+          },
+          "right": {
+            "op": "var",
+            "name": "price_lo"
+          }
+        }
+      ]
+    },
+    "gen_v00": {
+      "op": "lookup2",
+      "table": "general",
+      "row": {
+        "op": "var",
+        "name": "age_lo"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "gen_v01": {
+      "op": "lookup2",
+      "table": "general",
+      "row": {
+        "op": "var",
+        "name": "age_lo"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_hi"
+      }
+    },
+    "gen_v10": {
+      "op": "lookup2",
+      "table": "general",
+      "row": {
+        "op": "var",
+        "name": "age_hi"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "gen_v11": {
+      "op": "lookup2",
+      "table": "general",
+      "row": {
+        "op": "var",
+        "name": "age_hi"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_hi"
+      }
+    },
+    "gen_low": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "gen_v00"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "price_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "gen_v01"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_f"
+        }
+      }
+    },
+    "gen_high": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "gen_v10"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "price_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "gen_v11"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_f"
+        }
+      }
+    },
+    "gen_raw": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "gen_low"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "age_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "gen_high"
+        },
+        "right": {
+          "op": "var",
+          "name": "age_f"
+        }
+      }
+    },
+    "gen_monthly": {
+      "op": "mul",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "div",
+          "left": {
+            "op": "var",
+            "name": "gen_raw"
+          },
+          "right": {
+            "op": "const",
+            "value": 1000
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 1000
+      }
+    },
+    "sen_v00": {
+      "op": "lookup2",
+      "table": "senior",
+      "row": {
+        "op": "var",
+        "name": "age_lo"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "sen_v01": {
+      "op": "lookup2",
+      "table": "senior",
+      "row": {
+        "op": "var",
+        "name": "age_lo"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_hi"
+      }
+    },
+    "sen_v10": {
+      "op": "lookup2",
+      "table": "senior",
+      "row": {
+        "op": "var",
+        "name": "age_hi"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "sen_v11": {
+      "op": "lookup2",
+      "table": "senior",
+      "row": {
+        "op": "var",
+        "name": "age_hi"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_hi"
+      }
+    },
+    "sen_low": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "sen_v00"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "price_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "sen_v01"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_f"
+        }
+      }
+    },
+    "sen_high": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "sen_v10"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "price_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "sen_v11"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_f"
+        }
+      }
+    },
+    "sen_raw": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "sen_low"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "age_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "sen_high"
+        },
+        "right": {
+          "op": "var",
+          "name": "age_f"
+        }
+      }
+    },
+    "sen_monthly": {
+      "op": "mul",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "div",
+          "left": {
+            "op": "var",
+            "name": "sen_raw"
+          },
+          "right": {
+            "op": "const",
+            "value": 1000
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 1000
+      }
+    },
+    "off_v00": {
+      "op": "lookup2",
+      "table": "officetel",
+      "row": {
+        "op": "var",
+        "name": "age_lo"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "off_v01": {
+      "op": "lookup2",
+      "table": "officetel",
+      "row": {
+        "op": "var",
+        "name": "age_lo"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_hi"
+      }
+    },
+    "off_v10": {
+      "op": "lookup2",
+      "table": "officetel",
+      "row": {
+        "op": "var",
+        "name": "age_hi"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "off_v11": {
+      "op": "lookup2",
+      "table": "officetel",
+      "row": {
+        "op": "var",
+        "name": "age_hi"
+      },
+      "col": {
+        "op": "var",
+        "name": "price_hi"
+      }
+    },
+    "off_low": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "off_v00"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "price_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "off_v01"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_f"
+        }
+      }
+    },
+    "off_high": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "off_v10"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "price_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "off_v11"
+        },
+        "right": {
+          "op": "var",
+          "name": "price_f"
+        }
+      }
+    },
+    "off_raw": {
+      "op": "add",
+      "left": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "off_low"
+        },
+        "right": {
+          "op": "sub",
+          "left": {
+            "op": "const",
+            "value": 1
+          },
+          "right": {
+            "op": "var",
+            "name": "age_f"
+          }
+        }
+      },
+      "right": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "off_high"
+        },
+        "right": {
+          "op": "var",
+          "name": "age_f"
+        }
+      }
+    },
+    "off_monthly": {
+      "op": "mul",
+      "left": {
+        "op": "round",
+        "value": {
+          "op": "div",
+          "left": {
+            "op": "var",
+            "name": "off_raw"
+          },
+          "right": {
+            "op": "const",
+            "value": 1000
+          }
+        }
+      },
+      "right": {
+        "op": "const",
+        "value": 1000
+      }
+    },
+    "age_gap": {
+      "op": "ne",
+      "left": {
+        "op": "var",
+        "name": "age"
+      },
+      "right": {
+        "op": "var",
+        "name": "age_lo"
+      }
+    },
+    "price_eff": {
+      "op": "min",
+      "values": [
+        {
+          "op": "var",
+          "name": "price"
+        },
+        {
+          "op": "const",
+          "value": 1200000000
+        }
+      ]
+    },
+    "price_gap": {
+      "op": "ne",
+      "left": {
+        "op": "var",
+        "name": "price_eff"
+      },
+      "right": {
+        "op": "var",
+        "name": "price_lo"
+      }
+    },
+    "monthly": {
+      "op": "if",
+      "cond": {
+        "op": "eq",
+        "left": {
+          "op": "var",
+          "name": "house"
+        },
+        "right": {
+          "op": "const",
+          "value": "general"
+        }
+      },
+      "then": {
+        "op": "var",
+        "name": "gen_monthly"
+      },
+      "else": {
+        "op": "if",
+        "cond": {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "house"
+          },
+          "right": {
+            "op": "const",
+            "value": "senior"
+          }
+        },
+        "then": {
+          "op": "var",
+          "name": "sen_monthly"
+        },
+        "else": {
+          "op": "var",
+          "name": "off_monthly"
+        }
+      }
+    },
+    "fee": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "price"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.01
+        }
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "예상 월지급금 (종신지급·정액형)",
+      "value": {
+        "op": "var",
+        "name": "monthly"
+      }
+    },
+    "rows": [
+      {
+        "label": "적용 나이 구간 (연소자, 세)",
+        "value": {
+          "op": "var",
+          "name": "age_lo"
+        },
+        "format": "raw"
+      },
+      {
+        "label": "적용 주택가격 구간",
+        "value": {
+          "op": "var",
+          "name": "price_lo"
+        }
+      },
+      {
+        "label": "일반주택 월지급금",
+        "value": {
+          "op": "var",
+          "name": "gen_monthly"
+        }
+      },
+      {
+        "label": "노인복지주택 월지급금",
+        "value": {
+          "op": "var",
+          "name": "sen_monthly"
+        }
+      },
+      {
+        "label": "주거목적 오피스텔 월지급금",
+        "value": {
+          "op": "var",
+          "name": "off_monthly"
+        }
+      },
+      {
+        "label": "초기보증료 (가입 시 1회, 집값의 1.0%)",
+        "value": {
+          "op": "var",
+          "name": "fee"
+        }
+      },
+      {
+        "label": "가입 가능 공시가격 한도",
+        "value": {
+          "op": "const",
+          "value": 1200000000
+        }
+      }
+    ],
+    "applied": [
+      {
+        "when": {
+          "op": "var",
+          "name": "exact"
+        },
+        "text": "예시표 값 그대로: {age_lo|raw}세 · {price_lo} 칸 (2026-03-01, 종신지급·정액형)"
+      },
+      {
+        "when": {
+          "op": "and",
+          "values": [
+            {
+              "op": "var",
+              "name": "age_gap"
+            },
+            {
+              "op": "not",
+              "value": {
+                "op": "var",
+                "name": "price_gap"
+              }
+            }
+          ]
+        },
+        "text": "나이 {age|raw}세는 예시표의 {age_lo|raw}세·{age_hi|raw}세 칸 사이에 있어 직선 보간한 추정치입니다."
+      },
+      {
+        "when": {
+          "op": "and",
+          "values": [
+            {
+              "op": "var",
+              "name": "price_gap"
+            },
+            {
+              "op": "not",
+              "value": {
+                "op": "var",
+                "name": "age_gap"
+              }
+            }
+          ]
+        },
+        "text": "시세 {price}는 예시표의 {price_lo}·{price_hi} 칸 사이에 있어 직선 보간한 추정치입니다."
+      },
+      {
+        "when": {
+          "op": "and",
+          "values": [
+            {
+              "op": "var",
+              "name": "age_gap"
+            },
+            {
+              "op": "var",
+              "name": "price_gap"
+            }
+          ]
+        },
+        "text": "나이와 시세가 모두 예시표 칸 사이에 있어 직선 보간한 추정치입니다({age_lo|raw}~{age_hi|raw}세 · {price_lo}~{price_hi})."
+      },
+      {
+        "when": {
+          "op": "eq",
+          "left": {
+            "op": "var",
+            "name": "price_hi"
+          },
+          "right": {
+            "op": "const",
+            "value": 1200000000
+          }
+        },
+        "text": "시세 12억 원(상한) 구간입니다 — 시세가 12억 원을 넘어도 월지급금은 이 이상 올라가지 않습니다(가입 여부는 공시가격으로 따로 봅니다)."
+      },
+      {
+        "text": "초기보증료 {fee} = 집값의 1.0%, 최초 연금지급일에 한 번 냅니다. 이후 매달 보증료가 월지급금에서 빠집니다."
+      }
+    ],
+    "caution": {
+      "text": "한국주택금융공사가 공개한 예시표(일반주택·종신지급방식·정액형, 2026-03-01 신규 신청분)를 옮긴 참고용 값입니다. 실제 월지급금은 공사가 인정한 시세(아파트는 한국부동산원·KB 시세, 그 외 감정평가)와 가입 시점 기준으로 확정되고, 지급방식(종신혼합·확정기간혼합·우대지급)과 초기증액형·정기증가형을 고르면 금액이 달라집니다. 공개된 예시표는 55·60·65·70·75·80세와 1억~12억 원(1억 단위) 칸만 있어 그 사이 값은 보간한 추정치이며, 공사의 실제 계산식은 공개되지 않아 몇 % 차이가 날 수 있습니다. 부부 모두 만 55세 이상이면 연소자 나이로 계산합니다. 정확한 금액은 한국주택금융공사 예상연금조회나 1688-8114에서 확인하세요."
+    }
+  },
+  "sources": [
+    {
+      "label": "한국주택금융공사 「주택연금 월지급금 조정 안내」(2026-03-01 신규 신청분부터 적용)",
+      "url": "http://corp.hf.go.kr/ko/sub04/sub04_08.do?mode=view&articleNo=599732"
+    },
+    {
+      "label": "주택연금 월지급금 예시표 2026-03-01 (일반주택·노인복지주택·주거목적 오피스텔, 종신지급·정액형 전재)",
+      "url": "https://cashlogy.kr/calc/reverse-mortgage"
+    },
+    {
+      "label": "한국주택금융공사 예상연금조회",
+      "url": "https://www.hf.go.kr/ko/sub01/sub01_07.do"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 본문·대표 케이스 — 70세·3억 원 일반주택",
+      "inputs": {
+        "age": 70,
+        "price": 300000000,
+        "declared": 300000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 923000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 300000000,
+          "gen_monthly": 923000,
+          "fee": 3000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V2 55세·3억 원 일반주택",
+      "inputs": {
+        "age": 55,
+        "price": 300000000,
+        "declared": 300000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 468000,
+        "values": {
+          "age_lo": 55,
+          "price_lo": 300000000,
+          "gen_monthly": 468000,
+          "fee": 3000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V3 70세·12억 원 — 상한 구간",
+      "inputs": {
+        "age": 70,
+        "price": 1200000000,
+        "declared": 1200000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 3414000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 1200000000,
+          "gen_monthly": 3414000,
+          "fee": 12000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V4 80세·12억 원 — 상한 구간",
+      "inputs": {
+        "age": 80,
+        "price": 1200000000,
+        "declared": 1200000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 4060000,
+        "values": {
+          "age_lo": 80,
+          "price_lo": 1200000000,
+          "gen_monthly": 4060000,
+          "fee": 12000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V5 75세·10억 원 — 월지급금 상한 도달",
+      "inputs": {
+        "age": 75,
+        "price": 1000000000,
+        "declared": 900000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 3666000,
+        "values": {
+          "age_lo": 75,
+          "price_lo": 1000000000,
+          "gen_monthly": 3666000,
+          "fee": 10000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V6 70세·3억 원 노인복지주택",
+      "inputs": {
+        "age": 70,
+        "price": 300000000,
+        "declared": 300000000,
+        "house": "senior"
+      },
+      "expect": {
+        "headline": 789000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 300000000,
+          "gen_monthly": 923000,
+          "fee": 3000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V7 70세·3억 원 주거목적 오피스텔",
+      "inputs": {
+        "age": 70,
+        "price": 300000000,
+        "declared": 300000000,
+        "house": "officetel"
+      },
+      "expect": {
+        "headline": 746000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 300000000,
+          "gen_monthly": 923000,
+          "fee": 3000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V8 표 칸 사이 — 62세·4억 원(나이 보간)",
+      "inputs": {
+        "age": 62,
+        "price": 400000000,
+        "declared": 300000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 910000,
+        "values": {
+          "age_lo": 60,
+          "price_lo": 400000000,
+          "gen_monthly": 910000,
+          "fee": 4000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V9 표 칸 사이 — 73세·2억 원(나이 보간)",
+      "inputs": {
+        "age": 73,
+        "price": 200000000,
+        "declared": 300000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 703000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 200000000,
+          "gen_monthly": 703000,
+          "fee": 2000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V10 표 칸 사이 — 70세·2억 5천만 원(가격 보간)",
+      "inputs": {
+        "age": 70,
+        "price": 250000000,
+        "declared": 300000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 769000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 200000000,
+          "gen_monthly": 769000,
+          "fee": 2500000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V11 시세 13억 원 → 12억 원 기준",
+      "inputs": {
+        "age": 70,
+        "price": 1300000000,
+        "declared": 500000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 3414000,
+        "values": {
+          "age_lo": 70,
+          "price_lo": 1200000000,
+          "gen_monthly": 3414000,
+          "fee": 13000000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V12 80세·8억 5천만 원 — 상한 진입 전 보간",
+      "inputs": {
+        "age": 80,
+        "price": 850000000,
+        "declared": 900000000,
+        "house": "general"
+      },
+      "expect": {
+        "headline": 3963000,
+        "values": {
+          "age_lo": 80,
+          "price_lo": 800000000,
+          "gen_monthly": 3963000,
+          "fee": 8500000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V13 게이트 — 부부합산 공시가격 13억 원",
+      "inputs": {
+        "age": 70,
+        "price": 500000000,
+        "declared": 1300000000,
+        "house": "general"
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "price_over_12eok"
+      }
+    },
+    {
+      "name": "V14 게이트 — 85세(예시표 범위 밖)",
+      "inputs": {
+        "age": 85,
+        "price": 300000000,
+        "declared": 300000000,
+        "house": "general"
+      },
+      "expect": {
+        "eligible": false,
+        "gate": "over_age_table"
+      }
+    }
+  ]
+}

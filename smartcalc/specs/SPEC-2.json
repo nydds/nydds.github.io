@@ -1,0 +1,456 @@
+{
+  "schema": "calc_spec/v1",
+  "id": "SPEC-2",
+  "title": "가상자산 분리과세 세액 계산기 (기본공제 250만 원 · 22%)",
+  "tab_label": "가상자산 세금",
+  "description": "양도가액과 취득가액을 넣으면 가상자산 소득금액과 분리과세 세액을 계산합니다. 연 250만 원 기본공제, 20% 세율에 지방소득세 10%(합계 22%)를 적용하고, 취득가액을 확인할 수 없을 때는 양도가액의 50%를 필요경비로 봅니다.",
+  "version": "2026-12-02",
+  "inputs": [
+    {
+      "key": "proceeds",
+      "type": "number",
+      "label": "양도가액 — 총수입금액 (원)",
+      "default": 15000000,
+      "min": 0,
+      "max": 10000000000,
+      "step": 100000,
+      "hint": "가상자산을 판 금액 전부입니다."
+    },
+    {
+      "key": "cost",
+      "type": "number",
+      "label": "취득가액 (원)",
+      "default": 5000000,
+      "min": 0,
+      "max": 10000000000,
+      "step": 100000,
+      "hint": "시행일 전부터 보유한 자산은 2026-12-31 시가와 실제 취득가액 중 큰 금액을 씁니다."
+    },
+    {
+      "key": "expenses",
+      "type": "number",
+      "label": "부대비용 (원)",
+      "default": 0,
+      "min": 0,
+      "max": 1000000000,
+      "step": 10000,
+      "hint": "거래소 수수료 등 필요경비에 더할 금액입니다."
+    },
+    {
+      "key": "unknown_cost",
+      "type": "toggle",
+      "label": "취득가액을 확인할 수 없습니다 (양도가액의 50%를 필요경비로 의제)",
+      "default": false,
+      "hint": "체크하면 취득가액·부대비용 입력 대신 양도가액의 50%를 필요경비로 봅니다."
+    }
+  ],
+  "tables": {},
+  "steps": {
+    "deemed_cost": {
+      "op": "mul",
+      "left": {
+        "op": "var",
+        "name": "proceeds"
+      },
+      "right": {
+        "op": "const",
+        "value": 0.5
+      }
+    },
+    "cost_used": {
+      "op": "if",
+      "cond": {
+        "op": "var",
+        "name": "unknown_cost"
+      },
+      "then": {
+        "op": "var",
+        "name": "deemed_cost"
+      },
+      "else": {
+        "op": "add",
+        "left": {
+          "op": "var",
+          "name": "cost"
+        },
+        "right": {
+          "op": "var",
+          "name": "expenses"
+        }
+      }
+    },
+    "income": {
+      "op": "sub",
+      "left": {
+        "op": "var",
+        "name": "proceeds"
+      },
+      "right": {
+        "op": "var",
+        "name": "cost_used"
+      }
+    },
+    "base": {
+      "op": "max",
+      "values": [
+        {
+          "op": "sub",
+          "left": {
+            "op": "var",
+            "name": "income"
+          },
+          "right": {
+            "op": "const",
+            "value": 2500000
+          }
+        },
+        {
+          "op": "const",
+          "value": 0
+        }
+      ]
+    },
+    "tax": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "base"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.2
+        }
+      }
+    },
+    "local": {
+      "op": "round",
+      "value": {
+        "op": "mul",
+        "left": {
+          "op": "var",
+          "name": "tax"
+        },
+        "right": {
+          "op": "const",
+          "value": 0.1
+        }
+      }
+    },
+    "total": {
+      "op": "add",
+      "left": {
+        "op": "var",
+        "name": "tax"
+      },
+      "right": {
+        "op": "var",
+        "name": "local"
+      }
+    }
+  },
+  "outputs": {
+    "headline": {
+      "label": "총 납부세액 (국세 + 지방소득세)",
+      "value": {
+        "op": "var",
+        "name": "total"
+      }
+    },
+    "rows": [
+      {
+        "label": "양도가액(총수입금액)",
+        "value": {
+          "op": "var",
+          "name": "proceeds"
+        }
+      },
+      {
+        "label": "필요경비",
+        "value": {
+          "op": "var",
+          "name": "cost_used"
+        }
+      },
+      {
+        "label": "소득금액",
+        "value": {
+          "op": "var",
+          "name": "income"
+        }
+      },
+      {
+        "label": "기본공제",
+        "value": {
+          "op": "const",
+          "value": 2500000
+        }
+      },
+      {
+        "label": "과세표준",
+        "value": {
+          "op": "var",
+          "name": "base"
+        }
+      },
+      {
+        "label": "국세 (20%)",
+        "value": {
+          "op": "var",
+          "name": "tax"
+        }
+      },
+      {
+        "label": "지방소득세 (국세의 10%)",
+        "value": {
+          "op": "var",
+          "name": "local"
+        }
+      },
+      {
+        "label": "총 납부세액 (22%)",
+        "value": {
+          "op": "var",
+          "name": "total"
+        }
+      }
+    ],
+    "applied": [
+      {
+        "when": {
+          "op": "var",
+          "name": "unknown_cost"
+        },
+        "text": "취득가액 확인 곤란 → 필요경비를 양도가액 {proceeds}의 50%인 {deemed_cost}로 의제했습니다(부대비용은 따로 더하지 않습니다)"
+      },
+      {
+        "when": {
+          "op": "not",
+          "value": {
+            "op": "var",
+            "name": "unknown_cost"
+          }
+        },
+        "text": "소득금액 {income} = 양도가액 {proceeds} − 필요경비 {cost_used}"
+      },
+      {
+        "text": "과세표준 {base} = 소득금액 − 기본공제 2,500,000원 (연 250만 원 이하는 과세하지 않음)"
+      },
+      {
+        "when": {
+          "op": "gt",
+          "left": {
+            "op": "var",
+            "name": "total"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "국세 {tax}(20%) + 지방소득세 {local}(국세의 10%) = 총 {total} (실효 22%)"
+      },
+      {
+        "when": {
+          "op": "le",
+          "left": {
+            "op": "var",
+            "name": "total"
+          },
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        },
+        "text": "과세표준이 0원이라 낼 세금이 없습니다 — 소득금액이 연 250만 원 이하이거나 결손입니다."
+      },
+      {
+        "text": "거주자는 다음 해 5월에 다른 소득과 합산하지 않고 자진신고·납부합니다(분리과세)."
+      }
+    ],
+    "caution": {
+      "text": "가상자산 소득과세는 법상 2027-01-01 시행 예정이지만 2029-01-01로 2년 유예하는 개정안이 2026-11-30 국회 기획재정위원회를 통과해 본회의 의결을 앞두고 있습니다. 세율 20%·기본공제 250만 원·지방소득세 포함 22%는 유예안에서도 유지됩니다. 현행법 기준으로 손익통산과 결손금 이월공제는 되지 않지만, 정부안에 결손금 3년 이월공제 도입이 추진 중이라 법이 바뀌면 이 계산 결과도 달라집니다. 취득가액 기준일(2026-12-31 시가)도 유예 시 2028-12-31로 밀릴 수 있습니다. 참고용 계산이며 세무 자문이 아닙니다."
+    }
+  },
+  "sources": [
+    {
+      "label": "국회예산정책처 나보포커스 제176호 「가상자산 소득과세의 쟁점 및 과제」(2026-09-17)",
+      "url": "https://www.nabo.go.kr/board/file/down.do?fid=33319524"
+    },
+    {
+      "label": "법률신문 「정부의 가상자산 소득과세 2년 유예 방안 발표와 국회 논의 동향」",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=230141"
+    }
+  ],
+  "test_vectors": [
+    {
+      "name": "V1 본문 예시 — 소득금액 1,000만 원",
+      "inputs": {
+        "proceeds": 15000000,
+        "cost": 5000000,
+        "expenses": 0,
+        "unknown_cost": false
+      },
+      "expect": {
+        "headline": 1650000,
+        "values": {
+          "cost_used": 5000000,
+          "income": 10000000,
+          "base": 7500000,
+          "tax": 1500000,
+          "local": 150000,
+          "total": 1650000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V2 소득금액 250만 원 경계 — 과세표준 0원",
+      "inputs": {
+        "proceeds": 7500000,
+        "cost": 5000000,
+        "expenses": 0,
+        "unknown_cost": false
+      },
+      "expect": {
+        "headline": 0,
+        "values": {
+          "cost_used": 5000000,
+          "income": 2500000,
+          "base": 0,
+          "tax": 0,
+          "local": 0,
+          "total": 0
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V3 소득금액 500만 원 — 과세표준 250만 원",
+      "inputs": {
+        "proceeds": 10000000,
+        "cost": 5000000,
+        "expenses": 0,
+        "unknown_cost": false
+      },
+      "expect": {
+        "headline": 550000,
+        "values": {
+          "cost_used": 5000000,
+          "income": 5000000,
+          "base": 2500000,
+          "tax": 500000,
+          "local": 50000,
+          "total": 550000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V4 결손 — 과세표준 0원",
+      "inputs": {
+        "proceeds": 3000000,
+        "cost": 5000000,
+        "expenses": 0,
+        "unknown_cost": false
+      },
+      "expect": {
+        "headline": 0,
+        "values": {
+          "cost_used": 5000000,
+          "income": -2000000,
+          "base": 0,
+          "tax": 0,
+          "local": 0,
+          "total": 0
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V5 취득가액 확인 곤란 — 양도가액 2,000만 원의 50% 의제",
+      "inputs": {
+        "proceeds": 20000000,
+        "cost": 5000000,
+        "expenses": 0,
+        "unknown_cost": true
+      },
+      "expect": {
+        "headline": 1650000,
+        "values": {
+          "cost_used": 10000000.0,
+          "income": 10000000.0,
+          "base": 7500000.0,
+          "tax": 1500000,
+          "local": 150000,
+          "total": 1650000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V6 부대비용 포함 — 양도 1억·취득 3,000만·비용 200만 원",
+      "inputs": {
+        "proceeds": 100000000,
+        "cost": 30000000,
+        "expenses": 2000000,
+        "unknown_cost": false
+      },
+      "expect": {
+        "headline": 14410000,
+        "values": {
+          "cost_used": 32000000,
+          "income": 68000000,
+          "base": 65500000,
+          "tax": 13100000,
+          "local": 1310000,
+          "total": 14410000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V7 취득가액 0원 — 전액이 소득",
+      "inputs": {
+        "proceeds": 10000000,
+        "cost": 0,
+        "expenses": 0,
+        "unknown_cost": false
+      },
+      "expect": {
+        "headline": 1650000,
+        "values": {
+          "cost_used": 0,
+          "income": 10000000,
+          "base": 7500000,
+          "tax": 1500000,
+          "local": 150000,
+          "total": 1650000
+        },
+        "tolerance": 0
+      }
+    },
+    {
+      "name": "V8 취득가액 확인 곤란 + 부대비용 — 의제가 우선",
+      "inputs": {
+        "proceeds": 15000000,
+        "cost": 5000000,
+        "expenses": 1000000,
+        "unknown_cost": true
+      },
+      "expect": {
+        "headline": 1100000,
+        "values": {
+          "cost_used": 7500000.0,
+          "income": 7500000.0,
+          "base": 5000000.0,
+          "tax": 1000000,
+          "local": 100000,
+          "total": 1100000
+        },
+        "tolerance": 0
+      }
+    }
+  ]
+}
