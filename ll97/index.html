@@ -52,7 +52,7 @@
       "description": "Free screening calculator for Local Law 97 emissions-limit exposure: 2024–2029 and 2030–2034 limits, excess emissions and the estimated annual civil penalty at $268 per tCO2e.",
       "inLanguage": "en-US",
       "isPartOf": { "@id": "https://nydds.github.io/ll97/#organization" },
-      "dateModified": "2026-11-30"
+      "dateModified": "2026-12-01"
     },
     {
       "@type": "Service",
@@ -457,13 +457,25 @@
                figures in it, the 2030 limit for all 60 property types (59 of them get tighter — Parking by
                95%), the filing calendar with the $0.50/sq ft per month failure-to-file math, and the 12
                questions to ask before you pay an engineer. PDF plus the factor table as a spreadsheet.
-               Delivered to the email on your payment, same business day.</p>
-            <p><a class="btn" href="https://paypal.me/nydds/14">Get the Board Brief — $14</a></p>
-            <p class="fine">PayPal or a card on PayPal’s page — no account needed to pay. Sent by email within
-               one business day (usually a few hours, 7am–11pm ET). Not a filing, not legal or engineering
-               advice, and not a substitute for the $295 diagnostic: it is the one-page version you can hand
-               to an owner who has not decided anything yet. If it is not useful, reply to the delivery email
-               within 7 days and it is refunded.</p>
+               Delivered to the email on the invoice, same business day.</p>
+            <p><a class="btn" href="mailto:jamesleenyc82@gmail.com?subject=LL97%20Board%20Brief%20request%20-%20%2414&amp;body=Building%20address%20or%20BBL%3A%0AInvoice%20email%3A%0A">Request the Board Brief — $14</a></p>
+            <p class="fine">Email the request — or write to <strong>jamesleenyc82@gmail.com</strong> directly — and we
+               reply with a PayPal Business invoice from NYDDS Digital (pay from a PayPal balance, or with a card
+               on PayPal’s own secure page; no account needed) or a Zelle request, whichever you prefer. Nothing is
+               charged until you approve that invoice, and there is no card or bank form on this page. The PDF and the
+               factor table go to the email on the invoice within one business day (usually a few hours, 7am–11pm ET).
+               Not a filing, not legal or engineering advice, and not a substitute for the $295 diagnostic: it is the
+               one-page version you can hand to an owner who has not decided anything yet. If it is not useful, reply
+               to the delivery email within 7 days and it is refunded.</p>
+            <details class="mail-fallback" id="bb-fallback">
+              <summary>Email app didn&rsquo;t open? Copy the request here</summary>
+              <p>Instagram, Facebook and WeChat in-app browsers often ignore email links. Copy this text and send it to <strong>jamesleenyc82@gmail.com</strong> from any mail app or text message.</p>
+              <label class="sr-only" for="bb-text">Board Brief request text to copy</label>
+              <textarea id="bb-text" rows="3" readonly>LL97 Board Brief — $14 request
+Building address or BBL:
+Invoice email:</textarea>
+              <p><button type="button" class="fb-copy" id="bb-copy">Copy the request</button> <span class="fb-status" id="bb-status" role="status" aria-live="polite"></span></p>
+            </details>
           </section>
         </div>
       </div>
@@ -536,7 +548,7 @@
         <span>The first page is $0. One building, one page, no card.</span>
       </div>
       <p class="calc-note">Prices are for planning estimates and advisory documents. They do not include an engineer's stamp, a DOB filing fee, or design work — and no fee we charge gets your report filed. If you need the filing itself, we will tell you what to ask a PE/RA for and introduce you at no charge.</p>
-      <p class="calc-note"><strong>How you pay.</strong> Nothing is charged before you approve it. We confirm the scope by email, then send a PayPal invoice to that address; you pay from your PayPal account, or with a card that PayPal accepts on PayPal's own secure page. There is no card or bank form on this page, we never ask for a bank login or your DOB NOW credentials, and the free one-page screen stays $0.</p>
+      <p class="calc-note"><strong>How you pay.</strong> Nothing is charged before you approve it. We confirm the scope by email, then send a PayPal Business invoice (or a Zelle request, if you prefer that) to that address; on PayPal you pay from your balance, or with a card that PayPal accepts on PayPal's own secure page. There is no card or bank form on this page, we never ask for a bank login or your DOB NOW credentials, and the free one-page screen stays $0.</p>
     </section>
 
     <!-- ================= DEADLINES ================= -->
@@ -992,32 +1004,44 @@ if (typeof module !== "undefined" && module.exports) { module.exports = LL97; }
 })();
 </script>
 <script>
-/* The request goes out by mailto. Some in-app browsers ignore that, so the copy
-   fallback under the button is opened after a click and can copy the five fields. */
+/* Both requests go out by mailto. Some in-app browsers ignore that, so each copy
+   fallback is opened after a click and can copy the fields to paste anywhere. */
 (function () {
-  var det = document.getElementById("mail-fallback");
-  var btn = document.getElementById("fb-copy");
-  var text = document.getElementById("fb-text");
-  var status = document.getElementById("fb-status");
-  if (!det || !btn || !text) return;
+  function wire(detId, btnId, textId, statusId) {
+    var det = document.getElementById(detId);
+    var btn = document.getElementById(btnId);
+    var text = document.getElementById(textId);
+    var status = document.getElementById(statusId);
+    if (!det || !btn || !text) return null;
 
-  var links = document.querySelectorAll("#request a[href^='mailto:']");
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener("click", function () {
-      setTimeout(function () { det.open = true; }, 700);
+    btn.addEventListener("click", function () {
+      var value = text.value;
+      function done() { if (status) status.textContent = "Copied. Paste it into any mail app or text message."; }
+      function manual() { text.focus(); text.select(); if (status) status.textContent = "Press Ctrl/Cmd+C to copy."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, manual);
+      } else {
+        manual();
+      }
     });
+    return det;
   }
 
-  btn.addEventListener("click", function () {
-    var value = text.value;
-    function done() { if (status) status.textContent = "Copied. Paste it into any mail app or text message."; }
-    function manual() { text.focus(); text.select(); if (status) status.textContent = "Press Ctrl/Cmd+C to copy."; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(value).then(done, manual);
-    } else {
-      manual();
-    }
-  });
+  var pairs = [
+    { scope: "#request", det: wire("mail-fallback", "fb-copy", "fb-text", "fb-status") },
+    { scope: "#board-brief", det: wire("bb-fallback", "bb-copy", "bb-text", "bb-status") }
+  ];
+  for (var p = 0; p < pairs.length; p++) {
+    if (!pairs[p].det) continue;
+    (function (det, scope) {
+      var links = document.querySelectorAll(scope + " a[href^='mailto:']");
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener("click", function () {
+          setTimeout(function () { det.open = true; }, 700);
+        });
+      }
+    })(pairs[p].det, pairs[p].scope);
+  }
 })();
 </script>
 </body>
