@@ -899,6 +899,12 @@ td p:last-child { margin-bottom: 0; }
 .tier-name { font-weight: 800; color: var(--ink); display: block; }
 .tier-note { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
 
+/* Keep the "start here" flag a compact pill instead of a stretched flex item. */
+.price .price__flag { align-self: flex-start; }
+
+/* The scope tags ("in the audit" / "not covered") stay on one line. */
+.tag { white-space: nowrap; }
+
 /* Price cards carry one extra line of scope detail. */
 .price__scope { font-size: 0.86rem; color: var(--muted); margin: 0 0 0.7rem; }
 .price__amount + .price__scope { margin-top: -0.3rem; }
