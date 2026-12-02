@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="https://nydds.github.io/assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LL97 Penalty Estimator — NYC Local Law 97 limit and fine</title>
-<meta name="description" content="Enter gross floor area, property use and current emissions from your LL84 filing. Get the Local Law 97 emissions limit and the estimated annual civil penalty for 2024–2029 and 2030–2034, at the statutory $268 per tCO2e. Planning estimate screening, not a filing.">
+<meta name="description" content="LL97 penalty estimator for NYC: three LL84 figures in, the Local Law 97 emissions limit and the estimated annual fine for 2024–2029 and 2030–2034 at $268 per tCO2e. A planning estimate, not a filing.">
 <link rel="canonical" href="https://nydds.github.io/ll97/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b2b45">
@@ -343,6 +343,13 @@
   .cta .addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:15px; background:#eef2f6; padding:2px 6px; border-radius:4px}
   .cta .btn-email{display:inline-block; margin-top:2px; padding:11px 18px; background:var(--navy); color:#fff; border-radius:8px; text-decoration:none; font-weight:650}
   .cta .btn-email:hover{background:var(--navy-2); color:#fff}
+  .mail-fallback{margin:16px 0 0; border-top:1px solid var(--line); padding-top:12px}
+  .mail-fallback summary{cursor:pointer; font-size:15px; font-weight:650; color:var(--navy)}
+  .mail-fallback p{font-size:14px; margin:10px 0 8px}
+  .mail-fallback textarea{width:100%; box-sizing:border-box; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.5; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fbfcfe; color:var(--ink)}
+  .mail-fallback .fb-copy{padding:9px 14px; border:1px solid var(--navy); background:#fff; color:var(--navy); border-radius:8px; font-weight:650; cursor:pointer; font-size:14px}
+  .mail-fallback .fb-copy:hover{background:#eef2f6}
+  .mail-fallback .fb-status{font-size:13px; color:var(--muted); margin-left:6px}
   .price-cta{display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:20px 0 6px}
   .price-cta a{display:inline-block; padding:12px 20px; background:var(--gold); color:var(--navy); border-radius:8px; text-decoration:none; font-weight:700}
   .price-cta a:hover{background:#f0c45e; color:var(--navy)}
@@ -588,6 +595,17 @@
         <p>Send the building address or borough-block-lot and the year you want screened (for example “CY2025, filed May 2026”). If you already have the LL84 figures, paste gross floor area, property type and total tCO2e and we will check our arithmetic against yours.</p>
         <p>Intake: <a class="addr" href="mailto:jamesleenyc82@gmail.com?subject=LL97%20free%20one-page%20screen%20request">jamesleenyc82@gmail.com</a> — or press the button, which opens a message with the address and the five fields already filled in.</p>
         <p><a class="btn-email" href="mailto:jamesleenyc82@gmail.com?subject=LL97%20free%20one-page%20screen%20request&amp;body=Building%20address%20or%20BBL%3A%0AYear%20to%20screen%3A%0AGross%20floor%20area%20(sq%20ft)%3A%0AProperty%20use%3A%0AReported%20emissions%20(tCO2e)%3A%0A">Email the screen request</a></p>
+        <details class="mail-fallback" id="mail-fallback">
+          <summary>Email app didn&rsquo;t open? Copy the request here</summary>
+          <p>Instagram, Facebook and WeChat in-app browsers often ignore email links. Copy this text and send it to <strong>jamesleenyc82@gmail.com</strong> from any mail app or text message — the five fields are all we need.</p>
+          <label class="sr-only" for="fb-text">Request text to copy</label>
+          <textarea id="fb-text" rows="6" readonly>Building address or BBL:
+Year to screen:
+Gross floor area (sq ft):
+Property use:
+Reported emissions (tCO2e):</textarea>
+          <p><button type="button" class="fb-copy" id="fb-copy">Copy the request</button> <span class="fb-status" id="fb-status" role="status" aria-live="polite"></span></p>
+        </details>
         <p class="muted" style="font-size:14px">Two buildings or twenty, the first screen is free. We reply with the page, not with a meeting invitation.</p>
       </div>
     </section>
@@ -971,6 +989,35 @@ if (typeof module !== "undefined" && module.exports) { module.exports = LL97; }
   });
 
   if (gfaEl.value === "" && emEl.value === "") { render(); }
+})();
+</script>
+<script>
+/* The request goes out by mailto. Some in-app browsers ignore that, so the copy
+   fallback under the button is opened after a click and can copy the five fields. */
+(function () {
+  var det = document.getElementById("mail-fallback");
+  var btn = document.getElementById("fb-copy");
+  var text = document.getElementById("fb-text");
+  var status = document.getElementById("fb-status");
+  if (!det || !btn || !text) return;
+
+  var links = document.querySelectorAll("#request a[href^='mailto:']");
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () {
+      setTimeout(function () { det.open = true; }, 700);
+    });
+  }
+
+  btn.addEventListener("click", function () {
+    var value = text.value;
+    function done() { if (status) status.textContent = "Copied. Paste it into any mail app or text message."; }
+    function manual() { text.focus(); text.select(); if (status) status.textContent = "Press Ctrl/Cmd+C to copy."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done, manual);
+    } else {
+      manual();
+    }
+  });
 })();
 </script>
 </body>
