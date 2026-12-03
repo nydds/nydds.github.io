@@ -210,7 +210,39 @@
           "name": "interest_diff"
         }
       }
-    ]
+    ],
+    "comparison": {
+      "type": "scenarios",
+      "label": "상환 방식·기간별 첫 달 상환액",
+      "scenarios": [
+        {
+          "label": "원리금균등상환 (매달 동일)",
+          "inputs": {
+            "method": "annuity"
+          }
+        },
+        {
+          "label": "원금균등상환 (첫 달 기준)",
+          "inputs": {
+            "method": "equal_principal"
+          }
+        },
+        {
+          "label": "기간 10년 단축 시 (240개월)",
+          "inputs": {
+            "months": 240
+          }
+        }
+      ]
+    },
+    "next_action": {
+      "title": "상환 방식 선택·납부 다음 단계",
+      "items": [
+        "HF 한국주택금융공사 앱·홈페이지(또는 HF톡 챗봇)에서 내 대출 양수 전·후 상태와 가상계좌 확인",
+        "원리금균등(초기 부담 최소화) vs 원금균등(총 이자 절감) 월 현금흐름 비교 후 상환 계획 확정",
+        "중도상환수수료 면제·감면 기간 여부 확인 후 여유자금 상환 스케줄 등록"
+      ]
+    }
   },
   "schema": "calc_spec/v1",
   "sources": [
