@@ -1,0 +1,237 @@
+<!-- TITLE: Payment Processing Fees: Stripe vs Square vs PayPal for Small Business -->
+<div>
+<p><strong>TL;DR:</strong> On their published pricing pages, Stripe charges 2.9% + 30 cents per successful domestic card payment online and 2.7% + 5 cents in person. Square Free charges 3.3% + 30 cents online and 2.6% + 15 cents in person, with lower rates on its $49-per-month-per-location Plus and $149-per-month-per-location Premium plans. PayPal's published rates vary by product: online card payments cost 2.99% + $0.49 through PayPal Checkout or 2.89% + $0.29 through Expanded Checkout. In-person card-present payments cost 2.29% + $0.09. On $10,000 a month in online sales at a $50 average ticket, Stripe costs $350, Square Free costs $390, and per-transaction fees take a larger share of revenue on smaller tickets.</p>
+</div>
+
+<p>Payment processing costs rise with sales volume and transaction count. At standard published rates, card processing usually combines a percentage of each sale with a fixed fee per transaction. In the $10,000 monthly-sales example below, the fees add up to hundreds of dollars. Compare processors using your average ticket size, transaction count, and mix of online and in-person sales.</p>
+
+<p>This post compares the published fee schedules of Stripe, Square, and PayPal, using only the figures each provider publishes on its own pricing page. All figures below were read from those pages on November 30, 2026. Fees change, so check the provider's page before you sign up. The worked example uses a stated monthly volume of $10,000 so you can follow the arithmetic and repeat it with your own numbers.</p>
+
+<p>The short answer: for online sales, Stripe's published rate is lower than Square Free's published rate. For in-person sales, Stripe's published percentage is slightly higher than Square Free's, at 2.7% against 2.6%, but its fixed fee is much lower, at 5 cents against 15 cents, so Stripe still comes out ahead at the volumes worked out below. Square's paid plans narrow or reverse that gap for in-person sales, but the monthly subscription has to be covered by the saving first. PayPal's published online card rate is the highest of the three: 2.99% + 49 cents through PayPal Checkout, or 2.89% + 29 cents through Expanded Checkout. In person, PayPal's card-present rate of 2.29% + 9 cents beats both Stripe and Square Free on percentage, with a fixed fee between Stripe's 5 cents and Square Free's 15 cents.</p>
+
+<h2>How a processing fee is built</h2>
+
+<p>Most card processing fees have two parts. The percentage part is a share of the sale amount. The fixed part is a flat amount charged on every transaction, whatever the sale amount. A fee quoted as 2.9% + 30 cents means a $100 sale costs $2.90 plus $0.30, a total of $3.20. A $10 sale costs $0.29 plus $0.30, a total of $0.59. The fixed fee is 3% of a $10 sale and only 0.3% of a $100 sale, which is why the average ticket size changes the ranking between processors.</p>
+
+<p>There are also fees that sit outside the per-transaction rate. Monthly plan fees, card reader hardware, dispute fees, and charges for extras such as invoicing or buy now, pay later can change the total. This post states each of those only where the provider's own pricing page gives a figure. Where the pricing page does not give a figure, this post says so instead of filling the gap from another source.</p>
+
+<p>One more point before the numbers: none of the three providers in this comparison charges a setup fee on the plans described here, according to the pages checked. Stripe states that its standard pricing has no setup fees, monthly fees, or hidden fees. Square Free is $0 per month per location. That does not mean the total cost is the same. It means the comparison turns on the per-transaction rates and, for Square, on whether a paid monthly plan earns its fee back.</p>
+
+<img src="https://images.pexels.com/photos/8834116/pexels-photo-8834116.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&auto=compress&cs=tinysrgb&w=1200" alt="A hand making a card payment at a payment terminal" style="max-width:100%;height:auto;">
+<p>Photo by Kampus Production on Pexels</p>
+
+<h2>Stripe: published rates</h2>
+
+<p><a href="https://stripe.com/pricing">Stripe's pricing page</a> lists 2.9% + 30 cents per successful transaction for domestic cards paid online. For international cards, Stripe adds 1.5%, and it adds 1% if currency conversion is required. Those additions apply on top of the base rate, so an international online card payment with currency conversion is priced at 2.9% + 1.5% + 1%, plus the 30-cent fixed fee.</p>
+
+<p>For in-person payments, <a href="https://stripe.com/pricing">Stripe's pricing page</a> lists 2.7% + 5 cents per successful transaction for domestic cards. The same 1.5% addition applies for international cards. Stripe also lists $0.10 per authorization for Tap to Pay and $0.05 per authorization for optional point-to-point encryption. Those are per-authorization charges, not per-transaction percentages, and they apply only where the feature is used.</p>
+
+<p>Stripe publishes a dispute fee of $15.00 for each dispute received. The page also lists a $15.00 fee for each dispute responded to manually and a $15.00 fee for each dispute appealed. The manual response fee is returned for disputes you win and kept for disputes you lose. The appeal fee is not returned even if you win. A dispute is the formal name for a chargeback, where a cardholder asks their bank to reverse a payment.</p>
+
+<p>Stripe also publishes rates for other ways of getting paid. ACH Direct Debit is priced at 0.8% per successful transaction, capped at $5. The frictionless bank payments the page describes — bank payments with the confirmation speed of cards — are priced separately at 2.6% + 30 cents per successful transaction. Buy now, pay later is listed at 5.99% + 30 cents per successful transaction for Klarna, with the 1.5% international and 1% currency-conversion additions shown under Link. Those rates matter if you offer installments, because the cost is roughly double the standard online card rate.</p>
+
+<p>Stripe's invoicing charge is relevant to this post's topic. The pricing page lists 0.4% on the transaction total for automatically generating an invoice after a one-time purchase, with a $2.00 cap per invoice. That is a separate charge from the card processing fee itself, and the cap means the invoicing charge stops rising once the invoice is large enough.</p>
+
+<p>For in-person hardware, Stripe lists the Reader M2 at $59.00, the Reader S710 at $299.00, the Reader S700 at $299.00, and the Reader T600 at $329.00. A card reader is a one-time purchase, not a monthly fee, but it is a real cost for a business that takes payments face to face and does not already own a reader. Stripe's standard plan itself has no monthly fee.</p>
+
+<h2>Square: published rates</h2>
+
+<p><a href="https://squareup.com/us/en/pricing">Square's pricing page</a> lists three paid tiers plus a free tier, and the processing rate depends on the tier. Square Free costs $0 per month per location. On that plan, tap, dip, or swipe payments in person are priced at 2.6% + 15 cents, and online payments are priced at 3.3% + 30 cents.</p>
+
+<p>Square Plus costs $49 per month per location. On that plan, in-person payments are priced at 2.5% + 15 cents and online payments at 2.9% + 30 cents. Square Premium costs $149 per month per location. On that plan, in-person payments are priced at 2.4% + 15 cents and online payments at 2.9% + 30 cents. The online rate is the same on Plus and Premium, so the Premium plan's lower rate applies only to in-person payments.</p>
+
+<p>Square also offers custom pricing under Square Pro for businesses that process over $250,000 per year. The pricing page does not publish a rate for that tier. It directs businesses at that volume to talk to the Square team about eligibility, hardware discounts, and onboarding support. A business below that volume cannot use the Pro rate in a comparison, because no published figure exists for it.</p>
+
+<p>Square's pricing page, as checked, does not state a dispute fee or a payout timing figure in the sections read. This post therefore states no Square dispute fee and no Square payout timing. That is not a claim that Square charges nothing for disputes or pays out on a particular schedule. It means the figure was not verified on the provider's own pricing page at the time of writing.</p>
+
+<h2>PayPal: published rates</h2>
+
+<p><a href="https://www.paypal.com/us/business/fees">PayPal's business pricing page</a> lists rates that vary by product and payment method. For online card payments, PayPal Checkout charges 2.99% + $0.49 per transaction, and Expanded Checkout charges 2.89% + $0.29, subject to application and approval. PayPal and Venmo payments cost 3.49% + $0.49, and Pay Later costs 4.99% + $0.49. In person, card-present and QR code payments cost 2.29% + $0.09, while keyed-in cards cost 3.49% + $0.09.</p>
+
+<p>PayPal's dispute fees are $15 for a standard dispute and $30 for a high-volume dispute on USD transactions, with a separate $20 chargeback fee for certain card transactions outside a buyer's PayPal account or guest checkout. International commercial transactions carry an additional 1.5%. PayPal's rates vary by product, so read the rate for the exact product you plan to use on <a href="https://www.paypal.com/us/business/fees">PayPal's business pricing page</a>, then run the same worked example below with that rate.</p>
+
+<img src="https://images.pexels.com/photos/8475156/pexels-photo-8475156.jpeg?auto=compress&cs=tinysrgb&h=650&w=940&auto=compress&cs=tinysrgb&w=1200" alt="A customer using a card for a contactless payment at a retail store" style="max-width:100%;height:auto;">
+<p>Photo by Kampus Production on Pexels</p>
+
+<div class="ocd19-chart ocd19-matrix" style="text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin:26px 0;">
+<p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#0f172a;line-height:1.35;">The published rates, side by side on the two lines that matter</p>
+<p style="margin:0 0 16px;font-size:12.5px;line-height:1.5;color:#64748b;">The percentage is the headline and the fixed fee is the cost. On a small ticket the second line decides the answer.</p>
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.4;">
+<thead><tr>
+<th style="width:31%;text-align:left;padding:8px 6px;background:#eef3ff;border:1px solid #dbe3f0;font-weight:700;color:#0f172a;">&nbsp;</th>
+<th style="text-align:left;padding:8px 6px;background:#eef3ff;border:1px solid #dbe3f0;font-weight:700;color:#0f172a;font-size:11.5px;">Stripe</th>
+<th style="text-align:left;padding:8px 6px;background:#eef3ff;border:1px solid #dbe3f0;font-weight:700;color:#0f172a;font-size:11.5px;">Square Free</th>
+<th style="text-align:left;padding:8px 6px;background:#eef3ff;border:1px solid #dbe3f0;font-weight:700;color:#0f172a;font-size:11.5px;">PayPal</th>
+</tr></thead><tbody>
+<tr>
+<td style="padding:8px 6px;border:1px solid #e6edf7;font-weight:700;color:#0f172a;background:#ffffff;">Online rate</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#ffffff;">2.9% + 30 cents</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#ffffff;">3.3% + 30 cents</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#ffffff;">2.99% + 49 cents</td>
+</tr>
+<tr>
+<td style="padding:8px 6px;border:1px solid #e6edf7;font-weight:700;color:#0f172a;background:#fbfdff;">In-person rate</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#fbfdff;">2.7% + 5 cents</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#fbfdff;">2.6% + 15 cents</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#fbfdff;">2.29% + 9 cents</td>
+</tr>
+<tr>
+<td style="padding:8px 6px;border:1px solid #e6edf7;font-weight:700;color:#0f172a;background:#ffffff;">Online fixed fee</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#ffffff;">30 cents</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#ffffff;">30 cents</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#ffffff;">49 cents</td>
+</tr>
+<tr>
+<td style="padding:8px 6px;border:1px solid #e6edf7;font-weight:700;color:#0f172a;background:#fbfdff;">Monthly fee</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#fbfdff;">None</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#fbfdff;">None</td>
+<td style="padding:8px 6px;border:1px solid #e6edf7;color:#334155;background:#fbfdff;">None</td>
+</tr>
+</tbody></table>
+<p style="margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#64748b;">Square Plus at $49 a month and Square Premium at $149 a month keep the same online rate and change the in-person one.</p>
+</div>
+
+<h2>Comparison table: published rates</h2>
+
+<p>The table below uses only figures verified on the providers' own pricing pages. Square figures are for the Square Free plan at $0 per month, with the Plus and Premium rates discussed in the text. Payout timing is not included as a figure for any provider, because it was not stated on the pricing pages checked.</p>
+
+<table style="width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.45;word-break:normal;overflow-wrap:break-word;">
+<tr><th>Provider</th><th>Online rate (domestic cards)</th><th>In-person rate (domestic cards)</th><th>Fixed fee</th><th>Payout timing</th></tr>
+<tr><td>Stripe</td><td>2.9% + 30 cents</td><td>2.7% + 5 cents</td><td>30 cents online; 5 cents in person</td><td>Not stated on the pricing page checked</td></tr>
+<tr><td>Square Free</td><td>3.3% + 30 cents</td><td>2.6% + 15 cents</td><td>30 cents online; 15 cents in person</td><td>Not stated on the pricing page checked</td></tr>
+<tr><td>Square Plus ($49/month)</td><td>2.9% + 30 cents</td><td>2.5% + 15 cents</td><td>30 cents online; 15 cents in person</td><td>Not stated on the pricing page checked</td></tr>
+<tr><td>Square Premium ($149/month)</td><td>2.9% + 30 cents</td><td>2.4% + 15 cents</td><td>30 cents online; 15 cents in person</td><td>Not stated on the pricing page checked</td></tr>
+<tr><td>PayPal</td><td>2.99% + 49 cents (Checkout); 2.89% + 29 cents (Expanded Checkout)</td><td>2.29% + 9 cents (card present / QR); 3.49% + 9 cents (keyed in)</td><td>49 cents online (Checkout); 9 cents in person (card present)</td><td>Not stated on the pricing page checked</td></tr>
+</table>
+
+<p>Read the table with the fixed fee in mind. Stripe and Square Free charge the same 30 cents per online transaction, so the online difference is entirely in the percentage: 2.9% against 3.3%. In person, Stripe's percentage is slightly higher, at 2.7% against Square Free's 2.6%, but its fixed fee is much lower, at 5 cents against 15 cents, a 10-cent difference on every single sale. Square Plus and Premium close the online percentage gap to Stripe's 2.9%, and Premium beats Stripe's in-person percentage at 2.4% against 2.7%, but both paid plans still charge 15 cents per in-person transaction against Stripe's 5 cents, and both add a monthly fee. PayPal's online card rate is the highest of the three, but its in-person card-present rate of 2.29% beats Stripe and Square Free on percentage.</p>
+
+<h2>Worked example: $10,000 a month at a $50 average ticket</h2>
+
+<p>Use a stated volume so the comparison is concrete. Assume $10,000 of card sales in a month, with an average ticket of $50. That is 200 transactions. All figures below are processing fees only, before any monthly plan fee, hardware cost, or dispute fee. The in-person Stripe figures use the base rate and exclude the additional $0.10 per-authorization Tap to Pay fee, which applies only where that feature is used.</p>
+
+<p>Online sales first. Stripe at 2.9% + 30 cents: the percentage part is $10,000 times 2.9%, which is $290. The fixed part is 200 transactions times $0.30, which is $60. The total is $350. Square Free at 3.3% + 30 cents: the percentage part is $10,000 times 3.3%, which is $330. The fixed part is again $60. The total is $390. The difference is $40 a month, or $480 over a year at the same volume.</p>
+
+<p>Square Plus online is 2.9% + 30 cents, the same processing rate as Stripe, so the processing total is also $350. Add the $49 monthly plan fee and the total cost is $399 a month. Square Premium online is also 2.9% + 30 cents, so processing is $350, and with the $149 monthly plan fee the total is $499 a month. On online-only volume at this size, neither paid Square plan saves money against Stripe or against Square Free, because the processing rate is no better than Stripe's and the monthly fee is added on top.</p>
+
+<p>In-person sales change the picture. Stripe at 2.7% + 5 cents: the percentage part is $10,000 times 2.7%, which is $270. The fixed part is 200 transactions times $0.05, which is $10. The total is $280. Square Free at 2.6% + 15 cents: the percentage part is $260, and the fixed part is 200 times $0.15, which is $30. The total is $290. Stripe costs $10 less a month in person at this volume, because its lower fixed fee outweighs Square Free's slightly lower percentage.</p>
+
+<p>Square Plus in person is 2.5% + 15 cents: the percentage part is $250, the fixed part is $30, and processing totals $280, the same as Stripe. Add the $49 plan fee and the total is $329. Square Premium in person is 2.4% + 15 cents: the percentage part is $240, the fixed part is $30, and processing totals $270. Add the $149 plan fee and the total is $419. At $10,000 a month, the paid plans do not pay for themselves on processing savings alone. The saving against Square Free in person is $10 a month on Plus and $20 a month on Premium, against plan fees of $49 and $149.</p>
+
+<p>The break-even point is worth working out before paying for a plan. Square Plus saves 0.4 percentage points online against Square Free (3.3% down to 2.9%) with no change in the fixed fee. On online volume, the monthly saving is 0.4% of online sales. To cover a $49 plan fee on online sales alone, online volume has to reach $49 divided by 0.004, which is $12,250 a month. Below that volume, Plus costs more than Free for online sales. The same arithmetic applies to Premium, where the online saving against Free is also 0.4 percentage points, so $149 divided by 0.004 gives $37,250 a month of online volume to break even on processing alone. A paid plan can still be worth it for its other features, such as loyalty tools, marketing, or staff management, but the processing saving by itself does not cover the fee at modest volume.</p>
+
+<div class="ocd19-cta" style="text-align:left;background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#ffffff;border-radius:14px;padding:24px;box-shadow:0 10px 25px rgba(15,23,42,0.18);margin:28px 0;">
+<p style="margin:0 0 12px;"><span style="display:inline-block;background:#38bdf8;color:#0f172a;font-size:11px;font-weight:700;letter-spacing:0.06em;padding:5px 12px;border-radius:999px;">&#9889; INTERACTIVE CALCULATOR &middot; FREE</span></p>
+<p style="margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.32;color:#ffffff;">What do these four rates cost at your own volume?</p>
+<p style="margin:0 0 18px;font-size:14px;line-height:1.55;color:#cbd5e1;">Enter monthly card volume and average ticket. The calculator prices Stripe and Square's three plans and the in-person mix, and shows where a $49 plan fee stops paying for itself.</p>
+<p style="margin:0;"><a href="https://nydds.github.io/smb-tools/stripe-vs-square.html" rel="noopener noreferrer" target="_blank" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:700;background:#f97316;color:#ffffff;border-radius:10px;box-shadow:0 4px 14px rgba(249,115,22,0.45);text-decoration:none;">Open the Stripe vs Square calculator &rarr;</a></p>
+</div>
+
+<h2>When the ticket is small, the fixed fee decides</h2>
+
+<p>Repeat the example with a $10 average ticket. The same $10,000 a month is now 1,000 transactions. Stripe online charges $290 in percentage fees plus 1,000 times $0.30, which is $300, for a total of $590. Square Free online charges $330 plus $300, for a total of $630. In person, Stripe charges $270 plus 1,000 times $0.05, which is $50, for a total of $320. Square Free in person charges $260 plus 1,000 times $0.15, which is $150, for a total of $410.</p>
+
+<p>The gap widens sharply. In person at a $10 ticket, Stripe costs $90 less a month than Square Free, against $10 less at a $50 ticket. The reason is the fixed fee: 15 cents against 5 cents, multiplied by 1,000 transactions. A coffee shop, food truck, or retail counter with many small sales should weigh the fixed fee as heavily as the percentage. A business with large tickets, such as a contractor or a service firm billing $500 at a time, will find the fixed fee almost irrelevant and the percentage decisive.</p>
+
+<p>International cards add another layer. Stripe adds 1.5% for international cards on top of the base rate, plus 1% if currency conversion is required. On $1,000 of international online sales, that is $15 plus $10 in added percentage fees, before the base rate and fixed fee. If a material share of your customers pay with cards issued outside the United States, ask each provider for its international rate in writing and run the example with your own mix of domestic and international sales. Square's pricing page, as checked, does not state an international addition in the sections read, so no Square international figure is stated here.</p>
+
+<div class="ocd19-chart" style="text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin:26px 0;">
+<p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#0f172a;line-height:1.35;">Monthly cost on $10,000 of online card sales, $50 average ticket</p>
+<p style="margin:0 0 16px;font-size:12.5px;line-height:1.5;color:#64748b;">200 transactions. Processing only, before hardware and disputes. The two paid Square plans add their subscription on top of the same processing rate.</p>
+<div style="margin:0 0 11px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:#334155;line-height:1.35;margin:0 0 4px;"><span style="flex:1 1 auto;">Square Premium, $149 plan</span><span style="flex:0 0 auto;font-weight:700;color:#0f172a;white-space:nowrap;">$499</span></div>
+<div style="background:#e8eefc;border-radius:4px;height:14px;overflow:hidden;"><div style="width:100.0%;height:14px;background:#b91c1c;border-radius:4px;"></div></div>
+</div>
+<div style="margin:0 0 11px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:#334155;line-height:1.35;margin:0 0 4px;"><span style="flex:1 1 auto;">Square Plus, $49 plan</span><span style="flex:0 0 auto;font-weight:700;color:#0f172a;white-space:nowrap;">$399</span></div>
+<div style="background:#e8eefc;border-radius:4px;height:14px;overflow:hidden;"><div style="width:80.0%;height:14px;background:#f59e0b;border-radius:4px;"></div></div>
+</div>
+<div style="margin:0 0 11px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:#334155;line-height:1.35;margin:0 0 4px;"><span style="flex:1 1 auto;">PayPal Checkout, 2.99% + 49 cents</span><span style="flex:0 0 auto;font-weight:700;color:#0f172a;white-space:nowrap;">$397</span></div>
+<div style="background:#e8eefc;border-radius:4px;height:14px;overflow:hidden;"><div style="width:79.6%;height:14px;background:#4a7fd4;border-radius:4px;"></div></div>
+</div>
+<div style="margin:0 0 11px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:#334155;line-height:1.35;margin:0 0 4px;"><span style="flex:1 1 auto;">Square Free, 3.3% + 30 cents</span><span style="flex:0 0 auto;font-weight:700;color:#0f172a;white-space:nowrap;">$390</span></div>
+<div style="background:#e8eefc;border-radius:4px;height:14px;overflow:hidden;"><div style="width:78.2%;height:14px;background:#8ab4f8;border-radius:4px;"></div></div>
+</div>
+<div style="margin:0 0 11px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:#334155;line-height:1.35;margin:0 0 4px;"><span style="flex:1 1 auto;">Stripe, 2.9% + 30 cents</span><span style="flex:0 0 auto;font-weight:700;color:#0f172a;white-space:nowrap;">$350</span></div>
+<div style="background:#e8eefc;border-radius:4px;height:14px;overflow:hidden;"><div style="width:70.1%;height:14px;background:#1d715a;border-radius:4px;"></div></div>
+</div>
+<p style="margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#64748b;">Source: each provider's published rate applied to 200 transactions. In person the order flips: Stripe's 5-cent fixed fee beats Square's 15 cents at this volume.</p>
+</div>
+
+<h2>Invoicing, disputes, and the costs around the rate</h2>
+
+<p>Processing fees are the main cost, but they are not the only cost. Invoicing is one of the extras that shows up in real use. Under Stripe's Invoicing Starter plan, the charge is 0.4% per paid one-time invoice, with card processing fees additional. The $2.00 cap listed on the pricing page applies to post-payment invoices for one-time Checkout or Payment Links purchases, not to the Invoicing Starter charge. On a $100 invoice, the invoicing charge is $0.40 plus processing fees. On a $1,000 invoice, it is $4.00 plus processing fees, with no cap. If you send many invoices, add that charge to the card fee when you compare providers, and check what the other providers charge for the same feature on their own pages.</p>
+
+<p>Disputes are the other cost that can surprise a small business. Stripe publishes a $15.00 fee per dispute received, and the same amount for a manual response and for an appeal, with the return rules described above. A single dispute on a $50 sale costs $15 in fees plus the reversed sale amount if the dispute is lost. Keeping clear records, using clear billing descriptors, and responding to disputes with evidence are practical steps that cost nothing and reduce this risk. PayPal's dispute fees are $15 standard and $30 high-volume on USD transactions, with a separate $20 chargeback fee for certain card transactions. No dispute fee is stated here for Square, because none was verified on its pricing page at the time of writing.</p>
+
+<p>Hardware is a one-time cost for in-person sales. Stripe's readers are listed at $59.00 to $329.00 depending on the model. Square sells its own readers and registers separately, and the price depends on the model. Before buying hardware for either system, check that the reader works with the plan you intend to use and that you have counted its cost in the first month, not spread silently across the year.</p>
+
+<div class="ocd19-chart ocd19-flow" style="text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin:26px 0;">
+<p style="margin:0 0 4px;font-size:15px;font-weight:700;color:#0f172a;line-height:1.35;">How to choose on your own mix, in four steps</p>
+<p style="margin:0 0 16px;font-size:12.5px;line-height:1.5;color:#64748b;">The rate table cannot answer the question alone, because the answer depends on ticket size and on how much of the volume is in person.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;">
+<div style="flex:1 1 150px;min-width:0;background:#ffffff;border:1px solid #dbe3f0;border-radius:10px;padding:12px 12px 14px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#1d4ed8;margin:0 0 4px;">Step 1</div>
+<div style="font-size:13px;font-weight:700;color:#0f172a;line-height:1.3;margin:0 0 4px;">Split volume by channel</div>
+<div style="font-size:11.5px;color:#334155;line-height:1.45;">Online and in person are priced on different lines</div>
+</div>
+<div style="flex:0 0 auto;align-self:center;color:#94a3b8;font-size:15px;line-height:1;color:#cbd5e1;">&rarr;</div>
+<div style="flex:1 1 150px;min-width:0;background:#ffffff;border:1px solid #dbe3f0;border-radius:10px;padding:12px 12px 14px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#1d4ed8;margin:0 0 4px;">Step 2</div>
+<div style="font-size:13px;font-weight:700;color:#0f172a;line-height:1.3;margin:0 0 4px;">Compute the fixed-fee drag</div>
+<div style="font-size:11.5px;color:#334155;line-height:1.45;">A 30 cent fee is 6 percent of a $5 ticket and 0.6 percent of a $50 ticket, which is the whole of the second line</div>
+</div>
+<div style="flex:0 0 auto;align-self:center;color:#94a3b8;font-size:15px;line-height:1;color:#cbd5e1;">&rarr;</div>
+<div style="flex:1 1 150px;min-width:0;background:#ffffff;border:1px solid #dbe3f0;border-radius:10px;padding:12px 12px 14px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#1d4ed8;margin:0 0 4px;">Step 3</div>
+<div style="font-size:13px;font-weight:700;color:#0f172a;line-height:1.3;margin:0 0 4px;">Add the subscription</div>
+<div style="font-size:11.5px;color:#334155;line-height:1.45;">A $49 monthly fee is $588 a year before any transaction</div>
+</div>
+<div style="flex:0 0 auto;align-self:center;color:#94a3b8;font-size:15px;line-height:1;color:#cbd5e1;">&rarr;</div>
+<div style="flex:1 1 150px;min-width:0;background:#ffffff;border:1px solid #dbe3f0;border-radius:10px;padding:12px 12px 14px;">
+<div style="font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#1d4ed8;margin:0 0 4px;">Step 4</div>
+<div style="font-size:13px;font-weight:700;color:#0f172a;line-height:1.3;margin:0 0 4px;">Price the exceptions</div>
+<div style="font-size:11.5px;color:#334155;line-height:1.45;">Disputes, invoicing and payout timing are outside the rate</div>
+</div>
+</div>
+<p style="margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#64748b;">At a $50 average ticket the percentage dominates; below $10 the fixed fee does.</p>
+</div>
+
+<h2>How to choose for your own mix</h2>
+
+<p>Start with your own numbers, not with the advertised rate. Take last month's card sales, split them into online and in-person, and note the average ticket and the number of transactions. Run the two-part calculation for each provider: monthly volume times the percentage, plus transaction count times the fixed fee, plus any monthly plan fee. That gives a monthly total you can compare directly, and it will usually give a different answer from comparing the percentages alone.</p>
+
+<p>A mostly online business with domestic customers and a $50 average ticket pays less on Stripe's published rate than on Square Free's, by $40 a month at $10,000 of volume. A mostly in-person business at the same volume pays slightly less on Stripe than on Square Free, and the advantage grows as tickets get smaller or transaction counts rise. A business already paying for Square Plus or Premium for its point-of-sale features, loyalty program, or staff tools should compare the full bundle, not the processing rate alone, because the plan fee buys features beyond cheaper processing.</p>
+
+<p>Do not switch providers on the rate alone if switching means new hardware, retraining staff, rebuilding an online store, or moving customer records. Those switching costs are real, and they can exceed a year of processing savings at small volume. A $40 monthly saving is $480 a year. If switching costs two days of staff time and $300 in new hardware, the payback period is more than a year. Run that comparison too, and keep the provider you have if the saving does not clear the switching cost in a reasonable time.</p>
+
+<p>Processing fees also interact with the rest of the business's costs. The fees are generally a deductible business expense, but this post is general information, not tax advice, and the tax treatment depends on your situation. For the tax side of running a small business, see the Ops Cost Desk posts on <a href="https://macroeconomicsus.blogspot.com/2026/11/self-employment-tax-at-30k-60k-and-100k.html">self-employment tax at $30,000, $60,000, and $100,000</a> and on the <a href="https://macroeconomicsus.blogspot.com/2026/11/q4-estimated-tax-january-15-2027-safe.html">Q4 estimated tax deadline of January 15, 2027 and the safe harbor rules</a>. Setting up the business itself has its own costs, covered in <a href="https://macroeconomicsus.blogspot.com/2026/11/what-llc-costs-in-10-states-fees-dates.html">what an LLC costs in 10 states</a>, and the return on idle cash while fees are being paid is covered in <a href="https://macroeconomicsus.blogspot.com/2026/11/fed-savings-how-december-rate-decision.html">how the December rate decision moves savings APY</a>.</p>
+
+<h2>Calculator note</h2>
+
+<p>There is no payment-processing cost calculator on <a href="https://nydds.github.io/smartcalc/en/">SmartCalc</a> at the time of writing. The SmartCalc index lists calculators covering self-employment tax, the January 15 estimated tax deadline, S-corp breakeven, state LLC fees, New York LLC publication cost, business checking yield, loan rate comparison, and savings APY comparison. None of them estimates card processing fees. The worked example in this post is the tool to use instead: monthly volume times the percentage, plus transaction count times the fixed fee, plus any monthly plan fee.</p>
+
+<h2>FAQ</h2>
+
+<h3>Which is cheaper for online sales, Stripe or Square?</h3>
+<p>On the published rates checked, Stripe is cheaper for online sales on the Free comparison. Stripe charges 2.9% + 30 cents per online domestic card transaction. Square Free charges 3.3% + 30 cents. On $10,000 of online sales at a $50 average ticket, that is $350 for Stripe and $390 for Square Free. Square Plus and Premium both charge 2.9% + 30 cents online, matching Stripe on processing, but add $49 or $149 per month in plan fees.</p>
+
+<h3>Which is cheaper for in-person sales?</h3>
+<p>At a $50 average ticket on $10,000 a month, Stripe costs $280 in person and Square Free costs $290, so Stripe is cheaper by $10 a month. The gap grows with smaller tickets because Stripe's in-person fixed fee is 5 cents against Square's 15 cents. At a $10 average ticket on the same $10,000 volume, Stripe costs $320 in person and Square Free costs $410. Square Premium has a lower in-person percentage at 2.4%, but its $149 monthly fee is larger than the processing saving at this volume.</p>
+
+<h3>What does PayPal charge for merchant payments?</h3>
+<p>PayPal's published rates vary by product. Online card payments cost 2.99% + $0.49 through PayPal Checkout, or 2.89% + $0.29 through Expanded Checkout (subject to application and approval). PayPal and Venmo payments cost 3.49% + $0.49, and Pay Later costs 4.99% + $0.49. In person, card-present and QR code payments cost 2.29% + $0.09, and keyed-in cards cost 3.49% + $0.09. Disputes cost $15 standard or $30 high-volume on USD transactions. Check <a href="https://www.paypal.com/us/business/fees">PayPal's business pricing page</a> for the rate on the exact product you plan to use.</p>
+
+<h3>Do I need a paid plan to get lower processing rates?</h3>
+<p>No. Stripe's standard plan has no monthly fee at the rates stated here, and Square Free has no monthly fee. Square's lower rates require the $49-per-month Plus plan or the $149-per-month Premium plan. At $10,000 a month, the processing saving from those plans does not cover the plan fee on its own. Plus breaks even on online volume at $12,250 a month, based on a 0.4 percentage point saving against Square Free. A paid plan can still be worth it for its other features, but the processing saving alone is not enough at modest volume.</p>
+
+<h3>How do I estimate my own monthly processing cost?</h3>
+<p>Take last month's card volume and transaction count, split online from in person. For each part, multiply the volume by the provider's percentage rate, then add the transaction count multiplied by the fixed fee, then add any monthly plan fee. That total is the monthly processing cost for that provider. Repeat the calculation for each provider with your own mix, and compare the totals rather than the headline percentages.</p>
+
+<div class="ocd19-author" style="border-top:1px solid #e2e8f0;margin:30px 0 10px;padding-top:16px;"><p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;"><strong style="color:#0f172a;">About the author:</strong> Daniel Kim writes Ops Cost Desk, which prices the fees, filings and tax dates that decide what a small US business actually keeps. Every rate and threshold in this post was read on the government page linked beside it, and each dollar figure is arithmetic shown in full so you can check it.</p></div>
+<p>This post is general information, not tax advice, and fees change — check the provider's page before you choose or switch.</p>
+<h2>Sources</h2><ul><li><a href="https://stripe.com/pricing">Stripe, Pricing and fees</a>: 2.9% + 30 cents online, 2.7% + 5 cents in person, and the additional-fee list.</li><li><a href="https://squareup.com/us/en/pricing">Square, Processing fees and plans</a>: 3.3% + 30 cents online, 2.6% + 15 cents in person, and the Plus and Premium rates.</li><li><a href="https://www.paypal.com/us/business/fees">PayPal, business fees</a>: 2.99% + 49 cents through Checkout and 2.89% + 29 cents through Expanded Checkout.</li></ul>
+<p>Last reviewed: December 1, 2026. Sources for this article were read on December 1, 2026.</p>
