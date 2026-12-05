@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>probe</title>
+<style>body{font:13px/1.5 monospace;margin:0} iframe{width:390px;height:800px;border:1px solid #ccc;display:block} .col{display:inline-block;vertical-align:top;margin:4px}</style>
+</head>
+<body>
+<pre id="out">loading…</pre>
+<div class="col"><iframe id="f1" src="/smb-tools/creators/?probe=1" title="creators"></iframe></div>
+<div class="col"><iframe id="f2" src="/smb-tools/creators/reddit-map/?probe=1" title="map"></iframe></div>
+<div class="col"><iframe id="f3" src="/smb-tools/creators/link-hub/?probe=1" title="hub"></iframe></div>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var lines = [];
+  function check(id, label) {
+    var f = document.getElementById(id);
+    try {
+      var d = f.contentDocument;
+      var w = d.documentElement.clientWidth;
+      var sw = d.documentElement.scrollWidth;
+      var bad = [];
+      var all = d.querySelectorAll('body *');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && r.right > w + 1.5) {
+          bad.push((el.tagName.toLowerCase()) + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').join('.') : '') + ' right=' + Math.round(r.right));
+          if (bad.length > 6) break;
+        }
+      }
+      lines.push(label + ': viewport=' + w + ' scrollWidth=' + sw + ' overflow=' + (sw - w) + ' offscreen=' + bad.length);
+      bad.forEach(function (b) { lines.push('   ' + b); });
+      // widget sanity
+      var t = d.body.innerText;
+      lines.push('   hasFreeCheck=' + /free 3-subreddit safety check|Free link setup audit/i.test(t) + ' hasPricing=' + /After you see it work/.test(t) + ' priceAboveFold=' + /Above/i.test(''));
+    } catch (e) { lines.push(label + ': ERROR ' + e.message); }
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      check('f1', 'creators/');
+      check('f2', 'creators/reddit-map/');
+      check('f3', 'creators/link-hub/');
+      out.textContent = 'PROBE_DONE\n' + lines.join('\n');
+    }, 2500);
+  });
+})();
+</script>
+</body>
+</html>
