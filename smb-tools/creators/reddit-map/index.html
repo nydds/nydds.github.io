@@ -132,11 +132,18 @@
     <textarea id="scOut" readonly aria-label="Message to send"></textarea>
     <div class="toolbar">
       <button class="btn" type="button" id="scCopy">Copy message</button>
-      <a class="btn ghost" id="scMail" href="mailto:junnjeffnyc@gmail.com">Email it</a>
+      <a class="btn ghost" id="scMail" href="mailto:caremyshop.team@gmail.com">Email it</a>
       <a class="btn ghost" href="https://www.reddit.com/chat/" target="_blank" rel="noopener">Reddit chat</a>
       <span class="okline" id="scNote"></span>
     </div>
     <p class="note" style="margin-top:10px">Nothing you type leaves this browser until you press Email or paste it into chat. Reddit chat can't be pre-filled — copy the message and paste it there. Prefer email? The address is already in the link.</p>
+  </div>
+
+  <div class="tools" style="background:#eff6ff;border-color:#c7d7f0">
+    <h2 style="border:0;margin:0 0 6px;padding:0;font-size:18px">Before you post: a photo can give away your address</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px">Phone photos carry GPS coordinates, the camera model and the exact time they were taken. The metadata cleaner on the main page re-encodes the picture in your browser — nothing is uploaded, nothing is stored — and drops all of it, with an optional watermark.</p>
+    <p style="margin:0"><a class="cta" href="../#privacy" style="background:#2563eb;color:#fff!important;padding:9px 15px;font-size:13.5px">Clean a photo before posting</a>
+      <a class="cta secondary" href="../#dmca" style="padding:9px 15px;font-size:13.5px">Build a takedown notice</a></p>
   </div>
 
   <h2 id="verified">What these subs actually say — read 2026-12-05</h2>
@@ -149,12 +156,12 @@
       <tbody>
         <tr>
           <td><a href="https://old.reddit.com/r/CreatorsAdvice/about/rules" target="_blank" rel="noopener">r/CreatorsAdvice</a></td>
-          <td>10 rules. "No advertising"; "No networking"; rule 8 is titled "No 'agencies' or 'managers' welcome" — this is for on-camera NSFW creators only, anyone promoting a service is out.</td>
+          <td>10 rules. "No advertising"; "No networking"; rule 8 is titled "No 'agencies' or 'managers' welcome" — the sub is for working creators only, so anyone offering a service is out.</td>
           <td class="ctr">No</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
         </tr>
         <tr>
           <td><a href="https://old.reddit.com/r/OnlyFansAdvice/about/rules" target="_blank" rel="noopener">r/OnlyFansAdvice</a></td>
-          <td>9 rules. "No advertising or networking" — not your own page, not anyone's service, app, product, website or social; "NSFW creators only".</td>
+          <td>9 rules. "No advertising or networking" — not your own page, not anyone's service, app, product, website or social; creators of that platform only.</td>
           <td class="ctr">No</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
         </tr>
         <tr>
@@ -189,7 +196,7 @@
         </tr>
         <tr>
           <td><a href="https://old.reddit.com/r/SmallYoutubers/about/rules" target="_blank" rel="noopener">r/SmallYoutubers</a></td>
-          <td>11 rules. Rule 1 states the gate outright: 20 karma and 3 days of account age to post. Self-promotion not allowed, "including advertising paid services"; no AI content; no NSFW.</td>
+          <td>11 rules. Rule 1 states the gate outright: 20 karma and 3 days of account age to post. Self-promotion not allowed, "including advertising paid services"; no AI content; general-audience content only.</td>
           <td class="ctr">No</td><td class="ctr">—</td><td><strong>20 karma + 3 days</strong></td><td class="ctr">12-05</td>
         </tr>
         <tr>
@@ -299,7 +306,7 @@
     <ul class="chk" id="chkList">
       <li><input type="checkbox" id="c1"><label for="c1">The sub's rules were read this month, not remembered from last year<small>Rules change; the sidebar is the version that counts.</small></label></li>
       <li><input type="checkbox" id="c2"><label for="c2">The post is not a duplicate file already sent to another sub this week<small>Also check the crop, not just the file name.</small></label></li>
-      <li><input type="checkbox" id="c3"><label for="c3">No link in the title or body unless this sub explicitly allows it<small>Profile-only links are the safer default.</small></label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">No link in the title or body unless this sub clearly allows it<small>Profile-only links are the safer default.</small></label></li>
       <li><input type="checkbox" id="c4"><label for="c4">Title follows the sub's required format and contains no promo wording<small>"[OC]" / flair / size tags live here.</small></label></li>
       <li><input type="checkbox" id="c5"><label for="c5">Posted at the sub's allowed time, not in the middle of a promo window<small>Some subs are promo-free except on set days.</small></label></li>
       <li><input type="checkbox" id="c6"><label for="c6">Under the daily limit for number of subs today<small>Low-karma accounts get filtered above roughly 8–10 subs a day.</small></label></li>
@@ -377,28 +384,29 @@
     <dd>Every row carries the date it was read. The monthly re-check re-reads each page and flags the rows that moved; without it, a six-month-old sheet should be treated as a starting point, not a rulebook.</dd>
     <dt>Do you need my Reddit login?</dt>
     <dd>No. Everything here is built from public pages. I never ask for a login, and I don't post for you.</dd>
-    <dt>Is this only for adult creators?</dt>
-    <dd>No. The set above deliberately mixes both — advice subs that ban promotion, promo subs with hard daily limits, and mainstream creator subs where links live in megathreads only. The same sheet works for art, cosplay, fitness, music, YouTube.</dd>
+    <dt>Is this only for one kind of creator?</dt>
+    <dd>No. The set above deliberately mixes both — advice subs that ban promotion, promo subs with hard daily limits, and mainstream creator subs where links live in megathreads only. The same sheet works for art, cosplay, fitness, music, YouTube, streaming.</dd>
   </dl>
 
   <h2>After you see it work — optional setup</h2>
   <p class="note">The free 3-sub check comes first. Nothing below is charged before you've seen a page from me.</p>
   <table>
-    <thead><tr><th>Item</th><th class="num">Price</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Step</th><th class="num">Price</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Reddit Safety Map — snapshot</td><td class="num">$79</td><td>One-time. Your subs, each row dated with its source.</td></tr>
-      <tr><td>Snapshot + monthly re-check</td><td class="num">$29/mo</td><td>Re-reads each month and flags the rows that changed. Cancel anytime.</td></tr>
-      <tr><td>As part of the partner plan</td><td class="num">$48/mo</td><td>Re-check plus the managed link bridge, income ledger and weekly market brief.</td></tr>
+      <tr><td>Free pilot — your 3 subs, read and dated</td><td class="num">$0</td><td>One page, yours to keep, no card and no signup.</td></tr>
+      <tr><td>Single Subreddit Map</td><td class="num">$79</td><td>One-time. Your subs, every row dated with its source. The map on its own.</td></tr>
+      <tr><td>Full setup</td><td class="num">$149</td><td>One-time. The map, the link page on your own domain with a backup, the posting log and the tax shield configured.</td></tr>
+      <tr><td>All-in-one partner plan</td><td class="num">$39/mo</td><td>Monthly re-read of your subs, domains checked, books current, weekly brief. Cancel anytime.</td></tr>
     </tbody>
   </table>
-  <p class="hint">Payment by PayPal, after scope is agreed. No percentage of your revenue — it's a flat page.</p>
+  <p class="hint">Payment by PayPal Business invoice from NYDDS Digital, after scope is agreed. Flat fees — never a percentage of your revenue, and no card details on this site.</p>
 
   <div class="cta-box" id="order">
     <h2>Want the map filled in for your subs?</h2>
     <p>Send the three subs you post in most — the builder at the top of this page writes the message for you. The first thing back is free: those rows, read and dated, so you can see the level of detail before you decide.</p>
     <p><a class="cta" href="#safety-check">Use the free check</a>
-       <a class="cta secondary" href="mailto:junnjeffnyc@gmail.com?subject=Reddit%20Safety%20Map%20%E2%80%94%20three%20subs">Email three subs</a></p>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do pay for a build, put your Reddit handle and two subs in the PayPal note and the intake questions arrive within one business day.</p>
+       <a class="cta secondary" href="mailto:caremyshop.team@gmail.com?subject=Reddit%20Safety%20Map%20—%20three%20subs">Email three subs</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do go ahead with a build, NYDDS Digital sends the PayPal Business invoice and the intake questions arrive within one business day.</p>
   </div>
 
   <div class="foot">
@@ -459,7 +467,7 @@
     var m = buildMessage();
     sc.out.value = m.text;
     var subject = 'Free 3-subreddit safety check' + (m.count ? ' \u2014 ' + m.count + ' sub' + (m.count === 1 ? '' : 's') : '');
-    sc.mail.href = 'mailto:junnjeffnyc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(m.text);
+    sc.mail.href = 'mailto:caremyshop.team@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(m.text);
     if (announce === true) {
       sc.note.textContent = m.count ? 'Message ready.' : '';
     } else {
@@ -541,7 +549,7 @@
   /* ---------- 2. subreddit rule sheet ---------- */
   var SUB_SAMPLE = [
     { name: 'r/CreatorsAdvice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No advertising, no networking; agencies banned · read 12-05' },
-    { name: 'r/OnlyFansAdvice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No advertising or networking; NSFW creators only · read 12-05' },
+    { name: 'r/OnlyFansAdvice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No advertising or networking; that platform only · read 12-05' },
     { name: 'r/Fansly_Advice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No self-promo/links; no promotional profiles · read 12-05' },
     { name: 'r/OnlyFans101', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'comments only', day: '1 per 24h', notes: 'Own OF only; OF link as a comment · read 12-05' },
     { name: 'r/promoteonlyfans', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'comments only', day: '1 per 24h', notes: 'Same rules as OnlyFans101 · read 12-05' },

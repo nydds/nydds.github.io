@@ -5,13 +5,13 @@
 <link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creator safety net &amp; business partner — 0% revenue share, free pilot first</title>
-<meta name="description" content="A quiet tech safety net for creators: your own link page and backup domain, the Reddit rules of the subs you actually post in (read and dated), a creator income and expense ledger, and a weekly market brief. 0% revenue share, free one-page pilot first.">
+<title>Creator Shield — the back office for an independent creator business</title>
+<meta name="description" content="A quiet technical safety net for independent creators: a link page and backup domain you own, the Reddit rules of the subs you post in (read and dated), a tax set-aside calculator, a browser-only photo metadata cleaner, a DMCA notice builder and a business checklist. Free pilot first, 0% of your revenue.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://nydds.github.io/smb-tools/creators/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Creator safety net &amp; business partner — 0% revenue share">
-<meta property="og:description" content="Keep your traffic alive when a platform nukes a link, keep your books straight, and keep an eye on what competitors changed. Free pilot first, 0% of your revenue.">
+<meta property="og:title" content="Creator Shield — the back office for an independent creator business">
+<meta property="og:description" content="Keep your traffic alive when a platform nukes a link, keep your numbers straight, and keep your files clean. Free pilot first, 0% of your revenue.">
 <meta property="og:url" content="https://nydds.github.io/smb-tools/creators/">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -33,10 +33,6 @@
   .pieces .tile ul { margin: 0 0 12px; padding-left: 18px; font-size: 13.5px; color: #334155; }
   .pieces .tile li { margin: 4px 0; }
   .pieces .tile a.tlink { margin-top: auto; font-weight: 700; font-size: 14px; text-decoration: none; }
-  .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .who > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 14px 16px; }
-  .who h3 { margin: 0 0 6px; font-size: 16px; }
-  .who ul { margin: 0; padding-left: 18px; font-size: 14px; color: #334155; }
   .steps3 { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; }
   .steps3 li { position: relative; padding-left: 44px; margin: 14px 0; }
   .steps3 li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
@@ -46,68 +42,349 @@
   .contact p { color: #c3cfe2; }
   .contact a { color: #fbbf24; }
   .contact .cta { background: #fbbf24; color: #111827 !important; }
-  /* ledger widget */
-  .ledger { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px; margin: 16px 0; }
-  .ledger h2 { margin-top: 0; border: 0; padding: 0; }
-  .lgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+
+  /* ---- shield tabs ---- */
+  .shield { background: #fff; border: 1px solid #dbe4f0; border-radius: 18px; padding: 16px; margin: 16px 0; }
+  .shield > h2 { margin-top: 0; border: 0; padding: 0; }
+  .tabstrip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; border-bottom: 1px solid #e2e8f0; -webkit-overflow-scrolling: touch; }
+  .tabbtn { flex: 0 0 auto; font: inherit; font-size: 13.5px; font-weight: 800; color: #1d4ed8; background: #f8fafc; border: 1.5px solid #c7d7f0; border-radius: 999px; padding: 9px 15px; cursor: pointer; white-space: nowrap; }
+  .tabbtn:hover { border-color: #2563eb; }
+  .tabbtn[aria-selected="true"] { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .tabbtn .n { display: inline-block; font-size: 11px; font-weight: 800; background: #e0e7ff; color: #1d4ed8; border-radius: 999px; padding: 1px 7px; margin-right: 6px; }
+  .tabbtn[aria-selected="true"] .n { background: #fff; }
+  .panel[hidden] { display: none; }
+  .panel { padding-top: 14px; }
+  .panel h3 { margin-top: 0; }
+  .panel .lede { font-size: 14.5px; color: #475569; margin: 0 0 12px; }
+
+  /* ---- tax shield ---- */
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
   .lbox { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
-  .lbox h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
+  .lbox h4 { margin: 0 0 8px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
   .lrow { display: grid; grid-template-columns: 1fr 92px; gap: 6px; align-items: center; margin: 5px 0; }
   .lrow span { font-size: 13px; color: #334155; }
   .lrow input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; text-align: right; background: #fff; }
   .lrow input[type="text"] { text-align: left; }
-  .rate { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
-  .rate label { margin: 0; font-size: 13px; }
-  .rate input { width: 84px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; text-align: right; }
-  .out { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .exrow { display: grid; grid-template-columns: 20px 1fr 74px 58px; gap: 6px; align-items: center; margin: 5px 0; }
+  .exrow input[type="checkbox"] { width: 17px; height: 17px; margin: 0; }
+  .exrow span { font-size: 13px; color: #334155; }
+  .exrow input[type="number"] { width: 100%; padding: 6px 7px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; text-align: right; background: #fff; }
+  .exrow.off span, .exrow.off input[type="number"] { opacity: .45; }
+  .exrow.head { margin: 0 0 2px; }
+  .exrow.head span { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: #94a3b8; }
+  .exrow.head span.pct { text-align: right; }
+  .caphint { font-size: 11.5px; color: #64748b; margin: 6px 0 0; }
+  .fields3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px; margin-top: 12px; }
+  .fields3 label { margin: 0; font-size: 12px; color: #334155; }
+  .fields3 input, .fields3 select { margin-top: 3px; padding: 8px 9px; font-size: 14px; }
+  .out { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  @media (min-width: 700px) { .out { grid-template-columns: repeat(4, 1fr); } }
   .out .k { background: #eff6ff; border: 1px solid #c2d4ef; border-radius: 12px; padding: 10px 12px; }
-  .out .k small { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #1d4ed8; }
-  .out .k b { display: block; font-size: 19px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .out .k small { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #1d4ed8; }
+  .out .k b { display: block; font-size: 18px; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .out .k.set { background: #fffbeb; border-color: #fcd34d; }
   .out .k.set small { color: #92400e; }
-  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 12px 0 4px; background: #e2e8f0; }
-  .bar i { display: block; height: 100%; }
-  .bar .inc { background: #2563eb; }
-  .bar .exp { background: #f59e0b; }
-  .bar .tax { background: #b45309; }
-  .legend2 { font-size: 12px; color: #64748b; margin: 0; }
-  .legend2 b { font-weight: 700; }
-  .bench { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 14px 0; }
-  .bench > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 14px 16px; }
-  .bench h3 { margin: 0 0 6px; font-size: 15.5px; }
-  .bench ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #334155; }
-  .bench li { margin: 4px 0; }
-  .partner { background: #0b1220; color: #e6edf7; border-radius: 18px; padding: 20px 22px; margin: 18px 0; }
-  .partner h2 { color: #fff; border: 0; margin: 0 0 8px; padding: 0; }
-  .partner p { color: #c3cfe2; }
-  .partner ul { color: #c3cfe2; font-size: 14px; padding-left: 18px; }
-  .partner li { margin: 5px 0; }
-  .partner b { color: #fff; }
+  .out .k.tot { background: #0b1220; border-color: #0b1220; }
+  .out .k.tot small { color: #fbbf24; }
+  .out .k.tot b { color: #fff; }
+  .savedline { background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 10px 12px; margin: 12px 0 0; font-size: 13.5px; color: #166534; }
+  .savedline b { color: #14532d; }
+  .qtable { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .qtable td, .qtable th { padding: 6px 6px; border-bottom: 1px solid #e2e8f0; }
+  .qtable th { background: #eff6ff; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+  .qtable td.amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ---- privacy tools ---- */
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .toolbox { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px; }
+  .toolbox h4 { margin: 0 0 4px; font-size: 15px; }
+  .toolbox p.tip { font-size: 12.5px; color: #64748b; margin: 0 0 10px; }
+  .drop { border: 2px dashed #c7d7f0; border-radius: 12px; background: #fff; padding: 14px; text-align: center; font-size: 13px; color: #475569; }
+  .drop input[type="file"] { display: block; width: 100%; margin: 8px 0 0; font-size: 12.5px; }
+  .preview { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .preview figure { margin: 0; }
+  .preview img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #dbe4f0; background: #fff; display: block; }
+  .preview figcaption { font-size: 11px; color: #64748b; margin-top: 4px; }
+  .wmrow { display: grid; grid-template-columns: 1fr 84px; gap: 6px; align-items: center; margin-top: 8px; }
+  .wmrow.wide { grid-template-columns: 1fr 150px; }
+  .wmrow.wide select { width: 100%; padding: 7px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; background: #fff; }
+  .wmrow span { font-size: 12.5px; color: #334155; }
+  .wmrow input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; }
+  .status { font-size: 12.5px; margin: 10px 0 0; padding: 8px 10px; border-radius: 9px; background: #eff6ff; border: 1px solid #c2d4ef; color: #1e3a8a; }
+  .status.ok { background: #f0fdf4; border-color: #86efac; color: #166534; }
+  .status.warn2 { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+  .outtext { width: 100%; margin-top: 10px; min-height: 190px; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #fff; color: #0f172a; resize: vertical; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .btn { font: inherit; font-size: 13px; font-weight: 700; border-radius: 9px; padding: 8px 13px; cursor: pointer; border: 1.5px solid #2563eb; background: #2563eb; color: #fff; }
+  .btn.ghost { background: #fff; color: #1d4ed8; }
+  .btn:hover { opacity: .9; }
+  .okline { font-size: 12.5px; color: #166534; font-weight: 700; }
+
+  /* ---- business checklist ---- */
+  .chksec { border-top: 1px solid #eef2f7; padding: 10px 0 4px; }
+  .chksec:first-of-type { border-top: 0; }
+  .chksec h4 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #1d4ed8; }
+  .chk { list-style: none; padding: 0; margin: 6px 0; }
+  .chk li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+  .chk li:last-child { border-bottom: 0; }
+  .chk input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; flex: 0 0 18px; }
+  .chk label { font-weight: 500; margin: 0; font-size: 14px; cursor: pointer; }
+  .chk label small { display: block; color: #64748b; font-size: 12px; font-weight: 400; }
+  .bar2 { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin: 10px 0 4px; }
+  .bar2 i { display: block; height: 100%; width: 0; background: #2563eb; transition: width .2s ease; }
+  .barread { font-size: 12.5px; color: #475569; margin: 0; }
+
+  /* ---- pricing ---- */
+  .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0 6px; }
+  .price { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; }
+  .price .step { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #1d4ed8; margin: 0 0 4px; }
+  .price .amt { font-size: 26px; font-weight: 800; margin: 0; line-height: 1.15; }
+  .price .amt small { font-size: 13px; font-weight: 700; color: #475569; }
+  .price .what { font-size: 13.5px; color: #334155; margin: 8px 0 10px; }
+  .price ul { margin: 0 0 10px; padding-left: 18px; font-size: 13px; color: #334155; }
+  .price li { margin: 4px 0; }
+  .price .aux { margin-top: auto; font-size: 12.5px; color: #475569; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
+  .price.free { background: #f0fdf4; border-color: #86efac; }
+  .price.free .step { color: #166534; }
+  .paynote { font-size: 12.5px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="nav"><a href="../">&larr; SMB Tools</a> · Creator safety net &amp; partner</p>
+  <p class="nav"><a href="../">&larr; SMB Tools</a> · Creator Shield</p>
 
   <div class="hero">
     <h1>Your traffic shouldn't die because one platform changed its mind.</h1>
-    <p>No 20–30% agency cut. Nobody posting for you, nobody holding your link page hostage. Just a quiet technical safety net and a partner who keeps the boring parts current: your own page and backup domain, the rules of the subs you post in, your income and expense ledger, and a weekly look at what the market changed.</p>
+    <p>No 20–30% agency cut. Nobody posting for you, nobody holding your link page hostage. Just a quiet technical back office for an independent creator business: your own page and backup domain, the rules of the subs you post in, a tax set-aside you can actually see, and a file cleaner that never uploads anything.</p>
     <div class="tagrow">
       <span class="pill">0% of your revenue</span>
-      <span class="pill">Free one-page pilot first</span>
+      <span class="pill">$0 pilot first</span>
       <span class="pill">You own the domain &amp; files</span>
       <span class="pill">No account logins</span>
-      <span class="pill">Not an agency</span>
+      <span class="pill">Back office, not an agency</span>
     </div>
-    <p><a class="cta" href="#pilot">Start with the free pilot</a> <a class="cta secondary" href="#pieces">See what's in the net</a></p>
+    <p><a class="cta" href="#pilot">Start with the free pilot</a> <a class="cta secondary" href="#shields">Try the three shields</a></p>
   </div>
 
   <div class="pilot" id="pilot">
-    <p class="label">Zero-risk pilot</p>
+    <p class="label">$0 — Free pilot</p>
     <p><strong>Start with a free 1-page audit</strong> of your top 3 subreddits, or of your current link setup. You get it back as a page you keep, whatever you decide next.</p>
-    <p>You pay only if you see real tracking and safety value and want the full system built. No card, no login, no signup — you send three subreddit names and what you're linking to, and the page comes back.</p>
-    <p><a class="cta" href="reddit-map/#safety-check">Free 3-subreddit safety check</a> <a class="cta secondary" href="link-hub/#audit">Free link setup audit</a></p>
+    <p>You pay only if you see real value and want the full system built. No card, no login, no signup — you send three subreddit names and what you're linking to, and the page comes back.</p>
+    <p><a class="cta" href="reddit-map/#safety-check">Free 3-subreddit check</a> <a class="cta secondary" href="link-hub/#audit">Free link setup audit</a></p>
+  </div>
+
+  <div class="shield" id="shields">
+    <h2>The three shields</h2>
+    <p class="lede">Each one runs right here in your browser. Nothing you type or load is sent anywhere — no upload, no account, no server. These are working tools, not screenshots, and they are the same ones the paid build configures for you.</p>
+
+    <div class="tabstrip" role="tablist" aria-label="Creator shields">
+      <button class="tabbtn" type="button" role="tab" id="tab-tax" aria-controls="panel-tax" aria-selected="true"><span class="n">01</span>Tax Shock Shield</button>
+      <button class="tabbtn" type="button" role="tab" id="tab-priv" aria-controls="panel-priv" aria-selected="false"><span class="n">02</span>Privacy &amp; DMCA Shield</button>
+      <button class="tabbtn" type="button" role="tab" id="tab-biz" aria-controls="panel-biz" aria-selected="false"><span class="n">03</span>Business Shield</button>
+    </div>
+
+    <!-- ============ 01 TAX ============ -->
+    <section class="panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax">
+      <h3>Tax Shock Shield — what a good month actually leaves you</h3>
+      <p class="lede">A big payout month feels like income until the set-aside lands. Put your payouts and your real business costs in, and see the self-employment tax under the same rules the IRS uses on Schedule SE (92.35% of net profit, 12.4% Social Security up to the 2026 wage base, 2.9% Medicare with no cap), plus an income-tax line you can set to your own bracket.</p>
+
+      <div class="tgrid">
+        <div class="lbox">
+          <h4>Monthly payouts</h4>
+          <div class="lrow"><input type="text" class="p-name" value="Platform payouts" aria-label="Payout source 1"><input type="number" class="p-amt" min="0" step="10" value="1800" aria-label="Payout amount 1"></div>
+          <div class="lrow"><input type="text" class="p-name" value="Subscriptions" aria-label="Payout source 2"><input type="number" class="p-amt" min="0" step="10" value="650" aria-label="Payout amount 2"></div>
+          <div class="lrow"><input type="text" class="p-name" value="Shop / commissions" aria-label="Payout source 3"><input type="number" class="p-amt" min="0" step="10" value="120" aria-label="Payout amount 3"></div>
+          <div class="lrow"><input type="text" class="p-name" value="" placeholder="Another source" aria-label="Payout source 4"><input type="number" class="p-amt" min="0" step="10" value="" aria-label="Payout amount 4"></div>
+          <div class="lrow"><input type="text" class="p-name" value="" placeholder="Another source" aria-label="Payout source 5"><input type="number" class="p-amt" min="0" step="10" value="" aria-label="Payout amount 5"></div>
+          <p class="caphint">Use one month, or the monthly average of the year. The figure that matters is the profit you'll report.</p>
+        </div>
+
+        <div class="lbox">
+          <h4>Costs you can deduct</h4>
+          <div class="exrow head"><span></span><span></span><span>$ / month</span><span class="pct">use %</span></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e1" checked><span><label for="e1" style="margin:0;font-size:13px;font-weight:500">Lighting &amp; camera</label></span><input type="number" class="e-amt" min="0" step="5" value="80" aria-label="Lighting and camera amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Lighting and camera business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e2" checked><span><label for="e2" style="margin:0;font-size:13px;font-weight:500">Wardrobe &amp; props</label></span><input type="number" class="e-amt" min="0" step="5" value="150" aria-label="Wardrobe and props amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Wardrobe and props business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e3" checked><span><label for="e3" style="margin:0;font-size:13px;font-weight:500">Software &amp; subscriptions</label></span><input type="number" class="e-amt" min="0" step="5" value="45" aria-label="Software amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Software business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e4"><span><label for="e4" style="margin:0;font-size:13px;font-weight:500">Studio &amp; set rental</label></span><input type="number" class="e-amt" min="0" step="5" value="0" aria-label="Studio rental amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Studio rental business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e5"><span><label for="e5" style="margin:0;font-size:13px;font-weight:500">Computer &amp; equipment</label></span><input type="number" class="e-amt" min="0" step="5" value="0" aria-label="Computer and equipment amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Computer and equipment business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e6"><span><label for="e6" style="margin:0;font-size:13px;font-weight:500">Internet &amp; phone</label></span><input type="number" class="e-amt" min="0" step="5" value="0" aria-label="Internet and phone amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="60" aria-label="Internet and phone business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e7"><span><label for="e7" style="margin:0;font-size:13px;font-weight:500">Travel to shoots</label></span><input type="number" class="e-amt" min="0" step="5" value="0" aria-label="Travel amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Travel business use percent"></div>
+          <div class="exrow"><input type="checkbox" class="e-on" id="e8"><span><label for="e8" style="margin:0;font-size:13px;font-weight:500">Other business costs</label></span><input type="number" class="e-amt" min="0" step="5" value="0" aria-label="Other costs amount"><input type="number" class="e-pct" min="0" max="100" step="5" value="100" aria-label="Other costs business use percent"></div>
+          <p class="caphint">Shared bills get a use percentage — a phone that is 60% business deducts 60% of the bill. Only the business share counts.</p>
+        </div>
+      </div>
+
+      <div class="fields3">
+        <label>Filing status
+          <select id="filing">
+            <option value="single">Single</option>
+            <option value="mfj">Married filing jointly</option>
+            <option value="mfs">Married filing separately</option>
+            <option value="hoh">Head of household</option>
+          </select>
+        </label>
+        <label>W-2 wages already taxed ($/yr)
+          <input type="number" id="w2" min="0" step="1000" value="0">
+        </label>
+        <label>Income tax rate you expect (%)
+          <input type="number" id="itax" min="0" max="40" step="1" value="22">
+        </label>
+      </div>
+
+      <div class="out" aria-live="polite">
+        <div class="k"><small>Monthly income</small><b id="oInc">$0</b></div>
+        <div class="k"><small>Deductible costs</small><b id="oExp">$0</b></div>
+        <div class="k"><small>Monthly net profit</small><b id="oNet">$0</b></div>
+        <div class="k"><small>Self-employment tax / yr</small><b id="oSe">$0</b></div>
+        <div class="k"><small>Income tax (est.) / yr</small><b id="oIt">$0</b></div>
+        <div class="k tot"><small>Total tax / yr</small><b id="oTot">$0</b></div>
+        <div class="k set"><small>Set aside / month</small><b id="oSet">$0</b></div>
+        <div class="k set"><small>Set aside / quarter</small><b id="oQtr">$0</b></div>
+      </div>
+
+      <p class="savedline" id="saved">Deductions are doing the work here — tick a cost on to see what it saves.</p>
+
+      <table class="qtable" aria-label="Quarterly estimated payment schedule">
+        <thead><tr><th>Quarter</th><th>Due</th><th class="amt">Put aside</th></tr></thead>
+        <tbody>
+          <tr><td>Q1</td><td>April 15</td><td class="amt" data-q="0">$0</td></tr>
+          <tr><td>Q2</td><td>June 15</td><td class="amt" data-q="1">$0</td></tr>
+          <tr><td>Q3</td><td>September 15</td><td class="amt" data-q="2">$0</td></tr>
+          <tr><td>Q4</td><td>January 15</td><td class="amt" data-q="3">$0</td></tr>
+        </tbody>
+      </table>
+      <p class="caphint">The 15th moves to the next business day when it falls on a weekend or holiday. The 12.4% Social Security part stops at the 2026 wage base of $184,500; Medicare has no cap, and the extra 0.9% starts above $200,000 single / $250,000 joint / $125,000 married filing separately.</p>
+
+      <div class="toolbar">
+        <button class="btn" type="button" id="tCsv">Download CSV</button>
+        <button class="btn ghost" type="button" id="tReset">Reset to sample</button>
+      </div>
+
+      <p class="hint">Bookkeeping prep, not tax advice. This estimates the two biggest federal pieces on profit; it leaves out state tax, credits, the QBI deduction and anything unusual in your return, and it is not a filing service. Your rate depends on income, state and filing status — a CPA or the IRS worksheet is what settles it.</p>
+    </section>
+
+    <!-- ============ 02 PRIVACY ============ -->
+    <section class="panel" id="panel-priv" role="tabpanel" aria-labelledby="tab-priv" hidden>
+      <h3>Privacy &amp; DMCA Shield — clean files, and a notice you can send yourself</h3>
+      <p class="lede">Two things every independent creator ends up needing: a photo that doesn't carry your home coordinates, and a takedown notice that reads like it came from someone who means it. Both are built here, and neither one uploads your file.</p>
+
+      <div class="pgrid">
+        <div class="toolbox">
+          <h4>Metadata cleaner — 100% in your browser</h4>
+          <p class="tip">A phone photo carries GPS coordinates, the camera model, the software used and the exact time. Re-encoding the pixels through a canvas drops all of it. Your file never leaves this tab: no upload, no server, no queue.</p>
+          <div class="drop">
+            <strong>Choose a photo</strong>
+            <input type="file" id="exifFile" accept="image/*" aria-label="Choose a photo to clean">
+          </div>
+
+          <div class="wmrow"><span>Watermark text (optional)</span><input type="text" id="wmText" placeholder="@yourhandle" maxlength="40"></div>
+          <div class="wmrow"><span>Opacity (%)</span><input type="number" id="wmAlpha" min="5" max="100" step="5" value="35"></div>
+          <div class="wmrow wide"><span>Position</span>
+            <select id="wmPos">
+              <option value="br">bottom right</option>
+              <option value="bl">bottom left</option>
+              <option value="tr">top right</option>
+              <option value="tl">top left</option>
+              <option value="c">center</option>
+            </select>
+          </div>
+
+          <div class="preview" id="exifPreview" hidden>
+            <figure><img id="imgOrig" alt="Original preview"><figcaption id="capOrig">original</figcaption></figure>
+            <figure><img id="imgClean" alt="Cleaned preview"><figcaption id="capClean">cleaned</figcaption></figure>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn" type="button" id="exifGo" disabled>Clean &amp; download</button>
+          </div>
+          <p class="status" id="exifStatus">No file loaded.</p>
+          <p class="caphint">Output is a JPEG re-encoded from the pixels, so the metadata block, the colour profile and the thumbnail are all rebuilt from scratch. If you need the original resolution kept, it is kept up to 4096px on the long edge; larger files are scaled down before download.</p>
+        </div>
+
+        <div class="toolbox">
+          <h4>DMCA takedown notice builder</h4>
+          <p class="tip">For a copy of your work posted somewhere you didn't allow. Fill the blanks and the notice comes out in the shape platforms expect under 17 U.S.C. §512(c). You send it from your own address — that is what makes it yours.</p>
+          <div class="wmrow"><span>Your name or brand</span><input type="text" id="dmName" placeholder="stage name or business name" autocomplete="off"></div>
+          <div class="wmrow"><span>Your contact email</span><input type="email" id="dmMail" placeholder="you@example.com" autocomplete="off"></div>
+          <div class="wmrow"><span>Where the copy is</span><input type="url" id="dmInfringe" placeholder="https://…" autocomplete="off"></div>
+          <div class="wmrow"><span>Your original</span><input type="url" id="dmOrig" placeholder="https://…" autocomplete="off"></div>
+          <div class="wmrow wide"><span>Platform</span>
+            <select id="dmPlatform">
+              <option>the platform</option>
+              <option>Reddit</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>X</option>
+              <option>YouTube</option>
+              <option>a web host</option>
+            </select>
+          </div>
+          <div class="wmrow"><span>What was taken</span><input type="text" id="dmWhat" placeholder="e.g. 12 photos from my December set" autocomplete="off"></div>
+
+          <textarea class="outtext" id="dmOut" readonly aria-label="Draft takedown notice"></textarea>
+          <div class="toolbar">
+            <button class="btn" type="button" id="dmCopy">Copy notice</button>
+            <button class="btn ghost" type="button" id="dmDl">Download .txt</button>
+            <span class="okline" id="dmNote"></span>
+          </div>
+          <p class="caphint">This is a template, not legal advice, and it does not file anything for you. A knowingly false notice has consequences, so check that the copy really is yours before you send it. If the host asks for more, the same text works as the body of a reply.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 BUSINESS ============ -->
+    <section class="panel" id="panel-biz" role="tabpanel" aria-labelledby="tab-biz" hidden>
+      <h3>Business Shield — the boring setup that stops a freeze</h3>
+      <p class="lede">Most creator money problems are not about content. They are a personal payment account doing business volume, an entity nobody registered, and records that only exist in a platform dashboard. Work down this list once and the account stays open.</p>
+
+      <div class="bar2" aria-hidden="true"><i id="bizBar"></i></div>
+      <p class="barread" id="bizRead">0 of 12 done.</p>
+
+      <div class="chksec">
+        <h4>1 · Keep business money apart</h4>
+        <ul class="chk" id="bizList">
+          <li><input type="checkbox" id="b1"><label for="b1">A separate bank account receives every platform payout<small>Personal and business spending in one account is the pattern that gets an account reviewed and sometimes frozen.</small></label></li>
+          <li><input type="checkbox" id="b2"><label for="b2">A business payment account, not a personal one, takes customer money<small>Open it as a business profile; a personal profile moving business volume is what triggers holds.</small></label></li>
+          <li><input type="checkbox" id="b3"><label for="b3">Nothing personal runs through the business account<small>Rent, groceries, personal subscriptions — none of it. One clean ledger is the point.</small></label></li>
+          <li><input type="checkbox" id="b4"><label for="b4">A written note of what each payout is, and from where<small>Platform, date, gross, fees, net. Five minutes a month; it also answers a bank's question fast.</small></label></li>
+        </ul>
+      </div>
+
+      <div class="chksec">
+        <h4>2 · Put a name on the business</h4>
+        <ul class="chk">
+          <li><input type="checkbox" id="b5"><label for="b5">You know whether you are a sole proprietor or an LLC, and why<small>An LLC is a liability and paperwork choice, not a tax shortcut by itself.</small></label></li>
+          <li><input type="checkbox" id="b6"><label for="b6">If you trade under a name that isn't your legal name, the DBA is filed<small>Usually county or state; a bank will often ask for it when you open the account.</small></label></li>
+          <li><input type="checkbox" id="b7"><label for="b7">An EIN, so your SSN isn't typed into every form<small>Free and immediate from the IRS; it also keeps the tax ID off platform paperwork.</small></label></li>
+          <li><input type="checkbox" id="b8"><label for="b8">Your domain registrations are in the business name, with WHOIS privacy on<small>Public WHOIS otherwise publishes a home address and phone number.</small></label></li>
+        </ul>
+      </div>
+
+      <div class="chksec">
+        <h4>3 · Keep records you can produce</h4>
+        <ul class="chk">
+          <li><input type="checkbox" id="b9"><label for="b9">Expense receipts are kept by month and category<small>A photo of the receipt in a dated folder is enough. Three years is the usual bar.</small></label></li>
+          <li><input type="checkbox" id="b10"><label for="b10">Your platform's own record-keeping and content rules are saved with the date you accepted them<small>Terms change; the version that applied when you posted is the one that matters.</small></label></li>
+          <li><input type="checkbox" id="b11"><label for="b11">Takedowns and disputes are logged — what was removed, where, when, what you sent<small>Support asks for the history, and a pattern is much easier to argue with than a single case.</small></label></li>
+          <li><input type="checkbox" id="b12"><label for="b12">A quarterly date is on the calendar for tax set-aside and a payout reconciliation<small>April 15, June 15, September 15, January 15.</small></label></li>
+        </ul>
+      </div>
+
+      <div class="chksec">
+        <h4>Where the official answers are</h4>
+        <ul class="checklist" style="font-size:13.5px">
+          <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener">IRS — self-employment tax</a>: the 92.35% and 15.3% rules, in the IRS's own words.</li>
+          <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank" rel="noopener">IRS — apply for an EIN</a>: free, online, and issued immediately.</li>
+          <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" target="_blank" rel="noopener">IRS — recordkeeping</a>: what to keep and for how long.</li>
+          <li><a href="https://www.sba.gov/business-guide/launch-your-business/choose-business-structure" target="_blank" rel="noopener">SBA — choose a business structure</a>: sole proprietor, LLC and the rest, side by side.</li>
+          <li><a href="https://www.sba.gov/business-guide/manage-your-business/manage-your-finances" target="_blank" rel="noopener">SBA — manage your finances</a>: separating accounts and keeping books.</li>
+          <li><a href="https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages" target="_blank" rel="noopener">FTC — consumer guidance</a>: useful when a "brand deal" or "manager" message smells wrong.</li>
+        </ul>
+      </div>
+
+      <p class="caphint">A checklist and links to first-party pages, not legal, tax or financial advice. Whether you need an LLC, a DBA, a sales-tax permit or a local business licence depends on your state and city — your state's business portal or a CPA settles that in one conversation. Ticks stay in this browser only.</p>
+    </section>
   </div>
 
   <h2 id="pieces">What's in the net</h2>
@@ -128,133 +405,65 @@
       <h3>Ban-Proof Traffic Bridge</h3>
       <p>One page on a domain you own, a backup domain pointing at the same page, and a simple funnel table: which subreddit or platform actually sends paying subscribers.</p>
       <ul>
-        <li>Backup domain + SFW page: no link-app → shortener → platform chain</li>
+        <li>Backup domain + one clean page: no link-app → shortener → platform chain</li>
         <li>Post click → profile visit → sub, per source</li>
-        <li>Works when an IG bio account gets restricted — the other link still resolves</li>
+        <li>Works when a bio account gets restricted — the other link still resolves</li>
       </ul>
       <a class="tlink" href="link-hub/">Open the free link audit &rarr;</a>
     </div>
     <div class="tile">
       <span class="tag">Monthly, optional</span>
-      <h3>Income ledger &amp; weekly market brief</h3>
-      <p>The part an agency charges 30% for and most tool sellers skip: your numbers, kept straight, and someone watching what competitors did this week.</p>
+      <h3>Partner desk — books &amp; market brief</h3>
+      <p>The part an agency charges 30% for and most tool sellers skip: your numbers kept straight, and someone watching what changed in your niche this week.</p>
       <ul>
-        <li>Platform payouts, deductible expenses, quarterly set-aside estimate</li>
-        <li>Weekly public-page benchmark: competitor funnels, pricing, SFW angles</li>
-        <li>Everything in one place instead of six tabs and a spreadsheet</li>
+        <li>Payouts reconciled, deductible costs kept, quarterly set-aside watched</li>
+        <li>Weekly public-page benchmark: competitor funnels, pricing, angles</li>
+        <li>Domains checked, rules re-read, one place instead of six tabs</li>
       </ul>
-      <a class="tlink" href="#ledger">Try the ledger preview &rarr;</a>
+      <a class="tlink" href="#shields">Try the shields &rarr;</a>
     </div>
   </div>
 
-  <h2 id="ledger">Creator income &amp; expense ledger — preview</h2>
-  <p>This is the working shape of the partner desk, and it runs right here in your browser. Nothing you type is sent anywhere. Use your own numbers; the sample values are placeholders.</p>
-
-  <div class="ledger">
-    <div class="lgrid">
-      <div class="lbox">
-        <h4>Platform payouts (month)</h4>
-        <div class="lrow"><input type="text" class="p-name" value="OnlyFans" aria-label="Platform 1"><input type="number" class="p-amt" min="0" step="1" value="1800" aria-label="Payout platform 1"></div>
-        <div class="lrow"><input type="text" class="p-name" value="Fansly" aria-label="Platform 2"><input type="number" class="p-amt" min="0" step="1" value="650" aria-label="Payout platform 2"></div>
-        <div class="lrow"><input type="text" class="p-name" value="Patreon / shop" aria-label="Platform 3"><input type="number" class="p-amt" min="0" step="1" value="120" aria-label="Payout platform 3"></div>
-        <div class="lrow"><input type="text" class="p-name" value="" placeholder="Another source" aria-label="Platform 4"><input type="number" class="p-amt" min="0" step="1" value="" aria-label="Payout platform 4"></div>
-      </div>
-      <div class="lbox">
-        <h4>Deductible expenses (month)</h4>
-        <div class="lrow"><span>Lighting &amp; camera</span><input type="number" class="e-amt" min="0" step="1" value="80" aria-label="Lighting and camera"></div>
-        <div class="lrow"><span>Wardrobe &amp; props</span><input type="number" class="e-amt" min="0" step="1" value="150" aria-label="Wardrobe and props"></div>
-        <div class="lrow"><span>Software &amp; subscriptions</span><input type="number" class="e-amt" min="0" step="1" value="45" aria-label="Software and subscriptions"></div>
-        <div class="lrow"><span>Sets, studio, location</span><input type="number" class="e-amt" min="0" step="1" value="0" aria-label="Sets, studio, location"></div>
-        <div class="lrow"><span>Travel &amp; shoots</span><input type="number" class="e-amt" min="0" step="1" value="0" aria-label="Travel and shoots"></div>
-        <div class="lrow"><span>Other business costs</span><input type="number" class="e-amt" min="0" step="1" value="0" aria-label="Other business costs"></div>
-      </div>
+  <h2 id="pricing">After you see it work — the whole price list</h2>
+  <p class="note">Three steps, flat fees, no percentage of what you earn. Nothing is charged before the free pilot and an agreed scope.</p>
+  <div class="prices">
+    <div class="price free">
+      <p class="step">Step 1 — always first</p>
+      <p class="amt">$0</p>
+      <p class="what">Free pilot</p>
+      <ul>
+        <li>One page for your three subs, or your current link setup</li>
+        <li>Each row dated with the day it was read</li>
+        <li>Yours to keep, whatever you decide</li>
+      </ul>
+      <p class="aux">No card, no login, no signup.</p>
     </div>
-
-    <div class="rate">
-      <label for="taxRate">Set-aside rate for estimated tax</label>
-      <input type="number" id="taxRate" min="0" max="60" step="1" value="25"> <span style="font-size:13px;color:#475569">% of net profit</span>
+    <div class="price">
+      <p class="step">Step 2 — one time</p>
+      <p class="amt">$149 <small>one-time</small></p>
+      <p class="what">Full setup</p>
+      <ul>
+        <li>Link page on a domain in your name, plus a backup domain</li>
+        <li>Rule sheet and 30-day posting log for your subs</li>
+        <li>Tax shield configured with your real numbers</li>
+        <li>Handover doc: change a link yourself in two minutes</li>
+      </ul>
+      <p class="aux">Just the map for your subs? <strong>$79</strong>, one-time, as a single piece.</p>
     </div>
-
-    <div class="out" aria-live="polite">
-      <div class="k"><small>Income</small><b id="oInc">$0</b></div>
-      <div class="k"><small>Deductible</small><b id="oExp">$0</b></div>
-      <div class="k"><small>Net profit</small><b id="oNet">$0</b></div>
-      <div class="k set"><small>Set aside / month</small><b id="oSet">$0</b></div>
-      <div class="k set"><small>Set aside / quarter</small><b id="oQtr">$0</b></div>
-    </div>
-    <div class="bar" aria-hidden="true"><i class="inc" id="bInc"></i><i class="exp" id="bExp"></i><i class="tax" id="bTax"></i></div>
-    <p class="legend2">Blue: what you keep · amber: expenses · rust: set aside. <span id="readLine"></span></p>
-    <p class="hint">Bookkeeping prep, not tax advice. Your rate depends on income, state and filing status — the 25% is a starting point, and a CPA or the IRS estimated-tax worksheet is what settles it. What the paid version adds: payouts reconciled per platform, a receipt folder per category, CSV export, and the quarter's numbers ready to hand to whoever files.</p>
-    <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-      <button class="btn" type="button" id="lCsv" style="font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:8px 13px;cursor:pointer;border:1.5px solid #2563eb;background:#2563eb;color:#fff">Download CSV</button>
-      <button class="btn ghost" type="button" id="lReset" style="font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:8px 13px;cursor:pointer;border:1.5px solid #2563eb;background:#fff;color:#1d4ed8">Reset to sample</button>
+    <div class="price">
+      <p class="step">Step 3 — optional</p>
+      <p class="amt">$39 <small>/ month</small></p>
+      <p class="what">All-in-one partner plan</p>
+      <ul>
+        <li>Domains checked, links live-tested monthly</li>
+        <li>Sub rules re-read and flagged when they move</li>
+        <li>Payouts and set-aside kept current</li>
+        <li>Weekly market brief on your niche</li>
+      </ul>
+      <p class="aux">Cancel any month. Files, domain and history stay yours.</p>
     </div>
   </div>
-
-  <h2>Weekly market &amp; competitor brief</h2>
-  <p>Every week, one page: what changed in the places your buyers hang out, and what you could copy or avoid. Public pages only — the same reading anyone can do, done for you and dated.</p>
-  <div class="bench">
-    <div>
-      <h3>What's in it</h3>
-      <ul>
-        <li>Competitor funnels: link-in-bio structure, price ladder, what sits behind the first button</li>
-        <li>Pricing moves and bundle changes in your niche</li>
-        <li>Which promotion routes got harder this week (sub rule changes, filter complaints in public threads)</li>
-        <li>Demand signals: the questions creators and buyers are actually asking</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Revenue diversification angles</h3>
-      <ul>
-        <li>SFW funnel that can live on a mainstream account</li>
-        <li>Digital products: sets, guides, presets, bundles</li>
-        <li>Recurring offer instead of one-off spikes</li>
-        <li>Framed as options with effort and risk, never as an earnings promise</li>
-      </ul>
-    </div>
-    <div>
-      <h3>What it isn't</h3>
-      <ul>
-        <li>Not scraped private data, and not your competitors' accounts</li>
-        <li>Not a guarantee of income — nobody can honestly give that</li>
-        <li>Not a course, and not 40 pages you won't read</li>
-        <li>Not advice about what to post — your content stays yours</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="partner">
-    <h2>The partner plan: why it stays in one place</h2>
-    <p>Once the pilot is built, the pieces only work as a set. The backup domain has to keep resolving, the funnel history has to keep its labels, the ledger has to match the payouts, and the weekly brief has to know what your setup already looks like.</p>
-    <ul>
-      <li><b>0% revenue share, now and later.</b> I don't take a cut of what you earn and I don't manage your accounts. Flat fees, listed at the bottom of this page.</li>
-      <li><b>Everything current:</b> domains checked, conversion history kept, ledger updated each month, brief each week.</li>
-      <li><b>Easy to leave, on purpose.</b> Files and domain are in your name. Cancel and you keep the page, the ledger and the history — what stops is the upkeep, not your access.</li>
-      <li><b>One person answers.</b> Not an account manager reading a script, not a 30% agency with a junior team.</li>
-    </ul>
-  </div>
-
-  <h2>Who this fits</h2>
-  <div class="who">
-    <div>
-      <h3>It fits if</h3>
-      <ul>
-        <li>You post to Reddit or IG and can't tell which one converts</li>
-        <li>You've had a link account restricted and lost the traffic attached to it</li>
-        <li>Your numbers live in six dashboards and a notes app</li>
-        <li>You want a page you own, that keeps working if you stop paying anyone</li>
-      </ul>
-    </div>
-    <div>
-      <h3>It does not fit if</h3>
-      <ul>
-        <li>You want someone to post or chat for you — different job, and not one I take</li>
-        <li>You want followers or upvotes bought — that gets accounts banned</li>
-        <li>You need adult content hosted or reviewed — these pages are SFW only</li>
-        <li>You want a guaranteed subscriber count — nobody can honestly give that</li>
-      </ul>
-    </div>
-  </div>
+  <p class="paynote"><strong>Payment:</strong> a PayPal Business invoice from <strong>NYDDS Digital</strong>, sent after the scope is agreed — never for the pilot page. No card details are collected on this site and no personal name appears on the invoice or the statement. Domains are ~$10–12/yr each at cost, registered in your name with WHOIS privacy enabled.</p>
 
   <h2>How it runs</h2>
   <ol class="steps3">
@@ -268,126 +477,209 @@
     </li>
     <li>
       <h3>Build, handover, then upkeep</h3>
-      <p>Draft in 2–3 days; domain registered in your name; files handed to you. Ongoing, the partner plan keeps domains, history, ledger and brief current — cancel any month and keep what's yours.</p>
+      <p>Draft in 2–3 days; domain registered in your name; files handed to you. Ongoing, the partner plan keeps domains, history, books and brief current — cancel any month and keep what's yours.</p>
     </li>
   </ol>
 
   <h2>What I won't do</h2>
   <div class="warn">
-    <p><strong>No guarantees, no shortcuts, no revenue share.</strong> I don't promise a subscriber count or that a platform will stop flagging you — those are platform decisions. I don't ask for account logins, IDs or payment-platform access, I don't post on your behalf, and I don't file your taxes: the ledger is clean bookkeeping prep for you or your accountant. Anything about tax rates here is general information, not tax or legal advice.</p>
+    <p><strong>No guarantees, no shortcuts, no revenue share.</strong> I don't promise a subscriber count or that a platform will stop flagging you — those are platform decisions. I don't ask for account logins, IDs or payment-platform access, I don't post on your behalf, and I don't file your taxes: the shields are calculators, checklists and clean-up tools, and the books are prep for you or your accountant. Nothing on this page is legal, tax or financial advice.</p>
   </div>
-
-  <h2>After you see it work — optional setup</h2>
-  <p class="note">Nothing here is charged before the free pilot and an agreed scope. Prices are flat; none of them are a percentage of what you earn.</p>
-  <table>
-    <thead><tr><th>Item</th><th class="num">Price</th><th>Notes</th></tr></thead>
-    <tbody>
-      <tr><td>Reddit Safety Map — snapshot</td><td class="num">$79</td><td>One-time. Your subs, each row dated with its source.</td></tr>
-      <tr><td>Reddit Safety Map — monthly re-check</td><td class="num">$29/mo</td><td>Rules change; this re-reads and flags the rows that moved.</td></tr>
-      <tr><td>Ban-Proof Link Bridge — you own it</td><td class="num">$249</td><td>One-time. Domain in your name, backup domain, page, tracked links, funnel sheet.</td></tr>
-      <tr><td>Link Bridge — managed</td><td class="num">$349 + $19/mo</td><td>Link swaps, monthly live check, table kept current.</td></tr>
-      <tr><td>Both builds together</td><td class="num">$399</td><td>Launch set: bridge + map + 30-day posting log set up.</td></tr>
-      <tr><td>Partner plan — monthly</td><td class="num">$48/mo</td><td>The two monthly pieces you'd otherwise buy separately ($29 re-check + $19 managed), with the income ledger and the weekly market brief included. Cancel anytime; files stay yours.</td></tr>
-      <tr><td>Domain name(s)</td><td class="num">~$10–12/yr each</td><td>At cost, registered in your name. Not marked up.</td></tr>
-    </tbody>
-  </table>
-  <p class="hint">Payment by PayPal, after scope is agreed — never for the pilot page.</p>
 
   <div class="contact">
     <h2>Send three subs, or your current link setup</h2>
     <p>That's the whole intake. If the free page is enough for you, keep it — that's a fine outcome too.</p>
-    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Creator%20safety%20net%20%E2%80%94%20free%20pilot">Email for the free pilot</a></p>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do decide to pay for a build, put your handle in the PayPal note — the intake questions arrive within one business day, before anything is built.</p>
+    <p><a class="cta" href="mailto:caremyshop.team@gmail.com?subject=Creator%20Shield%20—%20free%20pilot">Email for the free pilot</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do go ahead with a build, NYDDS Digital sends the PayPal Business invoice and the intake questions arrive within one business day, before anything is built.</p>
   </div>
 
   <div class="foot">
-    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Independent service — not affiliated with Reddit, Instagram, OnlyFans, Fansly, Linktree or PayPal. Sample pages are demonstrations, not client work. General information only; not legal, tax or financial advice, and not a CPA service.</p>
+    <p>Built 2026-12-05 by NYDDS Digital. Independent service — not affiliated with Reddit, Instagram, PayPal or any platform named on these pages. Sample pages are demonstrations, not client work. General information only; not legal, tax or financial advice, and not a CPA service.</p>
     <p><a href="../">&larr; SMB Tools hub</a> · <a href="link-hub/">Traffic Bridge</a> · <a href="reddit-map/">Reddit Safety Map</a></p>
   </div>
 </div>
 
 <script>
+/* ============ tabs ============ */
 (function () {
-  var KEY = 'creator_ledger_v1';
-  var inputs = Array.prototype.slice.call(document.querySelectorAll('.p-name, .p-amt, .e-amt'));
-  var rateEl = document.getElementById('taxRate');
+  var tabs = [
+    { btn: document.getElementById('tab-tax'), panel: document.getElementById('panel-tax') },
+    { btn: document.getElementById('tab-priv'), panel: document.getElementById('panel-priv') },
+    { btn: document.getElementById('tab-biz'), panel: document.getElementById('panel-biz') }
+  ];
+  function select(idx) {
+    tabs.forEach(function (t, i) {
+      var on = i === idx;
+      t.btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.panel.hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.btn.addEventListener('click', function () { select(i); });
+    t.btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      select(next);
+      tabs[next].btn.focus();
+    });
+  });
+  var deep = { '#tax': 0, '#privacy': 1, '#dmca': 1, '#business': 2 };
+  if (deep[location.hash] != null) select(deep[location.hash]);
+  window.addEventListener('hashchange', function () {
+    if (deep[location.hash] != null) select(deep[location.hash]);
+  });
+})();
+</script>
+
+<script>
+/* ============ Tax Shock Shield (Schedule SE logic, 2026 figures) ============ */
+(function () {
+  var KEY = 'creator_shield_tax_v1';
+  var WAGE_BASE = 184500, SS = 0.124, MED = 0.029, ADDL = 0.009;
+  var ADDL_THRESHOLD = { single: 200000, mfj: 250000, mfs: 125000, hoh: 200000 };
+
+  var incomeInputs = [].slice.call(document.querySelectorAll('.p-name, .p-amt'));
+  var exRows = [].slice.call(document.querySelectorAll('.exrow')).filter(function (r) { return r.querySelector('.e-on'); });
+  var filing = document.getElementById('filing');
+  var w2El = document.getElementById('w2');
+  var itaxEl = document.getElementById('itax');
   var out = {
-    inc: document.getElementById('oInc'), exp: document.getElementById('oExp'),
-    net: document.getElementById('oNet'), set: document.getElementById('oSet'), qtr: document.getElementById('oQtr')
+    inc: document.getElementById('oInc'), exp: document.getElementById('oExp'), net: document.getElementById('oNet'),
+    se: document.getElementById('oSe'), it: document.getElementById('oIt'), tot: document.getElementById('oTot'),
+    set: document.getElementById('oSet'), qtr: document.getElementById('oQtr'),
+    saved: document.getElementById('saved')
   };
-  var bar = { inc: document.getElementById('bInc'), exp: document.getElementById('bExp'), tax: document.getElementById('bTax') };
-  var readLine = document.getElementById('readLine');
+  var qCells = [].slice.call(document.querySelectorAll('.qtable td.amt'));
 
   function money(n) {
     var neg = n < 0;
-    var s = Math.round(Math.abs(n)).toLocaleString('en-US');
-    return (neg ? '-$' : '$') + s;
+    return (neg ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
   }
-  function save() {
+  function r2(n) { return Math.round(n * 100) / 100; }
+
+  function seParts(net, wages, status) {
+    var seBase = Math.round(net * 0.9235);
+    var room = Math.max(0, WAGE_BASE - wages);
+    var ssBase = Math.min(seBase, room);
+    var ss = r2(ssBase * SS);
+    var med = r2(seBase * MED);
+    var addl = r2(Math.max(0, wages + net - ADDL_THRESHOLD[status]) * ADDL);
+    var total = r2(ss + med + addl);
+    return { base: seBase, ss: ss, med: med, addl: addl, total: total, ded: r2((ss + med) * 0.5) };
+  }
+  function totalTax(net, wages, status, rate) {
+    if (net <= 0) return { se: 0, it: 0, total: 0, base: 0, ded: 0 };
+    var p = seParts(net, wages, status);
+    var taxable = Math.max(0, net - p.ded);
+    var it = r2(taxable * rate / 100);
+    return { se: p.total, it: it, total: r2(p.total + it), base: p.base, ded: p.ded };
+  }
+
+  function readExpenses() {
+    var total = 0;
+    exRows.forEach(function (row) {
+      var on = row.querySelector('.e-on').checked;
+      row.classList.toggle('off', !on);
+      if (!on) return;
+      var amt = Number(row.querySelector('.e-amt').value) || 0;
+      var pct = Math.min(100, Math.max(0, Number(row.querySelector('.e-pct').value)));
+      if (isNaN(pct)) pct = 100;
+      total += amt * pct / 100;
+    });
+    return r2(total);
+  }
+
+  function calc() {
+    var income = 0;
+    [].forEach.call(document.querySelectorAll('.p-amt'), function (i) { income += Number(i.value) || 0; });
+    var expenses = readExpenses();
+    var netMonth = income - expenses;
+    var netYear = netMonth * 12;
+    var wages = Math.max(0, Number(w2El.value) || 0);
+    var rate = Math.min(40, Math.max(0, Number(itaxEl.value) || 0));
+    var status = filing.value;
+
+    var res = totalTax(netYear, wages, status, rate);
+    var noDed = totalTax(income * 12, wages, status, rate);
+    var saved = Math.max(0, r2(noDed.total - res.total));
+
+    out.inc.textContent = money(income);
+    out.exp.textContent = money(expenses);
+    out.net.textContent = money(netMonth);
+    out.se.textContent = money(res.se);
+    out.it.textContent = money(res.it);
+    out.tot.textContent = money(res.total);
+    out.set.textContent = money(res.total / 12);
+    out.qtr.textContent = money(res.total / 4);
+
+    qCells.forEach(function (c) { c.textContent = money(res.total / 4); });
+
+    out.saved.innerHTML = saved > 0
+      ? 'Your deductible costs cut this year\u2019s tax by <b>' + money(saved) + '</b> compared with counting the same profit with no business costs at all. That is the number to show whoever files for you.'
+      : 'Nothing is ticked as deductible yet, so this is the worst case: every dollar of profit taxed as profit. Tick a cost on and the saving appears here.';
+
     try {
-      var state = { rate: rateEl.value, vals: inputs.map(function (i) { return i.value; }) };
+      var state = {
+        vals: incomeInputs.map(function (i) { return i.value; }),
+        ex: exRows.map(function (row) {
+          return {
+            on: row.querySelector('.e-on').checked,
+            amt: row.querySelector('.e-amt').value,
+            pct: row.querySelector('.e-pct').value
+          };
+        }),
+        filing: status, w2: w2El.value, itax: itaxEl.value
+      };
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch (e) {}
   }
+
   function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (!raw) return;
-      var st = JSON.parse(raw);
-      if (!st || !Array.isArray(st.vals)) return;
-      if (st.rate != null) rateEl.value = st.rate;
-      st.vals.forEach(function (v, i) { if (inputs[i] != null) inputs[i].value = v; });
-    } catch (e) {}
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!raw) return;
+    if (Array.isArray(raw.vals)) raw.vals.forEach(function (v, i) { if (incomeInputs[i] != null) incomeInputs[i].value = v; });
+    if (Array.isArray(raw.ex)) raw.ex.forEach(function (v, i) {
+      var row = exRows[i]; if (!row || !v) return;
+      row.querySelector('.e-on').checked = !!v.on;
+      if (v.amt != null) row.querySelector('.e-amt').value = v.amt;
+      if (v.pct != null) row.querySelector('.e-pct').value = v.pct;
+    });
+    if (raw.filing) filing.value = raw.filing;
+    if (raw.w2 != null) w2El.value = raw.w2;
+    if (raw.itax != null) itaxEl.value = raw.itax;
   }
-  function calc() {
-    var income = 0, expenses = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('.p-amt'), function (i) { income += Number(i.value) || 0; });
-    Array.prototype.forEach.call(document.querySelectorAll('.e-amt'), function (i) { expenses += Number(i.value) || 0; });
-    var net = income - expenses;
-    var rate = Math.min(60, Math.max(0, Number(rateEl.value) || 0));
-    var set = net > 0 ? net * rate / 100 : 0;
-    out.inc.textContent = money(income);
-    out.exp.textContent = money(expenses);
-    out.net.textContent = money(net);
-    out.set.textContent = money(set);
-    out.qtr.textContent = money(set * 3);
 
-    var top = Math.max(income, 1);
-    bar.inc.style.width = (Math.max(net, 0) / top * 100) + '%';
-    bar.exp.style.width = (Math.min(expenses, income) / top * 100) + '%';
-    bar.tax.style.width = (set / top * 100) + '%';
-    readLine.textContent = net > 0
-      ? 'At ' + rate + '% of net, put about ' + money(set) + ' aside each month.'
-      : 'Expenses meet or exceed income this month — the set-aside stays at zero, and the gap is what to look at first.';
-    save();
-  }
-  inputs.forEach(function (i) { i.addEventListener('input', calc); });
-  rateEl.addEventListener('input', calc);
+  incomeInputs.forEach(function (i) { i.addEventListener('input', calc); });
+  exRows.forEach(function (row) {
+    row.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', calc); i.addEventListener('change', calc); });
+  });
+  filing.addEventListener('change', calc);
+  w2El.addEventListener('input', calc);
+  itaxEl.addEventListener('input', calc);
 
-  document.getElementById('lReset').addEventListener('click', function () {
+  document.getElementById('tReset').addEventListener('click', function () {
     try { localStorage.removeItem(KEY); } catch (e) {}
+    location.hash = '#shields';
     location.reload();
   });
 
-  document.getElementById('lCsv').addEventListener('click', function () {
+  document.getElementById('tCsv').addEventListener('click', function () {
     var rows = [['kind', 'line', 'amount_month']];
-    Array.prototype.forEach.call(document.querySelectorAll('.p-name'), function (n) {
-      var amt = n.parentNode.querySelector('.p-amt');
-      rows.push(['income', n.value || '(unnamed)', Number(amt.value) || 0]);
+    [].forEach.call(document.querySelectorAll('.p-name'), function (n) {
+      rows.push(['income', n.value || '(unnamed)', Number(n.parentNode.querySelector('.p-amt').value) || 0]);
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.e-amt'), function (i) {
-      rows.push(['expense', i.parentElement.querySelector('span').textContent, Number(i.value) || 0]);
+    exRows.forEach(function (row) {
+      var label = row.querySelector('span label').textContent;
+      var on = row.querySelector('.e-on').checked;
+      var amt = Number(row.querySelector('.e-amt').value) || 0;
+      var pct = Number(row.querySelector('.e-pct').value) || 0;
+      rows.push(['expense', label, on ? r2(amt * pct / 100) : 0]);
     });
-    var income = 0, expenses = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('.p-amt'), function (i) { income += Number(i.value) || 0; });
-    Array.prototype.forEach.call(document.querySelectorAll('.e-amt'), function (i) { expenses += Number(i.value) || 0; });
-    var net = income - expenses;
-    var rate = Number(rateEl.value) || 0;
-    rows.push(['summary', 'income', income]);
-    rows.push(['summary', 'deductible', expenses]);
-    rows.push(['summary', 'net_profit', net]);
-    rows.push(['summary', 'set_aside_rate_pct', rate]);
-    rows.push(['summary', 'set_aside_month', Math.round(Math.max(net, 0) * rate / 100)]);
+    ['oInc', 'oExp', 'oNet', 'oSe', 'oIt', 'oTot', 'oSet', 'oQtr'].forEach(function (id) {
+      rows.push(['summary', id, document.getElementById(id).textContent.replace(/[$,]/g, '')]);
+    });
     var lines = rows.map(function (r) {
       return r.map(function (v) {
         var s = String(v);
@@ -397,7 +689,7 @@
     var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'creator-income-ledger.csv';
+    a.download = 'creator-tax-shield.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -405,6 +697,256 @@
 
   load();
   calc();
+})();
+</script>
+
+<script>
+/* ============ EXIF / GPS cleaner — canvas re-encode, no upload ============ */
+(function () {
+  var fileEl = document.getElementById('exifFile');
+  var goBtn = document.getElementById('exifGo');
+  var status = document.getElementById('exifStatus');
+  var wmText = document.getElementById('wmText');
+  var wmAlpha = document.getElementById('wmAlpha');
+  var wmPos = document.getElementById('wmPos');
+  var preview = document.getElementById('exifPreview');
+  var imgOrig = document.getElementById('imgOrig');
+  var imgClean = document.getElementById('imgClean');
+  var capOrig = document.getElementById('capOrig');
+  var capClean = document.getElementById('capClean');
+  var current = null; /* {img, name, bytes, exif: {found, bytes, gps}} */
+
+  function fmtSize(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1024 / 1024).toFixed(2) + ' MB';
+  }
+
+  /* Look for APP1 "Exif" segments and GPS text fields in the raw bytes. */
+  function scanExif(buf) {
+    var view = new Uint8Array(buf);
+    var found = false, size = 0, gps = false;
+    for (var i = 2; i + 7 < view.length; i++) {
+      if (view[i] !== 0xFF || view[i + 1] !== 0xE1) continue;
+      if (view[i + 4] === 0x45 && view[i + 5] === 0x78 && view[i + 6] === 0x69 && view[i + 7] === 0x66) {
+        found = true;
+        size += (view[i + 2] << 8) | view[i + 3];
+      }
+    }
+    var text = '', limit = Math.min(view.length, 200000);
+    for (var k = 0; k < limit; k++) {
+      var b = view[k];
+      text += (b >= 32 && b < 127) ? String.fromCharCode(b) : ' ';
+    }
+    if (/GPSLatitude|GPSLongitude|gpslatitude|exif:GPS/i.test(text)) gps = true;
+    return { found: found, size: size, gps: gps };
+  }
+
+  fileEl.addEventListener('change', function () {
+    var f = fileEl.files && fileEl.files[0];
+    if (!f) return;
+    if (!/^image\//.test(f.type)) {
+      status.className = 'status warn2';
+      status.textContent = 'That is not an image file. Pick a JPEG, PNG, WebP or HEIC photo.';
+      goBtn.disabled = true;
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var buf = reader.result;
+      var info = scanExif(buf);
+      var img = new Image();
+      img.onload = function () {
+        current = {
+          img: img, name: f.name.replace(/\.[a-z0-9]+$/i, '') + '-clean.jpg',
+          bytes: f.size, exif: info, w: img.naturalWidth, h: img.naturalHeight
+        };
+        imgOrig.src = img.src;
+        capOrig.textContent = 'original · ' + img.naturalWidth + '×' + img.naturalHeight + ' · ' + fmtSize(f.size);
+        renderClean();
+        preview.hidden = false;
+        goBtn.disabled = false;
+        status.className = info.found || info.gps ? 'status warn2' : 'status';
+        status.textContent = info.found
+          ? 'Metadata block found (' + fmtSize(info.size) + (info.gps ? ', with GPS fields' : '') + '). It is the block that carries camera model, software, timestamp and — on most phones — the coordinates. Press Clean & download to strip it.'
+          : 'No EXIF block found in this file' + (info.gps ? ', though GPS text fields are present' : '') + '. Cleaning still re-encodes the pixels and drops anything embedded.';
+      };
+      img.onerror = function () {
+        status.className = 'status warn2';
+        status.textContent = 'This browser could not decode that image. A HEIC from an iPhone may need to be exported as JPEG first.';
+        goBtn.disabled = true;
+      };
+      img.src = URL.createObjectURL(new Blob([buf], { type: f.type || 'image/jpeg' }));
+    };
+    reader.readAsArrayBuffer(f);
+  });
+
+  function renderClean() {
+    if (!current) return;
+    var max = 4096;
+    var scale = Math.min(1, max / Math.max(current.w, current.h));
+    var w = Math.max(1, Math.round(current.w * scale));
+    var h = Math.max(1, Math.round(current.h * scale));
+    var cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(current.img, 0, 0, w, h);
+
+    var txt = (wmText.value || '').trim();
+    if (txt) {
+      var alpha = Math.min(100, Math.max(5, Number(wmAlpha.value) || 35)) / 100;
+      var size = Math.max(12, Math.round(w * 0.035));
+      ctx.font = '700 ' + size + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+      ctx.textBaseline = 'alphabetic';
+      var pad = Math.round(w * 0.03);
+      var tw = ctx.measureText(txt).width;
+      var x, y;
+      var pos = wmPos.value;
+      if (pos === 'tl') { x = pad; y = pad + size; }
+      else if (pos === 'tr') { x = w - pad - tw; y = pad + size; }
+      else if (pos === 'bl') { x = pad; y = h - pad; }
+      else if (pos === 'c') { x = (w - tw) / 2; y = h / 2; }
+      else { x = w - pad - tw; y = h - pad; }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0,0,0,.55)';
+      ctx.shadowBlur = Math.max(2, Math.round(size * 0.18));
+      ctx.fillText(txt, x, y);
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+    }
+    current.canvas = cv;
+    imgClean.src = cv.toDataURL('image/jpeg', 0.92);
+    capClean.textContent = 'cleaned · ' + w + '×' + h + (txt ? ' · watermark' : '');
+  }
+
+  [wmText, wmAlpha, wmPos].forEach(function (el) {
+    el.addEventListener('input', renderClean);
+    el.addEventListener('change', renderClean);
+  });
+
+  goBtn.addEventListener('click', function () {
+    if (!current || !current.canvas) return;
+    var a = document.createElement('a');
+    a.href = current.canvas.toDataURL('image/jpeg', 0.92);
+    a.download = current.name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    status.className = 'status ok';
+    status.textContent = 'Downloaded ' + current.name + ' — pixels re-encoded, metadata block rebuilt from scratch. Nothing was sent anywhere.';
+  });
+})();
+</script>
+
+<script>
+/* ============ DMCA notice builder ============ */
+(function () {
+  var nameEl = document.getElementById('dmName'), mailEl = document.getElementById('dmMail');
+  var infEl = document.getElementById('dmInfringe'), origEl = document.getElementById('dmOrig');
+  var platEl = document.getElementById('dmPlatform'), whatEl = document.getElementById('dmWhat');
+  var outEl = document.getElementById('dmOut'), note = document.getElementById('dmNote');
+
+  function today() {
+    var d = new Date();
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function build() {
+    var who = (nameEl.value || '').trim() || '[your name or brand]';
+    var mail = (mailEl.value || '').trim() || '[your email]';
+    var inf = (infEl.value || '').trim() || '[URL of the infringing copy]';
+    var orig = (origEl.value || '').trim() || '[URL of your original]';
+    var plat = platEl.value;
+    var what = (whatEl.value || '').trim() || '[what was taken]';
+    return [
+      'DMCA Takedown Notice',
+      'To: ' + plat + ' — Copyright / DMCA Agent',
+      'Date: ' + today(),
+      'Re: Notice of claimed copyright infringement under 17 U.S.C. §512(c)',
+      '',
+      '1. I am the owner, or an agent authorized to act on behalf of the owner, of the copyrighted material described below.',
+      '',
+      '2. The copyrighted work: ' + what,
+      '   Original location: ' + orig,
+      '',
+      '3. The material I believe is infringing, and that I ask you to remove or disable:',
+      '   ' + inf,
+      '',
+      '4. I have a good faith belief that the use of this material is not authorized by the copyright owner, its agent, or the law.',
+      '',
+      '5. The information in this notice is accurate, and under penalty of perjury I am the owner, or authorized to act on behalf of the owner, of an exclusive right that is allegedly infringed.',
+      '',
+      '6. Contact information:',
+      '   Name / brand: ' + who,
+      '   Email: ' + mail,
+      '',
+      'Signed,',
+      who
+    ].join('\n');
+  }
+  function refresh() {
+    outEl.value = build();
+    note.textContent = '';
+  }
+  [nameEl, mailEl, infEl, origEl, whatEl].forEach(function (el) {
+    el.addEventListener('input', refresh);
+  });
+  platEl.addEventListener('change', refresh);
+
+  document.getElementById('dmCopy').addEventListener('click', function () {
+    var txt = outEl.value;
+    var done = function () { note.textContent = 'Copied — paste it into the platform\u2019s DMCA form or an email.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () {
+        outEl.focus(); outEl.select();
+        try { document.execCommand('copy'); done(); } catch (e) { note.textContent = 'Select the text and copy it manually.'; }
+      });
+    } else {
+      outEl.focus(); outEl.select();
+      try { document.execCommand('copy'); done(); } catch (e) { note.textContent = 'Select the text and copy it manually.'; }
+    }
+  });
+
+  document.getElementById('dmDl').addEventListener('click', function () {
+    var blob = new Blob([outEl.value], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dmca-takedown-notice.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    note.textContent = 'Downloaded as a .txt file.';
+  });
+
+  refresh();
+})();
+</script>
+
+<script>
+/* ============ Business Shield checklist ============ */
+(function () {
+  var KEY = 'creator_shield_biz_v1';
+  var boxes = [].slice.call(document.querySelectorAll('#panel-biz input[type="checkbox"]'));
+  var bar = document.getElementById('bizBar');
+  var read = document.getElementById('bizRead');
+
+  function render() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = Math.round(done / boxes.length * 100);
+    bar.style.width = pct + '%';
+    read.textContent = done + ' of ' + boxes.length + ' done' + (done === boxes.length ? ' — that is the whole shield.' : '.');
+    try {
+      var st = {};
+      boxes.forEach(function (b) { st[b.id] = b.checked; });
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch (e) {}
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', render); });
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved) boxes.forEach(function (b) { if (saved[b.id]) b.checked = true; });
+  } catch (e) {}
+  render();
 })();
 </script>
 </body>
