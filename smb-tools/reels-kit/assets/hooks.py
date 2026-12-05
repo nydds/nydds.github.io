@@ -2,7 +2,7 @@
 """hooks.py — five hooks for a topic, and a timed .ass caption file for a 9:16 reel.
 
   python3 hooks.py hooks "paperless intake for a dental office"
-  python3 hooks.py srt lines.txt --seconds 22 --format ass --out captions.ass
+  python3 hooks.py srt lines.txt --seconds 22 --out captions.ass
 """
 import argparse, sys
 
