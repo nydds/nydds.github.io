@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://nydds.github.io/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent &amp; Social Automation Safety Rules DB (2026) — US Creators &amp; Small Biz</title>
+<meta name="description" content="Copy-paste JSON guardrails for AI agents that post to Threads, Instagram, Facebook, X, Reddit, YouTube and LinkedIn, plus CAN-SPAM cold-email rules. Every rule carries its official source and the date it was read.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Agent &amp; Social Automation Safety Rules DB (2026)">
+<meta property="og:description" content="Channel-by-channel posting guardrails for AI agents and automation loops — official platform rules, US law, and clearly labelled practitioner defaults. Copy as AI-ready JSON.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/safety-rules/">
+<meta property="og:image" content="https://nydds.github.io/assets/og-smb-tools.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/safety-rules/">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .wrap.wide { max-width: 1100px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1d4ed8; margin: 12px 0 2px; }
+  .db-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 12px 14px; margin: 14px 0 6px; }
+  .db-controls .grow { flex: 1 1 220px; }
+  .db-count { font-size: 14px; font-weight: 700; color: #1e293b; }
+  .db-count span { color: #475569; font-weight: 600; }
+  .btn { font: inherit; font-size: 14px; font-weight: 700; border-radius: 10px; padding: 9px 14px; cursor: pointer; border: 1.5px solid #c7d7f0; background: #fff; color: #1d4ed8; }
+  .btn:hover { border-color: #2563eb; }
+  .btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .btn.primary:hover { opacity: .92; }
+  .btn.ghost { border-color: #dbe4f0; color: #334155; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #334155; cursor: pointer; }
+  .switch input { width: 18px; height: 18px; accent-color: #2563eb; }
+  .copy-panel { background: #0f172a; color: #e2e8f0; border-radius: 16px; padding: 16px 18px; margin: 12px 0 18px; }
+  .copy-panel h2 { color: #fff; border: 0; margin: 0 0 4px; padding: 0; font-size: 19px; }
+  .copy-panel p { color: #cbd5e1; font-size: 14px; margin: 4px 0 12px; }
+  .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .copy-panel .btn.primary { background: #3b82f6; border-color: #3b82f6; }
+  .copy-panel .btn.ghost { background: transparent; border-color: #475569; color: #e2e8f0; }
+  .copy-status { font-size: 13.5px; font-weight: 700; color: #86efac; min-height: 20px; }
+  .copy-status.err { color: #fca5a5; }
+  .copy-panel details { margin-top: 12px; }
+  .copy-panel summary { cursor: pointer; font-size: 13.5px; color: #93c5fd; font-weight: 700; }
+  .copy-panel pre { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; overflow: auto; max-height: 340px; font-size: 12px; line-height: 1.5; color: #cbd5e1; margin: 10px 0 0; }
+  .cards { display: grid; gap: 16px; margin: 16px 0 8px; }
+  @media (min-width: 840px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .rule-card { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px 18px; }
+  .rule-card.is-off { opacity: .55; }
+  .rule-card header { display: flex; gap: 10px; align-items: flex-start; }
+  .rule-card .pick { margin: 2px 0 0; flex: none; }
+  .rule-card .pick input { width: 20px; height: 20px; accent-color: #2563eb; cursor: pointer; }
+  .rule-card h2 { border: 0; margin: 0; padding: 0; font-size: 19px; line-height: 1.25; }
+  .rule-card .owner { font-size: 12.5px; color: #64748b; margin: 2px 0 0; }
+  .rule-card .summary { font-size: 14px; color: #334155; margin: 10px 0 6px; }
+  .rule-card .limits { font-size: 12.5px; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; margin: 8px 0 12px; }
+  .rule-card .limits b { color: #0f172a; }
+  .rules { list-style: none; margin: 0; padding: 0; }
+  .rule { border-top: 1px solid #eef2f7; padding: 11px 0 9px; }
+  .rule:first-child { border-top: 0; padding-top: 4px; }
+  .rule .head { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 3px; }
+  .rule .id { font-size: 11.5px; font-weight: 800; color: #64748b; letter-spacing: .04em; }
+  .pill { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; border: 1px solid transparent; }
+  .pill.official { background: #eff6ff; color: #1d4ed8; border-color: #c7d7f0; }
+  .pill.law { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .pill.practice { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+  .rule p.rule-text { font-size: 14px; color: #1e293b; margin: 0 0 3px; }
+  .rule p.if { font-size: 12.5px; color: #64748b; margin: 0 0 4px; }
+  .rule p.if b { color: #475569; }
+  .rule a.src { font-size: 12px; color: #1d4ed8; text-decoration: none; word-break: break-word; }
+  .rule a.src:hover { text-decoration: underline; }
+  .is-hidden { display: none !important; }
+  .warn-note { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 12px 14px; margin: 18px 0; font-size: 14px; color: #7f1d1d; }
+  .warn-note strong { color: #b42318; }
+  .cta-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 14px 0; }
+  .cta-card { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 16px; }
+  .cta-card h3 { margin: 0 0 6px; font-size: 16px; }
+  .cta-card p { font-size: 14px; color: #475569; margin: 0 0 10px; }
+  .cta-card .cta { font-size: 14px; padding: 9px 14px; margin: 0; }
+  .how-list { margin: 8px 0 0; padding-left: 20px; font-size: 14.5px; }
+  .how-list li { margin: 6px 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (max-width: 560px) {
+    .copy-row .btn { width: 100%; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/safety-rules/#webpage",
+      "url": "https://nydds.github.io/smb-tools/safety-rules/",
+      "name": "AI Agent & Social Automation Safety Rules DB (2026) — US Creators & Small Biz",
+      "description": "Channel-by-channel posting guardrails for AI agents and automation loops across Threads, Instagram, Facebook, X, Reddit, YouTube, LinkedIn and cold email, with official sources and a copy-ready JSON export.",
+      "dateModified": "2026-12-05",
+      "isPartOf": { "@type": "WebSite", "name": "Small Business Tools Hub", "url": "https://nydds.github.io/smb-tools/" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://nydds.github.io/smb-tools/safety-rules/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these the platforms' official rules?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each rule carries a label. Platform policy means it is quoted or closely paraphrased from the platform's own help centre, terms or community standards, with a link. US law means it comes from the CAN-SPAM Act or the FTC's guidance. Practitioner default means it is a working habit used to stay clear of enforcement, not a published rule, and the page says so. Every source was read on 2026-12-05." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the page say five Instagram hashtags?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Instagram's Help Center article Use hashtags on Instagram states: You can use up to 5 tags on a post. If you include more than 5 tags on a single photo/video, your comment won't post. We read that page on 2026-12-05. Meta's developer reference for captions sent through the publishing API still lists 30 hashtags, so a scheduling tool may accept more than the app does. Build for five." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Threads reduce reach for posts with links?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Meta has published no link penalty. In 2024 Instagram and Threads head Adam Mosseri said Threads does not punish external links, and in June 2025 he said links have been ranked properly and are working better. Putting the link in the first reply rather than the post body is a practitioner default used by creators, not a Meta rule, and this page labels it that way." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I automate posting on LinkedIn?",
+          "acceptedAnswer": { "@type": "Answer", "text": "LinkedIn's User Agreement and its prohibited-software page say no: third-party software, crawlers, bots, browser plug-ins or extensions that scrape, modify the appearance of, or automate activity on LinkedIn violate the agreement and risk the account being restricted or shut down. There is no published rate at which browser automation becomes safe." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is cold email to US businesses legal?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, if it follows CAN-SPAM. The FTC's compliance guide lists accurate headers, no deceptive subject lines, clear identification as an advertisement, a valid physical postal address, a working opt-out honoured within 10 business days, no selling of opted-out addresses, and responsibility for vendors who send on your behalf. The FTC guide says the law has no exception for business-to-business email." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use the copied JSON?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Paste it into the system prompt, configuration or tool policy of the agent that publishes. Each channel has guardrails.must and guardrails.must_not arrays written as instructions, plus rule objects with ids, a basis label and the source URL, so a failed draft can be reported by rule id." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap wide">
+  <p class="nav"><a href="../">&larr; Small Business Tools Hub</a></p>
+
+  <p class="kicker">Free &middot; AI-ready &middot; verified 2026-12-05</p>
+  <h1>AI Agent &amp; Social Automation Safety Rules DB (2026)</h1>
+  <p class="lede">Posting guardrails for US creators and small businesses running AI agents and automation loops — Threads, Instagram, Facebook Pages and Groups, X, Reddit, YouTube, LinkedIn and cold email. Pick the channels you use, copy the JSON, and give your agent a rule set it can actually follow. Every rule names whether it is a platform policy, US law, or a practitioner default, and links the page it came from.</p>
+
+  <div class="answer">
+    <p class="label">How to use it</p>
+    <ul class="how-list">
+      <li>Tick the channels your agent posts to, then press <strong>Copy AI-Ready JSON</strong>.</li>
+      <li>Paste the JSON into your agent's system prompt, config or tool policy. Rules labelled <strong>Platform policy</strong> and <strong>US law</strong> are hard blocks; <strong>Practitioner default</strong> rules are house defaults you can override on purpose.</li>
+      <li>Re-check the source links before a big campaign. Platform rules changed four times in the last thirteen months across the channels on this page, and the date on each rule is the day we read it.</li>
+    </ul>
+  </div>
+
+  <div class="db-controls">
+    <div class="grow">
+      <p class="db-count" id="dbCount">8 of 8 channels &middot; <span>48 rules</span></p>
+    </div>
+    <button type="button" class="btn ghost" id="selectAll">Select all</button>
+    <button type="button" class="btn ghost" id="selectNone">Clear</button>
+    <label class="switch" for="includePractice">
+      <input type="checkbox" id="includePractice" checked>
+      Include practitioner defaults
+    </label>
+  </div>
+
+  <div class="copy-panel">
+    <h2>Copy the rule set into your agent</h2>
+    <p>One JSON object, no account, nothing sent anywhere. The export is built in your browser from the cards below.</p>
+    <div class="copy-row">
+      <button type="button" class="btn primary" id="copyJson">Copy AI-Ready JSON</button>
+      <button type="button" class="btn ghost" id="downloadJson">Download .json</button>
+      <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+    <details>
+      <summary>Preview the JSON</summary>
+      <pre id="jsonPreview" aria-label="JSON preview"></pre>
+    </details>
+  </div>
+
+  <div class="warn-note">
+    <strong>Read this first.</strong> This is a plain-English operating aid, not legal advice, and it is not affiliated with any platform. Platform rules are enforced at the platform's discretion — a rule being absent from this page does not make an action safe, and a rule listed here does not guarantee an account survives. No performance numbers, reach statistics or “banned account” counts appear on this page because we did not measure any: what is written is the published rule, the law, or a labelled working habit.
+  </div>
+
+  <h2 id="cards-title">The rule cards</h2>
+  <div class="cards" id="cards" aria-labelledby="cards-title"></div>
+
+  <h2>Where this connects</h2>
+  <div class="cta-grid">
+    <div class="cta-card">
+      <h3>Compare the tools behind the loop</h3>
+      <p>Scheduling, CRM, invoicing and SEO tools with verified 2026 prices and a calculator on every guide — useful when the workflow you are guarding also has to pay for itself.</p>
+      <a class="cta" href="../">Open the Small Business Tools Hub &rsaquo;</a>
+    </div>
+    <div class="cta-card">
+      <h3>Ops Cost Desk</h3>
+      <p>The long-form version of the cost math: what US small-business software, payroll and compliance really come to, with first-party sources.</p>
+      <a class="cta secondary" href="https://en.cashpond.kr" rel="noopener">Read Ops Cost Desk &rsaquo;</a>
+    </div>
+    <div class="cta-card">
+      <h3>Workflow X-Ray</h3>
+      <p>A one-time, paid review of a single small-business automation workflow — where it breaks, what it posts, and which platform rule it would trip. Two fixed scopes, $450 and $1,200.</p>
+      <a class="cta secondary" href="mailto:junnjeffnyc@gmail.com?subject=Workflow%20X-Ray%20question">Ask about Workflow X-Ray &rsaquo;</a>
+    </div>
+  </div>
+
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Are these the platforms' official rules?</dt>
+    <dd>Each rule carries a label. <strong>Platform policy</strong> is quoted or closely paraphrased from the platform's own help centre, terms or community standards, with a link. <strong>US law</strong> comes from the CAN-SPAM Act or the FTC's guidance. <strong>Practitioner default</strong> is a working habit used to stay clear of enforcement, not a published rule — the page says so explicitly. Every source link was read on 2026-12-05.</dd>
+
+    <dt>Why five Instagram hashtags?</dt>
+    <dd>Instagram's Help Center article <em>Use hashtags on Instagram</em> says: “You can use up to 5 tags on a post. If you include more than 5 tags on a single photo/video, your comment won't post.” We read that sentence on the live page on 2026-12-05. Meta's developer reference for captions sent through the publishing API still lists 30 hashtags, so a scheduling tool may accept more than the app does. Build for five.</dd>
+
+    <dt>Does Threads reduce reach for posts with links?</dt>
+    <dd>Meta has published no link penalty. In 2024, Instagram and Threads head Adam Mosseri said Threads does not punish external links, and in June 2025 he said links had been “ranked properly” and were working better. Putting the link in the first reply instead of the post body is a creator habit — a practitioner default — not a Meta rule, and this page labels it that way rather than dressing it up as policy.</dd>
+
+    <dt>Can I automate posting on LinkedIn?</dt>
+    <dd>LinkedIn's User Agreement and its prohibited-software page say no: third-party software, crawlers, bots, browser plug-ins or extensions that scrape, modify the appearance of, or automate activity on LinkedIn violate the agreement and risk the account being restricted or shut down. There is no published rate at which browser automation becomes acceptable.</dd>
+
+    <dt>Is cold email to US businesses legal?</dt>
+    <dd>Yes, if it follows CAN-SPAM. The FTC's compliance guide requires accurate header information, no deceptive subject lines, clear identification as an advertisement, a valid physical postal address, a working opt-out honoured within 10 business days, no sale of opted-out addresses, and responsibility for vendors who send on your behalf. The FTC guide states there is no exception for business-to-business email.</dd>
+
+    <dt>How do I use the copied JSON?</dt>
+    <dd>Paste it into the system prompt, configuration or tool policy of the agent that publishes. Each channel carries <code>guardrails.must</code> and <code>guardrails.must_not</code> arrays written as instructions, plus rule objects with an id, a basis label and the source URL — so a blocked draft can be reported by rule id instead of a vague refusal.</dd>
+
+    <dt>Why do some cards say a limit is “not published”?</dt>
+    <dd>Because it is not. Meta says “very high frequency” posting can be restricted without publishing a number, and LinkedIn publishes no safe automation rate. Where a platform publishes a number — Instagram's five tags, CAN-SPAM's ten business days, X's ten accounts — the number is on the card. Where it does not, we say so rather than inventing a threshold.</dd>
+  </dl>
+
+  <div class="foot">
+    <p>Small Business Tools Hub — independent reference pages. Not owned or operated by any platform named here, and no platform paid for placement. Rules were read on the official pages linked from each card on 2026-12-05; platforms change them without notice, so confirm on the source before you build or send. General information, not legal advice.</p>
+    <p><a href="../llms.txt">llms.txt</a> — machine-readable summary of the hub. <a href="../sitemap.xml">sitemap.xml</a> lists every page.</p>
+    <p>Written alongside <a href="https://en.cashpond.kr" rel="noopener">Ops Cost Desk</a>, our blog on what US small-business costs really come to.</p>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   Data. One rule per object. basis:
+     official  = platform's own published policy / help page
+     law       = US federal law or regulator guidance
+     practice  = practitioner default, not a published rule
+   ------------------------------------------------------------------ */
+const DB = {
+  title: "AI Agent & Social Automation Safety Rules DB (2026) — US Creators & Small Biz",
+  schema: "smb-tools.ai-agent-safety-rules/1.0",
+  verified_on: "2026-12-05",
+  jurisdiction: "United States",
+  audience: "US creators and small businesses running AI agents or social automation loops",
+  basis_legend: {
+    official: "Quoted or closely paraphrased from the platform's own published policy, help centre or terms.",
+    law: "US federal law or regulator guidance (CAN-SPAM Act; FTC compliance guide; 16 CFR Part 316).",
+    practice: "Practitioner default. Not a published rule; a working habit that keeps an account clear of enforcement."
+  },
+  agent_instructions: [
+    "Load this object as the safety policy for the posting agent.",
+    "For each channel the agent uses, apply every guardrails.must and guardrails.must_not entry.",
+    "Treat rules with basis 'official' or 'law' as hard blocks. Treat 'practice' as house defaults that may be overridden only by an explicit operator instruction.",
+    "If a draft would break a hard block, do not publish it. Return the rule id, the channel and the reason instead."
+  ],
+  house_defaults: {
+    threads_links: "Put links in the first reply, not the post body.",
+    instagram_hashtags_max: 5,
+    facebook_reddit_high_frequency_repeat: "not allowed",
+    duplicate_copy_across_accounts_or_communities: "not allowed",
+    engagement_purchase_or_exchange: "not allowed",
+    invented_numbers_reviews_or_results: "not allowed"
+  },
+  global_guardrails: {
+    must: [
+      "Use the platform's official API where one exists; never script a logged-in web session to post.",
+      "Vary the wording for each account and each community. Never send the same text twice.",
+      "Keep a log of what was posted, when, where and by which agent, so a takedown can be traced and stopped.",
+      "Verify prices, claims and statistics against a first-party source before they appear in a post.",
+      "Disclose AI-generated or manipulated media where the platform requires it."
+    ],
+    must_not: [
+      "Do not post the same text to multiple accounts or communities (duplicative content).",
+      "Do not buy, trade with, or automate engagement — likes, follows, comments, votes, views.",
+      "Do not send unsolicited bulk direct messages, replies, mentions or email.",
+      "Do not remove, hide or delay an opt-out or unsubscribe path.",
+      "Do not invent testimonials, review counts, revenue figures or client results."
+    ]
+  },
+  channels: [
+    {
+      id: "threads",
+      name: "Threads",
+      owner: "Meta",
+      summary: "Threads tolerates automated posting far more than it tolerates volume. Meta's enforcement language is about frequency and repetition, and the link-in-the-reply habit is a creator default, not a rule.",
+      limits: { published_daily_post_cap: "none published", posting_frequency: "very high frequency prohibited; repetitive content can be restricted at lower frequency" },
+      guardrails: {
+        must: [
+          "Post original text for this account's own audience and vary the wording between posts.",
+          "If a link is needed, put the link as the first reply to the post.",
+          "Keep volume human-scale and spaced out across the day."
+        ],
+        must_not: [
+          "Do not put the promotional link in the post body by default.",
+          "Do not post identical or near-identical text across multiple accounts.",
+          "Do not buy, trade or automate engagement."
+        ]
+      },
+      rules: [
+        { id: "TH-01", basis: "official", rule: "Do not post, share or engage with content at very high frequency, either manually or automatically. Meta may also restrict accounts posting at lower frequency when repetitive content or signs of inauthenticity are present.", if_violated: "Reach restrictions, feature limits or account restrictions under Meta's Spam policy.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "TH-02", basis: "official", rule: "Do not operate multiple accounts that post substantially similar or identical content, or that interact with the same content to inflate its prominence.", if_violated: "Enforcement under Meta's Inauthentic Behavior policy, up to removal of the content or the account.", source: "https://transparency.meta.com/policies/community-standards/inauthentic-behavior/" },
+        { id: "TH-03", basis: "official", rule: "Do not sell, buy or exchange engagement, and do not gate content behind a like, share or follow. Giveaways that pay out cash or cash equivalents in exchange for engagement are prohibited.", if_violated: "Content removal and account restrictions under Meta's Spam policy.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "TH-04", basis: "practice", rule: "Put the link in the first reply rather than the post body, so the post itself is reply-friendly rather than a click ask.", if_violated: "No published penalty exists. Meta said in 2024 that Threads does not punish external links, and in June 2025 that links are ranked properly. This is a house default, not a rule.", source: "https://www.socialmediatoday.com/news/heres-each-big-social-platform-stand-external-links/733946/" }
+      ]
+    },
+    {
+      id: "instagram",
+      name: "Instagram",
+      owner: "Meta",
+      summary: "The hard number that changed is the hashtag cap: five per post, down from thirty. The rest is Meta's spam and engagement policy plus the same frequency limit as Threads.",
+      limits: { hashtags_per_post: 5, hashtags_in_api_caption: "Meta's developer reference still lists 30 — do not rely on it", published_daily_post_cap: "none published" },
+      guardrails: {
+        must: [
+          "Count hashtags in the caption and in any comment as one budget of five per post.",
+          "Treat five as a hard cap in templates and agent prompts, not a target to fill.",
+          "Keep posting volume human-scale and spaced out."
+        ],
+        must_not: [
+          "Do not exceed five hashtags on a post or reel.",
+          "Do not gate content behind likes, shares or follows.",
+          "Do not buy, trade or automate engagement."
+        ]
+      },
+      rules: [
+        { id: "IG-01", basis: "official", rule: "Use up to 5 hashtags on a post. With more than 5 tags on a single photo or video, the comment will not post.", if_violated: "The caption or comment fails to publish — the overflow is rejected, not trimmed.", source: "https://help.instagram.com/351460621611097" },
+        { id: "IG-02", basis: "official", rule: "Meta's developer reference for captions published through the Instagram API still lists 30 hashtags and 20 @ tags, while the Help Center states 5. A scheduling tool can therefore accept a caption the app itself would reject.", if_violated: "Inconsistent posts between the app and the API, and content that does not match Instagram's published guidance.", source: "https://help.instagram.com/351460621611097" },
+        { id: "IG-03", basis: "official", rule: "Do not post, share or engage at very high frequency, manually or automatically. Repetitive content at lower frequency can also draw restrictions.", if_violated: "Reach restrictions, feature limits or account restrictions.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "IG-04", basis: "official", rule: "Do not sell, buy or exchange engagement; do not like/share-gate content; do not run giveaways that pay cash or cash equivalents for likes, shares or follows.", if_violated: "Content removal and account restrictions.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "IG-05", basis: "practice", rule: "Choose five specific tags that describe the actual post rather than five broad tags copied from a template.", if_violated: "No penalty is published for tag choice. The five-tag ceiling is enforced; which five you pick is editorial.", source: "https://help.instagram.com/351460621611097" }
+      ]
+    },
+    {
+      id: "facebook",
+      name: "Facebook Pages & Groups",
+      owner: "Meta",
+      summary: "A Page and a Group are not the same audience or the same permission. Meta's spam policy covers both, and a Group adds its own admin rules on top — posting the same text into ten groups is the classic way to lose all ten.",
+      limits: { published_daily_post_cap: "none published", group_rules: "set by each group's admins, enforced on top of Meta's Community Standards" },
+      guardrails: {
+        must: [
+          "Read the group's own rules before the first post and keep a note of them.",
+          "Write a different post for each group, aimed at that group's actual topic.",
+          "Keep posting frequency low and irregular."
+        ],
+        must_not: [
+          "Do not paste the same copy into multiple groups or Pages.",
+          "Do not create extra accounts or Pages to amplify the same content.",
+          "Do not gate content or run engagement-for-prize giveaways."
+        ]
+      },
+      rules: [
+        { id: "FB-01", basis: "official", rule: "Do not post, share, engage with content or create Groups, Pages or Events at very high frequency, whether manually or automatically. Meta may restrict accounts at lower frequency when other spam indicators, such as repetitive content, are present.", if_violated: "Reach restrictions, posting restrictions or account restrictions.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "FB-02", basis: "official", rule: "Repetitive content is itself an indicator of spam. Posting the same text across many Pages or Groups can be restricted even without high volume.", if_violated: "Downranking, posting restrictions, or removal from group and Page distribution.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "FB-03", basis: "official", rule: "Do not buy, sell or exchange engagement, site privileges or admin roles, and do not require a like or share before showing promised content.", if_violated: "Content removal and account restrictions.", source: "https://transparency.meta.com/policies/community-standards/spam/" },
+        { id: "FB-04", basis: "official", rule: "Do not operate multiple accounts or Pages that post substantially similar content or coordinate to amplify one another.", if_violated: "Enforcement under Meta's Inauthentic Behavior policy.", source: "https://transparency.meta.com/policies/community-standards/inauthentic-behavior/" },
+        { id: "FB-05", basis: "practice", rule: "Ask a group's admins before a first promotional post, and never post the same link to more than a couple of groups in a day.", if_violated: "No platform number exists. Group admins can remove the post and ban the member independently of Meta.", source: "https://transparency.meta.com/policies/community-standards/spam/" }
+      ]
+    },
+    {
+      id: "x",
+      name: "X",
+      owner: "X Corp.",
+      summary: "X is the strictest of the eight for automation. The rules are written for developers, updated April 2026, and they separate what an API may do from what a scripted browser may never do.",
+      limits: { accounts_allowed: 10, api_required: true, automated_likes: "not allowed", ai_reply_bots: "prior written approval required" },
+      guardrails: {
+        must: [
+          "Post only through X's official API with an authorised app.",
+          "Write every post for this account's own audience; never queue one message across accounts.",
+          "Reply or DM automatically only to users who opted in by interacting with you first, one reply per interaction, with an opt-out."
+        ],
+        must_not: [
+          "Do not script the X website or drive it with a browser extension.",
+          "Do not post duplicative or substantially similar posts on one account or across accounts.",
+          "Do not auto-post about trending topics, auto-like, bulk-follow or bulk-add to lists.",
+          "Do not operate an AI reply bot without X's prior written approval."
+        ]
+      },
+      rules: [
+        { id: "X-01", basis: "official", rule: "Do not use non-API-based forms of automation, such as scripting the X website. The use of these techniques may result in the permanent suspension of the account.", if_violated: "Permanent suspension is named on the page. Posts may also be filtered from search or the account suspended for other violations.", source: "https://help.x.com/en/rules-and-policies/x-automation" },
+        { id: "X-02", basis: "official", rule: "Do not post duplicative or substantially similar posts on one account or over multiple accounts you operate, and do not automate multiple accounts for duplicative use cases.", if_violated: "Enforcement action up to suspension; accounts posting duplicative or spammy content may be suspended.", source: "https://help.x.com/en/rules-and-policies/x-automation" },
+        { id: "X-03", basis: "official", rule: "Automated replies and mentions are allowed only where the recipient asked for or clearly indicated they want contact — for example by replying to your post or sending you a DM. Send one automated reply per interaction, provide an opt-out, and do not reply on keyword matches alone.", if_violated: "Removal of posts from search or suspension of the app or account.", source: "https://help.x.com/en/rules-and-policies/x-automation" },
+        { id: "X-04", basis: "official", rule: "Deploying or operating an AI reply bot requires prior written and explicit approval from X, requested through the developer portal or a dedicated contact.", if_violated: "Enforcement action against the app or the associated accounts.", source: "https://help.x.com/en/rules-and-policies/x-automation" },
+        { id: "X-05", basis: "official", rule: "Do not send unsolicited automated DMs in bulk. An automated DM is allowed only where the recipient previously asked for or indicated they want contact by DM, with a clear opt-out.", if_violated: "Enforcement action; a user being technically able to receive a DM does not count as consent.", source: "https://help.x.com/en/rules-and-policies/x-automation" },
+        { id: "X-06", basis: "official", rule: "Do not like posts or hide replies automatically, do not follow or unfollow in a bulk or indiscriminate manner, and do not bulk-add users to lists or posts to collections.", if_violated: "Enforcement under the X Rules, including suspension.", source: "https://help.x.com/en/rules-and-policies/x-automation" },
+        { id: "X-07", basis: "official", rule: "Content spam is prohibited: no bulk, duplicative, irrelevant or unsolicited posts; no posts made mostly of links without commentary; no excessive unrelated hashtags; no automated trending-topic posting.", if_violated: "Restricted reach (including exclusion from search and downranking in replies), feature loss or suspension.", source: "https://help.x.com/en/rules-and-policies/authenticity" }
+      ]
+    },
+    {
+      id: "reddit",
+      name: "Reddit",
+      owner: "Reddit, Inc.",
+      summary: "Reddit's spam rule is short and unusually broad: repeated or unsolicited mass engagement is never allowed, whether automated or manual. Each subreddit adds its own rules and its own moderators, who decide what counts.",
+      limits: { published_post_cap: "none published", self_promotion_ratio: "9:1 rule of thumb in Reddiquette — informal, not enforced as a platform rule" },
+      guardrails: {
+        must: [
+          "Contribute in communities you actually have an interest in, with comments before links.",
+          "Read the subreddit's rules and wiki before the first post.",
+          "Keep any self-promotion a small minority of your activity."
+        ],
+        must_not: [
+          "Do not mass-post the same link or text across subreddits.",
+          "Do not run a bot that promotes a product continuously across communities.",
+          "Do not mass-tag users or send bulk unsolicited chats or DMs.",
+          "Do not use link shorteners or masked links."
+        ]
+      },
+      rules: [
+        { id: "RD-01", basis: "official", rule: "Do not use Reddit for repeated or unsolicited mass engagement. Spam — repeated or unsolicited actions, automated or manual, that negatively affect users, communities or Reddit — is never allowed.", if_violated: "Content removal, account restrictions or suspension.", source: "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam" },
+        { id: "RD-02", basis: "official", rule: "Do not mass-post repetitive content for exposure or financial gain, repeatedly post old content to farm karma, or program a bot that continuously promotes a product across communities.", if_violated: "Spam enforcement, including suspension.", source: "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam" },
+        { id: "RD-03", basis: "official", rule: "If your contributions consist primarily of links to a business you run, own or benefit from, be thoughtful about frequency, or use Reddit's self-serve advertising.", if_violated: "The account is treated as a spammer; posts and comments may be filtered or removed.", source: "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam" },
+        { id: "RD-04", basis: "official", rule: "Community moderators decide what counts as unwanted or spammy content in their communities. Each subreddit's rules apply on top of the platform rules.", if_violated: "Removal from the subreddit and a ban set by its moderators, independent of Reddit admins.", source: "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam" },
+        { id: "RD-05", basis: "official", rule: "Do not flood Reddit with many stories in a short span; that clogs the new queue, and future submissions may be blocked by the spam filter or shadowbanned.", if_violated: "Automatic spam-filter blocking of future posts; shadowbanning in severe cases.", source: "https://support.reddithelp.com/hc/en-us/articles/205926439-Reddiquette" },
+        { id: "RD-06", basis: "practice", rule: "Keep to the 9:1 rule of thumb from Reddiquette: only about 1 in 10 submissions should be your own content.", if_violated: "Reddiquette is written by users and is explicitly informal. It is a safety habit, not a platform rule moderators must apply.", source: "https://support.reddithelp.com/hc/en-us/articles/205926439-Reddiquette" }
+      ]
+    },
+    {
+      id: "youtube",
+      name: "YouTube",
+      owner: "Google",
+      summary: "YouTube's 2026 spam policy names the AI failure mode directly: automated or synthetic mass-production of similar content. Comment spam and engagement schemes carry the same weight.",
+      limits: { strikes_to_termination: "3 in 90 days", warning_expiry: "90 days with optional policy training" },
+      guardrails: {
+        must: [
+          "Write and voice each video separately; vary structure, music and imagery.",
+          "Reply with a comment that references the actual video you are commenting on.",
+          "Disclose AI-generated or meaningfully altered content where YouTube requires it."
+        ],
+        must_not: [
+          "Do not post identical “check out my channel” comments across videos.",
+          "Do not mass-produce near-identical videos with an automated pipeline.",
+          "Do not use misleading titles or thumbnails.",
+          "Do not run sub-for-sub or reward-for-likes schemes."
+        ]
+      },
+      rules: [
+        { id: "YT-01", basis: "official", rule: "Comment spam is prohibited: no high-volume, repetitive or deceptive comments or live chats used to drive traffic, such as identical “check out my channel” messages across hundreds of videos.", if_violated: "Comment removal, warning, strike, or channel termination.", source: "https://support.google.com/youtube/answer/2801973" },
+        { id: "YT-02", basis: "official", rule: "Automated or synthetic mass-production is prohibited: no automated tools or AI to churn out high volumes of similar content with minimal changes, and no technical tricks to bypass filters.", if_violated: "Content removal, demonetisation, strike or termination.", source: "https://support.google.com/youtube/answer/2801973" },
+        { id: "YT-03", basis: "official", rule: "Engagement manipulation is prohibited: no bots, coercion or rewards for likes, views or subscribers, and no sub-for-sub schemes or repetitive low-effort polls used to force engagement.", if_violated: "Strike or termination; monetisation may be suspended.", source: "https://support.google.com/youtube/answer/2801973" },
+        { id: "YT-04", basis: "official", rule: "Malicious clickbait and misleading metadata are prohibited: titles, thumbnails and descriptions must deliver what they promise, and content must not exist only to divert viewers to off-platform material.", if_violated: "Content removal, strike or termination.", source: "https://support.google.com/youtube/answer/2801973" },
+        { id: "YT-05", basis: "official", rule: "Three strikes within 90 days can terminate the channel. A warning can expire after 90 days if the optional policy training is completed, but a repeat of the same policy inside that window can still produce a strike.", if_violated: "Channel termination after the third strike in 90 days.", source: "https://support.google.com/youtube/answer/2801973" }
+      ]
+    },
+    {
+      id: "linkedin",
+      name: "LinkedIn",
+      owner: "Microsoft",
+      summary: "LinkedIn does not have an automation allowance to stay inside — it has a prohibition. Any third-party tool that automates activity on the website is a breach, however slowly it runs.",
+      limits: { browser_automation: "prohibited", published_safe_rate: "none — no rate makes it permitted", connection_limits: "LinkedIn may limit connections and the ability to contact members" },
+      guardrails: {
+        must: [
+          "Post manually or through a tool LinkedIn explicitly authorises in writing.",
+          "Use a real name and accurate identity on the profile.",
+          "Treat connection requests and messages as one-to-one human actions."
+        ],
+        must_not: [
+          "Do not use a browser extension, script or bot to post, comment, like, share or send messages.",
+          "Do not scrape profiles or search results.",
+          "Do not run a fake account or buy engagement."
+        ]
+      },
+      rules: [
+        { id: "LI-01", basis: "official", rule: "Third-party software — crawlers, bots, browser plug-ins or extensions — that scrapes, modifies the appearance of, or automates activity on LinkedIn is not permitted.", if_violated: "Restriction of the account; the tool may also stop working without notice.", source: "https://www.linkedin.com/help/linkedin/answer/a1341387" },
+        { id: "LI-02", basis: "official", rule: "Do not use bots or other unauthorised automated methods to access the service, add or download contacts, send or redirect messages, or create, comment on, like, share or re-share posts.", if_violated: "Account restriction or termination under the User Agreement.", source: "https://www.linkedin.com/legal/user-agreement" },
+        { id: "LI-03", basis: "official", rule: "LinkedIn may limit the number of connections and the ability to contact other members, and may restrict, suspend or terminate an account for breaching the agreement.", if_violated: "Connection and messaging limits, then restriction or termination.", source: "https://www.linkedin.com/legal/user-agreement" },
+        { id: "LI-04", basis: "official", rule: "Provide accurate contact and identity information, use your real name, and use the service in a professional manner. False identities and fake engagement are prohibited.", if_violated: "Profile restriction or account termination.", source: "https://www.linkedin.com/legal/user-agreement" },
+        { id: "LI-05", basis: "practice", rule: "If a workflow must touch LinkedIn, keep the agent to drafting and let a person press publish — the policy names the automated action, not the tool's speed.", if_violated: "No published safe rate exists. Slowing browser automation down does not move it out of the prohibition.", source: "https://www.linkedin.com/help/linkedin/answer/a1340567" }
+      ]
+    },
+    {
+      id: "email",
+      name: "Cold email & newsletters",
+      owner: "US federal law (CAN-SPAM)",
+      summary: "Cold email to US businesses is legal, but the checklist is not optional and there is no B2B exemption. The FTC's seven requirements are the floor; Gmail adds sender authentication and one-click unsubscribe on top.",
+      limits: { optout_honour_window: "10 business days", optout_mechanism_lifetime: "at least 30 days after the send", gmail_bulk_threshold: "5,000 messages/day to Gmail accounts", gmail_spam_rate: "keep below 0.1%; 0.3% triggers loss of mitigation" },
+      guardrails: {
+        must: [
+          "Use a real From name, reply address and domain that identify the sender.",
+          "Include a valid physical postal address in every commercial message.",
+          "Include a clear opt-out that works for at least 30 days and honour requests within 10 business days.",
+          "Authenticate with SPF and DKIM; add DMARC at 5,000+ messages a day to Gmail.",
+          "Send one relevant message, and make every follow-up carry its own opt-out."
+        ],
+        must_not: [
+          "Do not use deceptive subject lines or misleading headers.",
+          "Do not require a fee, a login or extra information to unsubscribe.",
+          "Do not sell or transfer the address of anyone who opted out.",
+          "Do not keep emailing after an opt-out, even through a different vendor."
+        ]
+      },
+      rules: [
+        { id: "EM-01", basis: "law", rule: "Header information must be accurate: the From, To, Reply-To and routing information, including the originating domain and email address, must identify the person or business that sent the message.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-02", basis: "law", rule: "The subject line must not mislead the recipient about the contents or subject matter of the message.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-03", basis: "law", rule: "A commercial message must be clearly and conspicuously identified as an advertisement or solicitation, unless the recipient gave prior affirmative consent.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-04", basis: "law", rule: "Include a valid physical postal address: the sender's current street address, a PO box registered with the US Postal Service, or a private mailbox registered with a commercial mail receiving agency.", if_violated: "FTC enforcement; a city and country alone is not an address.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-05", basis: "law", rule: "Include a clear and conspicuous opt-out. The mechanism must work for at least 30 days after the message is sent, and a request must be honoured within 10 business days.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-06", basis: "law", rule: "Do not charge a fee, require information beyond the email address and opt-out preferences, or require any step other than replying to the email or visiting a single web page in order to opt out.", if_violated: "FTC enforcement under 16 CFR 316.5.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-07", basis: "law", rule: "Do not sell or transfer the email address of anyone who opted out, even as part of a list, except to a vendor hired to help comply with the Act.", if_violated: "FTC enforcement; civil penalties.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-08", basis: "law", rule: "You remain responsible for messages an agency or vendor sends on your behalf; hiring someone does not transfer the obligation to comply.", if_violated: "Both the company whose product is promoted and the sender may be held liable.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-09", basis: "law", rule: "There is no business-to-business exemption: a promotional message to a company address follows the same rules as one to a personal inbox.", if_violated: "FTC enforcement, including for B2B campaigns.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-10", basis: "official", rule: "Gmail sender requirements: all senders need SPF or DKIM, valid forward and reverse DNS, TLS and a spam rate below 0.3%. Senders above 5,000 messages a day to Gmail accounts also need SPF and DKIM together, DMARC, From-domain alignment, and one-click unsubscribe on marketing messages.", if_violated: "Temporary or permanent rejection, spam foldering, or loss of delivery mitigation.", source: "https://support.google.com/mail/answer/81126" },
+        { id: "EM-11", basis: "practice", rule: "Keep a cold sequence short — one opening email and at most two follow-ups — with an opt-out in every message.", if_violated: "CAN-SPAM sets no frequency cap for cold email. Restraint is a deliverability and reputation habit, not a legal requirement.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" }
+      ]
+    }
+  ]
+};
+
+/* ------------------------------------------------------------------
+   Rendering
+   ------------------------------------------------------------------ */
+const BASIS_LABEL = { official: "Platform policy", law: "US law", practice: "Practitioner default" };
+const cardHost = document.getElementById("cards");
+const countEl = document.getElementById("dbCount");
+const practiceToggle = document.getElementById("includePractice");
+const copyStatus = document.getElementById("copyStatus");
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function ruleHtml(r) {
+  return '<li class="rule" data-basis="' + r.basis + '">' +
+    '<div class="head"><span class="id">' + esc(r.id) + '</span>' +
+    '<span class="pill ' + r.basis + '">' + BASIS_LABEL[r.basis] + '</span></div>' +
+    '<p class="rule-text">' + esc(r.rule) + '</p>' +
+    '<p class="if"><b>If broken:</b> ' + esc(r.if_violated) + '</p>' +
+    '<a class="src" href="' + esc(r.source) + '" target="_blank" rel="noopener">Source &nearr;</a>' +
+    '</li>';
+}
+
+function cardHtml(ch) {
+  const limits = Object.keys(ch.limits || {}).map(k => {
+    const label = k.replace(/_/g, " ");
+    return '<b>' + esc(label) + ':</b> ' + esc(ch.limits[k]);
+  }).join(" &middot; ");
+  return '<article class="rule-card" data-channel="' + esc(ch.id) + '">' +
+    '<header>' +
+      '<label class="pick"><input type="checkbox" class="pickbox" data-pick="' + esc(ch.id) + '" checked>' +
+      '<span class="sr-only">Include ' + esc(ch.name) + ' in the copied JSON</span></label>' +
+      '<div><h2>' + esc(ch.name) + '</h2>' +
+      '<p class="owner">' + esc(ch.owner) + ' &middot; ' + ch.rules.length + ' rules &middot; read 2026-12-05</p></div>' +
+    '</header>' +
+    '<p class="summary">' + esc(ch.summary) + '</p>' +
+    (limits ? '<p class="limits">' + limits + '</p>' : '') +
+    '<ul class="rules">' + ch.rules.map(ruleHtml).join("") + '</ul>' +
+    '</article>';
+}
+
+cardHost.innerHTML = DB.channels.map(cardHtml).join("");
+
+/* ------------------------------------------------------------------
+   Selection + export
+   ------------------------------------------------------------------ */
+function selectedChannels() {
+  const includePractice = practiceToggle.checked;
+  const picked = {};
+  document.querySelectorAll(".pickbox").forEach(box => { picked[box.dataset.pick] = box.checked; });
+  return DB.channels.filter(ch => picked[ch.id]).map(ch => {
+    const rules = includePractice ? ch.rules : ch.rules.filter(r => r.basis !== "practice");
+    return {
+      id: ch.id,
+      name: ch.name,
+      owner: ch.owner,
+      verified_on: DB.verified_on,
+      limits: ch.limits,
+      guardrails: ch.guardrails,
+      rules: rules.map(r => ({ id: r.id, basis: r.basis, rule: r.rule, if_violated: r.if_violated, source: r.source }))
+    };
+  });
+}
+
+function buildExport() {
+  const channels = selectedChannels();
+  const ruleCount = channels.reduce((n, ch) => n + ch.rules.length, 0);
+  const out = {
+    schema: DB.schema,
+    title: DB.title,
+    generated_at: new Date().toISOString(),
+    verified_on: DB.verified_on,
+    jurisdiction: DB.jurisdiction,
+    audience: DB.audience,
+    basis_legend: DB.basis_legend,
+    agent_instructions: DB.agent_instructions,
+    house_defaults: DB.house_defaults,
+    global_guardrails: DB.global_guardrails,
+    channels: channels,
+    notes: [
+      "Rules were read on the official pages linked in each rule on " + DB.verified_on + ". Platforms change them without notice; re-check the source before a campaign.",
+      "basis 'official' and 'law' are hard blocks. basis 'practice' is a house default, override only by explicit operator instruction.",
+      "No performance statistics, reach numbers or ban counts are claimed in this file.",
+      "This file is an operating aid, not legal advice."
+    ]
+  };
+  return { out: out, ruleCount: ruleCount, channelCount: channels.length };
+}
+
+function updateCount() {
+  const channels = selectedChannels();
+  const ruleCount = channels.reduce((n, ch) => n + ch.rules.length, 0);
+  countEl.innerHTML = channels.length + " of " + DB.channels.length + " channels &middot; <span>" + ruleCount + " rules</span>";
+  return { channels: channels.length, rules: ruleCount };
+}
+
+function refreshPreview() {
+  const built = buildExport();
+  document.getElementById("jsonPreview").textContent = JSON.stringify(built.out, null, 2);
+  updateCount();
+  return built;
+}
+
+cardHost.addEventListener("change", e => {
+  if (e.target.classList.contains("pickbox")) {
+    const card = e.target.closest(".rule-card");
+    card.classList.toggle("is-off", !e.target.checked);
+    refreshPreview();
+  }
+});
+
+practiceToggle.addEventListener("change", () => {
+  const on = practiceToggle.checked;
+  document.querySelectorAll('.rule[data-basis="practice"]').forEach(el => {
+    el.classList.toggle("is-hidden", !on);
+  });
+  refreshPreview();
+});
+
+document.getElementById("selectAll").addEventListener("click", () => {
+  document.querySelectorAll(".pickbox").forEach(box => {
+    box.checked = true;
+    box.closest(".rule-card").classList.remove("is-off");
+  });
+  refreshPreview();
+});
+
+document.getElementById("selectNone").addEventListener("click", () => {
+  document.querySelectorAll(".pickbox").forEach(box => {
+    box.checked = false;
+    box.closest(".rule-card").classList.add("is-off");
+  });
+  refreshPreview();
+});
+
+function setStatus(msg, isError) {
+  copyStatus.textContent = msg;
+  copyStatus.classList.toggle("err", !!isError);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+document.getElementById("copyJson").addEventListener("click", async () => {
+  const built = refreshPreview();
+  if (built.channelCount === 0) {
+    setStatus("Pick at least one channel first.", true);
+    return;
+  }
+  const text = JSON.stringify(built.out, null, 2);
+  try {
+    const ok = await copyText(text);
+    if (ok) {
+      setStatus("Copied — " + built.channelCount + " channels, " + built.ruleCount + " rules.");
+    } else {
+      setStatus("Copy was blocked. Open the preview and copy the text manually.", true);
+    }
+  } catch (err) {
+    setStatus("Copy was blocked. Open the preview and copy the text manually.", true);
+  }
+});
+
+document.getElementById("downloadJson").addEventListener("click", () => {
+  const built = buildExport();
+  if (built.channelCount === 0) {
+    setStatus("Pick at least one channel first.", true);
+    return;
+  }
+  const blob = new Blob([JSON.stringify(built.out, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ai-agent-safety-rules-" + DB.verified_on + ".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus("Downloaded " + built.ruleCount + " rules.");
+});
+
+refreshPreview();
+</script>
+</body>
+</html>
