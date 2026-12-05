@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>en22 copy</title>
+<style>body{font:14px sans-serif;margin:16px}button{font-size:16px;padding:8px 14px}</style></head>
+<body>
+<p><button id="b" onclick="doCopy()">Copy</button></p>
+<p id="s">loading</p>
+<script>
+var q=new URLSearchParams(location.search).get('f');
+var base='https://raw.githubusercontent.com/nydds/nydds.github.io/tmp-en22-live/tmp-en22-live/';
+fetch(base+q+'.html').then(function(r){return r.text()}).then(function(t){window.__t=t;document.getElementById('s').textContent='ready '+t.length+' chars';}).catch(function(e){document.getElementById('s').textContent='error '+e;});
+function doCopy(){
+  if(!window.__t){document.getElementById('s').textContent='not ready';return;}
+  var ta=document.createElement('textarea');
+  ta.value=window.__t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  var ok=document.execCommand('copy');
+  document.body.removeChild(ta);
+  var h=5381; for(var i=0;i<window.__t.length;i++){h=((h*33)^window.__t.charCodeAt(i))>>>0;}
+  document.getElementById('s').textContent=(ok?'copied ':'copy-failed ')+window.__t.length+' chars hash '+h;
+}
+</script>
+</body></html>
