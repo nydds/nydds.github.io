@@ -5,13 +5,13 @@
 <link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creator Link Hub — your own domain, and which subreddit actually converts ($249)</title>
-<meta name="description" content="A one-page, SFW bio link on your own domain with a tracked link per subreddit and platform, so you can see post click → profile visit → paid sub in one table. Live preview and working funnel calculator.">
+<title>Ban-Proof Traffic Bridge — backup domain, SFW page, 0% revenue share, free audit</title>
+<meta name="description" content="A creator link page on a domain you own, a backup domain pointing at the same page, and a funnel table that shows which subreddit or platform actually sends paying subscribers. 0% revenue share, free one-page link audit first.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://nydds.github.io/smb-tools/creators/link-hub/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Creator Link Hub — your own domain, tracked per subreddit">
-<meta property="og:description" content="Stop renting your link page. One page, your URL, a tracked link per source, and a three-step table that shows what converts.">
+<meta property="og:title" content="Ban-Proof Traffic Bridge — keep followers flowing when an account gets nuked">
+<meta property="og:description" content="Own domain plus backup domain on one static page, a per-source funnel table, and a free link setup audit. 0% of your revenue.">
 <meta property="og:url" content="https://nydds.github.io/smb-tools/creators/link-hub/">
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
@@ -20,7 +20,7 @@
   .hero p { color: #c3cfe2; margin: 6px 0; }
   .hero .cta { background: #fbbf24; color: #111827 !important; }
   .hero .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
-  .hero .price { font-size: 15px; color: #fbbf24; font-weight: 800; letter-spacing: .02em; }
+  .hero .pill { display: inline-block; font-size: 12px; font-weight: 700; color: #dbeafe; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 4px 11px; margin: 0 6px 6px 0; }
   .phone-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start; margin: 18px 0 6px; }
   @media (max-width: 640px) { .phone-wrap { grid-template-columns: 1fr; } }
   .phone { width: 240px; max-width: 100%; margin: 0 auto; background: #0b1220; border: 8px solid #0f172a; border-radius: 30px; padding: 14px 12px 18px; box-shadow: 0 8px 24px rgba(15,23,42,.18); }
@@ -66,18 +66,68 @@
   .cta-box p { color: #c3cfe2; }
   .cta-box .cta { background: #fbbf24; color: #111827 !important; }
   .cta-box .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
+  /* bridge + audit */
+  .bridge { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+  .bridge > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 14px 16px; }
+  .bridge h3 { margin: 0 0 6px; font-size: 16px; }
+  .bridge p { font-size: 13.5px; color: #334155; margin: 0 0 6px; }
+  .bridge .num { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; text-align: center; line-height: 22px; margin-right: 6px; }
+  .limits { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 14px; padding: 14px 16px; margin: 14px 0; }
+  .limits h3 { margin: 0 0 6px; font-size: 15.5px; color: #92400e; }
+  .limits ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #78350f; }
+  .audit .chk { list-style: none; padding: 0; margin: 8px 0; }
+  .audit .chk li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+  .audit .chk li:last-child { border-bottom: 0; }
+  .audit .chk input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 18px; }
+  .audit .chk label { font-weight: 500; margin: 0; font-size: 14px; cursor: pointer; }
+  .ascore { border-radius: 12px; padding: 12px 14px; margin-top: 10px; background: #eff6ff; border: 1px solid #c2d4ef; font-size: 14px; }
+  .ascore b { font-size: 17px; }
+  .scgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; margin-top: 12px; }
+  .fld { display: block; margin: 0; font-size: 13px; font-weight: 700; color: #334155; }
+  .fld input { width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 400; background: #fff; }
+  #aOut { width: 100%; margin-top: 12px; min-height: 180px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f8fafc; color: #0f172a; resize: vertical; }
+  .okline { font-size: 12.5px; color: #166534; font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="nav"><a href="../">&larr; Creator back end</a> · Link Hub</p>
+  <p class="nav"><a href="../">&larr; Creator safety net</a> · Traffic Bridge</p>
 
   <div class="hero">
-    <h1>Creator Link Hub — one page, your own domain, one tracked link per source.</h1>
-    <p>Roughly what Linktree charges in a year buys you a page you actually own, plus the one number Linktree never shows you: <strong>which subreddit or platform the paying subscribers came from.</strong></p>
-    <p class="price">$249 one-time · domain in your name · no monthly fee for it to keep working</p>
-    <p><a class="cta" href="#funnel">Try the funnel table</a> <a class="cta secondary" href="#order">Order / ask</a></p>
+    <h1>If one account gets nuked, your traffic shouldn't go with it.</h1>
+    <p>A page on a domain you own, a second domain pointing at the same page, and a funnel table that says which subreddit or platform actually brought the paying subscribers. No Linktree in the middle, no 30% agency cut, nothing here takes a share of what you earn.</p>
+    <p><span class="pill">Backup domain</span><span class="pill">SFW page</span><span class="pill">0% of your revenue</span><span class="pill">Free audit first</span></p>
+    <p><a class="cta" href="#audit">Free link setup audit</a> <a class="cta secondary" href="#funnel">Try the funnel table</a></p>
+  </div>
+
+  <h2>The bridge, in three parts</h2>
+  <div class="bridge">
+    <div>
+      <h3><span class="num">1</span>One page on a domain you own</h3>
+      <p>Your handle, your bio, one primary button. No <code>link app &rarr; shortener &rarr; platform</code> chain — that chain is the pattern link scanners flag most, and every hop loses people.</p>
+      <p>The registration is in your name and the files are handed to you, so the page keeps working whether or not you keep paying anyone.</p>
+    </div>
+    <div>
+      <h3><span class="num">2</span>A backup domain on the same page</h3>
+      <p>A second domain (about $10–12 a year at cost) serves the exact same static page. If one link gets blocked, flagged or quietly stops resolving, the other still lands — and it's a link you can put in a pinned comment, a newsletter or a second bio before you need it.</p>
+      <p>Two domains, one page, one place to change a link.</p>
+    </div>
+    <div>
+      <h3><span class="num">3</span>An SFW page, not a billboard</h3>
+      <p>The page itself hosts no adult media and carries no ad scripts; the buttons are ordinary text links. That keeps the page clean enough to put in a mainstream bio, while the platform links behind it stay your call.</p>
+      <p>Same page, stricter bar — it works for an artist or a streamer exactly as it does for a creator who needs it public-safe.</p>
+    </div>
+  </div>
+
+  <div class="limits">
+    <h3>What a bridge honestly can't do</h3>
+    <ul>
+      <li>It can't stop a platform from restricting an account, unban one, or reverse a content-level strike. Those are platform decisions.</li>
+      <li>It can't recover followers who never saved your link — so the backup belongs somewhere you control, and that's part of the build.</li>
+      <li>It can't promise a subscriber number. What it does is remove one failure point and make the numbers visible.</li>
+      <li>If your account is already restricted, tell me first — I'd rather say which case you're in than sell a fix that doesn't apply.</li>
+    </ul>
   </div>
 
   <h2>What the page looks like</h2>
@@ -96,10 +146,10 @@
       </div>
     </div>
     <div>
-      <p class="demo-note"><strong>This is a layout sample, not a client page.</strong> It is deliberately SFW and uses a made-up persona. Your version carries your handle, your links and your own domain — the structure is the same.</p>
+      <p class="demo-note"><strong>This is a layout sample, not a client page.</strong> It is deliberately SFW and uses a made-up persona. Your version carries your handle, your links and your own domain — the structure is the same, and the same layout serves the backup domain.</p>
       <p>Three design rules do the work on the page itself:</p>
       <ul class="checklist">
-        <li><strong>One page, one hop.</strong> No <code>domain → Linktree → platform</code> chain. A chain of redirects is exactly what link scanners flag and what loses people on the way.</li>
+        <li><strong>One page, one hop.</strong> A chain of redirects is exactly what link scanners flag and what loses people on the way.</li>
         <li><strong>One primary button.</strong> The top button is the one thing you want someone to do. Everything else is secondary and smaller.</li>
         <li><strong>Your domain, your name on the registration.</strong> If you stop paying me, the page keeps working — the files are handed to you and hosting is free-tier.</li>
       </ul>
@@ -113,7 +163,7 @@
     <div class="st"><b>2 · Profile visit</b><span>They land on your page and move — a second click, a scroll, a button tap.</span></div>
     <div class="st"><b>3 · Paid sub</b><span>They subscribe. Entered once a week per source, from your platform's own stats.</span></div>
   </div>
-  <p>The table below is the sheet you actually get, and it works right here. Numbers are stored in this browser only — nothing is sent anywhere. Replace the sample rows with your own and watch which source wins on <em>visit&nbsp;&rarr;&nbsp;sub</em>, not on clicks.</p>
+  <p>The table below is the sheet you actually get, and it works right here. Numbers are stored in this browser only — nothing is sent anywhere. Replace the sample rows with your own and watch which source wins on <em>visit&nbsp;&rarr;&nbsp;sub</em>, not on clicks. The source names are real subreddits; the numbers are illustrative, not client data.</p>
 
   <div class="tools">
     <div class="scroll">
@@ -141,7 +191,7 @@
     <p class="hint" id="fread"></p>
   </div>
 
-  <p>In the sample, the IG story has the fewest clicks but the best visit&nbsp;&rarr;&nbsp;sub rate. That is the whole point of the table: <strong>the source that looks smallest in traffic is often the one paying you.</strong> Without the middle column you would never see it.</p>
+  <p>In the sample, the IG story has the fewest clicks but the best visit&nbsp;&rarr;&nbsp;sub rate. That is the whole point of the table: <strong>the source that looks smallest in traffic is often the one paying you.</strong> Without the middle column you would never see it. Kept over months, the same table becomes your conversion history — which is the part a one-off build doesn't give you and the partner plan keeps.</p>
 
   <h2>How the tracking works (no cookies, no third-party pixel)</h2>
   <div class="arch">post / bio link
@@ -152,12 +202,73 @@ static page on Cloudflare Pages            (free tier, unlimited static requests
    ├─ hit logged by a tiny Worker          (free tier: 100k requests/day)
    │      └─▶  source tag, date, referrer   →  your funnel table
    │
-   └─ buttons ─▶ newsletter / shop / platform
-                 each outbound button can carry its own <b>?s=</b> tag too</div>
+   ├─ buttons ─▶ newsletter / shop / platform
+   │                 each outbound button can carry its own <b>?s=</b> tag too
+   │
+   └─ <b>backupdomain.com</b> ── same files, same tags
+                     so a blocked or dead link is not the end of the funnel</div>
   <p>Seven tags cover most people: <code>rd_r_&lt;sub&gt;</code> for each subreddit, <code>ig bio</code>, <code>ig story</code>, <code>tt</code>, <code>x</code>, <code>email</code>, <code>other</code>. A tag is just text on the end of your URL — if a platform strips it, the click still lands on your page, you just lose the label for that one.</p>
   <p class="hint">Note on the numbers: this preview runs entirely in your browser. In a real build the Worker writes the hit somewhere you can read it (free-tier storage or a sheet you own), and the sub counts are entered by hand once a week from the platform's own dashboard — a click counter can never know who subscribed, and any seller who claims otherwise is guessing.</p>
 
-  <h2>What you get for $249</h2>
+  <div class="tools audit" id="audit">
+    <h2>Free link setup audit</h2>
+    <p>Eight checks, one minute. Tick what's already true; what's left unticked is what the audit looks at first. Then copy the message and send it — the reply is one page, free, whatever you decide after.</p>
+    <ul class="chk" id="auditList">
+      <li><input type="checkbox" id="a1"><label for="a1">My bio link goes to a domain I own, not a link-app subdomain</label></li>
+      <li><input type="checkbox" id="a2"><label for="a2">There is no redirect shortener between the bio link and the page</label></li>
+      <li><input type="checkbox" id="a3"><label for="a3">One page and one primary button — not a directory of twelve links</label></li>
+      <li><input type="checkbox" id="a4"><label for="a4">I can see clicks per source, not just one total number</label></li>
+      <li><input type="checkbox" id="a5"><label for="a5">A second domain (or a pinned comment in each platform) points at the same page</label></li>
+      <li><input type="checkbox" id="a6"><label for="a6">The page itself is SFW and hosts no adult media — buttons are text links</label></li>
+      <li><input type="checkbox" id="a7"><label for="a7">The domain registration is in my name and I have the login</label></li>
+      <li><input type="checkbox" id="a8"><label for="a8">I know where the new link goes first if my main account is restricted tomorrow</label></li>
+    </ul>
+    <div class="ascore" id="aScore" aria-live="polite"><b>0 of 8</b> — tick the ones that are already true.</div>
+    <div class="scgrid">
+      <label class="fld">Where you post
+        <input type="text" id="aWhere" placeholder="e.g. Reddit + IG" autocomplete="off">
+      </label>
+      <label class="fld">Where your link points now (optional)
+        <input type="text" id="aNow" placeholder="e.g. Linktree, IG bio" autocomplete="off">
+      </label>
+      <label class="fld">Handle (optional)
+        <input type="text" id="aHandle" placeholder="@…" autocomplete="off">
+      </label>
+    </div>
+    <textarea id="aOut" readonly aria-label="Message to send"></textarea>
+    <div class="toolbar">
+      <button class="btn" type="button" id="aCopy">Copy message</button>
+      <a class="btn ghost" id="aMail" href="mailto:junnjeffnyc@gmail.com">Email it</a>
+      <span class="okline" id="aNote"></span>
+    </div>
+    <p class="hint">Nothing you type leaves this browser until you press Email or paste it into a message. This scores the link chain, not your content.</p>
+  </div>
+
+  <h2>The "shadowban" question, answered honestly</h2>
+  <div class="answer">
+    <p class="label">What this fixes, and what it doesn't</p>
+    <p>A bridge cannot promise that Instagram or Reddit stops limiting your account — that is their decision and it changes without notice, so anyone guaranteeing it is selling you something they don't control. What it does remove is the <strong>single point of failure</strong>: the <code>link-in-bio app &rarr; redirect shortener &rarr; adult platform</code> chain, an unknown domain sitting in the middle, and a link account whose only activity is posting links. One domain you own, one SFW page, one hop, plus a backup domain for the day the first link stops working. Creators in public threads describe exactly this fix working when a separate link account did not — and they also describe it not working when the problem was content-level. I'd rather tell you which case you're in before you pay.</p>
+  </div>
+
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Do I have to give you my account logins?</dt>
+    <dd>No, and I won't ask. Nothing here needs access to Reddit, Instagram or your paid platform. You send links and wording; that's it.</dd>
+    <dt>Who owns the domain and the page?</dt>
+    <dd>You. Both domains are registered in your name and the page files are handed to you. Hosting sits on a free tier; if you ever want to move it, the handover doc says how.</dd>
+    <dt>What if I already have a Linktree?</dt>
+    <dd>The audit covers what to move and what to drop. Most people keep one link to the newsletter and move the platform buttons behind their own domain.</dd>
+    <dt>Is this only for adult creators?</dt>
+    <dd>No. The page is SFW and works for any creator — artists, cosplayers, streamers, fitness. It is also built to be safe for an adult creator's public link, which is a stricter bar.</dd>
+    <dt>How long does it take?</dt>
+    <dd>Draft in 2–3 days, live within a week of the intake answers. Domain registration can add a day depending on the registrar.</dd>
+    <dt>What if I don't like it?</dt>
+    <dd>You see the draft on a temporary URL before either domain is pointed anywhere. If it isn't what you wanted, you don't pay the balance and nothing goes live.</dd>
+    <dt>What does the monthly part actually keep alive?</dt>
+    <dd>The two domains resolving, the funnel history with its labels intact, the income ledger current, and a weekly market brief on what competitors and sub rules changed. <a href="../">The partner desk is here</a>, and the prices are at the bottom of that page.</dd>
+  </dl>
+
+  <h2>What you get when it's built</h2>
   <div class="included">
     <div>
       <h3>The page</h3>
@@ -172,7 +283,7 @@ static page on Cloudflare Pages            (free tier, unlimited static requests
     <div>
       <h3>The plumbing</h3>
       <ul>
-        <li>Domain registered in <em>your</em> name (≈$10–12/yr at cost)</li>
+        <li>Main domain and backup domain, registered in <em>your</em> name (≈$10–12/yr each at cost)</li>
         <li>Free-tier hosting configured and documented</li>
         <li>Tracked link set: one per source, generated for you</li>
         <li>The funnel table, pre-filled with your sources</li>
@@ -189,50 +300,40 @@ static page on Cloudflare Pages            (free tier, unlimited static requests
       </ul>
     </div>
   </div>
-  <p class="hint">Managed option: $349 setup + $19/mo — link swaps, a monthly check that the page and domain are live, and the table kept current. Cancel and you keep the page; it just stops being updated.</p>
 
-  <h2>The "shadowban" question, answered honestly</h2>
-  <div class="answer">
-    <p class="label">What this fixes, and what it doesn't</p>
-    <p>A hub cannot promise that Instagram or Reddit stops limiting your account — that is their decision and it changes without notice, so anyone guaranteeing it is selling you something they don't control. What it does remove is the <strong>link pattern</strong> that platforms most often flag: the <code>link-in-bio app → redirect shortener → adult platform</code> chain, an unknown domain sitting in the middle, and a link account whose only activity is posting links. One domain you own, one page, one hop, no shortener. Creators in public threads describe exactly this fix working when a separate link account did not — and they also describe it not working when the problem was content-level. I'd rather tell you which case you're in before you pay.</p>
-  </div>
-
-  <h2>Questions</h2>
-  <dl class="faq">
-    <dt>Do I have to give you my account logins?</dt>
-    <dd>No, and I won't ask. Nothing here needs access to Reddit, Instagram or your paid platform. You send links and wording; that's it.</dd>
-    <dt>Who owns the domain and the page?</dt>
-    <dd>You. The domain is registered in your name and the page files are handed to you. Hosting sits on a free tier; if you ever want to move it, the handover doc says how.</dd>
-    <dt>What if I already have a Linktree?</dt>
-    <dd>The audit covers what to move and what to drop. Most people keep one link to the newsletter and move the platform buttons behind their own domain.</dd>
-    <dt>Is this only for adult creators?</dt>
-    <dd>No. The page is SFW and works for any creator — artists, cosplayers, streamers, fitness. It is also built to be safe for an adult creator's public link, which is a stricter bar.</dd>
-    <dt>How long does it take?</dt>
-    <dd>Draft in 2–3 days, live within a week of the intake answers. Domain registration can add a day depending on the registrar.</dd>
-    <dt>What if I don't like it?</dt>
-    <dd>You see the draft on a temporary URL before the domain is pointed anywhere. If it isn't what you wanted, you don't pay the balance and nothing goes live.</dd>
-  </dl>
+  <h2>After you see it work — optional setup</h2>
+  <p class="note">The free audit comes first. Nothing below is charged before you've seen its page and agreed the scope.</p>
+  <table>
+    <thead><tr><th>Item</th><th class="num">Price</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Traffic Bridge — you own it</td><td class="num">$249</td><td>One-time. Main domain + backup domain in your name, page, tracked links, funnel sheet, handover.</td></tr>
+      <tr><td>Traffic Bridge — managed</td><td class="num">$349 + $19/mo</td><td>Link swaps, monthly live check on both domains, table kept current.</td></tr>
+      <tr><td>Partner plan — monthly</td><td class="num">$48/mo</td><td>This plus the Reddit re-check, income ledger and weekly market brief in one place. Cancel anytime; the page and history stay yours.</td></tr>
+      <tr><td>Domains</td><td class="num">~$10–12/yr each</td><td>At cost, in your name. Not marked up. One is the bridge, two is the backup.</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Payment by PayPal, after scope is agreed. Flat fees — never a percentage of your revenue.</p>
 
   <div class="cta-box" id="order">
     <h2>Want this built for your links?</h2>
-    <p>Send the handles you post from and what you're linking to. I'll answer with the one-page audit first — free — so you can judge the work before any money moves.</p>
-    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Creator%20Link%20Hub%20%E2%80%94%20audit%20request">Email for the free audit</a>
-       <a class="cta secondary" href="https://paypal.me/nydds/249" rel="nofollow">Pay $249 and start</a></p>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">Paying first is fine — put your handle in the PayPal note and you'll get the intake questions within one business day, before anything is built.</p>
+    <p>Run the audit above, or just send your handles and what you're linking to. The answer is the one-page audit first — free — so you can judge the work before any money moves.</p>
+    <p><a class="cta" href="#audit">Do the free audit</a>
+       <a class="cta secondary" href="mailto:junnjeffnyc@gmail.com?subject=Ban-Proof%20Traffic%20Bridge%20%E2%80%94%20audit%20request">Email for the audit</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do pay for a build, put your handle in the PayPal note and the intake questions arrive within one business day.</p>
   </div>
 
   <div class="foot">
     <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Sample page; not a client result. Not affiliated with Reddit, Instagram, OnlyFans, Fansly, Linktree or PayPal. No earnings or reach guarantee. General information, not legal advice.</p>
-    <p><a href="../">&larr; Creator back end</a> · <a href="../reddit-map/">Reddit Promo Map sample</a></p>
+    <p><a href="../">&larr; Creator safety net</a> · <a href="../reddit-map/">Reddit Safety Map</a></p>
   </div>
 </div>
 
 <script>
 (function () {
-  var KEY = 'clh_funnel_v1';
+  var KEY = 'clh_funnel_v2';
   var SAMPLE = [
-    { name: 'r/example_sub_a', clicks: 1200, visits: 210, subs: 9 },
-    { name: 'r/example_sub_b', clicks: 800, visits: 96, subs: 2 },
+    { name: 'r/OnlyFans101', clicks: 1200, visits: 210, subs: 9 },
+    { name: 'r/onlyfanspromo', clicks: 800, visits: 96, subs: 2 },
     { name: 'IG story', clicks: 300, visits: 54, subs: 6 }
   ];
   var body = document.getElementById('fbody');
@@ -339,6 +440,95 @@ static page on Cloudflare Pages            (free tier, unlimited static requests
     a.click();
     document.body.removeChild(a);
   });
+
+  /* ---------- free link audit ---------- */
+  var AUDIT_LABELS = {
+    a1: 'bio link on my own domain',
+    a2: 'no redirect shortener in the chain',
+    a3: 'one page, one primary button',
+    a4: 'clicks visible per source',
+    a5: 'a backup link pointing at the same page',
+    a6: 'SFW page, no adult media hosted',
+    a7: 'domain registration in my name',
+    a8: 'a plan for where the new link goes if an account is restricted'
+  };
+  var auditBoxes = document.querySelectorAll('#auditList input[type="checkbox"]');
+  var aScore = document.getElementById('aScore');
+  var aOut = document.getElementById('aOut');
+  var aMail = document.getElementById('aMail');
+  var aNote = document.getElementById('aNote');
+  var aWhere = document.getElementById('aWhere');
+  var aNow = document.getElementById('aNow');
+  var aHandle = document.getElementById('aHandle');
+
+  function auditGaps() {
+    var gaps = [];
+    Array.prototype.forEach.call(auditBoxes, function (b) { if (!b.checked) gaps.push(AUDIT_LABELS[b.id]); });
+    return gaps;
+  }
+  function buildAudit() {
+    var done = 0;
+    Array.prototype.forEach.call(auditBoxes, function (b) { if (b.checked) done++; });
+    var gaps = auditGaps();
+    var out = [];
+    out.push('Hi \u2014 I\u2019d like the free link setup audit.');
+    out.push('');
+    out.push('Where I post: ' + (aWhere.value.trim() || '(not filled in)'));
+    if (aNow.value.trim()) out.push('Where my link points now: ' + aNow.value.trim());
+    if (aHandle.value.trim()) out.push('Handle: ' + aHandle.value.trim());
+    out.push('Checklist score: ' + done + ' of 8');
+    if (gaps.length) {
+      out.push('Not true yet:');
+      gaps.forEach(function (g) { out.push('- ' + g); });
+    } else {
+      out.push('All eight checks passed \u2014 tell me if that changes what you\u2019d look at.');
+    }
+    out.push('');
+    out.push('(Copied from the free link setup audit on nydds.github.io/smb-tools/creators/link-hub/)');
+    return out.join('\n');
+  }
+  function refreshAudit() {
+    var done = 0;
+    Array.prototype.forEach.call(auditBoxes, function (b) { if (b.checked) done++; });
+    var gaps = 8 - done;
+    aScore.innerHTML = '<b>' + done + ' of 8</b> \u2014 ' + (gaps === 0
+      ? 'solid chain. The audit would look at tracking depth and the backup path.'
+      : gaps === 1 ? 'one gap. That is the one the audit opens with.'
+      : gaps + ' gaps. That is a normal starting point, not a bad score.');
+    var txt = buildAudit();
+    aOut.value = txt;
+    aMail.href = 'mailto:junnjeffnyc@gmail.com?subject=' + encodeURIComponent('Free link setup audit \u2014 ' + done + ' of 8') + '&body=' + encodeURIComponent(txt);
+    try {
+      var st = { boxes: {}, where: aWhere.value, now: aNow.value, handle: aHandle.value };
+      Array.prototype.forEach.call(auditBoxes, function (b) { st.boxes[b.id] = b.checked; });
+      localStorage.setItem('clh_audit_v1', JSON.stringify(st));
+    } catch (e) {}
+  }
+  Array.prototype.forEach.call(auditBoxes, function (b) { b.addEventListener('change', refreshAudit); });
+  [aWhere, aNow, aHandle].forEach(function (el) { if (el) el.addEventListener('input', refreshAudit); });
+  document.getElementById('aCopy').addEventListener('click', function () {
+    var txt = aOut.value;
+    var done = function () { aNote.textContent = 'Copied \u2014 send it wherever you like.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () {
+        aOut.focus(); aOut.select();
+        try { document.execCommand('copy'); done(); } catch (e) { aNote.textContent = 'Select the box and copy it manually.'; }
+      });
+    } else {
+      aOut.focus(); aOut.select();
+      try { document.execCommand('copy'); done(); } catch (e) { aNote.textContent = 'Select the box and copy it manually.'; }
+    }
+  });
+  try {
+    var savedAudit = JSON.parse(localStorage.getItem('clh_audit_v1') || 'null');
+    if (savedAudit && savedAudit.boxes) {
+      Array.prototype.forEach.call(auditBoxes, function (b) { if (savedAudit.boxes[b.id]) b.checked = true; });
+      if (savedAudit.where) aWhere.value = savedAudit.where;
+      if (savedAudit.now) aNow.value = savedAudit.now;
+      if (savedAudit.handle) aHandle.value = savedAudit.handle;
+    }
+  } catch (e) {}
+  refreshAudit();
 
   render(load());
 })();

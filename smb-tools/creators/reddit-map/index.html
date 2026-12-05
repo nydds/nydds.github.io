@@ -5,13 +5,13 @@
 <link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reddit Promo Map — rule sheet, spam-filter check and 30-day posting log ($79)</title>
-<meta name="description" content="A working one-page Reddit promo reference for creators: the eight things to record for every subreddit, a filter check before you post, an anti-removal checklist and a 30-day posting log with CSV export.">
+<title>Reddit Safety Map — 11 subreddits' rules read and dated, free 3-sub safety check</title>
+<meta name="description" content="A working one-page Reddit safety map for creators: 11 real subreddits' rules read and dated 2026-12-05, a free 3-subreddit safety check, a filter check before you post, an 8-field rule sheet and a 30-day posting log with CSV export.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://nydds.github.io/smb-tools/creators/reddit-map/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Reddit Promo Map — know the rule before the post is removed">
-<meta property="og:description" content="Eight fields per subreddit, a filter check, and a 30-day log. Stop guessing which rule got your post.">
+<meta property="og:title" content="Reddit Safety Map — know the rule before the post is removed">
+<meta property="og:description" content="Eleven real subs' rules, read and dated. Free 3-subreddit safety check, filter score, rule sheet and 30-day log.">
 <meta property="og:url" content="https://nydds.github.io/smb-tools/creators/reddit-map/">
 <link rel="stylesheet" href="../../assets/style.css">
 <style>
@@ -20,7 +20,7 @@
   .hero p { color: #c3cfe2; margin: 6px 0; }
   .hero .cta { background: #fbbf24; color: #111827 !important; }
   .hero .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
-  .hero .price { font-size: 15px; color: #fbbf24; font-weight: 800; letter-spacing: .02em; }
+  .hero .pill { display: inline-block; font-size: 12px; font-weight: 700; color: #dbeafe; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 4px 11px; margin: 0 6px 6px 0; }
   .tools { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px; margin: 18px 0; }
   .tools h2 { margin-top: 0; border: 0; padding: 0; }
   .scroll { overflow-x: auto; }
@@ -32,6 +32,10 @@
   table.rt td:first-child { min-width: 130px; }
   #subTable { min-width: 820px; }
   #logTable { min-width: 560px; }
+  #verTable { min-width: 760px; }
+  #verTable td { font-size: 13px; vertical-align: top; }
+  #verTable td:first-child { white-space: nowrap; font-weight: 700; }
+  #verTable td.ctr { white-space: nowrap; }
   table.rt .del { background: none; border: 0; color: #b42318; font-size: 16px; cursor: pointer; padding: 2px 5px; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .btn { font: inherit; font-size: 13px; font-weight: 700; border-radius: 9px; padding: 8px 13px; cursor: pointer; border: 1.5px solid #2563eb; background: #2563eb; color: #fff; }
@@ -71,21 +75,142 @@
   .live { background: #dcfce7; color: #166534; }
   .removed { background: #fee2e2; color: #b42318; }
   .pending { background: #fef9c3; color: #854d0e; }
+  /* free check builder */
+  .scgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 14px; }
+  .fld { display: block; margin: 0; font-size: 13px; font-weight: 700; color: #334155; }
+  .fld input, .fld select, .fld textarea { width: 100%; margin-top: 4px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 400; background: #fff; }
+  .fld textarea { resize: vertical; min-height: 54px; }
+  #scOut { width: 100%; margin-top: 12px; min-height: 190px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f8fafc; color: #0f172a; resize: vertical; }
+  .okline { font-size: 12.5px; color: #166534; font-weight: 700; }
+  .banned { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 13.5px; }
+  .banned b { color: #9a3412; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="nav"><a href="../">&larr; Creator back end</a> · Reddit Promo Map</p>
+  <p class="nav"><a href="../">&larr; Creator safety net</a> · Reddit Safety Map</p>
 
   <div class="hero">
     <h1>The rule was in the sidebar. The post was gone in nine seconds.</h1>
-    <p>This is the page that holds the rules per subreddit, checks a post before you send it, and logs what happened — so the next post doesn't repeat the last removal.</p>
-    <p class="price">$79 one-time snapshot · $29/mo updated · filled with <em>your</em> subreddits</p>
-    <p><a class="cta" href="#check">Run the filter check</a> <a class="cta secondary" href="#order">Order / ask</a></p>
+    <p>This is the page that holds what each sub actually says, checks a post before you send it, and logs what happened — so the next post doesn't repeat the last removal. And it doesn't cost you a percentage of anything: it's a flat page, not an agency.</p>
+    <p><span class="pill">Rules read &amp; dated 2026-12-05</span><span class="pill">11 real subs</span><span class="pill">Free 3-sub check</span><span class="pill">0% of your revenue</span></p>
+    <p><a class="cta" href="#safety-check">Get the free 3-sub check</a> <a class="cta secondary" href="#verified">See the verified rules</a></p>
   </div>
 
-  <p>Everything below works right here, in your browser, with nothing saved to a server. It is the actual shape of what you get — the paid version comes pre-filled for your niche and your subs, with the rules read and dated rather than left blank for you to fill.</p>
+  <div class="tools" id="safety-check">
+    <h2>Free 3-subreddit safety check</h2>
+    <p>Name the three subs you post in most, say what your goal is, and this builds a message you can send in one click. I read each sub's rules page, mark anything that will get a post removed or filtered, and send back one page — each rule dated with the day I read it. Nothing here is charged, and there is no signup.</p>
+    <div class="scgrid">
+      <label class="fld">Subreddit 1
+        <input type="text" id="sc1" placeholder="r/ (or just the name)" autocomplete="off">
+      </label>
+      <label class="fld">Subreddit 2
+        <input type="text" id="sc2" placeholder="r/ (or just the name)" autocomplete="off">
+      </label>
+      <label class="fld">Subreddit 3
+        <input type="text" id="sc3" placeholder="r/ (or just the name)" autocomplete="off">
+      </label>
+      <label class="fld">Main goal
+        <select id="scGoal">
+          <option value="Stop getting posts removed by rules or filters">Stop getting posts removed by rules or filters</option>
+          <option value="Find out which sub actually brings paying subscribers">Find out which sub actually brings paying subscribers</option>
+          <option value="Both: fewer removals and knowing what converts">Both: fewer removals and knowing what converts</option>
+          <option value="Where to post first, as a new account">Where to post first, as a new account</option>
+        </select>
+      </label>
+      <label class="fld">What you post (optional)
+        <input type="text" id="scWhat" placeholder="e.g. cosplay clips, 15s videos" autocomplete="off">
+      </label>
+      <label class="fld">Handle (optional)
+        <input type="text" id="scHandle" placeholder="u/… — only if you want it matched" autocomplete="off">
+      </label>
+    </div>
+    <label class="fld" style="margin-top:10px">Anything already broken? (optional)
+      <textarea id="scExtra" placeholder="e.g. two posts removed this week, no reason given"></textarea>
+    </label>
+    <textarea id="scOut" readonly aria-label="Message to send"></textarea>
+    <div class="toolbar">
+      <button class="btn" type="button" id="scCopy">Copy message</button>
+      <a class="btn ghost" id="scMail" href="mailto:junnjeffnyc@gmail.com">Email it</a>
+      <a class="btn ghost" href="https://www.reddit.com/chat/" target="_blank" rel="noopener">Reddit chat</a>
+      <span class="okline" id="scNote"></span>
+    </div>
+    <p class="note" style="margin-top:10px">Nothing you type leaves this browser until you press Email or paste it into chat. Reddit chat can't be pre-filled — copy the message and paste it there. Prefer email? The address is already in the link.</p>
+  </div>
+
+  <h2 id="verified">What these subs actually say — read 2026-12-05</h2>
+  <p>Eleven subreddits, each one opened on its own rules page on 5 December 2026, not repeated from a list someone else wrote. Where a page doesn't state a karma or age number, the row says so instead of guessing — those gates are usually enforced by automod and show up in the removal comment.</p>
+  <div class="scroll">
+    <table class="rt" id="verTable">
+      <thead>
+        <tr><th>Subreddit</th><th>What the rules page says</th><th>Promo?</th><th>Post limit</th><th>Karma / age gate</th><th>Read</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://old.reddit.com/r/CreatorsAdvice/about/rules" target="_blank" rel="noopener">r/CreatorsAdvice</a></td>
+          <td>10 rules. "No advertising"; "No networking"; rule 8 is titled "No 'agencies' or 'managers' welcome" — this is for on-camera NSFW creators only, anyone promoting a service is out.</td>
+          <td class="ctr">No</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/OnlyFansAdvice/about/rules" target="_blank" rel="noopener">r/OnlyFansAdvice</a></td>
+          <td>9 rules. "No advertising or networking" — not your own page, not anyone's service, app, product, website or social; "NSFW creators only".</td>
+          <td class="ctr">No</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/Fansly_Advice/about/rules" target="_blank" rel="noopener">r/Fansly_Advice</a></td>
+          <td>14 rules. "No Self-Promotion or Links"; "No Promotional Profiles" — anyone offering a service (agency, tool, coaching) must use a separate account with no links to it; no external service promotions.</td>
+          <td class="ctr">No</td><td class="ctr">2 posts / day</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/OnlyFans101/about/rules" target="_blank" rel="noopener">r/OnlyFans101</a></td>
+          <td>10 rules. Advertise your own OnlyFans only; the OF link goes as a comment under your post; no leaks; no upvote asks; no "free content for subscribers" promises.</td>
+          <td class="ctr">Yes (own)</td><td class="ctr">1 post / 24h</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/promoteonlyfans/about/rules" target="_blank" rel="noopener">r/promoteonlyfans</a></td>
+          <td>10 rules, the same set as r/OnlyFans101 (same mod network): OF link as a comment, 1 post per 24 hours even if you delete the old one, no L4L/S4S, own content only.</td>
+          <td class="ctr">Yes (own)</td><td class="ctr">1 post / 24h</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/onlyfanspromo/about/rules" target="_blank" rel="noopener">r/onlyfanspromo</a></td>
+          <td>7 rules. OC only; direct image hosts only (redgifs, lensdump, catbox); no watermarks; no AI content; 1 post per 24h. Verification per the stickied post — the rules list it as optional.</td>
+          <td class="ctr">Yes (own)</td><td class="ctr">1 post / 24h</td><td>Verification per sticky; no number stated</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/NewTubers/about/rules" target="_blank" rel="noopener">r/NewTubers</a></td>
+          <td>11 rules, 745,364 members. Links only inside Feedback Friday / Self-Introduce Saturday megathreads; third-party products and services need prior written mod approval; no AI-written posts; flair required.</td>
+          <td class="ctr">Megathreads</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/ArtBusiness/about/rules" target="_blank" rel="noopener">r/ArtBusiness</a></td>
+          <td>10 rules. No selling, advertising, hiring or soliciting; promotion, pricing and social media only in the megathreads; pro-AI posts removed.</td>
+          <td class="ctr">Megathreads</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/SmallYoutubers/about/rules" target="_blank" rel="noopener">r/SmallYoutubers</a></td>
+          <td>11 rules. Rule 1 states the gate outright: 20 karma and 3 days of account age to post. Self-promotion not allowed, "including advertising paid services"; no AI content; no NSFW.</td>
+          <td class="ctr">No</td><td class="ctr">—</td><td><strong>20 karma + 3 days</strong></td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/InstagramMarketing/about/rules" target="_blank" rel="noopener">r/InstagramMarketing</a></td>
+          <td>5 rules. No self-promotion, no "pm me for a service"; shoutouts and engagement groups only in the pinned thread.</td>
+          <td class="ctr">Pinned only</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+        <tr>
+          <td><a href="https://old.reddit.com/r/Twitch/about/rules" target="_blank" rel="noopener">r/Twitch</a></td>
+          <td>5 rule groups. Advertisement guidelines: no account names or links, no Discord or referral links, no giveaways, and no software, tools, apps or services — "including requests for feedback or market research".</td>
+          <td class="ctr">No</td><td class="ctr">—</td><td>Not stated; check sub wiki/automod</td><td class="ctr">12-05</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="banned">
+    <p><b>The other half of the lesson.</b> Three subs a Stale list would still recommend are gone: <strong>r/FanslyPromotions</strong> (banned 4 years ago, unmoderated), <strong>r/OnlyFansPromotions</strong> (banned 1 year ago) and <strong>r/Fansly</strong> (banned 1 year ago). Reading a list from last year is how people post into a room that no longer exists — which is why every row above carries the date it was read.</p>
+  </div>
+
+  <p>Everything below works right here, in your browser, with nothing saved to a server. It is the actual shape of what you get — the full version comes filled for your niche and your subs, with the rules read and dated rather than left blank for you to fill.</p>
 
   <h2>Why posts disappear (the honest version)</h2>
   <div class="grid2">
@@ -132,7 +257,7 @@
 
   <div class="tools" id="tracker">
     <h2>2 · The rule sheet — eight fields per subreddit</h2>
-    <p>The columns are the whole point. When a post gets removed you go back to the row and the answer is usually in one of them. Fill your own subs in; the three example rows are placeholders showing the format, not verified current rules.</p>
+    <p>The columns are the whole point. When a post gets removed you go back to the row and the answer is usually in one of them. The rows below are the eleven subs from the table above, filled with what their rules pages said on 2026-12-05 — edit, delete and add your own.</p>
     <div class="scroll">
       <table class="rt" id="subTable">
         <thead>
@@ -153,7 +278,7 @@
     <div class="toolbar">
       <button class="btn ghost" type="button" id="subAdd">+ Add subreddit</button>
       <button class="btn ghost" type="button" id="subCsv">Download CSV</button>
-      <button class="btn ghost" type="button" id="subReset">Reset to examples</button>
+      <button class="btn ghost" type="button" id="subReset">Reset to the 12-05 set</button>
     </div>
     <p class="note" id="subNote" style="margin-top:10px"></p>
   </div>
@@ -166,7 +291,7 @@
     <li><strong>Search the sub for "verify".</strong> Many subs verify through a third-party service and list the requirements in one thread.</li>
     <li><strong>Ask by modmail before your first post</strong> — one short message, not a sales pitch: "new here, I post X, is Y allowed on Z day?" A mod answer beats any guide, including this one.</li>
   </ol>
-  <p class="note">Two things public threads agree on and this sheet does not try to settle: karma thresholds are the number one wall, and verification is the number two. Both are per-sub and both change — which is why the paid version is a <em>snapshot with a date</em>, and the $29/mo option is the re-check rather than the sheet itself.</p>
+  <p class="note">Two things public threads agree on and this sheet does not try to settle: karma thresholds are the number one wall, and verification is the number two. Both are per-sub and both change — which is why a snapshot carries a date, and the monthly re-check exists rather than a promise that the list is forever.</p>
 
   <div class="tools">
     <h2>3 · Anti-removal checklist, before you hit post</h2>
@@ -210,25 +335,24 @@
     <p class="note" id="logNote" style="margin-top:10px"></p>
   </div>
 
-  <h2>What the $79 actually buys</h2>
+  <h2>Free page vs full map</h2>
   <div class="grid2">
     <div class="card" style="margin:0">
-      <h3>In the snapshot</h3>
+      <h3>What you already have here</h3>
       <ul class="checklist">
-        <li>Your subs, researched one by one — the eight fields filled and <strong>dated</strong>, with the source page noted</li>
-        <li>The anti-removal checklist tuned to your niche's actual rules</li>
-        <li>The 30-day log pre-set with your subs and posting days</li>
-        <li>A "first five posts" order: easiest sub first, so the account builds comment karma before it needs it</li>
-        <li>Delivered as this page (yours to keep) plus a CSV you can open anywhere</li>
+        <li>Eleven real subs with their rules page read on 2026-12-05, linked so you can re-read them yourself</li>
+        <li>The three subs you care about, checked by hand on request — free</li>
+        <li>The filter score, the eight-field sheet and the 30-day log, working and exportable</li>
+        <li>No login, no card, no percentage of anything</li>
       </ul>
     </div>
     <div class="card" style="margin:0">
-      <h3>What it doesn't buy</h3>
+      <h3>What the full map adds</h3>
       <ul class="checklist">
-        <li>No posting, no scheduling, no account access — you post, the map is the reference</li>
-        <li>No upvotes, no followers, no karma services — buying those is what gets accounts banned</li>
-        <li>No "guaranteed no removals" — a sub can change its rules the day after the sheet is dated</li>
-        <li>No adult content reviewed or hosted; the sheet is a list of rules, nothing else</li>
+        <li>Your own subs researched one by one — every row dated, with the source page noted</li>
+        <li>The checklist tuned to your niche's actual rules, not the general one</li>
+        <li>A "first five posts" order: easiest sub first, so the account builds comment karma before it needs it</li>
+        <li>Delivered as this page (yours to keep) plus a CSV, and re-read monthly if you want the re-check</li>
       </ul>
     </div>
   </div>
@@ -248,35 +372,47 @@
     <dt>Why pay for this when the rules are free?</dt>
     <dd>They are free, and they are scattered across sidebars, wikis, pinned posts and modmail replies, and they change. You're paying for the collecting, the dating and the format that makes it usable while you're actually posting. If you'd rather do it yourself, everything on this page is yours to copy — the eight fields are the method.</dd>
     <dt>Can you just give me a list of good subs?</dt>
-    <dd>I can give you a list of subs with their rules attached, which is the useful version. A bare list is what everyone has, and it goes stale in a month.</dd>
+    <dd>I can give you a list of subs with their rules attached, which is the useful version — the table above is exactly that, with the read date on every row. A bare list is what everyone has, and it goes stale in a month.</dd>
     <dt>How current is the snapshot?</dt>
-    <dd>Each row carries the date it was read. The $29/mo option re-checks monthly and flags the rows that changed; without it, a six-month-old sheet should be treated as a starting point, not a rulebook.</dd>
+    <dd>Every row carries the date it was read. The monthly re-check re-reads each page and flags the rows that moved; without it, a six-month-old sheet should be treated as a starting point, not a rulebook.</dd>
     <dt>Do you need my Reddit login?</dt>
     <dd>No. Everything here is built from public pages. I never ask for a login, and I don't post for you.</dd>
     <dt>Is this only for adult creators?</dt>
-    <dd>No, but it's built for the stricter case. The same sheet works for any niche that promotes on Reddit — art, cosplay, fitness, music.</dd>
+    <dd>No. The set above deliberately mixes both — advice subs that ban promotion, promo subs with hard daily limits, and mainstream creator subs where links live in megathreads only. The same sheet works for art, cosplay, fitness, music, YouTube.</dd>
   </dl>
+
+  <h2>After you see it work — optional setup</h2>
+  <p class="note">The free 3-sub check comes first. Nothing below is charged before you've seen a page from me.</p>
+  <table>
+    <thead><tr><th>Item</th><th class="num">Price</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Reddit Safety Map — snapshot</td><td class="num">$79</td><td>One-time. Your subs, each row dated with its source.</td></tr>
+      <tr><td>Snapshot + monthly re-check</td><td class="num">$29/mo</td><td>Re-reads each month and flags the rows that changed. Cancel anytime.</td></tr>
+      <tr><td>As part of the partner plan</td><td class="num">$48/mo</td><td>Re-check plus the managed link bridge, income ledger and weekly market brief.</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">Payment by PayPal, after scope is agreed. No percentage of your revenue — it's a flat page.</p>
 
   <div class="cta-box" id="order">
     <h2>Want the map filled in for your subs?</h2>
-    <p>Send the subs you post in (or the ones you want to). The first thing I'll send back is free: the row for one sub, filled and dated, so you can see the level of detail before you decide.</p>
-    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Reddit%20Promo%20Map%20%E2%80%94%20one%20free%20row">Email for a free sample row</a>
-       <a class="cta secondary" href="https://paypal.me/nydds/79" rel="nofollow">Pay $79 and start</a></p>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">Paid first is fine — put your Reddit handle and two subs in the note and you'll get the intake questions within one business day.</p>
+    <p>Send the three subs you post in most — the builder at the top of this page writes the message for you. The first thing back is free: those rows, read and dated, so you can see the level of detail before you decide.</p>
+    <p><a class="cta" href="#safety-check">Use the free check</a>
+       <a class="cta secondary" href="mailto:junnjeffnyc@gmail.com?subject=Reddit%20Safety%20Map%20%E2%80%94%20three%20subs">Email three subs</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do pay for a build, put your Reddit handle and two subs in the PayPal note and the intake questions arrive within one business day.</p>
   </div>
 
   <div class="foot">
-    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Sample tool; example rows are placeholders, not verified rules. Not affiliated with Reddit. No guarantee of reach, karma or removals. General information, not legal advice.</p>
-    <p><a href="../">&larr; Creator back end</a> · <a href="../link-hub/">Link Hub preview</a></p>
+    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Sample tool; the eleven rows were read from each subreddit's own rules page on 2026-12-05 and can change the next day. Not affiliated with Reddit. No guarantee of reach, karma or removals. General information, not legal advice.</p>
+    <p><a href="../">&larr; Creator safety net</a> · <a href="../link-hub/">Traffic Bridge</a></p>
   </div>
 </div>
 
 <script>
 (function () {
-  var RISK_KEY = 'crm_risk_v1';
-  var SUB_KEY = 'crm_subs_v1';
-  var CHK_KEY = 'crm_check_v1';
-  var LOG_KEY = 'crm_log_v1';
+  var RISK_KEY = 'crm_risk_v2';
+  var SUB_KEY = 'crm_subs_v2';
+  var CHK_KEY = 'crm_check_v2';
+  var LOG_KEY = 'crm_log_v2';
 
   /* ---------- localStorage helpers ---------- */
   function get(key, fallback) {
@@ -292,6 +428,65 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+
+  /* ---------- 0. free 3-subreddit check builder ---------- */
+  var sc = {
+    one: document.getElementById('sc1'), two: document.getElementById('sc2'), three: document.getElementById('sc3'),
+    goal: document.getElementById('scGoal'), what: document.getElementById('scWhat'),
+    handle: document.getElementById('scHandle'), extra: document.getElementById('scExtra'),
+    out: document.getElementById('scOut'), mail: document.getElementById('scMail'), note: document.getElementById('scNote')
+  };
+  function normSub(v) {
+    var s = String(v || '').trim().replace(/^https?:\/\/(www\.|old\.)?reddit\.com\//i, '').replace(/^\/?r\//i, '').replace(/\/.*$/, '');
+    return s;
+  }
+  function buildMessage() {
+    var subs = [normSub(sc.one.value), normSub(sc.two.value), normSub(sc.three.value)].filter(function (s) { return s; });
+    var lines = [];
+    lines.push('Hi — I\u2019d like the free 3-subreddit safety check.');
+    lines.push('');
+    subs.forEach(function (s, i) { lines.push((i + 1) + ') r/' + s); });
+    lines.push('');
+    lines.push('Main goal: ' + sc.goal.value);
+    if (sc.what.value.trim()) lines.push('What I post: ' + sc.what.value.trim());
+    if (sc.handle.value.trim()) lines.push('Handle: ' + sc.handle.value.trim());
+    if (sc.extra.value.trim()) lines.push('Already broken: ' + sc.extra.value.trim());
+    lines.push('');
+    lines.push('(Copied from the free 3-subreddit check on nydds.github.io/smb-tools/creators/reddit-map/)');
+    return { text: lines.join('\n'), count: subs.length };
+  }
+  function refreshSc(announce) {
+    var m = buildMessage();
+    sc.out.value = m.text;
+    var subject = 'Free 3-subreddit safety check' + (m.count ? ' \u2014 ' + m.count + ' sub' + (m.count === 1 ? '' : 's') : '');
+    sc.mail.href = 'mailto:junnjeffnyc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(m.text);
+    if (announce === true) {
+      sc.note.textContent = m.count ? 'Message ready.' : '';
+    } else {
+      sc.note.textContent = m.count === 0 ? '' : m.count + ' sub' + (m.count === 1 ? '' : 's') + ' added.';
+    }
+  }
+  ['sc1', 'sc2', 'sc3', 'scGoal', 'scWhat', 'scHandle', 'scExtra'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', function () { refreshSc(); });
+      el.addEventListener('change', function () { refreshSc(); });
+    }
+  });
+  document.getElementById('scCopy').addEventListener('click', function () {
+    var txt = sc.out.value;
+    var done = function () { sc.note.textContent = 'Copied \u2014 paste it into Reddit chat or any email.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () {
+        sc.out.focus(); sc.out.select();
+        try { document.execCommand('copy'); done(); } catch (e) { sc.note.textContent = 'Select the box and copy it manually.'; }
+      });
+    } else {
+      sc.out.focus(); sc.out.select();
+      try { document.execCommand('copy'); done(); } catch (e) { sc.note.textContent = 'Select the box and copy it manually.'; }
+    }
+  });
+  refreshSc(true);
 
   /* ---------- 1. risk check ---------- */
   var riskBoxes = document.querySelectorAll('#riskList input[type="checkbox"]');
@@ -345,9 +540,17 @@
 
   /* ---------- 2. subreddit rule sheet ---------- */
   var SUB_SAMPLE = [
-    { name: 'r/example_general_nsfw', karma: '100+', age: '30 days', verify: 'third-party', links: 'profile only', day: 'any', notes: 'example row — replace' },
-    { name: 'r/example_niche', karma: '50+', age: '14 days', verify: 'modmail', links: 'none', day: 'Mon/Wed', notes: 'example row — replace' },
-    { name: 'r/example_advice', karma: 'none', age: 'none', verify: 'none', links: 'comments only', day: 'no promo posts', notes: 'example row — replace' }
+    { name: 'r/CreatorsAdvice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No advertising, no networking; agencies banned · read 12-05' },
+    { name: 'r/OnlyFansAdvice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No advertising or networking; NSFW creators only · read 12-05' },
+    { name: 'r/Fansly_Advice', karma: 'check wiki', age: 'check automod', verify: 'required', links: 'none', day: 'no promo', notes: 'No self-promo/links; no promotional profiles · read 12-05' },
+    { name: 'r/OnlyFans101', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'comments only', day: '1 per 24h', notes: 'Own OF only; OF link as a comment · read 12-05' },
+    { name: 'r/promoteonlyfans', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'comments only', day: '1 per 24h', notes: 'Same rules as OnlyFans101 · read 12-05' },
+    { name: 'r/onlyfanspromo', karma: 'check wiki', age: 'check automod', verify: 'modmail', links: 'none', day: '1 per 24h', notes: 'OC only; redgifs/lensdump/catbox; no watermark, no AI · read 12-05' },
+    { name: 'r/NewTubers', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'comments only', day: 'Fri/Sat megathread', notes: 'No AI posts; third-party ads need mod approval · read 12-05' },
+    { name: 'r/ArtBusiness', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'none', day: 'megathreads only', notes: 'No selling or soliciting; no AI · read 12-05' },
+    { name: 'r/SmallYoutubers', karma: '20+', age: '3 days', verify: 'none', links: 'none', day: 'no promo', notes: 'Rule 1 states the gate itself · read 12-05' },
+    { name: 'r/InstagramMarketing', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'none', day: 'pinned thread', notes: 'No self-promo, no "pm me for a service" · read 12-05' },
+    { name: 'r/Twitch', karma: 'check wiki', age: 'check automod', verify: 'none', links: 'none', day: 'no promo', notes: 'No tools/apps/services posts · read 12-05' }
   ];
   var subBody = document.getElementById('subBody');
   var subNote = document.getElementById('subNote');
@@ -387,7 +590,7 @@
     }).join('');
     var rows2 = subRows();
     subNote.textContent = rows2.length + ' subreddit' + (rows2.length === 1 ? '' : 's') +
-      '. Filled for you, each row carries the date the rules were read; here they are yours to fill.';
+      '. Rows marked "check wiki" had no karma number on the rules page — automod enforces those, so confirm before relying on it.';
     set(SUB_KEY, rows2);
   }
   subBody.addEventListener('input', function () { set(SUB_KEY, subRows()); });

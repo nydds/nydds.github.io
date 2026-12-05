@@ -5,13 +5,13 @@
 <link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creator back end, built once — link hub ($249) and Reddit promo map ($79)</title>
-<meta name="description" content="Two one-page products for creators: a custom-domain link hub that shows which platform actually sends subscribers, and a Reddit promo map with a rule tracker, spam-filter check and 30-day posting log. Flat one-time prices, no account access.">
+<title>Creator safety net &amp; business partner — 0% revenue share, free pilot first</title>
+<meta name="description" content="A quiet tech safety net for creators: your own link page and backup domain, the Reddit rules of the subs you actually post in (read and dated), a creator income and expense ledger, and a weekly market brief. 0% revenue share, free one-page pilot first.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://nydds.github.io/smb-tools/creators/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Creator back end, built once — link hub + Reddit promo map">
-<meta property="og:description" content="Own your link page, see which subreddit converts, and stop losing posts to rules you never saw. $79 and $249, flat.">
+<meta property="og:title" content="Creator safety net &amp; business partner — 0% revenue share">
+<meta property="og:description" content="Keep your traffic alive when a platform nukes a link, keep your books straight, and keep an eye on what competitors changed. Free pilot first, 0% of your revenue.">
 <meta property="og:url" content="https://nydds.github.io/smb-tools/creators/">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -22,14 +22,17 @@
   .hero .pill { display: inline-block; font-size: 12px; font-weight: 700; color: #dbeafe; background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 4px 11px; margin: 0 6px 6px 0; }
   .hero .cta { background: #fbbf24; color: #111827 !important; }
   .hero .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
-  .offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 18px 0; }
-  .offer .tile { display: flex; flex-direction: column; }
-  .offer .tile h3 { font-size: 19px; }
-  .offer .price { font-size: 26px; font-weight: 800; margin: 4px 0 2px; }
-  .offer .price small { font-size: 13px; font-weight: 600; color: #64748b; }
-  .offer ul { margin: 8px 0 14px; padding-left: 18px; font-size: 14px; color: #334155; }
-  .offer li { margin: 4px 0; }
-  .offer .cta { margin-top: auto; align-self: flex-start; }
+  .pilot { background: #f0fdf4; border: 1px solid #86efac; border-radius: 16px; padding: 16px 18px; margin: 16px 0; }
+  .pilot .label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #166534; margin: 0 0 4px; }
+  .pilot p { margin: 0 0 8px; }
+  .pilot p:last-child { margin-bottom: 0; }
+  .pieces { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0; }
+  .pieces .tile { display: flex; flex-direction: column; }
+  .pieces .tile h3 { font-size: 17px; margin: 0 0 6px; }
+  .pieces .tile p { font-size: 14px; color: #475569; margin: 4px 0 10px; }
+  .pieces .tile ul { margin: 0 0 12px; padding-left: 18px; font-size: 13.5px; color: #334155; }
+  .pieces .tile li { margin: 4px 0; }
+  .pieces .tile a.tlink { margin-top: auto; font-weight: 700; font-size: 14px; text-decoration: none; }
   .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .who > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 14px 16px; }
   .who h3 { margin: 0 0 6px; font-size: 16px; }
@@ -43,74 +46,212 @@
   .contact p { color: #c3cfe2; }
   .contact a { color: #fbbf24; }
   .contact .cta { background: #fbbf24; color: #111827 !important; }
+  /* ledger widget */
+  .ledger { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px; margin: 16px 0; }
+  .ledger h2 { margin-top: 0; border: 0; padding: 0; }
+  .lgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .lbox { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+  .lbox h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
+  .lrow { display: grid; grid-template-columns: 1fr 92px; gap: 6px; align-items: center; margin: 5px 0; }
+  .lrow span { font-size: 13px; color: #334155; }
+  .lrow input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; text-align: right; background: #fff; }
+  .lrow input[type="text"] { text-align: left; }
+  .rate { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
+  .rate label { margin: 0; font-size: 13px; }
+  .rate input { width: 84px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; text-align: right; }
+  .out { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .out .k { background: #eff6ff; border: 1px solid #c2d4ef; border-radius: 12px; padding: 10px 12px; }
+  .out .k small { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: #1d4ed8; }
+  .out .k b { display: block; font-size: 19px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .out .k.set { background: #fffbeb; border-color: #fcd34d; }
+  .out .k.set small { color: #92400e; }
+  .bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 12px 0 4px; background: #e2e8f0; }
+  .bar i { display: block; height: 100%; }
+  .bar .inc { background: #2563eb; }
+  .bar .exp { background: #f59e0b; }
+  .bar .tax { background: #b45309; }
+  .legend2 { font-size: 12px; color: #64748b; margin: 0; }
+  .legend2 b { font-weight: 700; }
+  .bench { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 14px 0; }
+  .bench > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 14px 16px; }
+  .bench h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .bench ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #334155; }
+  .bench li { margin: 4px 0; }
+  .partner { background: #0b1220; color: #e6edf7; border-radius: 18px; padding: 20px 22px; margin: 18px 0; }
+  .partner h2 { color: #fff; border: 0; margin: 0 0 8px; padding: 0; }
+  .partner p { color: #c3cfe2; }
+  .partner ul { color: #c3cfe2; font-size: 14px; padding-left: 18px; }
+  .partner li { margin: 5px 0; }
+  .partner b { color: #fff; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="nav"><a href="../">&larr; SMB Tools</a> · Creator back end</p>
+  <p class="nav"><a href="../">&larr; SMB Tools</a> · Creator safety net &amp; partner</p>
 
   <div class="hero">
-    <h1>Creator back end, built once.</h1>
-    <p>Two things that keep costing creators money for no reason: a link page you rent from someone else, and posts that get removed by rules nobody showed you. Both are one-page fixes, and both are flat-priced.</p>
+    <h1>Your traffic shouldn't die because one platform changed its mind.</h1>
+    <p>No 20–30% agency cut. Nobody posting for you, nobody holding your link page hostage. Just a quiet technical safety net and a partner who keeps the boring parts current: your own page and backup domain, the rules of the subs you post in, your income and expense ledger, and a weekly look at what the market changed.</p>
     <div class="tagrow">
-      <span class="pill">One-time price</span>
-      <span class="pill">No account access</span>
-      <span class="pill">You own the domain</span>
-      <span class="pill">No posting bot</span>
+      <span class="pill">0% of your revenue</span>
+      <span class="pill">Free one-page pilot first</span>
+      <span class="pill">You own the domain &amp; files</span>
+      <span class="pill">No account logins</span>
+      <span class="pill">Not an agency</span>
     </div>
+    <p><a class="cta" href="#pilot">Start with the free pilot</a> <a class="cta secondary" href="#pieces">See what's in the net</a></p>
   </div>
 
-  <div class="offer">
+  <div class="pilot" id="pilot">
+    <p class="label">Zero-risk pilot</p>
+    <p><strong>Start with a free 1-page audit</strong> of your top 3 subreddits, or of your current link setup. You get it back as a page you keep, whatever you decide next.</p>
+    <p>You pay only if you see real tracking and safety value and want the full system built. No card, no login, no signup — you send three subreddit names and what you're linking to, and the page comes back.</p>
+    <p><a class="cta" href="reddit-map/#safety-check">Free 3-subreddit safety check</a> <a class="cta secondary" href="link-hub/#audit">Free link setup audit</a></p>
+  </div>
+
+  <h2 id="pieces">What's in the net</h2>
+  <div class="pieces">
     <div class="tile">
-      <span class="tag">$79 one-time</span>
-      <h3>Reddit Promo Map</h3>
-      <p class="price">$79 <small>or $29/mo updated</small></p>
+      <span class="tag">Free check · $79 if you want it filled</span>
+      <h3>Reddit Safety Map</h3>
+      <p>The rules of the subs you post in, read from each sub's own rules page and dated, so a post doesn't disappear into a filter you never saw.</p>
       <ul>
-        <li>Rule sheet per subreddit: karma, account age, verification, link policy, promo days</li>
-        <li>"Will this post survive?" filter check</li>
-        <li>30-day posting log with CSV export</li>
-        <li>Built around the subs <em>you</em> actually post in</li>
+        <li>11 real subreddits read and dated 2026-12-05, including the ones that ban promotion outright</li>
+        <li>"Will this post survive?" check before you hit post</li>
+        <li>8-field rule sheet + 30-day posting log, both exportable</li>
       </ul>
-      <a class="cta" href="reddit-map/">Open the working sample &rarr;</a>
+      <a class="tlink" href="reddit-map/">Open the free safety check &rarr;</a>
     </div>
     <div class="tile">
-      <span class="tag">$249 one-time</span>
-      <h3>Creator Link Hub</h3>
-      <p class="price">$249 <small>custom domain + tracking</small></p>
+      <span class="tag">Free audit · $249 if you want it built</span>
+      <h3>Ban-Proof Traffic Bridge</h3>
+      <p>One page on a domain you own, a backup domain pointing at the same page, and a simple funnel table: which subreddit or platform actually sends paying subscribers.</p>
       <ul>
-        <li>Your own URL, one mobile page, SFW</li>
-        <li>Every subreddit / platform gets its own tracked link</li>
-        <li>Post click &rarr; profile visit &rarr; sub, in one table</li>
-        <li>No Linktree in the middle, no monthly fee to keep it up</li>
+        <li>Backup domain + SFW page: no link-app → shortener → platform chain</li>
+        <li>Post click → profile visit → sub, per source</li>
+        <li>Works when an IG bio account gets restricted — the other link still resolves</li>
       </ul>
-      <a class="cta" href="link-hub/">See the preview &amp; funnel table &rarr;</a>
+      <a class="tlink" href="link-hub/">Open the free link audit &rarr;</a>
+    </div>
+    <div class="tile">
+      <span class="tag">Partner desk</span>
+      <h3>Income ledger &amp; weekly market brief</h3>
+      <p>The part an agency charges 30% for and most tool sellers skip: your numbers, kept straight, and someone watching what competitors did this week.</p>
+      <ul>
+        <li>Platform payouts, deductible expenses, quarterly set-aside estimate</li>
+        <li>Weekly public-page benchmark: competitor funnels, pricing, SFW angles</li>
+        <li>Everything in one place instead of six tabs and a spreadsheet</li>
+      </ul>
+      <a class="tlink" href="#ledger">Try the ledger preview &rarr;</a>
     </div>
   </div>
 
-  <div class="answer">
-    <p class="label">One line</p>
-    <p>If views are coming in and subs are not, the missing piece is almost never more content — it is knowing <strong>which subreddit or platform the paying subscribers came from</strong>, and not losing the post to a filter before anyone sees it. Both pages below exist to answer that.</p>
+  <h2 id="ledger">Creator income &amp; expense ledger — preview</h2>
+  <p>This is the working shape of the partner desk, and it runs right here in your browser. Nothing you type is sent anywhere. Use your own numbers; the sample values are placeholders.</p>
+
+  <div class="ledger">
+    <div class="lgrid">
+      <div class="lbox">
+        <h4>Platform payouts (month)</h4>
+        <div class="lrow"><input type="text" class="p-name" value="OnlyFans" aria-label="Platform 1"><input type="number" class="p-amt" min="0" step="1" value="1800" aria-label="Payout platform 1"></div>
+        <div class="lrow"><input type="text" class="p-name" value="Fansly" aria-label="Platform 2"><input type="number" class="p-amt" min="0" step="1" value="650" aria-label="Payout platform 2"></div>
+        <div class="lrow"><input type="text" class="p-name" value="Patreon / shop" aria-label="Platform 3"><input type="number" class="p-amt" min="0" step="1" value="120" aria-label="Payout platform 3"></div>
+        <div class="lrow"><input type="text" class="p-name" value="" placeholder="Another source" aria-label="Platform 4"><input type="number" class="p-amt" min="0" step="1" value="" aria-label="Payout platform 4"></div>
+      </div>
+      <div class="lbox">
+        <h4>Deductible expenses (month)</h4>
+        <div class="lrow"><span>Lighting &amp; camera</span><input type="number" class="e-amt" min="0" step="1" value="80" aria-label="Lighting and camera"></div>
+        <div class="lrow"><span>Wardrobe &amp; props</span><input type="number" class="e-amt" min="0" step="1" value="150" aria-label="Wardrobe and props"></div>
+        <div class="lrow"><span>Software &amp; subscriptions</span><input type="number" class="e-amt" min="0" step="1" value="45" aria-label="Software and subscriptions"></div>
+        <div class="lrow"><span>Sets, studio, location</span><input type="number" class="e-amt" min="0" step="1" value="0" aria-label="Sets, studio, location"></div>
+        <div class="lrow"><span>Travel &amp; shoots</span><input type="number" class="e-amt" min="0" step="1" value="0" aria-label="Travel and shoots"></div>
+        <div class="lrow"><span>Other business costs</span><input type="number" class="e-amt" min="0" step="1" value="0" aria-label="Other business costs"></div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <label for="taxRate">Set-aside rate for estimated tax</label>
+      <input type="number" id="taxRate" min="0" max="60" step="1" value="25"> <span style="font-size:13px;color:#475569">% of net profit</span>
+    </div>
+
+    <div class="out" aria-live="polite">
+      <div class="k"><small>Income</small><b id="oInc">$0</b></div>
+      <div class="k"><small>Deductible</small><b id="oExp">$0</b></div>
+      <div class="k"><small>Net profit</small><b id="oNet">$0</b></div>
+      <div class="k set"><small>Set aside / month</small><b id="oSet">$0</b></div>
+      <div class="k set"><small>Set aside / quarter</small><b id="oQtr">$0</b></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i class="inc" id="bInc"></i><i class="exp" id="bExp"></i><i class="tax" id="bTax"></i></div>
+    <p class="legend2">Blue: what you keep · amber: expenses · rust: set aside. <span id="readLine"></span></p>
+    <p class="hint">Bookkeeping prep, not tax advice. Your rate depends on income, state and filing status — the 25% is a starting point, and a CPA or the IRS estimated-tax worksheet is what settles it. What the paid version adds: payouts reconciled per platform, a receipt folder per category, CSV export, and the quarter's numbers ready to hand to whoever files.</p>
+    <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+      <button class="btn" type="button" id="lCsv" style="font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:8px 13px;cursor:pointer;border:1.5px solid #2563eb;background:#2563eb;color:#fff">Download CSV</button>
+      <button class="btn ghost" type="button" id="lReset" style="font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:8px 13px;cursor:pointer;border:1.5px solid #2563eb;background:#fff;color:#1d4ed8">Reset to sample</button>
+    </div>
   </div>
 
-  <h2>Who this is for</h2>
+  <h2>Weekly market &amp; competitor brief</h2>
+  <p>Every week, one page: what changed in the places your buyers hang out, and what you could copy or avoid. Public pages only — the same reading anyone can do, done for you and dated.</p>
+  <div class="bench">
+    <div>
+      <h3>What's in it</h3>
+      <ul>
+        <li>Competitor funnels: link-in-bio structure, price ladder, what sits behind the first button</li>
+        <li>Pricing moves and bundle changes in your niche</li>
+        <li>Which promotion routes got harder this week (sub rule changes, filter complaints in public threads)</li>
+        <li>Demand signals: the questions creators and buyers are actually asking</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Revenue diversification angles</h3>
+      <ul>
+        <li>SFW funnel that can live on a mainstream account</li>
+        <li>Digital products: sets, guides, presets, bundles</li>
+        <li>Recurring offer instead of one-off spikes</li>
+        <li>Framed as options with effort and risk, never as an earnings promise</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What it isn't</h3>
+      <ul>
+        <li>Not scraped private data, and not your competitors' accounts</li>
+        <li>Not a guarantee of income — nobody can honestly give that</li>
+        <li>Not a course, and not 40 pages you won't read</li>
+        <li>Not advice about what to post — your content stays yours</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="partner">
+    <h2>The partner plan: why it stays in one place</h2>
+    <p>Once the pilot is built, the pieces only work as a set. The backup domain has to keep resolving, the funnel history has to keep its labels, the ledger has to match the payouts, and the weekly brief has to know what your setup already looks like.</p>
+    <ul>
+      <li><b>0% revenue share, now and later.</b> I don't take a cut of what you earn and I don't manage your accounts. Flat fees, listed at the bottom of this page.</li>
+      <li><b>Everything current:</b> domains checked, conversion history kept, ledger updated each month, brief each week.</li>
+      <li><b>Easy to leave, on purpose.</b> Files and domain are in your name. Cancel and you keep the page, the ledger and the history — what stops is the upkeep, not your access.</li>
+      <li><b>One person answers.</b> Not an account manager reading a script, not a 30% agency with a junior team.</li>
+    </ul>
+  </div>
+
+  <h2>Who this fits</h2>
   <div class="who">
     <div>
       <h3>It fits if</h3>
       <ul>
         <li>You post to Reddit or IG and can't tell which one converts</li>
-        <li>You use Linktree or a link-in-bio app and pay monthly for it</li>
-        <li>Posts get removed and you don't know which rule got you</li>
+        <li>You've had a link account restricted and lost the traffic attached to it</li>
+        <li>Your numbers live in six dashboards and a notes app</li>
         <li>You want a page you own, that keeps working if you stop paying anyone</li>
       </ul>
     </div>
     <div>
       <h3>It does not fit if</h3>
       <ul>
-        <li>You want someone to post or chat for you — that is a different job, and not one I take</li>
+        <li>You want someone to post or chat for you — different job, and not one I take</li>
         <li>You want followers or upvotes bought — that gets accounts banned</li>
         <li>You need adult content hosted or reviewed — these pages are SFW only</li>
-        <li>You want a guarantee of a number of subscribers — nobody can honestly give that</li>
+        <li>You want a guaranteed subscriber count — nobody can honestly give that</li>
       </ul>
     </div>
   </div>
@@ -118,51 +259,153 @@
   <h2>How it runs</h2>
   <ol class="steps3">
     <li>
-      <h3>You answer four questions</h3>
-      <p>Where you post now, what you're linking to, what gets removed, and what you'd like the page to say. No logins, no IDs, no passwords — I never need access to your accounts.</p>
+      <h3>Free pilot: one page, no login</h3>
+      <p>Three subreddit names, or your current link setup. Back comes one page: the subs' actual rules with the date I read them, and what in your link chain is most likely to get flagged.</p>
     </li>
     <li>
-      <h3>You get a one-page draft in 2–3 days</h3>
-      <p>For the hub: the page on a temporary URL plus your tracking-link set. For the map: your subs, filled in, with the checks that apply to each.</p>
+      <h3>You decide with the page in hand</h3>
+      <p>If it's useful and you want the full system, we agree scope before anything is charged. If it isn't, keep the page and I'll leave you alone.</p>
     </li>
     <li>
-      <h3>Revision, then it's yours</h3>
-      <p>One revision round. The domain is registered in your name, the files are handed to you (or left on free hosting you control). No subscription is needed for it to keep working.</p>
+      <h3>Build, handover, then upkeep</h3>
+      <p>Draft in 2–3 days; domain registered in your name; files handed to you. Ongoing, the partner plan keeps domains, history, ledger and brief current — cancel any month and keep what's yours.</p>
     </li>
   </ol>
 
-  <h2>What it costs</h2>
+  <h2>What I won't do</h2>
+  <div class="warn">
+    <p><strong>No guarantees, no shortcuts, no revenue share.</strong> I don't promise a subscriber count or that a platform will stop flagging you — those are platform decisions. I don't ask for account logins, IDs or payment-platform access, I don't post on your behalf, and I don't file your taxes: the ledger is clean bookkeeping prep for you or your accountant. Anything about tax rates here is general information, not tax or legal advice.</p>
+  </div>
+
+  <h2>After you see it work — optional setup</h2>
+  <p class="note">Nothing here is charged before the free pilot and an agreed scope. Prices are flat; none of them are a percentage of what you earn.</p>
   <table>
     <thead><tr><th>Item</th><th class="num">Price</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Reddit Promo Map — snapshot</td><td class="num">$79</td><td>One-time. Filled for your subreddits, delivered as a page + CSV.</td></tr>
-      <tr><td>Reddit Promo Map — updated monthly</td><td class="num">$29/mo</td><td>Rules change; this is the re-check. Cancel anytime.</td></tr>
-      <tr><td>Creator Link Hub — you own it</td><td class="num">$249</td><td>One-time. Domain in your name, page + tracking links + funnel sheet.</td></tr>
-      <tr><td>Creator Link Hub — managed</td><td class="num">$349 + $19/mo</td><td>Link swaps, monthly check, dashboard kept current.</td></tr>
-      <tr><td>Both together</td><td class="num">$399</td><td>Launch set: hub + map + 30-day posting log set up.</td></tr>
-      <tr><td>Domain name</td><td class="num">~$10–12/yr</td><td>Paid at cost, in your name. Not marked up.</td></tr>
+      <tr><td>Reddit Safety Map — snapshot</td><td class="num">$79</td><td>One-time. Your subs, each row dated with its source.</td></tr>
+      <tr><td>Reddit Safety Map — monthly re-check</td><td class="num">$29/mo</td><td>Rules change; this re-reads and flags the rows that moved.</td></tr>
+      <tr><td>Ban-Proof Link Bridge — you own it</td><td class="num">$249</td><td>One-time. Domain in your name, backup domain, page, tracked links, funnel sheet.</td></tr>
+      <tr><td>Link Bridge — managed</td><td class="num">$349 + $19/mo</td><td>Link swaps, monthly live check, table kept current.</td></tr>
+      <tr><td>Both builds together</td><td class="num">$399</td><td>Launch set: bridge + map + 30-day posting log set up.</td></tr>
+      <tr><td>Partner plan — monthly</td><td class="num">$48/mo</td><td>The two monthly pieces you'd otherwise buy separately ($29 re-check + $19 managed), with the income ledger and the weekly market brief included. Cancel anytime; files stay yours.</td></tr>
+      <tr><td>Domain name(s)</td><td class="num">~$10–12/yr each</td><td>At cost, registered in your name. Not marked up.</td></tr>
     </tbody>
   </table>
-  <p class="hint">Payment by PayPal. Nothing is charged before scope is agreed and the first draft exists.</p>
-
-  <h2>What I won't do</h2>
-  <div class="warn">
-    <p><strong>No guarantees, no shortcuts.</strong> I don't promise a subscriber count or that a platform will stop flagging you — those are platform decisions. What I build is a structure you control and a table that shows what the numbers actually are. I don't ask for account logins, IDs, or payment-platform access, and I don't post on your behalf.</p>
-  </div>
+  <p class="hint">Payment by PayPal, after scope is agreed — never for the pilot page.</p>
 
   <div class="contact">
-    <h2>Start with a question</h2>
-    <p>Tell me where you post and what's breaking. If the free one-page version of either sheet is enough for you, take it and keep it — that's fine too.</p>
-    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Creator%20back%20end%20%E2%80%94%20question">Email</a>
-       <a class="cta secondary" href="https://paypal.me/nydds/79" rel="nofollow">Pay $79 for the map</a>
-       <a class="cta secondary" href="https://paypal.me/nydds/249" rel="nofollow">Pay $249 for the hub</a></p>
-    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you pay first, put your Reddit or Instagram handle in the PayPal note so I know who to build for — and you'll get a reply within one business day with the intake questions before anything is built.</p>
+    <h2>Send three subs, or your current link setup</h2>
+    <p>That's the whole intake. If the free page is enough for you, keep it — that's a fine outcome too.</p>
+    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Creator%20safety%20net%20%E2%80%94%20free%20pilot">Email for the free pilot</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">If you do decide to pay for a build, put your handle in the PayPal note — the intake questions arrive within one business day, before anything is built.</p>
   </div>
 
   <div class="foot">
-    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Independent service — not affiliated with Reddit, Instagram, OnlyFans, Fansly, Linktree or PayPal. Sample pages on this site are demonstrations, not client work. Information here is general, not legal or financial advice.</p>
-    <p><a href="../">&larr; SMB Tools hub</a> · <a href="link-hub/">Link Hub preview</a> · <a href="reddit-map/">Reddit Promo Map sample</a></p>
+    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Independent service — not affiliated with Reddit, Instagram, OnlyFans, Fansly, Linktree or PayPal. Sample pages are demonstrations, not client work. General information only; not legal, tax or financial advice, and not a CPA service.</p>
+    <p><a href="../">&larr; SMB Tools hub</a> · <a href="link-hub/">Traffic Bridge</a> · <a href="reddit-map/">Reddit Safety Map</a></p>
   </div>
 </div>
+
+<script>
+(function () {
+  var KEY = 'creator_ledger_v1';
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('.p-name, .p-amt, .e-amt'));
+  var rateEl = document.getElementById('taxRate');
+  var out = {
+    inc: document.getElementById('oInc'), exp: document.getElementById('oExp'),
+    net: document.getElementById('oNet'), set: document.getElementById('oSet'), qtr: document.getElementById('oQtr')
+  };
+  var bar = { inc: document.getElementById('bInc'), exp: document.getElementById('bExp'), tax: document.getElementById('bTax') };
+  var readLine = document.getElementById('readLine');
+
+  function money(n) {
+    var neg = n < 0;
+    var s = Math.round(Math.abs(n)).toLocaleString('en-US');
+    return (neg ? '-$' : '$') + s;
+  }
+  function save() {
+    try {
+      var state = { rate: rateEl.value, vals: inputs.map(function (i) { return i.value; }) };
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var st = JSON.parse(raw);
+      if (!st || !Array.isArray(st.vals)) return;
+      if (st.rate != null) rateEl.value = st.rate;
+      st.vals.forEach(function (v, i) { if (inputs[i] != null) inputs[i].value = v; });
+    } catch (e) {}
+  }
+  function calc() {
+    var income = 0, expenses = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.p-amt'), function (i) { income += Number(i.value) || 0; });
+    Array.prototype.forEach.call(document.querySelectorAll('.e-amt'), function (i) { expenses += Number(i.value) || 0; });
+    var net = income - expenses;
+    var rate = Math.min(60, Math.max(0, Number(rateEl.value) || 0));
+    var set = net > 0 ? net * rate / 100 : 0;
+    out.inc.textContent = money(income);
+    out.exp.textContent = money(expenses);
+    out.net.textContent = money(net);
+    out.set.textContent = money(set);
+    out.qtr.textContent = money(set * 3);
+
+    var top = Math.max(income, 1);
+    bar.inc.style.width = (Math.max(net, 0) / top * 100) + '%';
+    bar.exp.style.width = (Math.min(expenses, income) / top * 100) + '%';
+    bar.tax.style.width = (set / top * 100) + '%';
+    readLine.textContent = net > 0
+      ? 'At ' + rate + '% of net, put about ' + money(set) + ' aside each month.'
+      : 'Expenses meet or exceed income this month — the set-aside stays at zero, and the gap is what to look at first.';
+    save();
+  }
+  inputs.forEach(function (i) { i.addEventListener('input', calc); });
+  rateEl.addEventListener('input', calc);
+
+  document.getElementById('lReset').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  });
+
+  document.getElementById('lCsv').addEventListener('click', function () {
+    var rows = [['kind', 'line', 'amount_month']];
+    Array.prototype.forEach.call(document.querySelectorAll('.p-name'), function (n) {
+      var amt = n.parentNode.querySelector('.p-amt');
+      rows.push(['income', n.value || '(unnamed)', Number(amt.value) || 0]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.e-amt'), function (i) {
+      rows.push(['expense', i.parentElement.querySelector('span').textContent, Number(i.value) || 0]);
+    });
+    var income = 0, expenses = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.p-amt'), function (i) { income += Number(i.value) || 0; });
+    Array.prototype.forEach.call(document.querySelectorAll('.e-amt'), function (i) { expenses += Number(i.value) || 0; });
+    var net = income - expenses;
+    var rate = Number(rateEl.value) || 0;
+    rows.push(['summary', 'income', income]);
+    rows.push(['summary', 'deductible', expenses]);
+    rows.push(['summary', 'net_profit', net]);
+    rows.push(['summary', 'set_aside_rate_pct', rate]);
+    rows.push(['summary', 'set_aside_month', Math.round(Math.max(net, 0) * rate / 100)]);
+    var lines = rows.map(function (r) {
+      return r.map(function (v) {
+        var s = String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',');
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'creator-income-ledger.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  load();
+  calc();
+})();
+</script>
 </body>
 </html>
