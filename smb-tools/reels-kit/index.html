@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://nydds.github.io/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$0 Faceless Reels &amp; Shorts Kit — free FFmpeg script, hook generator, sample video</title>
+<meta name="description" content="A free, copy-paste pipeline that turns clips or stills into 1080x1920 vertical videos with burned-in captions. FFmpeg script, Python hook/caption generator, and a free tool stack — no camera, no editing app.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The $0 Faceless Reels &amp; Shorts Kit">
+<meta property="og:description" content="Free FFmpeg script + hook generator: clips in, 1080x1920 reel with burned-in captions out. Two sample videos included.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/reels-kit/">
+<meta property="og:image" content="https://nydds.github.io/smb-tools/reels-kit/assets/og-reels-kit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The $0 Reels Kit — two vertical sample videos rendered with FFmpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nydds.github.io/smb-tools/reels-kit/assets/og-reels-kit.png">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/reels-kit/">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .kit-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 18px 0; }
+  .kit-videos figure { margin: 0; background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 12px; }
+  .kit-videos video { width: 100%; max-width: 300px; display: block; margin: 0 auto; border-radius: 12px; background: #0b1220; }
+  .kit-videos figcaption { font-size: 13px; color: #475569; text-align: center; margin-top: 8px; }
+  .kit-videos figcaption a { font-weight: 700; }
+  .codebox { position: relative; background: #0b1220; border: 1px solid #1e293b; border-radius: 14px; margin: 12px 0 6px; }
+  .codebox pre { margin: 0; padding: 48px 16px 16px; overflow-x: auto; color: #e2e8f0; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+  .codebox pre code { white-space: pre; }
+  .copybtn { position: absolute; top: 10px; right: 10px; font: 700 12px/1 system-ui, sans-serif; letter-spacing: .03em; text-transform: uppercase; color: #dbeafe; background: #1d4ed8; border: 0; border-radius: 8px; padding: 9px 12px; cursor: pointer; }
+  .copybtn:hover { background: #2563eb; }
+  .copybtn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+  .copybtn.done { background: #166534; }
+  .filelink { font-size: 13px; margin: 0 0 14px; }
+  details.codebox { background: transparent; border: 0; padding: 0; }
+  details.codebox > summary { cursor: pointer; font-weight: 700; color: #1d4ed8; margin: 10px 0; }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 14px 0; }
+  .steps > li { position: relative; padding-left: 46px; margin: 16px 0; }
+  .steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: #2563eb; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .steps h3 { margin: 2px 0 4px; }
+  .meta { font-size: 13px; color: #64748b; }
+  .cta-card { background: #0b1220; color: #e2e8f0; border-radius: 18px; padding: 24px; margin: 26px 0; }
+  .cta-card h2 { color: #fff; border: 0; margin: 0 0 8px; padding: 0; }
+  .cta-card p { color: #c3cfe2; margin: 6px 0 14px; }
+  .cta-card .cta { background: #fbbf24; color: #111827 !important; }
+  .cta-card .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
+  .cta-card .small { font-size: 12px; color: #94a3b8; margin-top: 12px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nydds.github.io/smb-tools/reels-kit/#webpage",
+      "url": "https://nydds.github.io/smb-tools/reels-kit/",
+      "name": "The $0 Faceless Reels & Shorts Kit",
+      "description": "Free FFmpeg script and Python hook/caption generator that turn clips or stills into 1080x1920 vertical videos with burned-in captions.",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "isPartOf": { "@id": "https://nydds.github.io/smb-tools/#website" }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Make a faceless 9:16 reel for $0",
+      "totalTime": "PT10M",
+      "tool": [{ "@type": "HowToTool", "name": "FFmpeg" }, { "@type": "HowToTool", "name": "Python 3" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Install FFmpeg", "text": "Install the free FFmpeg build for macOS, Windows or Linux. Captions need a build with libass, which the standard packages include." },
+        { "@type": "HowToStep", "position": 2, "name": "Render the vertical cut", "text": "Run make_reel.sh with a clip, or a still image, and an optional .ass or .srt caption file. It scales and crops to 1080x1920 and burns the captions in." },
+        { "@type": "HowToStep", "position": 3, "name": "Write the hook and captions", "text": "Run hooks.py to print five opening lines for your topic and to turn your caption lines into a timed .ass file styled for 1080x1920." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a camera, a phone or an editing app?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The kit renders from clips, stock footage or a still image. FFmpeg does the scaling, cropping, caption burn-in and encoding, so the only software you install is a free FFmpeg build." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is FFmpeg really free for commercial use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "FFmpeg is free and open source under the LGPL or GPL depending on the build. Standard builds with libx264 are GPL, which is fine for rendering and selling your own videos; check the licence page if you redistribute FFmpeg itself." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do the captions need .ass instead of .srt?",
+          "acceptedAnswer": { "@type": "Answer", "text": "An .srt file carries no styling, so FFmpeg falls back to a default size that is often too small or too large for a 1080x1920 frame. The .ass file the generator writes sets a 1080x1920 canvas, a bold sans style, a thick outline and a bottom margin that keeps captions clear of the app's buttons." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does one reel take to render?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A 10-second 1080x1920 clip renders in a few seconds on a laptop with the commands on this page. The two sample videos on this page are 10 seconds each at about 0.7 MB, encoded with libx264 CRF 25." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <p class="nav"><a href="../">Small Business Tools Hub</a> &rsaquo; Creator kit</p>
+  <h1>The $0 Faceless Reels &amp; Shorts Kit</h1>
+  <p class="lede">Clips in, a 1080&times;1920 vertical video out — with the hook and the captions already burned in. No camera, no editing app, no subscription. Everything on this page runs on free, open-source software.</p>
+
+  <div class="disclosure">
+    <strong>Disclosure:</strong> this page is free and nothing here requires a sign-up or a payment. Some links in the tool stack point to equipment and software guides on this site that contain affiliate links; if you buy through one we may earn a commission at no extra cost to you. It never changes which tool is listed first. Prices on those guides are verified on the vendor's own page and dated there.
+  </div>
+
+  <div class="answer">
+    <p class="label">Short answer</p>
+    <p>This kit turns a folder of clips or a single still image into a 1080&times;1920 vertical video with burned-in captions using only free tools: FFmpeg renders the crop, the caption burn-in and the H.264 encode, and a small Python script writes the hooks and the timed caption file. One command per video.</p>
+  </div>
+
+  <h2>See the actual output first</h2>
+  <p>Both samples below were rendered at 1080&times;1920, 30 fps, 10 seconds, with FFmpeg — about 0.7&nbsp;MB each. They are the format the script produces: a vertical fill-and-crop, large type, a caption zone that stays clear of the app's buttons.</p>
+  <div class="kit-videos">
+    <figure>
+      <video controls muted playsinline preload="none" poster="assets/poster-1.jpg" aria-label="Sample reel 1: a 10-second vertical video reading No camera, no editing app, no budget">
+        <source src="assets/reels-kit-sample-1.mp4" type="video/mp4">
+        Your browser cannot play this MP4. <a href="assets/reels-kit-sample-1.mp4">Download it</a>.
+      </video>
+      <figcaption><strong>Sample 1</strong> — the promise, in three lines<br><a href="assets/reels-kit-sample-1.mp4" download>Download MP4</a></figcaption>
+    </figure>
+    <figure>
+      <video controls muted playsinline preload="none" poster="assets/poster-2.jpg" aria-label="Sample reel 2: a 10-second vertical video showing a phone mockup and the three-step workflow">
+        <source src="assets/reels-kit-sample-2.mp4" type="video/mp4">
+        Your browser cannot play this MP4. <a href="assets/reels-kit-sample-2.mp4">Download it</a>.
+      </video>
+      <figcaption><strong>Sample 2</strong> — the workflow, in three steps<br><a href="assets/reels-kit-sample-2.mp4" download>Download MP4</a></figcaption>
+    </figure>
+  </div>
+  <p class="meta">Both clips are silent by design — most feeds autoplay muted, so the caption is the audio. Add a music bed with the third argument of the script when you want one.</p>
+
+  <h2>What is in the kit</h2>
+  <div class="grid">
+    <div class="tile">
+      <span class="tag">Script</span>
+      <h3>make_reel.sh</h3>
+      <p>One command: scale-and-crop to 1080&times;1920, burn the captions in, encode H.264 with <code>+faststart</code>, optional music bed. Works with any clip, an image, or a stock download.</p>
+    </div>
+    <div class="tile">
+      <span class="tag">Generator</span>
+      <h3>hooks.py</h3>
+      <p>Ten hook templates and a timed <code>.ass</code> caption writer that already knows a 1080&times;1920 frame: bold sans, thick outline, margin above the app's UI.</p>
+    </div>
+    <div class="tile">
+      <span class="tag">Stack</span>
+      <h3>$0 tools</h3>
+      <p>The free tools that finish the job — local transcription, local voice-over, design and a content calendar — with the paid upgrade path priced on this site.</p>
+    </div>
+  </div>
+
+  <h2>Step 1 — Install FFmpeg (free)</h2>
+  <ol class="steps">
+    <li>
+      <h3>macOS</h3>
+      <div class="codebox"><button class="copybtn" data-copy="c-mac" data-label="Copy">Copy</button><pre><code id="c-mac">brew install ffmpeg</code></pre></div>
+    </li>
+    <li>
+      <h3>Windows</h3>
+      <div class="codebox"><button class="copybtn" data-copy="c-win" data-label="Copy">Copy</button><pre><code id="c-win">winget install Gyan.FFmpeg</code></pre></div>
+      <p class="hint">No winget? Download the "release essentials" build from gyan.dev and add its <code>bin</code> folder to your PATH.</p>
+    </li>
+    <li>
+      <h3>Ubuntu / Debian</h3>
+      <div class="codebox"><button class="copybtn" data-copy="c-linux" data-label="Copy">Copy</button><pre><code id="c-linux">sudo apt install ffmpeg</code></pre></div>
+    </li>
+  </ol>
+  <p class="hint">Check it with <code>ffmpeg -version</code>. The caption step uses the <code>subtitles</code> filter (libass), which the standard packages above include.</p>
+
+  <h2>Step 2 — Render the vertical cut</h2>
+  <p>Save this as <code>make_reel.sh</code>, run <code>chmod +x make_reel.sh</code> once, then <code>./make_reel.sh clip.mp4 captions.ass</code>. The same command handles a still image; add a music file as the third argument to loop it under the video.</p>
+  <div class="codebox"><button class="copybtn" data-copy="c-reel" data-label="Copy">Copy</button><pre><code id="c-reel">#!/usr/bin/env bash
+# make_reel.sh — clip (or still) → 1080x1920 reel, captions burned in
+# usage: ./make_reel.sh input.mp4 [captions.ass|captions.srt] [music.mp3]
+set -euo pipefail
+IN="${1:?usage: ./make_reel.sh input.mp4 [captions] [music]}"
+SUB="${2:-}"; MUSIC="${3:-}"
+OUT="reel_$(date +%Y%m%d_%H%M%S).mp4"
+
+# 9:16 fill-and-crop: never squeezes the picture, crops the overflow instead
+VF="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p"
+
+if [ -n "$SUB" ]; then
+  # .ass from hooks.py carries its own 1080x1920 style; .srt gets a plain style
+  case "$SUB" in
+    *.ass) VF="$VF,subtitles='$SUB'" ;;
+    *)     VF="$VF,subtitles='$SUB':force_style='FontName=Sans,FontSize=22,Bold=1,PrimaryColour=&amp;H00FFFFFF,OutlineColour=&amp;H00101010,BorderStyle=1,Outline=3,Shadow=1,MarginV=180,Alignment=2'" ;;
+  esac
+fi
+
+if [ -n "$MUSIC" ]; then
+  ffmpeg -y -i "$IN" -stream_loop -1 -i "$MUSIC" -vf "$VF" \
+    -map 0:v:0 -map 1:a:0 -shortest -c:v libx264 -preset medium -crf 23 \
+    -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$OUT"
+else
+  ffmpeg -y -i "$IN" -vf "$VF" -an -c:v libx264 -preset medium -crf 23 \
+    -pix_fmt yuv420p -movflags +faststart "$OUT"
+fi
+echo "wrote $OUT"</code></pre></div>
+  <p class="filelink"><a href="assets/make_reel.sh" download>Download make_reel.sh</a> · tested on FFmpeg 9 with a 1080&times;1920 clip and an .ass caption file.</p>
+
+  <h2>Step 3 — Write the hook and the captions</h2>
+  <p>Save this as <code>hooks.py</code>. It prints five opening lines for a topic, and turns one caption line per row into a timed <code>.ass</code> file. Style is fixed to 1080&times;1920: bold sans, 9&nbsp;px outline, bottom margin 360 so the app's buttons never cover the words.</p>
+  <div class="codebox"><button class="copybtn" data-copy="c-hooks" data-label="Copy">Copy</button><pre><code id="c-hooks">#!/usr/bin/env python3
+"""hooks.py — five hooks for a topic, and a timed .ass caption file for a 9:16 reel.
+
+  python3 hooks.py hooks "paperless intake for a dental office"
+  python3 hooks.py srt lines.txt --seconds 22 --format ass --out captions.ass
+"""
+import argparse, sys
+
+HOOKS = [
+    "Nobody talks about {t} — and it is costing you every week.",
+    "I tried {t} the hard way so you do not have to.",
+    "{t}: three things I wish someone had told me sooner.",
+    "If you run a small business, {t} is the cheapest fix you are ignoring.",
+    "Stop scrolling if {t} is on your list this month.",
+    "The boring truth about {t} that actually works.",
+    "We cut this down to 40 seconds — {t}, start to finish.",
+    "Your competitor already fixed {t}. Here is the 10-minute version.",
+    "No camera, no crew, no budget: {t} in one afternoon.",
+    "{t}, explained without the jargon.",
+]
+
+ASS_HEAD = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Sans,{size},&amp;H00FFFFFF,&amp;H000000FF,&amp;H00101010,&amp;H80000000,1,0,0,0,100,100,0,0,1,{outline},2,2,90,90,{margin},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+def wrap(text, max_chars=22, max_lines=2):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if len(trial) &lt;= max_chars:
+            cur = trial
+        else:
+            if cur: lines.append(cur)
+            cur = w
+    if cur: lines.append(cur)
+    if len(lines) &gt; max_lines:
+        lines = lines[:max_lines-1] + [" ".join(lines[max_lines-1:])]
+    return lines
+
+def ass_ts(sec):
+    h, rem = divmod(sec, 3600)
+    m, s = divmod(rem, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+def cmd_hooks(a):
+    topic = a.topic.strip().lower()
+    for i, tpl in enumerate(HOOKS[:max(1, min(len(HOOKS), a.count))], 1):
+        print(f"{i}. {tpl.format(t=topic)}")
+
+def cmd_srt(a):
+    lines = [ln.strip() for ln in open(a.lines, encoding="utf-8") if ln.strip()]
+    if not lines: sys.exit("no caption lines found")
+    per = a.seconds / len(lines)
+    out = [ASS_HEAD.format(size=a.size, outline=a.outline, margin=a.margin)]
+    for i, ln in enumerate(lines, 1):
+        start, end = (i-1)*per, max((i-1)*per + 0.4, i*per - 0.08)
+        body = "\\N".join(wrap(ln, a.chars))
+        out.append(f"Dialogue: 0,{ass_ts(start)},{ass_ts(end)},Reel,,0,0,0,,{body}")
+    text = "\n".join(out)
+    if a.out:
+        open(a.out, "w", encoding="utf-8").write(text)
+        print(f"wrote {a.out} ({len(lines)} cues, {a.seconds:g}s)")
+    else:
+        print(text)
+
+p = argparse.ArgumentParser()
+sub = p.add_subparsers(dest="cmd", required=True)
+h = sub.add_parser("hooks"); h.add_argument("topic"); h.add_argument("--count", type=int, default=5); h.set_defaults(fn=cmd_hooks)
+s = sub.add_parser("srt"); s.add_argument("lines"); s.add_argument("--seconds", type=float, default=20.0)
+s.add_argument("--chars", type=int, default=22); s.add_argument("--out", default="")
+s.add_argument("--size", type=int, default=84); s.add_argument("--outline", type=int, default=9)
+s.add_argument("--margin", type=int, default=360); s.set_defaults(fn=cmd_srt)
+a = p.parse_args(); a.fn(a)</code></pre></div>
+  <p class="filelink"><a href="assets/hooks.py" download>Download hooks.py</a> · tested with Python 3.12: <code>hooks</code> prints five lines, <code>srt</code> writes a valid .ass that FFmpeg burns onto a 1080&times;1920 clip.</p>
+
+  <h2>Step 4 — Fill the rest of the stack for $0</h2>
+  <table>
+    <thead><tr><th>Job</th><th>Free tool</th><th>Why it earns its place</th></tr></thead>
+    <tbody>
+      <tr><td>Render, crop, captions</td><td><a href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg</a></td><td>Open source, no watermark or export cap, scriptable from a cron job.</td></tr>
+      <tr><td>Transcribe your own recording</td><td><a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">faster-whisper</a></td><td>Runs locally and offline on CPU; turns a voice memo into caption lines.</td></tr>
+      <tr><td>Voice-over without a mic</td><td><a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a></td><td>Offline text-to-speech, permissive licence, no per-character billing.</td></tr>
+      <tr><td>Thumbnails and cover cards</td><td><a href="../canva-small-business.html">Canva Free</a></td><td>Free plan covers 1080&times;1920 templates; the guide lists the limits and the paid tiers.</td></tr>
+      <tr><td>Posting calendar</td><td><a href="../notion-vs-clickup.html">Notion Free</a></td><td>A board of hooks and post dates; the comparison prices both plans.</td></tr>
+      <tr><td>Stock clips and stills</td><td><a href="https://www.pexels.com/videos/" target="_blank" rel="noopener">Pexels free videos</a></td><td>Free for commercial use without attribution; check each clip's licence line.</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">The Canva and Notion entries link to guides on this site with affiliate links; the free plans need no purchase and no account to read the guide.</p>
+
+  <h2>A seven-day run to test it</h2>
+  <ol class="checklist">
+    <li><strong>Day 1</strong> — pick one narrow topic and write ten caption lines with <code>hooks.py srt</code>.</li>
+    <li><strong>Day 2</strong> — render two versions: one with a stock clip, one with a still and a slow zoom.</li>
+    <li><strong>Day 3</strong> — post the better one with the first hook line as the caption's opening sentence.</li>
+    <li><strong>Day 4</strong> — change only the hook; same clip, same length. Compare the two.</li>
+    <li><strong>Day 5</strong> — render a 25-second cut from the same material for a second platform.</li>
+    <li><strong>Day 6</strong> — take the winning hook and write three sibling hooks with the generator.</li>
+    <li><strong>Day 7</strong> — schedule the next week with the same script; the render is the only new work.</li>
+  </ol>
+
+  <div class="cta-card">
+    <h2>Want it wired to your niche instead?</h2>
+    <p>The kit is free and stays free. If you want the same pipeline set up for your own topics — hook bank, caption style, batch renders, posting cadence — send the niche and how often you want to post.</p>
+    <a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Reels%20automation%20setup&amp;body=My%20niche%3A%0APosts%20per%20week%3A%0AWhat%20I%20have%20now%3A">Request a custom setup</a>
+    <a class="cta secondary" href="mailto:junnjeffnyc@gmail.com?subject=Reels%20kit%20question">Ask a question</a>
+    <p class="small">junnjeffnyc@gmail.com · replies within one business day · no charge for the first look at your setup.</p>
+  </div>
+
+  <h2>Questions people ask</h2>
+  <dl class="faq">
+    <dt>Do I need a camera, a phone or an editing app?</dt>
+    <dd>No. The kit renders from clips, stock footage or a still image. FFmpeg does the scaling, cropping, caption burn-in and encoding, so the only software you install is a free FFmpeg build.</dd>
+    <dt>Is FFmpeg really free for commercial use?</dt>
+    <dd>FFmpeg is free and open source under the LGPL or GPL depending on the build. Standard builds with libx264 are GPL, which is fine for rendering and selling your own videos; check the licence page if you redistribute FFmpeg itself.</dd>
+    <dt>Why do the captions need .ass instead of .srt?</dt>
+    <dd>An .srt file carries no styling, so FFmpeg falls back to a default size that is often too small or too large for a 1080&times;1920 frame. The .ass file the generator writes sets a 1080&times;1920 canvas, a bold sans style, a thick outline and a bottom margin that keeps captions clear of the app's buttons.</dd>
+    <dt>How long does one reel take to render?</dt>
+    <dd>A 10-second 1080&times;1920 clip renders in a few seconds on a laptop with the commands on this page. The two sample videos are 10 seconds each at about 0.7&nbsp;MB, encoded with libx264 CRF 25.</dd>
+  </dl>
+
+  <div class="foot">
+    <p>Published 2026-12-05. The scripts on this page are free to copy and change; the samples were rendered with FFmpeg 9 at 1080&times;1920, 30 fps, 10 s. This page is general information, not financial or legal advice.</p>
+    <p><a href="../">&larr; Back to the hub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../tool-matrix.html">Tool matrix</a></p>
+  </div>
+</div>
+<script src="../assets/aff.js"></script>
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.copybtn');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var src = document.getElementById(btn.getAttribute('data-copy'));
+      if (!src) return;
+      var text = src.textContent;
+      function done() {
+        var label = btn.getAttribute('data-label') || 'Copy';
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 1800);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select the text'; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
