@@ -148,7 +148,7 @@
     <ul class="how-list">
       <li>Tick the channels your agent posts to, then press <strong>Copy AI-Ready JSON</strong>.</li>
       <li>Paste the JSON into your agent's system prompt, config or tool policy. Rules labelled <strong>Platform policy</strong> and <strong>US law</strong> are hard blocks; <strong>Practitioner default</strong> rules are house defaults you can override on purpose.</li>
-      <li>Re-check the source links before a big campaign. Platform rules changed four times in the last thirteen months across the channels on this page, and the date on each rule is the day we read it.</li>
+      <li>Re-check the source links before a big campaign. Instagram cut its hashtag cap to five in December 2025 and X rewrote its automation rules in April 2026; the date on each rule is the day we read it.</li>
     </ul>
   </div>
 
@@ -288,7 +288,7 @@ const DB = {
       id: "threads",
       name: "Threads",
       owner: "Meta",
-      summary: "Threads tolerates automated posting far more than it tolerates volume. Meta's enforcement language is about frequency and repetition, and the link-in-the-reply habit is a creator default, not a rule.",
+      summary: "Meta's enforcement language for Threads is about frequency and repetition. The link-in-the-reply habit is a creator default, not a rule.",
       limits: { published_daily_post_cap: "none published", posting_frequency: "very high frequency prohibited; repetitive content can be restricted at lower frequency" },
       guardrails: {
         must: [
@@ -365,7 +365,7 @@ const DB = {
       id: "x",
       name: "X",
       owner: "X Corp.",
-      summary: "X is the strictest of the eight for automation. The rules are written for developers, updated April 2026, and they separate what an API may do from what a scripted browser may never do.",
+      summary: "X has the most explicit automation rules of the eight. They are written for developers, updated April 2026, and they separate what an API may do from what a scripted browser may never do.",
       limits: { accounts_allowed: 10, api_required: true, automated_likes: "not allowed", ai_reply_bots: "prior written approval required" },
       guardrails: {
         must: [
@@ -476,7 +476,7 @@ const DB = {
       name: "Cold email & newsletters",
       owner: "US federal law (CAN-SPAM)",
       summary: "Cold email to US businesses is legal, but the checklist is not optional and there is no B2B exemption. The FTC's seven requirements are the floor; Gmail adds sender authentication and one-click unsubscribe on top.",
-      limits: { optout_honour_window: "10 business days", optout_mechanism_lifetime: "at least 30 days after the send", gmail_bulk_threshold: "5,000 messages/day to Gmail accounts", gmail_spam_rate: "keep below 0.1%; 0.3% triggers loss of mitigation" },
+      limits: { optout_honour_window: "10 business days", optout_mechanism_lifetime: "at least 30 days after the send", gmail_bulk_threshold: "5,000 messages/day to Gmail accounts", gmail_spam_rate: "keep below 0.1%; 0.3% triggers loss of mitigation", penalty_per_email: "up to $53,088 as published on the FTC guide (page edited Jan 2024; the FTC adjusts penalties for inflation)" },
       guardrails: {
         must: [
           "Use a real From name, reply address and domain that identify the sender.",
@@ -493,17 +493,17 @@ const DB = {
         ]
       },
       rules: [
-        { id: "EM-01", basis: "law", rule: "Header information must be accurate: the From, To, Reply-To and routing information, including the originating domain and email address, must identify the person or business that sent the message.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-02", basis: "law", rule: "The subject line must not mislead the recipient about the contents or subject matter of the message.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-03", basis: "law", rule: "A commercial message must be clearly and conspicuously identified as an advertisement or solicitation, unless the recipient gave prior affirmative consent.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-04", basis: "law", rule: "Include a valid physical postal address: the sender's current street address, a PO box registered with the US Postal Service, or a private mailbox registered with a commercial mail receiving agency.", if_violated: "FTC enforcement; a city and country alone is not an address.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-05", basis: "law", rule: "Include a clear and conspicuous opt-out. The mechanism must work for at least 30 days after the message is sent, and a request must be honoured within 10 business days.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-01", basis: "law", rule: "Header information must be accurate: the From, To, Reply-To and routing information, including the originating domain and email address, must identify the person or business that sent the message.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+        { id: "EM-02", basis: "law", rule: "The subject line must not mislead the recipient about the contents or subject matter of the message.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+        { id: "EM-03", basis: "law", rule: "A commercial message must be clearly and conspicuously identified as an advertisement or solicitation, unless the recipient gave prior affirmative consent.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+        { id: "EM-04", basis: "law", rule: "Include a valid physical postal address: the sender's current street address, a PO box registered with the US Postal Service, or a private mailbox registered with a commercial mail receiving agency.", if_violated: "FTC enforcement; a city and country alone is not an address.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+        { id: "EM-05", basis: "law", rule: "Include a clear and conspicuous opt-out. The mechanism must work for at least 30 days after the message is sent, and a request must be honoured within 10 business days.", if_violated: "FTC enforcement; civil penalties per message.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
         { id: "EM-06", basis: "law", rule: "Do not charge a fee, require information beyond the email address and opt-out preferences, or require any step other than replying to the email or visiting a single web page in order to opt out.", if_violated: "FTC enforcement under 16 CFR 316.5.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-07", basis: "law", rule: "Do not sell or transfer the email address of anyone who opted out, even as part of a list, except to a vendor hired to help comply with the Act.", if_violated: "FTC enforcement; civil penalties.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-08", basis: "law", rule: "You remain responsible for messages an agency or vendor sends on your behalf; hiring someone does not transfer the obligation to comply.", if_violated: "Both the company whose product is promoted and the sender may be held liable.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
-        { id: "EM-09", basis: "law", rule: "There is no business-to-business exemption: a promotional message to a company address follows the same rules as one to a personal inbox.", if_violated: "FTC enforcement, including for B2B campaigns.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" },
+        { id: "EM-07", basis: "law", rule: "Do not sell or transfer the email address of anyone who opted out, even as part of a list, except to a vendor hired to help comply with the Act.", if_violated: "FTC enforcement; civil penalties.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+        { id: "EM-08", basis: "law", rule: "You remain responsible for messages an agency or vendor sends on your behalf; hiring someone does not transfer the obligation to comply.", if_violated: "Both the company whose product is promoted and the sender may be held liable.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
+        { id: "EM-09", basis: "law", rule: "There is no business-to-business exemption: a promotional message to a company address follows the same rules as one to a personal inbox.", if_violated: "FTC enforcement, including for B2B campaigns.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" },
         { id: "EM-10", basis: "official", rule: "Gmail sender requirements: all senders need SPF or DKIM, valid forward and reverse DNS, TLS and a spam rate below 0.3%. Senders above 5,000 messages a day to Gmail accounts also need SPF and DKIM together, DMARC, From-domain alignment, and one-click unsubscribe on marketing messages.", if_violated: "Temporary or permanent rejection, spam foldering, or loss of delivery mitigation.", source: "https://support.google.com/mail/answer/81126" },
-        { id: "EM-11", basis: "practice", rule: "Keep a cold sequence short — one opening email and at most two follow-ups — with an opt-out in every message.", if_violated: "CAN-SPAM sets no frequency cap for cold email. Restraint is a deliverability and reputation habit, not a legal requirement.", source: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-316" }
+        { id: "EM-11", basis: "practice", rule: "Keep a cold sequence short — one opening email and at most two follow-ups — with an opt-out in every message.", if_violated: "CAN-SPAM sets no frequency cap for cold email. Restraint is a deliverability and reputation habit, not a legal requirement.", source: "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" }
       ]
     }
   ]
