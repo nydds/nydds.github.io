@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Link Hub — your own domain, and which subreddit actually converts ($249)</title>
+<meta name="description" content="A one-page, SFW bio link on your own domain with a tracked link per subreddit and platform, so you can see post click → profile visit → paid sub in one table. Live preview and working funnel calculator.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/creators/link-hub/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creator Link Hub — your own domain, tracked per subreddit">
+<meta property="og:description" content="Stop renting your link page. One page, your URL, a tracked link per source, and a three-step table that shows what converts.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/creators/link-hub/">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .hero { background: #0b1220; color: #e6edf7; border-radius: 20px; padding: 26px 22px; margin: 10px 0 20px; }
+  .hero h1 { color: #fff; font-size: 26px; margin: 0 0 10px; }
+  .hero p { color: #c3cfe2; margin: 6px 0; }
+  .hero .cta { background: #fbbf24; color: #111827 !important; }
+  .hero .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
+  .hero .price { font-size: 15px; color: #fbbf24; font-weight: 800; letter-spacing: .02em; }
+  .phone-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: start; margin: 18px 0 6px; }
+  @media (max-width: 640px) { .phone-wrap { grid-template-columns: 1fr; } }
+  .phone { width: 240px; max-width: 100%; margin: 0 auto; background: #0b1220; border: 8px solid #0f172a; border-radius: 30px; padding: 14px 12px 18px; box-shadow: 0 8px 24px rgba(15,23,42,.18); }
+  .phone .screen { background: #fff; border-radius: 18px; padding: 16px 12px; text-align: center; }
+  .phone .avatar { width: 62px; height: 62px; border-radius: 50%; margin: 4px auto 8px; background: linear-gradient(135deg,#bfdbfe,#c7d2fe); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: #1e3a8a; }
+  .phone .nm { font-weight: 800; font-size: 15px; margin: 0; }
+  .phone .bio { font-size: 11.5px; color: #64748b; margin: 4px 0 10px; line-height: 1.45; }
+  .phone .lnk { display: block; text-decoration: none; color: #0f172a; font-size: 12.5px; font-weight: 700; border: 1.5px solid #dbe4f0; border-radius: 10px; padding: 8px 6px; margin: 6px 0; }
+  .phone .lnk.main { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .phone .lnk small { display: block; font-weight: 500; font-size: 9.5px; opacity: .7; }
+  .phone .footline { font-size: 9px; color: #94a3b8; margin-top: 8px; }
+  .demo-note { font-size: 13px; color: #475569; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 0 10px 10px 0; padding: 10px 12px; }
+  .funnel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  @media (max-width: 560px) { .funnel { grid-template-columns: 1fr; } }
+  .funnel .st { background: #fff; border: 1px solid #dbe4f0; border-radius: 12px; padding: 12px; }
+  .funnel .st b { display: block; font-size: 12px; color: #1d4ed8; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .funnel .st span { font-size: 14px; color: #334155; }
+  .tools { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px; margin: 16px 0; }
+  .ftable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .ftable th, .ftable td { padding: 7px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .ftable th { background: #eff6ff; font-size: 12px; white-space: nowrap; }
+  .ftable input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+  .ftable input[type="number"] { text-align: right; }
+  .ftable td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ftable tr.best td { background: #f0fdf4; }
+  .ftable .del { background: none; border: 0; color: #b42318; font-size: 16px; cursor: pointer; padding: 2px 6px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 700; border-radius: 9px; padding: 8px 13px; cursor: pointer; border: 1.5px solid #2563eb; background: #2563eb; color: #fff; }
+  .btn.ghost { background: #fff; color: #1d4ed8; }
+  .btn:hover { opacity: .9; }
+  .scroll { overflow-x: auto; }
+  .arch { background: #0b1220; color: #cbd5e1; border-radius: 14px; padding: 16px; font: 12.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+  .arch b { color: #fbbf24; font-weight: 700; }
+  .included { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 14px 0; }
+  .included > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; padding: 14px 16px; }
+  .included h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .included ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #334155; }
+  .included li { margin: 4px 0; }
+  .cta-box { background: #0b1220; color: #e6edf7; border-radius: 18px; padding: 20px 22px; margin: 24px 0 8px; }
+  .cta-box h2 { color: #fff; border: 0; margin: 0 0 8px; padding: 0; }
+  .cta-box p { color: #c3cfe2; }
+  .cta-box .cta { background: #fbbf24; color: #111827 !important; }
+  .cta-box .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="nav"><a href="../">&larr; Creator back end</a> · Link Hub</p>
+
+  <div class="hero">
+    <h1>Creator Link Hub — one page, your own domain, one tracked link per source.</h1>
+    <p>Roughly what Linktree charges in a year buys you a page you actually own, plus the one number Linktree never shows you: <strong>which subreddit or platform the paying subscribers came from.</strong></p>
+    <p class="price">$249 one-time · domain in your name · no monthly fee for it to keep working</p>
+    <p><a class="cta" href="#funnel">Try the funnel table</a> <a class="cta secondary" href="#order">Order / ask</a></p>
+  </div>
+
+  <h2>What the page looks like</h2>
+  <div class="phone-wrap">
+    <div class="phone" aria-label="Sample link hub page in a phone frame">
+      <div class="screen">
+        <div class="avatar">MQ</div>
+        <p class="nm">Mara Quinn</p>
+        <p class="bio">Illustration, cosplay &amp; process videos. New set every Friday.</p>
+        <a class="lnk main" href="#funnel">Latest set <small>out now</small></a>
+        <a class="lnk" href="#funnel">Newsletter <small>free, monthly</small></a>
+        <a class="lnk" href="#funnel">Instagram</a>
+        <a class="lnk" href="#funnel">TikTok</a>
+        <a class="lnk" href="#funnel">Shop &amp; commissions</a>
+        <p class="footline">This page is a sample. All links are inert.</p>
+      </div>
+    </div>
+    <div>
+      <p class="demo-note"><strong>This is a layout sample, not a client page.</strong> It is deliberately SFW and uses a made-up persona. Your version carries your handle, your links and your own domain — the structure is the same.</p>
+      <p>Three design rules do the work on the page itself:</p>
+      <ul class="checklist">
+        <li><strong>One page, one hop.</strong> No <code>domain → Linktree → platform</code> chain. A chain of redirects is exactly what link scanners flag and what loses people on the way.</li>
+        <li><strong>One primary button.</strong> The top button is the one thing you want someone to do. Everything else is secondary and smaller.</li>
+        <li><strong>Your domain, your name on the registration.</strong> If you stop paying me, the page keeps working — the files are handed to you and hosting is free-tier.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="funnel">The part that matters: post click &rarr; profile visit &rarr; sub</h2>
+  <p>Most creators count the wrong thing. Upvotes are not subscribers; views are not subscribers. The only honest funnel has three steps, and each one gets its own tracked link:</p>
+  <div class="funnel">
+    <div class="st"><b>1 · Post click</b><span>Someone taps your link in a post or bio. Counted per source: <code>?s=rd_r_SubName</code>.</span></div>
+    <div class="st"><b>2 · Profile visit</b><span>They land on your page and move — a second click, a scroll, a button tap.</span></div>
+    <div class="st"><b>3 · Paid sub</b><span>They subscribe. Entered once a week per source, from your platform's own stats.</span></div>
+  </div>
+  <p>The table below is the sheet you actually get, and it works right here. Numbers are stored in this browser only — nothing is sent anywhere. Replace the sample rows with your own and watch which source wins on <em>visit&nbsp;&rarr;&nbsp;sub</em>, not on clicks.</p>
+
+  <div class="tools">
+    <div class="scroll">
+      <table class="ftable" id="ftable">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th class="num">Clicks</th>
+            <th class="num">Profile visits</th>
+            <th class="num">Subs</th>
+            <th class="num">Click&nbsp;&rarr;&nbsp;visit</th>
+            <th class="num">Visit&nbsp;&rarr;&nbsp;sub</th>
+            <th class="num">Click&nbsp;&rarr;&nbsp;sub</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="fbody"></tbody>
+      </table>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" id="addrow" type="button">+ Add source</button>
+      <button class="btn ghost" id="csv" type="button">Download CSV</button>
+      <button class="btn ghost" id="reset" type="button">Reset to sample</button>
+    </div>
+    <p class="hint" id="fread"></p>
+  </div>
+
+  <p>In the sample, the IG story has the fewest clicks but the best visit&nbsp;&rarr;&nbsp;sub rate. That is the whole point of the table: <strong>the source that looks smallest in traffic is often the one paying you.</strong> Without the middle column you would never see it.</p>
+
+  <h2>How the tracking works (no cookies, no third-party pixel)</h2>
+  <div class="arch">post / bio link
+   │  https://<b>yourdomain.com</b>/?s=rd_r_smallsub
+   ▼
+static page on Cloudflare Pages            (free tier, unlimited static requests)
+   │
+   ├─ hit logged by a tiny Worker          (free tier: 100k requests/day)
+   │      └─▶  source tag, date, referrer   →  your funnel table
+   │
+   └─ buttons ─▶ newsletter / shop / platform
+                 each outbound button can carry its own <b>?s=</b> tag too</div>
+  <p>Seven tags cover most people: <code>rd_r_&lt;sub&gt;</code> for each subreddit, <code>ig bio</code>, <code>ig story</code>, <code>tt</code>, <code>x</code>, <code>email</code>, <code>other</code>. A tag is just text on the end of your URL — if a platform strips it, the click still lands on your page, you just lose the label for that one.</p>
+  <p class="hint">Note on the numbers: this preview runs entirely in your browser. In a real build the Worker writes the hit somewhere you can read it (free-tier storage or a sheet you own), and the sub counts are entered by hand once a week from the platform's own dashboard — a click counter can never know who subscribed, and any seller who claims otherwise is guessing.</p>
+
+  <h2>What you get for $249</h2>
+  <div class="included">
+    <div>
+      <h3>The page</h3>
+      <ul>
+        <li>Mobile-first one-pager, SFW, fast, no ad scripts</li>
+        <li>Your handle, bio, primary button and link list</li>
+        <li>Social/platform directory block</li>
+        <li>Privacy and terms pages (templates you own)</li>
+        <li>Optional 18+ gate page, if you need one</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The plumbing</h3>
+      <ul>
+        <li>Domain registered in <em>your</em> name (≈$10–12/yr at cost)</li>
+        <li>Free-tier hosting configured and documented</li>
+        <li>Tracked link set: one per source, generated for you</li>
+        <li>The funnel table, pre-filled with your sources</li>
+        <li>Handover doc: how to change a link yourself in 2 minutes</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The audit</h3>
+      <ul>
+        <li>One-page review of your current link setup</li>
+        <li>What is probably being flagged and why</li>
+        <li>What is redundant, what should move behind your domain</li>
+        <li>Fixes ordered by effort, not by what's fun to build</li>
+      </ul>
+    </div>
+  </div>
+  <p class="hint">Managed option: $349 setup + $19/mo — link swaps, a monthly check that the page and domain are live, and the table kept current. Cancel and you keep the page; it just stops being updated.</p>
+
+  <h2>The "shadowban" question, answered honestly</h2>
+  <div class="answer">
+    <p class="label">What this fixes, and what it doesn't</p>
+    <p>A hub cannot promise that Instagram or Reddit stops limiting your account — that is their decision and it changes without notice, so anyone guaranteeing it is selling you something they don't control. What it does remove is the <strong>link pattern</strong> that platforms most often flag: the <code>link-in-bio app → redirect shortener → adult platform</code> chain, an unknown domain sitting in the middle, and a link account whose only activity is posting links. One domain you own, one page, one hop, no shortener. Creators in public threads describe exactly this fix working when a separate link account did not — and they also describe it not working when the problem was content-level. I'd rather tell you which case you're in before you pay.</p>
+  </div>
+
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Do I have to give you my account logins?</dt>
+    <dd>No, and I won't ask. Nothing here needs access to Reddit, Instagram or your paid platform. You send links and wording; that's it.</dd>
+    <dt>Who owns the domain and the page?</dt>
+    <dd>You. The domain is registered in your name and the page files are handed to you. Hosting sits on a free tier; if you ever want to move it, the handover doc says how.</dd>
+    <dt>What if I already have a Linktree?</dt>
+    <dd>The audit covers what to move and what to drop. Most people keep one link to the newsletter and move the platform buttons behind their own domain.</dd>
+    <dt>Is this only for adult creators?</dt>
+    <dd>No. The page is SFW and works for any creator — artists, cosplayers, streamers, fitness. It is also built to be safe for an adult creator's public link, which is a stricter bar.</dd>
+    <dt>How long does it take?</dt>
+    <dd>Draft in 2–3 days, live within a week of the intake answers. Domain registration can add a day depending on the registrar.</dd>
+    <dt>What if I don't like it?</dt>
+    <dd>You see the draft on a temporary URL before the domain is pointed anywhere. If it isn't what you wanted, you don't pay the balance and nothing goes live.</dd>
+  </dl>
+
+  <div class="cta-box" id="order">
+    <h2>Want this built for your links?</h2>
+    <p>Send the handles you post from and what you're linking to. I'll answer with the one-page audit first — free — so you can judge the work before any money moves.</p>
+    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Creator%20Link%20Hub%20%E2%80%94%20audit%20request">Email for the free audit</a>
+       <a class="cta secondary" href="https://paypal.me/nydds/249" rel="nofollow">Pay $249 and start</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">Paying first is fine — put your handle in the PayPal note and you'll get the intake questions within one business day, before anything is built.</p>
+  </div>
+
+  <div class="foot">
+    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Sample page; not a client result. Not affiliated with Reddit, Instagram, OnlyFans, Fansly, Linktree or PayPal. No earnings or reach guarantee. General information, not legal advice.</p>
+    <p><a href="../">&larr; Creator back end</a> · <a href="../reddit-map/">Reddit Promo Map sample</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'clh_funnel_v1';
+  var SAMPLE = [
+    { name: 'r/example_sub_a', clicks: 1200, visits: 210, subs: 9 },
+    { name: 'r/example_sub_b', clicks: 800, visits: 96, subs: 2 },
+    { name: 'IG story', clicks: 300, visits: 54, subs: 6 }
+  ];
+  var body = document.getElementById('fbody');
+  var read = document.getElementById('fread');
+
+  function load() {
+    try {
+      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (Array.isArray(d) && d.length) return d;
+    } catch (e) {}
+    return SAMPLE.map(function (r) { return { name: r.name, clicks: r.clicks, visits: r.visits, subs: r.subs }; });
+  }
+  function save(rows) { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  function pct(a, b) { if (!b) return '\u2014'; return (a / b * 100).toFixed(a / b >= 0.1 ? 1 : 2) + '%'; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function rowsFromDom() {
+    return Array.prototype.map.call(body.querySelectorAll('tr'), function (tr) {
+      return {
+        name: tr.querySelector('.n-name').value,
+        clicks: Number(tr.querySelector('.n-clicks').value) || 0,
+        visits: Number(tr.querySelector('.n-visits').value) || 0,
+        subs: Number(tr.querySelector('.n-subs').value) || 0
+      };
+    });
+  }
+  function refreshComputed() {
+    var rows = rowsFromDom();
+    var trs = body.querySelectorAll('tr');
+    var bestIdx = -1, bestRate = -1;
+    rows.forEach(function (r, i) {
+      if (r.visits > 0 && r.subs > 0) {
+        var rate = r.subs / r.visits;
+        if (rate > bestRate) { bestRate = rate; bestIdx = i; }
+      }
+    });
+    Array.prototype.forEach.call(trs, function (tr, i) {
+      var r = rows[i];
+      tr.querySelector('.c-cv').textContent = pct(r.visits, r.clicks);
+      tr.querySelector('.c-vs').textContent = pct(r.subs, r.visits);
+      tr.querySelector('.c-cs').textContent = pct(r.subs, r.clicks);
+      tr.classList.toggle('best', i === bestIdx);
+    });
+    var total = rows.reduce(function (a, r) { return { c: a.c + r.clicks, v: a.v + r.visits, s: a.s + r.subs }; }, { c: 0, v: 0, s: 0 });
+    if (!rows.length) { read.textContent = 'No sources yet \u2014 add one.'; return; }
+    read.textContent = 'All sources: ' + total.c + ' clicks \u00b7 ' + total.v + ' visits \u00b7 ' + total.s +
+      ' subs \u00b7 visit\u2192sub ' + pct(total.s, total.v) + '. ' +
+      (bestIdx >= 0 ? 'Best visit\u2192sub rate: ' + rows[bestIdx].name + ' at ' + pct(rows[bestIdx].subs, rows[bestIdx].visits) + '.' : '');
+    save(rows);
+  }
+  function render(rows) {
+    body.innerHTML = rows.map(function (r) {
+      return '<tr>' +
+        '<td><input class="n-name" type="text" value="' + esc(r.name) + '" aria-label="Source name"></td>' +
+        '<td class="num"><input class="n-clicks" type="number" min="0" step="1" value="' + r.clicks + '" aria-label="Clicks"></td>' +
+        '<td class="num"><input class="n-visits" type="number" min="0" step="1" value="' + r.visits + '" aria-label="Profile visits"></td>' +
+        '<td class="num"><input class="n-subs" type="number" min="0" step="1" value="' + r.subs + '" aria-label="Subs"></td>' +
+        '<td class="num c-cv">\u2014</td>' +
+        '<td class="num c-vs">\u2014</td>' +
+        '<td class="num c-cs">\u2014</td>' +
+        '<td><button class="del" type="button" aria-label="Remove row">\u00d7</button></td>' +
+        '</tr>';
+    }).join('');
+    refreshComputed();
+  }
+
+  body.addEventListener('input', refreshComputed);
+
+  body.addEventListener('click', function (e) {
+    if (!e.target.classList.contains('del')) return;
+    var idx = Array.prototype.indexOf.call(body.querySelectorAll('tr'), e.target.closest('tr'));
+    var rows = rowsFromDom();
+    rows.splice(idx, 1);
+    render(rows);
+  });
+
+  document.getElementById('addrow').addEventListener('click', function () {
+    var rows = rowsFromDom();
+    rows.push({ name: 'new source', clicks: 0, visits: 0, subs: 0 });
+    render(rows);
+    var names = body.querySelectorAll('.n-name');
+    if (names.length) { names[names.length - 1].focus(); names[names.length - 1].select(); }
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    render(SAMPLE.map(function (r) { return { name: r.name, clicks: r.clicks, visits: r.visits, subs: r.subs }; }));
+  });
+
+  document.getElementById('csv').addEventListener('click', function () {
+    var rows = rowsFromDom();
+    var lines = ['source,clicks,profile_visits,subs,click_to_visit,visit_to_sub,click_to_sub'];
+    rows.forEach(function (r) {
+      var q = '"' + String(r.name).replace(/"/g, '""') + '"';
+      lines.push([q, r.clicks, r.visits, r.subs, pct(r.visits, r.clicks), pct(r.subs, r.visits), pct(r.subs, r.clicks)].join(','));
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'creator-funnel.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  render(load());
+})();
+</script>
+</body>
+</html>

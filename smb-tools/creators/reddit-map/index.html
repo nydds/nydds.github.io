@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="https://nydds.github.io/assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Promo Map — rule sheet, spam-filter check and 30-day posting log ($79)</title>
+<meta name="description" content="A working one-page Reddit promo reference for creators: the eight things to record for every subreddit, a filter check before you post, an anti-removal checklist and a 30-day posting log with CSV export.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nydds.github.io/smb-tools/creators/reddit-map/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reddit Promo Map — know the rule before the post is removed">
+<meta property="og:description" content="Eight fields per subreddit, a filter check, and a 30-day log. Stop guessing which rule got your post.">
+<meta property="og:url" content="https://nydds.github.io/smb-tools/creators/reddit-map/">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  .hero { background: #0b1220; color: #e6edf7; border-radius: 20px; padding: 26px 22px; margin: 10px 0 20px; }
+  .hero h1 { color: #fff; font-size: 26px; margin: 0 0 10px; }
+  .hero p { color: #c3cfe2; margin: 6px 0; }
+  .hero .cta { background: #fbbf24; color: #111827 !important; }
+  .hero .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
+  .hero .price { font-size: 15px; color: #fbbf24; font-weight: 800; letter-spacing: .02em; }
+  .tools { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 16px; margin: 18px 0; }
+  .tools h2 { margin-top: 0; border: 0; padding: 0; }
+  .scroll { overflow-x: auto; }
+  table.rt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.rt th, table.rt td { padding: 6px 5px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+  table.rt th { background: #eff6ff; font-size: 11.5px; white-space: nowrap; }
+  table.rt input, table.rt select { width: 100%; padding: 6px 7px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; background: #fff; }
+  table.rt td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.rt .del { background: none; border: 0; color: #b42318; font-size: 16px; cursor: pointer; padding: 2px 5px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 700; border-radius: 9px; padding: 8px 13px; cursor: pointer; border: 1.5px solid #2563eb; background: #2563eb; color: #fff; }
+  .btn.ghost { background: #fff; color: #1d4ed8; }
+  .btn:hover { opacity: .9; }
+  .risk-list { list-style: none; margin: 6px 0 0; padding: 0; }
+  .risk-list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+  .risk-list li:last-child { border-bottom: 0; }
+  .risk-list input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 18px; }
+  .risk-list label { font-weight: 500; margin: 0; font-size: 14px; cursor: pointer; }
+  .risk-list .w { margin-left: auto; font-size: 12px; font-weight: 800; color: #64748b; white-space: nowrap; }
+  .score { border-radius: 12px; padding: 14px 16px; margin-top: 14px; background: #eff6ff; border: 1px solid #c2d4ef; }
+  .score.low { background: #f0fdf4; border-color: #86efac; }
+  .score.mid { background: #fffbeb; border-color: #fcd34d; }
+  .score.high { background: #fef2f2; border-color: #fecaca; }
+  .score .v { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+  .score.low .v { color: #166534; }
+  .score.mid .v { color: #92400e; }
+  .score.high .v { color: #b42318; }
+  .score ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+  .chk { list-style: none; padding: 0; margin: 8px 0; }
+  .chk li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+  .chk li:last-child { border-bottom: 0; }
+  .chk input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 18px; }
+  .chk label { font-weight: 500; margin: 0; font-size: 14px; cursor: pointer; }
+  .chk label small { display: block; color: #64748b; font-size: 12px; font-weight: 400; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .note { font-size: 12.5px; color: #64748b; }
+  .arch { background: #0b1220; color: #cbd5e1; border-radius: 14px; padding: 16px; font: 12.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+  .arch b { color: #fbbf24; }
+  .cta-box { background: #0b1220; color: #e6edf7; border-radius: 18px; padding: 20px 22px; margin: 24px 0 8px; }
+  .cta-box h2 { color: #fff; border: 0; margin: 0 0 8px; padding: 0; }
+  .cta-box p { color: #c3cfe2; }
+  .cta-box .cta { background: #fbbf24; color: #111827 !important; }
+  .cta-box .cta.secondary { background: transparent; color: #fbbf24 !important; border-color: #fbbf24; }
+  .stat { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 9px; }
+  .live { background: #dcfce7; color: #166534; }
+  .removed { background: #fee2e2; color: #b42318; }
+  .pending { background: #fef9c3; color: #854d0e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="nav"><a href="../">&larr; Creator back end</a> · Reddit Promo Map</p>
+
+  <div class="hero">
+    <h1>The rule was in the sidebar. The post was gone in nine seconds.</h1>
+    <p>This is the page that holds the rules per subreddit, checks a post before you send it, and logs what happened — so the next post doesn't repeat the last removal.</p>
+    <p class="price">$79 one-time snapshot · $29/mo updated · filled with <em>your</em> subreddits</p>
+    <p><a class="cta" href="#check">Run the filter check</a> <a class="cta secondary" href="#order">Order / ask</a></p>
+  </div>
+
+  <p>Everything below works right here, in your browser, with nothing saved to a server. It is the actual shape of what you get — the paid version comes pre-filled for your niche and your subs, with the rules read and dated rather than left blank for you to fill.</p>
+
+  <h2>Why posts disappear (the honest version)</h2>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h3>What a removal usually is</h3>
+      <ul class="checklist">
+        <li><strong>An automod rule</strong> — account age, karma, or "no links from accounts under X". Fires before a human sees it.</li>
+        <li><strong>Verification</strong> — the sub only accepts posts from verified users, and verification is a separate step people skip.</li>
+        <li><strong>A rule you did read</strong> — promo only on certain days, flair required, title format, minimum clip length.</li>
+        <li><strong>Reddit's own spam filter</strong> — the same file posted to many subs, a link in the body, a watermark URL, posting too fast. This one removes silently and often doesn't tell the mods either.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>What it is not</h3>
+      <p>It is rarely "the mods hate you" and almost never fixed by making a new account. A fresh account has <em>less</em> age and karma, so it hits the same automod sooner. In public threads the pattern is consistent: the removal reason is written down somewhere in the sub, and the person never looked there.</p>
+      <p class="note">The check below is a checklist built from those public reports — it is not Reddit's actual filter and it can't promise an outcome. It tells you which known triggers you're about to walk into.</p>
+    </div>
+  </div>
+
+  <div class="tools" id="check">
+    <h2>1 · Will this post survive?</h2>
+    <p class="note">Tick what is true for this post. Score is a heuristic, not a platform verdict.</p>
+    <ul class="risk-list" id="riskList">
+      <li><input type="checkbox" id="r1" data-w="3"><label for="r1">The account is younger than 30 days</label><span class="w">+3</span></li>
+      <li><input type="checkbox" id="r2" data-w="2"><label for="r2">Comment karma is under 100</label><span class="w">+2</span></li>
+      <li><input type="checkbox" id="r3" data-w="3"><label for="r3">This sub requires verification and I have not done it</label><span class="w">+3</span></li>
+      <li><input type="checkbox" id="r4" data-w="2"><label for="r4">There is a link in the post body or title</label><span class="w">+2</span></li>
+      <li><input type="checkbox" id="r5" data-w="3"><label for="r5">The same image or video file went to another sub in the last 7 days</label><span class="w">+3</span></li>
+      <li><input type="checkbox" id="r6" data-w="2"><label for="r6">I am posting to more than 8 subs today</label><span class="w">+2</span></li>
+      <li><input type="checkbox" id="r7" data-w="2"><label for="r7">The image has a watermark with a handle or URL</label><span class="w">+2</span></li>
+      <li><input type="checkbox" id="r8" data-w="2"><label for="r8">The title contains promo words ("subscribe", "link in bio", a platform name)</label><span class="w">+2</span></li>
+      <li><input type="checkbox" id="r9" data-w="3"><label for="r9">This is a re-post of something already removed, unchanged</label><span class="w">+3</span></li>
+      <li><input type="checkbox" id="r10" data-w="1"><label for="r10">The sub's rules have not been read in the last 30 days</label><span class="w">+1</span></li>
+    </ul>
+    <div class="score" id="scoreBox" aria-live="polite">
+      <p class="v" id="scoreVal">Score 0 — low risk</p>
+      <p id="scoreMsg" style="margin:0">Nothing flagged. Still worth a look at the sub's sidebar on the day you post.</p>
+      <ul id="scoreFix"></ul>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" type="button" id="riskClear">Clear all</button>
+    </div>
+  </div>
+
+  <div class="tools" id="tracker">
+    <h2>2 · The rule sheet — eight fields per subreddit</h2>
+    <p>The columns are the whole point. When a post gets removed you go back to the row and the answer is usually in one of them. Fill your own subs in; the three example rows are placeholders showing the format, not verified current rules.</p>
+    <div class="scroll">
+      <table class="rt" id="subTable">
+        <thead>
+          <tr>
+            <th>Subreddit</th>
+            <th>Karma min</th>
+            <th>Account age</th>
+            <th>Verification</th>
+            <th>Links</th>
+            <th>Promo day</th>
+            <th>Notes / removal reason seen</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="subBody"></tbody>
+      </table>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" type="button" id="subAdd">+ Add subreddit</button>
+      <button class="btn ghost" type="button" id="subCsv">Download CSV</button>
+      <button class="btn ghost" type="button" id="subReset">Reset to examples</button>
+    </div>
+    <p class="note" id="subNote" style="margin-top:10px"></p>
+  </div>
+
+  <h3>Reading a sub's rules in 60 seconds</h3>
+  <ol class="checklist">
+    <li><strong>Sidebar &rarr; Rules.</strong> Read every numbered rule; the promo one is usually near the bottom and is the one that gets you.</li>
+    <li><strong>Sidebar &rarr; Wiki / pinned post.</strong> This is where verification steps and "how to post" threads live. Rules there are often stricter than the numbered list.</li>
+    <li><strong>Sort by New, look at the last 20 posts.</strong> Removed posts still show a <code>[removed]</code> body and a comment from automod naming the reason. That comment is the cheapest answer you'll find.</li>
+    <li><strong>Search the sub for "verify".</strong> Many subs verify through a third-party service and list the requirements in one thread.</li>
+    <li><strong>Ask by modmail before your first post</strong> — one short message, not a sales pitch: "new here, I post X, is Y allowed on Z day?" A mod answer beats any guide, including this one.</li>
+  </ol>
+  <p class="note">Two things public threads agree on and this sheet does not try to settle: karma thresholds are the number one wall, and verification is the number two. Both are per-sub and both change — which is why the paid version is a <em>snapshot with a date</em>, and the $29/mo option is the re-check rather than the sheet itself.</p>
+
+  <div class="tools">
+    <h2>3 · Anti-removal checklist, before you hit post</h2>
+    <p class="note">Ticks stay in this browser so you can reuse the list for the next post.</p>
+    <ul class="chk" id="chkList">
+      <li><input type="checkbox" id="c1"><label for="c1">The sub's rules were read this month, not remembered from last year<small>Rules change; the sidebar is the version that counts.</small></label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">The post is not a duplicate file already sent to another sub this week<small>Also check the crop, not just the file name.</small></label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">No link in the title or body unless this sub explicitly allows it<small>Profile-only links are the safer default.</small></label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Title follows the sub's required format and contains no promo wording<small>"[OC]" / flair / size tags live here.</small></label></li>
+      <li><input type="checkbox" id="c5"><label for="c5">Posted at the sub's allowed time, not in the middle of a promo window<small>Some subs are promo-free except on set days.</small></label></li>
+      <li><input type="checkbox" id="c6"><label for="c6">Under the daily limit for number of subs today<small>Low-karma accounts get filtered above roughly 8–10 subs a day.</small></label></li>
+      <li><input type="checkbox" id="c7"><label for="c7">Image/video meets the sub's size, length and watermark rules<small>Watermarks with URLs are a common auto-removal.</small></label></li>
+      <li><input type="checkbox" id="c8"><label for="c8">Verified in this sub if it requires it<small>Verification is separate from joining.</small></label></li>
+      <li><input type="checkbox" id="c9"><label for="c9">I know where to look if it's removed: the automod comment, then modmail<small>Checking within the hour tells you whether the post is visible to others.</small></label></li>
+      <li><input type="checkbox" id="c10"><label for="c10">Post link is already copied into the 30-day log below<small>Otherwise you'll never know which one worked.</small></label></li>
+    </ul>
+  </div>
+
+  <div class="tools" id="log">
+    <h2>4 · 30-day posting log</h2>
+    <p>One row per day. Fill it as you post, not at the end of the month — the value is in the pattern: which subs remove you, which days get movement, and what you changed on day 12 that worked. Saved in this browser; export any time.</p>
+    <div class="scroll">
+      <table class="rt" id="logTable">
+        <thead>
+          <tr>
+            <th style="width:44px">Day</th>
+            <th>Sub posted</th>
+            <th>Post URL</th>
+            <th>Status</th>
+            <th class="num" style="width:80px">Clicks</th>
+            <th class="num" style="width:80px">Subs</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost" type="button" id="logCsv">Download CSV</button>
+      <button class="btn ghost" type="button" id="logClear">Clear log</button>
+    </div>
+    <p class="note" id="logNote" style="margin-top:10px"></p>
+  </div>
+
+  <h2>What the $79 actually buys</h2>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h3>In the snapshot</h3>
+      <ul class="checklist">
+        <li>Your subs, researched one by one — the eight fields filled and <strong>dated</strong>, with the source page noted</li>
+        <li>The anti-removal checklist tuned to your niche's actual rules</li>
+        <li>The 30-day log pre-set with your subs and posting days</li>
+        <li>A "first five posts" order: easiest sub first, so the account builds comment karma before it needs it</li>
+        <li>Delivered as this page (yours to keep) plus a CSV you can open anywhere</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0">
+      <h3>What it doesn't buy</h3>
+      <ul class="checklist">
+        <li>No posting, no scheduling, no account access — you post, the map is the reference</li>
+        <li>No upvotes, no followers, no karma services — buying those is what gets accounts banned</li>
+        <li>No "guaranteed no removals" — a sub can change its rules the day after the sheet is dated</li>
+        <li>No adult content reviewed or hosted; the sheet is a list of rules, nothing else</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="arch">deliverable, per subreddit
+┌──────────────────────────────────────────────┐
+│ name            │ karma min  │ age min       │
+│ verification    │ links      │ promo days    │
+│ interval        │ flair/fmt  │ removal notes │
+│ <b>source + date read</b>                       │
+└──────────────────────────────────────────────┘
+        ▼
+  posting order (easiest first)  →  30-day log  →  what to change on day 15</div>
+
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Why pay for this when the rules are free?</dt>
+    <dd>They are free, and they are scattered across sidebars, wikis, pinned posts and modmail replies, and they change. You're paying for the collecting, the dating and the format that makes it usable while you're actually posting. If you'd rather do it yourself, everything on this page is yours to copy — the eight fields are the method.</dd>
+    <dt>Can you just give me a list of good subs?</dt>
+    <dd>I can give you a list of subs with their rules attached, which is the useful version. A bare list is what everyone has, and it goes stale in a month.</dd>
+    <dt>How current is the snapshot?</dt>
+    <dd>Each row carries the date it was read. The $29/mo option re-checks monthly and flags the rows that changed; without it, a six-month-old sheet should be treated as a starting point, not a rulebook.</dd>
+    <dt>Do you need my Reddit login?</dt>
+    <dd>No. Everything here is built from public pages. I never ask for a login, and I don't post for you.</dd>
+    <dt>Is this only for adult creators?</dt>
+    <dd>No, but it's built for the stricter case. The same sheet works for any niche that promotes on Reddit — art, cosplay, fitness, music.</dd>
+  </dl>
+
+  <div class="cta-box" id="order">
+    <h2>Want the map filled in for your subs?</h2>
+    <p>Send the subs you post in (or the ones you want to). The first thing I'll send back is free: the row for one sub, filled and dated, so you can see the level of detail before you decide.</p>
+    <p><a class="cta" href="mailto:junnjeffnyc@gmail.com?subject=Reddit%20Promo%20Map%20%E2%80%94%20one%20free%20row">Email for a free sample row</a>
+       <a class="cta secondary" href="https://paypal.me/nydds/79" rel="nofollow">Pay $79 and start</a></p>
+    <p style="font-size:13px;color:#94a3b8;margin-bottom:0">Paid first is fine — put your Reddit handle and two subs in the note and you'll get the intake questions within one business day.</p>
+  </div>
+
+  <div class="foot">
+    <p>Built 2026-12-05 by NYDDS Digital (Queens, NY). Sample tool; example rows are placeholders, not verified rules. Not affiliated with Reddit. No guarantee of reach, karma or removals. General information, not legal advice.</p>
+    <p><a href="../">&larr; Creator back end</a> · <a href="../link-hub/">Link Hub preview</a></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var RISK_KEY = 'crm_risk_v1';
+  var SUB_KEY = 'crm_subs_v1';
+  var CHK_KEY = 'crm_check_v1';
+  var LOG_KEY = 'crm_log_v1';
+
+  /* ---------- localStorage helpers ---------- */
+  function get(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null) return fallback;
+      return JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+  function set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- 1. risk check ---------- */
+  var riskBoxes = document.querySelectorAll('#riskList input[type="checkbox"]');
+  var scoreBox = document.getElementById('scoreBox');
+  var scoreVal = document.getElementById('scoreVal');
+  var scoreMsg = document.getElementById('scoreMsg');
+  var scoreFix = document.getElementById('scoreFix');
+  var FIX = {
+    r1: 'Put this post on an account that is at least 30 days old, or post where age is not checked (usually the larger general subs).',
+    r2: 'Build comment karma first — five real answers in a small sub you actually know beats any promo post.',
+    r3: 'Verify in this sub before posting. Look for the wiki or pinned "how to verify" thread.',
+    r4: 'Take the link out of the body. Put it in your profile and let people ask for it.',
+    r5: 'Send a different file to each sub this week — same file across subs is the classic silent filter.',
+    r6: 'Cut today down to 5–6 subs. Spread the rest over the week.',
+    r7: 'Remove the URL watermark; a plain handle at most, and only if the sub allows it.',
+    r8: 'Rewrite the title as content, not as an ad. No platform names, no "link in bio".',
+    r9: 'Do not re-post it as-is. If you appeal, use modmail and say what you changed.',
+    r10: 'Open the sub sidebar and check the rules before posting. This takes 60 seconds.'
+  };
+  function riskState() {
+    var st = {};
+    Array.prototype.forEach.call(riskBoxes, function (b) { st[b.id] = b.checked; });
+    return st;
+  }
+  function renderRisk() {
+    var st = riskState();
+    var score = 0, hits = [];
+    Array.prototype.forEach.call(riskBoxes, function (b) {
+      if (st[b.id]) { score += Number(b.getAttribute('data-w')); hits.push(b.id); }
+    });
+    scoreBox.className = 'score ' + (score >= 8 ? 'high' : score >= 4 ? 'mid' : 'low');
+    scoreVal.textContent = 'Score ' + score + ' — ' + (score >= 8 ? 'high risk of removal' : score >= 4 ? 'medium risk' : 'low risk');
+    scoreMsg.textContent = score >= 8
+      ? 'Several known triggers stacked. Change the top item below before posting; stacking two or three of these is how posts vanish without a removal reason.'
+      : score >= 4
+        ? 'This can survive, but fix the first item below before you post.'
+        : 'Nothing major flagged. Still worth a look at the sub sidebar on the day you post.';
+    var items = hits.slice(0, 3).map(function (id) { return '<li>' + FIX[id] + '</li>'; }).join('');
+    scoreFix.innerHTML = items;
+    set(RISK_KEY, st);
+  }
+  Array.prototype.forEach.call(riskBoxes, function (b) {
+    b.addEventListener('change', renderRisk);
+  });
+  document.getElementById('riskClear').addEventListener('click', function () {
+    Array.prototype.forEach.call(riskBoxes, function (b) { b.checked = false; });
+    renderRisk();
+  });
+  var savedRisk = get(RISK_KEY, {});
+  Array.prototype.forEach.call(riskBoxes, function (b) { if (savedRisk[b.id]) b.checked = true; });
+
+  /* ---------- 2. subreddit rule sheet ---------- */
+  var SUB_SAMPLE = [
+    { name: 'r/example_general_nsfw', karma: '100+', age: '30 days', verify: 'third-party', links: 'profile only', day: 'any', notes: 'example row — replace' },
+    { name: 'r/example_niche', karma: '50+', age: '14 days', verify: 'modmail', links: 'none', day: 'Mon/Wed', notes: 'example row — replace' },
+    { name: 'r/example_advice', karma: 'none', age: 'none', verify: 'none', links: 'comments only', day: 'no promo posts', notes: 'example row — replace' }
+  ];
+  var subBody = document.getElementById('subBody');
+  var subNote = document.getElementById('subNote');
+  var VERIFY_OPTS = ['none', 'modmail', 'third-party', 'required'];
+  var LINK_OPTS = ['none', 'profile only', 'comments only', 'body allowed'];
+
+  function subRows() {
+    return Array.prototype.map.call(subBody.querySelectorAll('tr'), function (tr) {
+      return {
+        name: tr.querySelector('.s-name').value,
+        karma: tr.querySelector('.s-karma').value,
+        age: tr.querySelector('.s-age').value,
+        verify: tr.querySelector('.s-verify').value,
+        links: tr.querySelector('.s-links').value,
+        day: tr.querySelector('.s-day').value,
+        notes: tr.querySelector('.s-notes').value
+      };
+    });
+  }
+  function opts(list, cur) {
+    return list.map(function (o) {
+      return '<option value="' + esc(o) + '"' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>';
+    }).join('');
+  }
+  function renderSubs(rows) {
+    subBody.innerHTML = rows.map(function (r) {
+      return '<tr>' +
+        '<td><input class="s-name" type="text" value="' + esc(r.name) + '" aria-label="Subreddit"></td>' +
+        '<td><input class="s-karma" type="text" value="' + esc(r.karma) + '" aria-label="Karma minimum"></td>' +
+        '<td><input class="s-age" type="text" value="' + esc(r.age) + '" aria-label="Account age"></td>' +
+        '<td><select class="s-verify" aria-label="Verification">' + opts(VERIFY_OPTS, r.verify) + '</select></td>' +
+        '<td><select class="s-links" aria-label="Links">' + opts(LINK_OPTS, r.links) + '</select></td>' +
+        '<td><input class="s-day" type="text" value="' + esc(r.day) + '" aria-label="Promo day"></td>' +
+        '<td><input class="s-notes" type="text" value="' + esc(r.notes) + '" aria-label="Notes"></td>' +
+        '<td><button class="del" type="button" aria-label="Remove row">&times;</button></td>' +
+        '</tr>';
+    }).join('');
+    var rows2 = subRows();
+    subNote.textContent = rows2.length + ' subreddit' + (rows2.length === 1 ? '' : 's') +
+      '. Filled for you, each row carries the date the rules were read; here they are yours to fill.';
+    set(SUB_KEY, rows2);
+  }
+  subBody.addEventListener('input', function () { set(SUB_KEY, subRows()); });
+  subBody.addEventListener('change', function () { set(SUB_KEY, subRows()); subNote.textContent = subRows().length + ' subreddit' + (subRows().length === 1 ? '' : 's') + ' in this sheet.'; });
+  subBody.addEventListener('click', function (e) {
+    if (!e.target.classList.contains('del')) return;
+    var idx = Array.prototype.indexOf.call(subBody.querySelectorAll('tr'), e.target.closest('tr'));
+    var rows = subRows();
+    rows.splice(idx, 1);
+    renderSubs(rows);
+  });
+  document.getElementById('subAdd').addEventListener('click', function () {
+    var rows = subRows();
+    rows.push({ name: '', karma: '', age: '', verify: 'none', links: 'none', day: '', notes: '' });
+    renderSubs(rows);
+    var names = subBody.querySelectorAll('.s-name');
+    if (names.length) names[names.length - 1].focus();
+  });
+  document.getElementById('subReset').addEventListener('click', function () {
+    renderSubs(SUB_SAMPLE.map(function (r) { return Object.assign({}, r); }));
+  });
+  function csvDownload(rows, header, name) {
+    var lines = [header.join(',')];
+    rows.forEach(function (r) {
+      lines.push(r.map(function (v) {
+        var s = String(v == null ? '' : v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(','));
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  document.getElementById('subCsv').addEventListener('click', function () {
+    var rows = subRows().map(function (r) { return [r.name, r.karma, r.age, r.verify, r.links, r.day, r.notes]; });
+    csvDownload(rows, ['subreddit', 'karma_min', 'account_age', 'verification', 'links', 'promo_day', 'notes'], 'reddit-rule-sheet.csv');
+  });
+
+  /* ---------- 3. checklist ---------- */
+  var chkBoxes = document.querySelectorAll('#chkList input[type="checkbox"]');
+  Array.prototype.forEach.call(chkBoxes, function (b) {
+    b.addEventListener('change', function () {
+      var st = {};
+      Array.prototype.forEach.call(chkBoxes, function (x) { st[x.id] = x.checked; });
+      set(CHK_KEY, st);
+    });
+  });
+  var savedChk = get(CHK_KEY, {});
+  Array.prototype.forEach.call(chkBoxes, function (b) { if (savedChk[b.id]) b.checked = true; });
+
+  /* ---------- 4. 30-day log ---------- */
+  var logBody = document.getElementById('logBody');
+  var logNote = document.getElementById('logNote');
+  var STATUS = ['', 'live', 'removed', 'pending'];
+
+  function logRows() {
+    return Array.prototype.map.call(logBody.querySelectorAll('tr'), function (tr) {
+      return {
+        sub: tr.querySelector('.l-sub').value,
+        url: tr.querySelector('.l-url').value,
+        status: tr.querySelector('.l-status').value,
+        clicks: tr.querySelector('.l-clicks').value,
+        subs: tr.querySelector('.l-subs').value
+      };
+    });
+  }
+  function renderLog(rows) {
+    logBody.innerHTML = rows.map(function (r, i) {
+      return '<tr>' +
+        '<td class="num">' + (i + 1) + '</td>' +
+        '<td><input class="l-sub" type="text" value="' + esc(r.sub) + '" aria-label="Sub posted day ' + (i + 1) + '"></td>' +
+        '<td><input class="l-url" type="url" value="' + esc(r.url) + '" placeholder="https://" aria-label="Post URL day ' + (i + 1) + '"></td>' +
+        '<td><select class="l-status" aria-label="Status day ' + (i + 1) + '">' +
+          STATUS.map(function (s) { return '<option value="' + s + '"' + (s === r.status ? ' selected' : '') + '>' + (s || '—') + '</option>'; }).join('') +
+        '</select></td>' +
+        '<td class="num"><input class="l-clicks" type="number" min="0" value="' + esc(r.clicks) + '" aria-label="Clicks day ' + (i + 1) + '"></td>' +
+        '<td class="num"><input class="l-subs" type="number" min="0" value="' + esc(r.subs) + '" aria-label="Subs day ' + (i + 1) + '"></td>' +
+        '</tr>';
+    }).join('');
+    set(LOG_KEY, logRows());
+    logSummary();
+  }
+  function logSummary() {
+    var rows = logRows();
+    var filled = rows.filter(function (r) { return r.sub || r.url; }).length;
+    var removed = rows.filter(function (r) { return r.status === 'removed'; }).length;
+    var clicks = rows.reduce(function (a, r) { return a + (Number(r.clicks) || 0); }, 0);
+    var subs = rows.reduce(function (a, r) { return a + (Number(r.subs) || 0); }, 0);
+    logNote.textContent = filled + ' of 30 days logged · ' + removed + ' removed · ' + clicks + ' clicks · ' + subs + ' subs entered.';
+  }
+  logBody.addEventListener('input', function () { set(LOG_KEY, logRows()); logSummary(); });
+  logBody.addEventListener('change', function () { set(LOG_KEY, logRows()); logSummary(); });
+  document.getElementById('logClear').addEventListener('click', function () {
+    renderLog(Array.apply(null, Array(30)).map(function () { return { sub: '', url: '', status: '', clicks: '', subs: '' }; }));
+  });
+  document.getElementById('logCsv').addEventListener('click', function () {
+    var rows = logRows().map(function (r, i) { return [i + 1, r.sub, r.url, r.status, r.clicks, r.subs]; });
+    csvDownload(rows, ['day', 'subreddit', 'post_url', 'status', 'clicks', 'subs'], 'reddit-30day-log.csv');
+  });
+
+  /* ---------- boot ---------- */
+  renderRisk();
+  var savedSubs = get(SUB_KEY, null);
+  renderSubs(Array.isArray(savedSubs) && savedSubs.length ? savedSubs : SUB_SAMPLE.map(function (r) { return Object.assign({}, r); }));
+  var savedLog = get(LOG_KEY, null);
+  renderLog(Array.isArray(savedLog) && savedLog.length === 30 ? savedLog
+    : Array.apply(null, Array(30)).map(function () { return { sub: '', url: '', status: '', clicks: '', subs: '' }; }));
+})();
+</script>
+</body>
+</html>
