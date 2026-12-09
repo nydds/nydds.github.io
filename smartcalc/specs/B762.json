@@ -1,0 +1,477 @@
+{
+  "description": "국민건강보험공단 연령별 연간 의료급여비 데이터(공공데이터포털, 2021~2025년)에서 내 연령대·종별에 맞는 2025년 1인당 진료비를 찾고, 2025년 전체 평균 및 같은 연령대 5년 평균과 비교합니다. 1인당 진료비는 총진료비를 진료인원으로 나눈 값입니다.",
+  "eligibility_gates": [
+    {
+      "alternative": "건강보험 가입자라면 국민건강보험 본인부담 상한제 기준을 먼저 확인하세요. 이 글의 '다음 행동'에 상한제 안내 글 링크가 있습니다.",
+      "id": "recipient_only",
+      "reason": "이 수치는 의료급여 수급자(1종·2종) 기준입니다. 수급자가 아니면 같은 연령대라도 평균 진료비가 다릅니다.",
+      "when": {
+        "op": "not",
+        "value": {
+          "name": "is_recipient",
+          "op": "var"
+        }
+      }
+    }
+  ],
+  "id": "B762",
+  "inputs": [
+    {
+      "default": "age_25_29",
+      "key": "age_band",
+      "label": "연령대 (연도말 만나이 기준)",
+      "options": [
+        {
+          "label": "만19~24세",
+          "value": "age_19_24"
+        },
+        {
+          "label": "만25~29세",
+          "value": "age_25_29"
+        },
+        {
+          "label": "만30~34세",
+          "value": "age_30_34"
+        }
+      ],
+      "type": "select"
+    },
+    {
+      "default": "type1",
+      "key": "benefit_type",
+      "label": "의료급여 종별",
+      "options": [
+        {
+          "label": "1종",
+          "value": "type1"
+        },
+        {
+          "label": "2종",
+          "value": "type2"
+        }
+      ],
+      "type": "select"
+    },
+    {
+      "default": true,
+      "key": "is_recipient",
+      "label": "의료급여 수급자(1종 또는 2종)인가요?",
+      "type": "toggle"
+    }
+  ],
+  "outputs": {
+    "applied": [
+      {
+        "text": "선택한 조건의 2025년 1인당 진료비는 {my_cost_2025|raw}원입니다."
+      },
+      {
+        "text": "2025년 전체 평균({avg_2025|raw}원)보다 {diff_abs|raw}원 많습니다.",
+        "when": {
+          "left": {
+            "name": "diff_vs_avg",
+            "op": "var"
+          },
+          "op": "ge",
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        }
+      },
+      {
+        "text": "2025년 전체 평균({avg_2025|raw}원)보다 {diff_abs|raw}원 적습니다.",
+        "when": {
+          "left": {
+            "name": "diff_vs_avg",
+            "op": "var"
+          },
+          "op": "lt",
+          "right": {
+            "op": "const",
+            "value": 0
+          }
+        }
+      },
+      {
+        "text": "같은 연령대의 5년 평균 1인당 진료비는 {age_avg_5yr|raw}원입니다."
+      }
+    ],
+    "caution": {
+      "text": "참고용 계산이며 의료급여 수급자 평균 수치입니다. 개인의 실제 진료비는 질환·이용 횟수에 따라 다르며, 2025년 1종 만30~34세 행은 원본 1인당 진료비와 재계산값이 8원 다릅니다."
+    },
+    "comparison": {
+      "baseline": {
+        "name": "avg_2025",
+        "op": "var"
+      },
+      "baseline_label": "2025년 전체 평균",
+      "diff_label": "전체 평균 대비 차이",
+      "format": "krw",
+      "label": "내 조건 1인당 진료비",
+      "type": "baseline",
+      "value": {
+        "name": "my_cost_2025",
+        "op": "var"
+      }
+    },
+    "headline": {
+      "format": "krw",
+      "label": "내 연령대·종별 2025년 1인당 진료비",
+      "value": {
+        "name": "my_cost_2025",
+        "op": "var"
+      }
+    },
+    "next_action": {
+      "items": [
+        "본인부담이 얼마나 나오는지 국민건강보험 본인부담 상한제 기준을 확인하세요",
+        "원본 CSV 파일을 공공데이터포털에서 내려받아 위 수치와 직접 대조해 보세요",
+        "데이터 자체에 대한 문의는 공공데이터활용지원센터 1566-0025로 연락하세요"
+      ],
+      "title": "다음에 할 일"
+    },
+    "rows": [
+      {
+        "format": "krw",
+        "label": "내 조건 2025년 1인당 진료비",
+        "value": {
+          "name": "my_cost_2025",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "2025년 전체 평균 1인당 진료비",
+        "value": {
+          "name": "avg_2025",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "같은 연령대 5년 평균 1인당 진료비",
+        "value": {
+          "name": "age_avg_5yr",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "전체 평균 대비 차이",
+        "value": {
+          "name": "diff_vs_avg",
+          "op": "var"
+        }
+      },
+      {
+        "format": "pct",
+        "label": "전체 평균 대비 비율",
+        "value": {
+          "name": "ratio_vs_avg",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "2021년 전체 평균 1인당 진료비",
+        "value": {
+          "name": "per_person_2021",
+          "op": "var"
+        }
+      },
+      {
+        "format": "krw",
+        "label": "5년 증가분 (2021→2025)",
+        "value": {
+          "name": "increase_5yr",
+          "op": "var"
+        }
+      },
+      {
+        "format": "pct",
+        "label": "5년 증가율 (2021→2025)",
+        "value": {
+          "name": "increase_rate",
+          "op": "var"
+        }
+      }
+    ]
+  },
+  "schema": "calc_spec/v1",
+  "sources": [
+    {
+      "label": "국민건강보험공단_연령별 연간 의료급여비 및 1인당 의료급여비_20251231 (공공데이터포털, data.go.kr — 30행 CSV, 2026-10-23 등록)",
+      "url": "https://www.data.go.kr/data/15176096/fileData.do"
+    }
+  ],
+  "steps": {
+    "my_cost_2025": {
+      "col": {
+        "name": "benefit_type",
+        "op": "var"
+      },
+      "op": "lookup2",
+      "row": {
+        "name": "age_band",
+        "op": "var"
+      },
+      "table": "cost_2025"
+    },
+    "age_avg_5yr": {
+      "key": {
+        "name": "age_band",
+        "op": "var"
+      },
+      "op": "lookup",
+      "table": "avg_5yr"
+    },
+    "avg_2025": {
+      "op": "const",
+      "value": 2250874
+    },
+    "per_person_2021": {
+      "op": "const",
+      "value": 1616300
+    },
+    "diff_vs_avg": {
+      "left": {
+        "name": "my_cost_2025",
+        "op": "var"
+      },
+      "op": "sub",
+      "right": {
+        "name": "avg_2025",
+        "op": "var"
+      }
+    },
+    "diff_abs": {
+      "op": "abs",
+      "value": {
+        "name": "diff_vs_avg",
+        "op": "var"
+      }
+    },
+    "diff_vs_age_avg": {
+      "left": {
+        "name": "my_cost_2025",
+        "op": "var"
+      },
+      "op": "sub",
+      "right": {
+        "name": "age_avg_5yr",
+        "op": "var"
+      }
+    },
+    "ratio_vs_avg": {
+      "left": {
+        "name": "my_cost_2025",
+        "op": "var"
+      },
+      "op": "div",
+      "right": {
+        "name": "avg_2025",
+        "op": "var"
+      }
+    },
+    "increase_5yr": {
+      "left": {
+        "name": "avg_2025",
+        "op": "var"
+      },
+      "op": "sub",
+      "right": {
+        "name": "per_person_2021",
+        "op": "var"
+      }
+    },
+    "increase_rate": {
+      "left": {
+        "name": "increase_5yr",
+        "op": "var"
+      },
+      "op": "div",
+      "right": {
+        "name": "per_person_2021",
+        "op": "var"
+      }
+    }
+  },
+  "tables": {
+    "avg_5yr": {
+      "rows": {
+        "age_19_24": 1216499,
+        "age_25_29": 2134992,
+        "age_30_34": 3514643
+      },
+      "type": "map"
+    },
+    "cost_2025": {
+      "cols": [
+        "type1",
+        "type2"
+      ],
+      "rows": [
+        "age_19_24",
+        "age_25_29",
+        "age_30_34"
+      ],
+      "type": "grid",
+      "values": [
+        [
+          2636650,
+          1039494
+        ],
+        [
+          4373739,
+          1366511
+        ],
+        [
+          5144796,
+          1860175
+        ]
+      ]
+    }
+  },
+  "test_vectors": [
+    {
+      "expect": {
+        "headline": 4373739,
+        "tolerance": 0.001,
+        "values": {
+          "age_avg_5yr": 2134992,
+          "avg_2025": 2250874,
+          "diff_abs": 2122865,
+          "diff_vs_age_avg": 2238747,
+          "diff_vs_avg": 2122865,
+          "increase_5yr": 634574,
+          "increase_rate": 0.393,
+          "my_cost_2025": 4373739,
+          "per_person_2021": 1616300,
+          "ratio_vs_avg": 1.943
+        }
+      },
+      "inputs": {
+        "age_band": "age_25_29",
+        "benefit_type": "type1",
+        "is_recipient": true
+      },
+      "name": "V1 만25~29세·1종 (본문 예시)",
+      "note": "본문 2025년 표: 1종 만25~29세 1인당 진료비 4,373,739원"
+    },
+    {
+      "expect": {
+        "headline": 1039494,
+        "tolerance": 0.001,
+        "values": {
+          "age_avg_5yr": 1216499,
+          "avg_2025": 2250874,
+          "diff_abs": 1211380,
+          "diff_vs_age_avg": -177005,
+          "diff_vs_avg": -1211380,
+          "increase_5yr": 634574,
+          "increase_rate": 0.393,
+          "my_cost_2025": 1039494,
+          "per_person_2021": 1616300,
+          "ratio_vs_avg": 0.462
+        }
+      },
+      "inputs": {
+        "age_band": "age_19_24",
+        "benefit_type": "type2",
+        "is_recipient": true
+      },
+      "name": "V2 만19~24세·2종 (평균보다 적음)",
+      "note": "본문 2025년 표: 2종 만19~24세 1인당 진료비 1,039,494원"
+    },
+    {
+      "expect": {
+        "headline": 5144796,
+        "tolerance": 0.001,
+        "values": {
+          "age_avg_5yr": 3514643,
+          "avg_2025": 2250874,
+          "diff_abs": 2893922,
+          "diff_vs_age_avg": 1630153,
+          "diff_vs_avg": 2893922,
+          "increase_5yr": 634574,
+          "increase_rate": 0.393,
+          "my_cost_2025": 5144796,
+          "per_person_2021": 1616300,
+          "ratio_vs_avg": 2.286
+        }
+      },
+      "inputs": {
+        "age_band": "age_30_34",
+        "benefit_type": "type1",
+        "is_recipient": true
+      },
+      "name": "V3 만30~34세·1종 (최대값)",
+      "note": "본문 최대값: 2025년 1종 만30~34세 5,144,796원"
+    },
+    {
+      "expect": {
+        "headline": 1860175,
+        "tolerance": 0.001,
+        "values": {
+          "age_avg_5yr": 3514643,
+          "avg_2025": 2250874,
+          "diff_abs": 390699,
+          "diff_vs_age_avg": -1654468,
+          "diff_vs_avg": -390699,
+          "increase_5yr": 634574,
+          "increase_rate": 0.393,
+          "my_cost_2025": 1860175,
+          "per_person_2021": 1616300,
+          "ratio_vs_avg": 0.826
+        }
+      },
+      "inputs": {
+        "age_band": "age_30_34",
+        "benefit_type": "type2",
+        "is_recipient": true
+      },
+      "name": "V4 만30~34세·2종",
+      "note": "본문 2025년 표: 2종 만30~34세 1인당 진료비 1,860,175원"
+    },
+    {
+      "expect": {
+        "headline": 2636650,
+        "tolerance": 0.001,
+        "values": {
+          "age_avg_5yr": 1216499,
+          "avg_2025": 2250874,
+          "diff_abs": 385776,
+          "diff_vs_age_avg": 1420151,
+          "diff_vs_avg": 385776,
+          "increase_5yr": 634574,
+          "increase_rate": 0.393,
+          "my_cost_2025": 2636650,
+          "per_person_2021": 1616300,
+          "ratio_vs_avg": 1.171
+        }
+      },
+      "inputs": {
+        "age_band": "age_19_24",
+        "benefit_type": "type1",
+        "is_recipient": true
+      },
+      "name": "V5 만19~24세·1종",
+      "note": "본문 2025년 표: 1종 만19~24세 1인당 진료비 2,636,650원"
+    },
+    {
+      "expect": {
+        "eligible": false,
+        "gate": "recipient_only"
+      },
+      "inputs": {
+        "age_band": "age_25_29",
+        "benefit_type": "type1",
+        "is_recipient": false
+      },
+      "name": "V6 비수급자 (탈락)",
+      "note": "의료급여 수급자가 아니면 이 평균 수치는 해당하지 않음"
+    }
+  ],
+  "title": "내 연령대·종별 1인당 의료급여비 계산기",
+  "version": 1
+}
