@@ -1,0 +1,672 @@
+{
+ "description": "금융결제원 인터넷지로 카드 납부 안내(2026년 12월 3일 확인) 기준 요금종류·카드종류별 수수료율로 예상 수수료와 최종 청구액을 계산합니다. 국세는 0.4~0.8% 범위로 안내되므로 최소·최대 수수료를 함께 보여줍니다. 수수료는 납부자가 추가로 부담합니다. 기본값 1,000,000원은 입력란의 시작값일 뿐 실제 납부액이 아닙니다.",
+ "eligibility_gates": [
+  {
+   "alternative": "200만원 이하로 나눠 내거나 경찰청 범칙금 납부 방법을 확인하세요.",
+   "id": "fine_limit",
+   "reason": "경찰청 범칙금은 200만원 이하까지만 카드로 낼 수 있습니다(도로교통법).",
+   "when": {
+    "op": "and",
+    "values": [
+     {
+      "left": {
+       "name": "fee_type",
+       "op": "var"
+      },
+      "op": "eq",
+      "right": {
+       "op": "const",
+       "value": "fine"
+      }
+     },
+     {
+      "left": {
+       "name": "amount",
+       "op": "var"
+      },
+      "op": "gt",
+      "right": {
+       "op": "const",
+       "value": 2000000
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "id": "B753",
+ "inputs": [
+  {
+   "default": "national",
+   "key": "fee_type",
+   "label": "요금종류",
+   "options": [
+    {
+     "label": "국세",
+     "value": "national"
+    },
+    {
+     "label": "관세·법무부 국고금",
+     "value": "customs"
+    },
+    {
+     "label": "사회보험료",
+     "value": "social_insurance"
+    },
+    {
+     "label": "경찰청 범칙금",
+     "value": "fine"
+    },
+    {
+     "label": "기금·기타국고",
+     "value": "fund"
+    },
+    {
+     "label": "인지대·송달료",
+     "value": "stamp"
+    },
+    {
+     "label": "지방세·세외수입·상하수도요금·일반지로요금 (수수료 없음)",
+     "value": "no_fee"
+    }
+   ],
+   "type": "select"
+  },
+  {
+   "default": "credit",
+   "key": "card_type",
+   "label": "카드종류",
+   "options": [
+    {
+     "label": "신용카드",
+     "value": "credit"
+    },
+    {
+     "label": "체크카드",
+     "value": "debit"
+    }
+   ],
+   "type": "select"
+  },
+  {
+   "default": 1000000,
+   "key": "amount",
+   "label": "납부금액 (원)",
+   "max": 100000000,
+   "min": 0,
+   "step": 10000,
+   "type": "number"
+  }
+ ],
+ "outputs": {
+  "applied": [
+   {
+    "text": "국세 요율은 0.4~0.8% 범위로 안내됩니다. 본인에게 적용되는 요율은 결제 화면의 예상 수수료로 확인하세요. 예상 수수료는 {fee_low}~{fee_high}, 최종 청구액은 {total_low}~{total_high}입니다.",
+    "when": {
+     "name": "is_range",
+     "op": "var"
+    }
+   },
+   {
+    "text": "수수료 {fee_high}이 납부금액에 더해 청구됩니다. 최종 청구액은 {total_high}입니다.",
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "op": "not",
+       "value": {
+        "name": "is_range",
+        "op": "var"
+       }
+      },
+      {
+       "op": "not",
+       "value": {
+        "name": "is_no_fee",
+        "op": "var"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "text": "이 항목은 카드로 내도 수수료가 없습니다. 납부금액 {amount}만 결제됩니다.",
+    "when": {
+     "name": "is_no_fee",
+     "op": "var"
+    }
+   },
+   {
+    "text": "경찰청 범칙금은 200만원 이하까지만 카드로 낼 수 있습니다.",
+    "when": {
+     "name": "is_fine",
+     "op": "var"
+    }
+   }
+  ],
+  "caution": {
+   "text": "참고용 계산이며, 요율은 금융결제원 인터넷지로 카드 납부 안내(2026년 12월 3일 확인) 기준입니다. 요율이 바뀌면 결제 화면의 수수료도 바뀝니다. 국세처럼 요율이 범위로 안내되는 항목은 결제 화면의 예상 수수료가 가장 정확한 기준입니다. 인지대·송달료는 공휴일에 납부할 수 없습니다."
+  },
+  "comparison": {
+   "format": "krw",
+   "label": "카드종류별 예상 수수료",
+   "scenarios": [
+    {
+     "inputs": {
+      "card_type": "credit"
+     },
+     "label": "신용카드로 낼 때"
+    },
+    {
+     "inputs": {
+      "card_type": "debit"
+     },
+     "label": "체크카드로 낼 때"
+    }
+   ],
+   "type": "scenarios"
+  },
+  "headline": {
+   "format": "krw",
+   "label": "예상 수수료",
+   "value": {
+    "name": "fee_high",
+    "op": "var"
+   }
+  },
+  "next_action": {
+   "items": [
+    "결제 화면의 예상 수수료와 위 계산을 대조하세요",
+    "요금종류가 표에 없으면 인터넷지로 카드 납부 안내에서 직접 확인하세요",
+    "결제 시간은 매일 00:30~23:30입니다. 매월 두 번째 토요일 23:30~익일 07:00은 정기점검으로 서비스가 중단됩니다",
+    "지방세·세외수입·상하수도요금은 수수료가 없으니 결제 전에 수수료 없음 항목인지 확인하세요"
+   ],
+   "title": "다음에 할 일"
+  },
+  "rows": [
+   {
+    "format": "krw",
+    "label": "납부금액",
+    "value": {
+     "name": "amount",
+     "op": "var"
+    }
+   },
+   {
+    "format": "pct",
+    "label": "적용 요율 (최소)",
+    "value": {
+     "name": "rate_low",
+     "op": "var"
+    }
+   },
+   {
+    "format": "pct",
+    "label": "적용 요율 (최대)",
+    "value": {
+     "name": "rate_high",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "예상 수수료 (최소)",
+    "value": {
+     "name": "fee_low",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "예상 수수료 (최대)",
+    "value": {
+     "name": "fee_high",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "최종 청구액 (최소)",
+    "value": {
+     "name": "total_low",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "최종 청구액 (최대)",
+    "value": {
+     "name": "total_high",
+     "op": "var"
+    }
+   }
+  ]
+ },
+ "schema": "calc_spec/v1",
+ "sources": [
+  {
+   "label": "금융결제원 인터넷지로 카드 납부 안내",
+   "url": "https://www.giro.or.kr/girohelp/orginfo/qryCreditCardOrgInfo.do"
+  }
+ ],
+ "steps": {
+  "rate_low": {
+   "col": {
+    "name": "card_type",
+    "op": "var"
+   },
+   "op": "lookup2",
+   "row": {
+    "name": "fee_type",
+    "op": "var"
+   },
+   "table": "rate_low"
+  },
+  "rate_high": {
+   "col": {
+    "name": "card_type",
+    "op": "var"
+   },
+   "op": "lookup2",
+   "row": {
+    "name": "fee_type",
+    "op": "var"
+   },
+   "table": "rate_high"
+  },
+  "fee_low": {
+   "op": "round",
+   "value": {
+    "left": {
+     "name": "amount",
+     "op": "var"
+    },
+    "op": "mul",
+    "right": {
+     "name": "rate_low",
+     "op": "var"
+    }
+   }
+  },
+  "fee_high": {
+   "op": "round",
+   "value": {
+    "left": {
+     "name": "amount",
+     "op": "var"
+    },
+    "op": "mul",
+    "right": {
+     "name": "rate_high",
+     "op": "var"
+    }
+   }
+  },
+  "total_low": {
+   "left": {
+    "name": "amount",
+    "op": "var"
+   },
+   "op": "add",
+   "right": {
+    "name": "fee_low",
+    "op": "var"
+   }
+  },
+  "total_high": {
+   "left": {
+    "name": "amount",
+    "op": "var"
+   },
+   "op": "add",
+   "right": {
+    "name": "fee_high",
+    "op": "var"
+   }
+  },
+  "is_range": {
+   "left": {
+    "name": "rate_low",
+    "op": "var"
+   },
+   "op": "ne",
+   "right": {
+    "name": "rate_high",
+    "op": "var"
+   }
+  },
+  "is_no_fee": {
+   "left": {
+    "name": "fee_type",
+    "op": "var"
+   },
+   "op": "eq",
+   "right": {
+    "op": "const",
+    "value": "no_fee"
+   }
+  },
+  "is_fine": {
+   "left": {
+    "name": "fee_type",
+    "op": "var"
+   },
+   "op": "eq",
+   "right": {
+    "op": "const",
+    "value": "fine"
+   }
+  }
+ },
+ "tables": {
+  "rate_high": {
+   "cols": [
+    "credit",
+    "debit"
+   ],
+   "rows": [
+    "national",
+    "customs",
+    "social_insurance",
+    "fine",
+    "fund",
+    "stamp",
+    "no_fee"
+   ],
+   "type": "grid",
+   "values": [
+    [
+     0.008,
+     0.005
+    ],
+    [
+     0.008,
+     0.005
+    ],
+    [
+     0.008,
+     0.005
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "rate_low": {
+   "cols": [
+    "credit",
+    "debit"
+   ],
+   "rows": [
+    "national",
+    "customs",
+    "social_insurance",
+    "fine",
+    "fund",
+    "stamp",
+    "no_fee"
+   ],
+   "type": "grid",
+   "values": [
+    [
+     0.004,
+     0.0015
+    ],
+    [
+     0.008,
+     0.005
+    ],
+    [
+     0.008,
+     0.005
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "test_vectors": [
+  {
+   "expect": {
+    "headline": 8000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 8000,
+     "fee_low": 4000,
+     "rate_high": 0.008,
+     "rate_low": 0.004,
+     "total_high": 1008000,
+     "total_low": 1004000
+    }
+   },
+   "inputs": {
+    "amount": 1000000,
+    "card_type": "credit",
+    "fee_type": "national"
+   },
+   "name": "V1 국세·신용카드·100만원",
+   "note": "본문 예시: 국세 100만원 신용카드 4,000~8,000원, 최종 1,004,000~1,008,000원"
+  },
+  {
+   "expect": {
+    "headline": 5000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 5000,
+     "fee_low": 1500,
+     "rate_high": 0.005,
+     "rate_low": 0.0015,
+     "total_high": 1005000,
+     "total_low": 1001500
+    }
+   },
+   "inputs": {
+    "amount": 1000000,
+    "card_type": "debit",
+    "fee_type": "national"
+   },
+   "name": "V2 국세·체크카드·100만원",
+   "note": "본문 예시: 국세 100만원 체크카드 1,500~5,000원"
+  },
+  {
+   "expect": {
+    "headline": 8000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 8000,
+     "fee_low": 8000,
+     "rate_high": 0.008,
+     "rate_low": 0.008,
+     "total_high": 1008000,
+     "total_low": 1008000
+    }
+   },
+   "inputs": {
+    "amount": 1000000,
+    "card_type": "credit",
+    "fee_type": "social_insurance"
+   },
+   "name": "V3 사회보험료·신용카드·100만원",
+   "note": "본문 예시: 관세·사회보험료 100만원 신용카드 8,000원"
+  },
+  {
+   "expect": {
+    "headline": 5000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 5000,
+     "fee_low": 5000,
+     "total_high": 1005000,
+     "total_low": 1005000
+    }
+   },
+   "inputs": {
+    "amount": 1000000,
+    "card_type": "debit",
+    "fee_type": "customs"
+   },
+   "name": "V4 관세·체크카드·100만원",
+   "note": "본문 예시: 관세·사회보험료 100만원 체크카드 5,000원"
+  },
+  {
+   "expect": {
+    "headline": 20000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 20000,
+     "fee_low": 20000,
+     "rate_high": 0.01,
+     "rate_low": 0.01,
+     "total_high": 2020000,
+     "total_low": 2020000
+    }
+   },
+   "inputs": {
+    "amount": 2000000,
+    "card_type": "credit",
+    "fee_type": "fine"
+   },
+   "name": "V5 경찰청 범칙금·신용카드·200만원 (한도)",
+   "note": "본문 예시: 경찰청 범칙금 한도 200만원, 수수료 20,000원"
+  },
+  {
+   "expect": {
+    "eligible": false,
+    "gate": "fine_limit"
+   },
+   "inputs": {
+    "amount": 2000001,
+    "card_type": "credit",
+    "fee_type": "fine"
+   },
+   "name": "V6 경찰청 범칙금·200만1원 (탈락)",
+   "note": "경찰청 범칙금은 200만원 이하까지만 카드 납부 가능"
+  },
+  {
+   "expect": {
+    "headline": 4000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 4000,
+     "fee_low": 2000,
+     "total_high": 504000,
+     "total_low": 502000
+    }
+   },
+   "inputs": {
+    "amount": 500000,
+    "card_type": "credit",
+    "fee_type": "national"
+   },
+   "name": "V7 국세·신용카드·50만원",
+   "note": "본문 예시: 국세 50만원 신용카드 0.4% 2,000원, 0.8% 4,000원"
+  },
+  {
+   "expect": {
+    "headline": 20000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 20000,
+     "fee_low": 10000,
+     "total_high": 2520000,
+     "total_low": 2510000
+    }
+   },
+   "inputs": {
+    "amount": 2500000,
+    "card_type": "credit",
+    "fee_type": "national"
+   },
+   "name": "V8 국세·신용카드·250만원",
+   "note": "본문 예시: 국세 250만원 신용카드 0.4% 10,000원, 0.8% 20,000원"
+  },
+  {
+   "expect": {
+    "headline": 15000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 15000,
+     "fee_low": 15000,
+     "total_high": 1515000,
+     "total_low": 1515000
+    }
+   },
+   "inputs": {
+    "amount": 1500000,
+    "card_type": "debit",
+    "fee_type": "fine"
+   },
+   "name": "V9 경찰청 범칙금·체크카드·150만원",
+   "note": "본문 예시: 범칙금 150만원 1.0% 15,000원"
+  },
+  {
+   "expect": {
+    "headline": 0,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 0,
+     "fee_low": 0,
+     "rate_high": 0,
+     "rate_low": 0,
+     "total_high": 1000000,
+     "total_low": 1000000
+    }
+   },
+   "inputs": {
+    "amount": 1000000,
+    "card_type": "credit",
+    "fee_type": "no_fee"
+   },
+   "name": "V10 지방세·신용카드·100만원 (수수료 없음)",
+   "note": "본문: 지방세 100만원은 카드로 내도 수수료 없음"
+  },
+  {
+   "expect": {
+    "headline": 40000,
+    "tolerance": 0.001,
+    "values": {
+     "fee_high": 40000,
+     "fee_low": 20000,
+     "total_high": 5040000,
+     "total_low": 5020000
+    }
+   },
+   "inputs": {
+    "amount": 5000000,
+    "card_type": "credit",
+    "fee_type": "national"
+   },
+   "name": "V11 국세·신용카드·500만원",
+   "note": "본문 예시: 국세 500만원 신용카드 0.8% 40,000원"
+  }
+ ],
+ "title": "인터넷지로 카드 납부 수수료 계산기",
+ "version": 1
+}

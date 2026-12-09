@@ -1,0 +1,492 @@
+{
+ "description": "비영업용 승용차의 배기량 구간별 cc당 세율(1,000cc 이하 80원, 1,000cc 초과~1,600cc 이하 140원, 1,600cc 초과~2,500cc 이하 200원, 2,500cc 초과 24원)로 연간 자동차세 소유분을 계산하고, 차령 감면(3년 5%, 12년 이상 50%)을 적용한 최종 납부액을 구합니다. 전기자동차는 배기량과 무관하게 정액(비영업용 100,000원, 영업용 20,000원)입니다. 수치는 초안 본문과 초안이 직접 인용한 부천시청 안내와 일치합니다.",
+ "eligibility_gates": [
+  {
+   "alternative": "영업용 내연기관차의 세율은 이 글의 표에 없습니다. 관할 구청 세무과나 위택스에서 차종별 세율표를 확인하세요.",
+   "id": "passenger_ev_only",
+   "reason": "이 계산기는 비영업용 승용차와 전기자동차만 다룹니다. 영업용 내연기관차 세율은 본문에 없습니다.",
+   "when": {
+    "left": {
+     "name": "vehicle_type",
+     "op": "var"
+    },
+    "op": "eq",
+    "right": {
+     "op": "const",
+     "value": "commercial_combustion"
+    }
+   }
+  }
+ ],
+ "id": "B206",
+ "inputs": [
+  {
+   "default": "gasoline_passenger",
+   "key": "vehicle_type",
+   "label": "차량 종류",
+   "options": [
+    {
+     "label": "비영업용 승용차 (휘발유·경유 등 내연기관)",
+     "value": "gasoline_passenger"
+    },
+    {
+     "label": "비영업용 전기자동차",
+     "value": "ev_private"
+    },
+    {
+     "label": "영업용 전기자동차",
+     "value": "ev_business"
+    },
+    {
+     "label": "영업용 내연기관차",
+     "value": "commercial_combustion"
+    }
+   ],
+   "type": "select"
+  },
+  {
+   "default": 2000,
+   "key": "displacement_cc",
+   "label": "배기량 (cc)",
+   "max": 10000,
+   "min": 0,
+   "type": "number"
+  },
+  {
+   "default": "under3",
+   "key": "age_band",
+   "label": "차령",
+   "options": [
+    {
+     "label": "3년 미만",
+     "value": "under3"
+    },
+    {
+     "label": "3년",
+     "value": "age3"
+    },
+    {
+     "label": "12년 이상",
+     "value": "age12plus"
+    }
+   ],
+   "type": "select"
+  }
+ ],
+ "outputs": {
+  "applied": [
+   {
+    "text": "적용 cc당 세율: {rate|raw}원 (배기량 구간별 세율표 기준)"
+   },
+   {
+    "text": "감면 전 연간 세액: {base_tax|raw}원"
+   },
+   {
+    "text": "차령 감면액: {relief_amount|raw}원"
+   }
+  ],
+  "caution": {
+   "text": "차령 4~11년의 감면율은 본문에 없어 계산기에 넣지 않았습니다. 3년·12년 이상 두 경우만 계산합니다. 실제 부과액은 위택스나 관할 구청 세무과에서 확인하세요."
+  },
+  "comparison": {
+   "format": "krw",
+   "label": "조건별 연간 세액 비교",
+   "scenarios": [
+    {
+     "inputs": {
+      "age_band": "under3",
+      "displacement_cc": 2000,
+      "vehicle_type": "gasoline_passenger"
+     },
+     "label": "2,000cc·3년 미만"
+    },
+    {
+     "inputs": {
+      "age_band": "age12plus",
+      "displacement_cc": 2000,
+      "vehicle_type": "gasoline_passenger"
+     },
+     "label": "2,000cc·12년 이상"
+    },
+    {
+     "inputs": {
+      "age_band": "under3",
+      "displacement_cc": 3000,
+      "vehicle_type": "gasoline_passenger"
+     },
+     "label": "3,000cc·3년 미만"
+    }
+   ],
+   "type": "scenarios"
+  },
+  "headline": {
+   "format": "krw",
+   "label": "연간 자동차세 (차령 감면 적용 후)",
+   "value": {
+    "name": "payable",
+    "op": "var"
+   }
+  },
+  "next_action": {
+   "items": [
+    "위택스(Wetax) 홈페이지나 스마트 위택스 앱에서 내 차량의 정확한 세액을 조회하세요",
+    "연납 신청은 1월·3월·6월·9월에 할 수 있습니다 — 미리 납부하면 세액 공제 혜택이 있습니다",
+    "배기량이나 차령이 바뀌었으면 관할 구청 세무과에 과세 기준을 다시 확인하세요"
+   ],
+   "title": "다음에 할 일"
+  },
+  "rows": [
+   {
+    "format": "krw",
+    "label": "감면 전 연간 세액",
+    "value": {
+     "name": "base_tax",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "차령 감면액",
+    "value": {
+     "name": "relief_amount",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "적용 cc당 세율",
+    "value": {
+     "name": "rate",
+     "op": "var"
+    }
+   }
+  ]
+ },
+ "schema": "calc_spec/v1",
+ "sources": [
+  {
+   "label": "부천시 자동차세 납부 안내 (부천시청)",
+   "url": "https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006008003011"
+  }
+ ],
+ "steps": {
+  "rate": {
+   "cond": {
+    "left": {
+     "name": "vehicle_type",
+     "op": "var"
+    },
+    "op": "eq",
+    "right": {
+     "op": "const",
+     "value": "ev_private"
+    }
+   },
+   "else": {
+    "cond": {
+     "left": {
+      "name": "vehicle_type",
+      "op": "var"
+     },
+     "op": "eq",
+     "right": {
+      "op": "const",
+      "value": "ev_business"
+     }
+    },
+    "else": {
+     "cond": {
+      "left": {
+       "name": "displacement_cc",
+       "op": "var"
+      },
+      "op": "le",
+      "right": {
+       "op": "const",
+       "value": 1000
+      }
+     },
+     "else": {
+      "cond": {
+       "left": {
+        "name": "displacement_cc",
+        "op": "var"
+       },
+       "op": "le",
+       "right": {
+        "op": "const",
+        "value": 1600
+       }
+      },
+      "else": {
+       "cond": {
+        "left": {
+         "name": "displacement_cc",
+         "op": "var"
+        },
+        "op": "le",
+        "right": {
+         "op": "const",
+         "value": 2500
+        }
+       },
+       "else": {
+        "op": "const",
+        "value": 24
+       },
+       "op": "if",
+       "then": {
+        "op": "const",
+        "value": 200
+       }
+      },
+      "op": "if",
+      "then": {
+       "op": "const",
+       "value": 140
+      }
+     },
+     "op": "if",
+     "then": {
+      "op": "const",
+      "value": 80
+     }
+    },
+    "op": "if",
+    "then": {
+     "op": "const",
+     "value": 0
+    }
+   },
+   "op": "if",
+   "then": {
+    "op": "const",
+    "value": 0
+   }
+  },
+  "base_tax": {
+   "cond": {
+    "left": {
+     "name": "vehicle_type",
+     "op": "var"
+    },
+    "op": "eq",
+    "right": {
+     "op": "const",
+     "value": "ev_private"
+    }
+   },
+   "else": {
+    "cond": {
+     "left": {
+      "name": "vehicle_type",
+      "op": "var"
+     },
+     "op": "eq",
+     "right": {
+      "op": "const",
+      "value": "ev_business"
+     }
+    },
+    "else": {
+     "left": {
+      "name": "displacement_cc",
+      "op": "var"
+     },
+     "op": "mul",
+     "right": {
+      "name": "rate",
+      "op": "var"
+     }
+    },
+    "op": "if",
+    "then": {
+     "op": "const",
+     "value": 20000
+    }
+   },
+   "op": "if",
+   "then": {
+    "op": "const",
+    "value": 100000
+   }
+  },
+  "relief_rate": {
+   "key": {
+    "name": "age_band",
+    "op": "var"
+   },
+   "op": "lookup",
+   "table": "relief"
+  },
+  "relief_amount": {
+   "left": {
+    "name": "base_tax",
+    "op": "var"
+   },
+   "op": "mul",
+   "right": {
+    "name": "relief_rate",
+    "op": "var"
+   }
+  },
+  "payable": {
+   "left": {
+    "name": "base_tax",
+    "op": "var"
+   },
+   "op": "sub",
+   "right": {
+    "name": "relief_amount",
+    "op": "var"
+   }
+  }
+ },
+ "tables": {
+  "relief": {
+   "rows": {
+    "age12plus": 0.5,
+    "age3": 0.05,
+    "under3": 0
+   },
+   "type": "map"
+  }
+ },
+ "test_vectors": [
+  {
+   "expect": {
+    "headline": 400000,
+    "tolerance": 0.001,
+    "values": {
+     "base_tax": 400000,
+     "payable": 400000,
+     "rate": 200,
+     "relief_amount": 0,
+     "relief_rate": 0
+    }
+   },
+   "inputs": {
+    "age_band": "under3",
+    "displacement_cc": 2000,
+    "vehicle_type": "gasoline_passenger"
+   },
+   "name": "V1 2,000cc·3년 미만 (본문 예시)",
+   "note": "본문: 2,000cc × 200원 = 연간 400,000원"
+  },
+  {
+   "expect": {
+    "headline": 380000,
+    "tolerance": 0.001,
+    "values": {
+     "base_tax": 400000,
+     "payable": 380000,
+     "rate": 200,
+     "relief_amount": 20000,
+     "relief_rate": 0.05
+    }
+   },
+   "inputs": {
+    "age_band": "age3",
+    "displacement_cc": 2000,
+    "vehicle_type": "gasoline_passenger"
+   },
+   "name": "V2 2,000cc·차령 3년 (본문 예시)",
+   "note": "본문: 400,000원 차량은 차령 3년에 380,000원"
+  },
+  {
+   "expect": {
+    "headline": 200000,
+    "tolerance": 0.001,
+    "values": {
+     "base_tax": 400000,
+     "payable": 200000,
+     "rate": 200,
+     "relief_amount": 200000,
+     "relief_rate": 0.5
+    }
+   },
+   "inputs": {
+    "age_band": "age12plus",
+    "displacement_cc": 2000,
+    "vehicle_type": "gasoline_passenger"
+   },
+   "name": "V3 2,000cc·차령 12년 이상 (본문 예시)",
+   "note": "본문: 400,000원 차량은 차령 12년 이후 200,000원"
+  },
+  {
+   "expect": {
+    "headline": 72000,
+    "tolerance": 0.001,
+    "values": {
+     "base_tax": 72000,
+     "payable": 72000,
+     "rate": 24,
+     "relief_amount": 0,
+     "relief_rate": 0
+    }
+   },
+   "inputs": {
+    "age_band": "under3",
+    "displacement_cc": 3000,
+    "vehicle_type": "gasoline_passenger"
+   },
+   "name": "V4 3,000cc·3년 미만 (2,500cc 초과 구간)",
+   "note": "본문: 2,500cc 초과 차량에만 cc당 24원 — 3,000 × 24 = 72,000원"
+  },
+  {
+   "expect": {
+    "headline": 100000,
+    "tolerance": 0.001,
+    "values": {
+     "base_tax": 100000,
+     "payable": 100000,
+     "rate": 0,
+     "relief_amount": 0,
+     "relief_rate": 0
+    }
+   },
+   "inputs": {
+    "age_band": "under3",
+    "displacement_cc": 2000,
+    "vehicle_type": "ev_private"
+   },
+   "name": "V5 비영업용 전기자동차 (정액)",
+   "note": "본문: 비영업용 전기자동차는 연간 100,000원"
+  },
+  {
+   "expect": {
+    "headline": 20000,
+    "tolerance": 0.001,
+    "values": {
+     "base_tax": 20000,
+     "payable": 20000,
+     "rate": 0,
+     "relief_amount": 0,
+     "relief_rate": 0
+    }
+   },
+   "inputs": {
+    "age_band": "under3",
+    "displacement_cc": 2000,
+    "vehicle_type": "ev_business"
+   },
+   "name": "V6 영업용 전기자동차 (정액)",
+   "note": "본문: 영업용 전기자동차는 연간 20,000원"
+  },
+  {
+   "expect": {
+    "eligible": false,
+    "gate": "passenger_ev_only"
+   },
+   "inputs": {
+    "age_band": "under3",
+    "displacement_cc": 2000,
+    "vehicle_type": "commercial_combustion"
+   },
+   "name": "V7 영업용 내연기관차 (탈락)",
+   "note": "본문에 영업용 내연기관차 세율 없음 — 계산 불가로 탈락"
+  }
+ ],
+ "title": "부천시 자동차세 계산기 — 배기량·차령별 연간 세액",
+ "version": 1
+}

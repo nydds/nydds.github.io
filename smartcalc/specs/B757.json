@@ -1,0 +1,614 @@
+{
+ "description": "2026년 12월 1일부터 적용되는 도시가스 도매요금 인상(한국가스공사 발표, 한국가스연맹 업계뉴스 2026-12-02 보도) 기준으로 내 용도의 인상폭과 월 사용량에 따른 추가 부담을 계산합니다. 주택용·일반용은 2024년 8월 이후 28개월째 동결이라 추가 부담이 0원입니다. 업무난방용·냉난방공조용은 인상폭만 발표돼 변경 전후 단가는 표시하지 않습니다. 기본값 100MJ은 입력란의 시작값일 뿐 실제 사용량이 아닙니다.",
+ "eligibility_gates": [
+  {
+   "alternative": "가스요금 고지서나 계량기에서 월 사용량(MJ)을 확인해 입력하세요.",
+   "id": "no_usage",
+   "reason": "월 사용량이 0MJ이면 이번 인상으로 늘어나는 부담이 없습니다.",
+   "when": {
+    "left": {
+     "name": "usage_mj",
+     "op": "var"
+    },
+    "op": "le",
+    "right": {
+     "op": "const",
+     "value": 0
+    }
+   }
+  }
+ ],
+ "id": "B757",
+ "inputs": [
+  {
+   "default": "industrial",
+   "key": "usage_type",
+   "label": "용도",
+   "options": [
+    {
+     "label": "평균 도매요금",
+     "value": "average"
+    },
+    {
+     "label": "주택용",
+     "value": "residential"
+    },
+    {
+     "label": "일반용",
+     "value": "general"
+    },
+    {
+     "label": "산업용",
+     "value": "industrial"
+    },
+    {
+     "label": "열병합용",
+     "value": "cogeneration"
+    },
+    {
+     "label": "연료전지용",
+     "value": "fuel_cell"
+    },
+    {
+     "label": "열전용설비용",
+     "value": "heat_only"
+    },
+    {
+     "label": "업무난방용(동절기)",
+     "value": "business_heating"
+    },
+    {
+     "label": "냉난방공조용(동절기)",
+     "value": "hvac"
+    },
+    {
+     "label": "수송용",
+     "value": "transport"
+    }
+   ],
+   "type": "select"
+  },
+  {
+   "default": 100,
+   "key": "usage_mj",
+   "label": "월 사용량 (MJ)",
+   "max": 1000000,
+   "min": 0,
+   "step": 10,
+   "type": "number"
+  }
+ ],
+ "outputs": {
+  "applied": [
+   {
+    "text": "이 용도는 동결돼 이번 인상에 따른 추가 부담이 없습니다. 주택용·일반용 동결은 2024년 8월 이후 28개월째입니다.",
+    "when": {
+     "name": "is_frozen",
+     "op": "var"
+    }
+   },
+   {
+    "text": "내 용도 인상폭은 MJ당 {rate|raw}원, 월 {usage_mj|raw}MJ 쓰면 월 추가 부담은 {monthly_extra}입니다.",
+    "when": {
+     "op": "not",
+     "value": {
+      "name": "is_frozen",
+      "op": "var"
+     }
+    }
+   },
+   {
+    "text": "업무난방용·냉난방공조용은 동절기 요금 인상폭(MJ당 0.4322원)만 발표돼 변경 전후 단가는 기사에 없습니다.",
+    "when": {
+     "name": "no_price",
+     "op": "var"
+    }
+   }
+  ],
+  "caution": {
+   "text": "참고용 계산이며 도매요금 기준입니다. 실제 청구 요금은 소매 도시가스사 공급비용이 더해진 소매요금으로 정해지므로 가정의 실제 난방비와 다를 수 있습니다. 수치는 2026년 12월 1일 적용분(한국가스공사 발표) 기준입니다."
+  },
+  "comparison": {
+   "baseline": {
+    "name": "monthly_extra_at_avg",
+    "op": "var"
+   },
+   "baseline_label": "평균 인상폭 기준",
+   "diff_label": "평균 대비 추가 부담",
+   "format": "krw",
+   "label": "월 추가 부담",
+   "type": "baseline",
+   "value": {
+    "name": "monthly_extra",
+    "op": "var"
+   }
+  },
+  "headline": {
+   "format": "krw",
+   "label": "월 추가 부담 (인상분)",
+   "value": {
+    "name": "monthly_extra",
+    "op": "var"
+   }
+  },
+  "next_action": {
+   "items": [
+    "용도별 인상폭과 변경 전후 단가를 본문 표와 대조해 보세요",
+    "대용량 수요처라면 연료비 지출 계획을 다시 점검하고 LPG 등 경쟁 연료와의 가격경쟁력 변화를 살펴보세요",
+    "자가열병합발전 도입을 검토 중이라면 연료비 상승을 반영해 경제성을 다시 따져보세요",
+    "동결 용도인지 인상 용도인지 먼저 확인하세요 — 주택용·일반용만 동결입니다"
+   ],
+   "title": "다음에 할 일"
+  },
+  "rows": [
+   {
+    "format": "raw",
+    "label": "내 용도 인상폭 (원/MJ)",
+    "value": {
+     "name": "rate",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "변경 전 단가 (원/MJ)",
+    "value": {
+     "name": "price_before_val",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "변경 후 단가 (원/MJ)",
+    "value": {
+     "name": "price_after_val",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "월 사용량 (MJ)",
+    "value": {
+     "name": "usage_mj",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "월 추가 부담",
+    "value": {
+     "name": "monthly_extra",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "평균 인상폭 기준 월 추가 부담",
+    "value": {
+     "name": "monthly_extra_at_avg",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "평균 대비 월 추가 부담 차이",
+    "value": {
+     "name": "diff_vs_avg_monthly",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "평균 인상폭 대비 (원/MJ)",
+    "value": {
+     "name": "extra_vs_avg",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "11월 평균 인상폭 대비 (원/MJ)",
+    "value": {
+     "name": "dec_vs_nov",
+     "op": "var"
+    }
+   }
+  ]
+ },
+ "schema": "calc_spec/v1",
+ "sources": [
+  {
+   "label": "한국가스연맹 업계뉴스 — 가스신문 2026년 12월 1일 보도(2026-12-02 게시)",
+   "url": "https://www.kgu.or.kr/news/news?ca=&idx=1514960&page=&sel_search=&txt_search=&viewMode=view"
+  },
+  {
+   "label": "한국가스공사 천연가스요금정보 (공공데이터포털)",
+   "url": "https://www.data.go.kr/tcs/dss/selectFileDataDetailView.do?publicDataPk=15052154"
+  }
+ ],
+ "steps": {
+  "rate": {
+   "key": {
+    "name": "usage_type",
+    "op": "var"
+   },
+   "op": "lookup",
+   "table": "increase"
+  },
+  "avg_rate": {
+   "op": "const",
+   "value": 0.2092
+  },
+  "nov_rate": {
+   "op": "const",
+   "value": 0.2856
+  },
+  "no_price": {
+   "op": "or",
+   "values": [
+    {
+     "left": {
+      "name": "usage_type",
+      "op": "var"
+     },
+     "op": "eq",
+     "right": {
+      "op": "const",
+      "value": "business_heating"
+     }
+    },
+    {
+     "left": {
+      "name": "usage_type",
+      "op": "var"
+     },
+     "op": "eq",
+     "right": {
+      "op": "const",
+      "value": "hvac"
+     }
+    }
+   ]
+  },
+  "has_price": {
+   "op": "not",
+   "value": {
+    "name": "no_price",
+    "op": "var"
+   }
+  },
+  "price_before_val": {
+   "cond": {
+    "name": "has_price",
+    "op": "var"
+   },
+   "else": {
+    "op": "const",
+    "value": "미발표"
+   },
+   "op": "if",
+   "then": {
+    "key": {
+     "name": "usage_type",
+     "op": "var"
+    },
+    "op": "lookup",
+    "table": "price_before"
+   }
+  },
+  "price_after_val": {
+   "cond": {
+    "name": "has_price",
+    "op": "var"
+   },
+   "else": {
+    "op": "const",
+    "value": "미발표"
+   },
+   "op": "if",
+   "then": {
+    "key": {
+     "name": "usage_type",
+     "op": "var"
+    },
+    "op": "lookup",
+    "table": "price_after"
+   }
+  },
+  "monthly_extra": {
+   "op": "round",
+   "value": {
+    "left": {
+     "name": "usage_mj",
+     "op": "var"
+    },
+    "op": "mul",
+    "right": {
+     "name": "rate",
+     "op": "var"
+    }
+   }
+  },
+  "monthly_extra_at_avg": {
+   "op": "round",
+   "value": {
+    "left": {
+     "name": "usage_mj",
+     "op": "var"
+    },
+    "op": "mul",
+    "right": {
+     "name": "avg_rate",
+     "op": "var"
+    }
+   }
+  },
+  "diff_vs_avg_monthly": {
+   "left": {
+    "name": "monthly_extra",
+    "op": "var"
+   },
+   "op": "sub",
+   "right": {
+    "name": "monthly_extra_at_avg",
+    "op": "var"
+   }
+  },
+  "extra_vs_avg": {
+   "left": {
+    "name": "rate",
+    "op": "var"
+   },
+   "op": "sub",
+   "right": {
+    "name": "avg_rate",
+    "op": "var"
+   }
+  },
+  "dec_vs_nov": {
+   "left": {
+    "name": "rate",
+    "op": "var"
+   },
+   "op": "sub",
+   "right": {
+    "name": "nov_rate",
+    "op": "var"
+   }
+  },
+  "is_frozen": {
+   "left": {
+    "name": "rate",
+    "op": "var"
+   },
+   "op": "eq",
+   "right": {
+    "op": "const",
+    "value": 0
+   }
+  }
+ },
+ "tables": {
+  "increase": {
+   "rows": {
+    "average": 0.2092,
+    "business_heating": 0.4322,
+    "cogeneration": 0.4341,
+    "fuel_cell": 0.4341,
+    "general": 0,
+    "heat_only": 0.4322,
+    "hvac": 0.4322,
+    "industrial": 0.4322,
+    "residential": 0,
+    "transport": 0.4322
+   },
+   "type": "map"
+  },
+  "price_after": {
+   "rows": {
+    "average": 23.5338,
+    "cogeneration": 26.9255,
+    "fuel_cell": 25.4914,
+    "general": 19.0904,
+    "heat_only": 29.7372,
+    "industrial": 26.935,
+    "residential": 20.8495,
+    "transport": 26.3971
+   },
+   "type": "map"
+  },
+  "price_before": {
+   "rows": {
+    "average": 23.3246,
+    "cogeneration": 26.4914,
+    "fuel_cell": 25.0573,
+    "general": 19.0904,
+    "heat_only": 29.305,
+    "industrial": 26.5028,
+    "residential": 20.8495,
+    "transport": 25.9649
+   },
+   "type": "map"
+  }
+ },
+ "test_vectors": [
+  {
+   "expect": {
+    "headline": 43,
+    "tolerance": 0.001,
+    "values": {
+     "dec_vs_nov": 0.1466,
+     "diff_vs_avg_monthly": 22,
+     "extra_vs_avg": 0.223,
+     "monthly_extra": 43,
+     "monthly_extra_at_avg": 21,
+     "price_after_val": 26.935,
+     "price_before_val": 26.5028,
+     "rate": 0.4322
+    }
+   },
+   "inputs": {
+    "usage_mj": 100,
+    "usage_type": "industrial"
+   },
+   "name": "V1 산업용·월 100MJ",
+   "note": "본문: 산업용 26.5028→26.9350원/MJ, 인상폭 0.4322원"
+  },
+  {
+   "expect": {
+    "headline": 0,
+    "tolerance": 0.001,
+    "values": {
+     "dec_vs_nov": -0.2856,
+     "diff_vs_avg_monthly": -21,
+     "extra_vs_avg": -0.2092,
+     "monthly_extra": 0,
+     "monthly_extra_at_avg": 21,
+     "price_after_val": 20.8495,
+     "price_before_val": 20.8495,
+     "rate": 0
+    }
+   },
+   "inputs": {
+    "usage_mj": 100,
+    "usage_type": "residential"
+   },
+   "name": "V2 주택용·월 100MJ (동결)",
+   "note": "본문: 주택용 동결 20.8495원/MJ, 2024년 8월 이후 28개월째"
+  },
+  {
+   "expect": {
+    "headline": 434,
+    "tolerance": 0.001,
+    "values": {
+     "diff_vs_avg_monthly": 225,
+     "monthly_extra": 434,
+     "monthly_extra_at_avg": 209,
+     "price_after_val": 26.9255,
+     "price_before_val": 26.4914,
+     "rate": 0.4341
+    }
+   },
+   "inputs": {
+    "usage_mj": 1000,
+    "usage_type": "cogeneration"
+   },
+   "name": "V3 열병합용·월 1000MJ",
+   "note": "본문: 열병합용 26.4914→26.9255원/MJ, 인상폭 0.4341원"
+  },
+  {
+   "expect": {
+    "headline": 209,
+    "tolerance": 0.001,
+    "values": {
+     "dec_vs_nov": -0.0764,
+     "diff_vs_avg_monthly": 0,
+     "extra_vs_avg": 0,
+     "monthly_extra": 209,
+     "monthly_extra_at_avg": 209,
+     "price_after_val": 23.5338,
+     "price_before_val": 23.3246,
+     "rate": 0.2092
+    }
+   },
+   "inputs": {
+    "usage_mj": 1000,
+    "usage_type": "average"
+   },
+   "name": "V4 평균·월 1000MJ",
+   "note": "본문: 평균 23.3246→23.5338원/MJ, 인상폭 0.2092원"
+  },
+  {
+   "expect": {
+    "headline": 43,
+    "tolerance": 0.001,
+    "values": {
+     "diff_vs_avg_monthly": 22,
+     "monthly_extra": 43,
+     "monthly_extra_at_avg": 21,
+     "rate": 0.4322
+    }
+   },
+   "inputs": {
+    "usage_mj": 100,
+    "usage_type": "business_heating"
+   },
+   "name": "V5 업무난방용·월 100MJ (단가 미발표)",
+   "note": "본문: 업무난방용은 인상폭 0.4322원만 발표, 변경 전후 단가 없음"
+  },
+  {
+   "expect": {
+    "headline": 216,
+    "tolerance": 0.001,
+    "values": {
+     "diff_vs_avg_monthly": 111,
+     "monthly_extra": 216,
+     "monthly_extra_at_avg": 105,
+     "price_after_val": 26.3971,
+     "price_before_val": 25.9649,
+     "rate": 0.4322
+    }
+   },
+   "inputs": {
+    "usage_mj": 500,
+    "usage_type": "transport"
+   },
+   "name": "V6 수송용·월 500MJ",
+   "note": "본문: 수송용 25.9649→26.3971원/MJ, 인상폭 0.4322원"
+  },
+  {
+   "expect": {
+    "headline": 43,
+    "tolerance": 0.001,
+    "values": {
+     "diff_vs_avg_monthly": 22,
+     "monthly_extra": 43,
+     "monthly_extra_at_avg": 21,
+     "price_after_val": 25.4914,
+     "price_before_val": 25.0573,
+     "rate": 0.4341
+    }
+   },
+   "inputs": {
+    "usage_mj": 100,
+    "usage_type": "fuel_cell"
+   },
+   "name": "V7 연료전지용·월 100MJ",
+   "note": "본문: 연료전지용 25.0573→25.4914원/MJ, 인상폭 0.4341원"
+  },
+  {
+   "expect": {
+    "headline": 0,
+    "tolerance": 0.001,
+    "values": {
+     "diff_vs_avg_monthly": -42,
+     "monthly_extra": 0,
+     "monthly_extra_at_avg": 42,
+     "price_after_val": 19.0904,
+     "price_before_val": 19.0904,
+     "rate": 0
+    }
+   },
+   "inputs": {
+    "usage_mj": 200,
+    "usage_type": "general"
+   },
+   "name": "V8 일반용·월 200MJ (동결)",
+   "note": "본문: 일반용 동결 19.0904원/MJ"
+  },
+  {
+   "expect": {
+    "eligible": false,
+    "gate": "no_usage"
+   },
+   "inputs": {
+    "usage_mj": 0,
+    "usage_type": "industrial"
+   },
+   "name": "V9 월 사용량 0MJ (탈락)",
+   "note": "사용량 0MJ이면 추가 부담 없음"
+  }
+ ],
+ "title": "도시가스 도매요금 인상분 계산기",
+ "version": 1
+}
