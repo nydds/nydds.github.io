@@ -1,0 +1,498 @@
+{
+ "description": "2025 소비자분쟁해결기준(공정거래위원회고시 제2025-14호, 2025년 12월 18일 시행)에 따라 시술 후 1년 이내 임플란트 분쟁의 구제를 계산합니다. 이식체 탈락은 2회 반복 시 치료비 전액 환급, 보철물 탈락은 재장착(병원 부담), 나사 파손은 3회 반복 시 타 의료기관 선택·당초 병원 부담입니다. 기본값 2,000,000원은 입력란의 시작값일 뿐 실제 치료비가 아닙니다.",
+ "eligibility_gates": [
+  {
+   "alternative": "1년이 지난 경우 기준이 아니라 조정·감정으로 판단될 수 있습니다. 한국소비자원 상담(1372) 또는 한국의료분쟁조정중재원 조정신청을 검토하세요.",
+   "id": "out_of_window",
+   "reason": "시술 후 1년이 지나 소비자분쟁해결기준의 임플란트 항목이 적용되지 않습니다.",
+   "when": {
+    "left": {
+     "name": "months_since",
+     "op": "var"
+    },
+    "op": "gt",
+    "right": {
+     "op": "const",
+     "value": 12
+    }
+   }
+  },
+  {
+   "alternative": "진료기록과 경위를 정리한 뒤 한국소비자원 상담(1372) 또는 한국의료분쟁조정중재원에 문의하세요.",
+   "id": "patient_fault",
+   "reason": "환자 측 사유(진료비 지급 지체·정기검진 2회 이상 불참·병력 미고지·부주의 등)가 있으면 고시 비고에 따라 병원이 별도 비용을 청구할 수 있습니다.",
+   "when": {
+    "name": "patient_fault",
+    "op": "var"
+   }
+  }
+ ],
+ "id": "B688",
+ "inputs": [
+  {
+   "default": 2000000,
+   "key": "treatment_cost",
+   "label": "치료비 (원)",
+   "max": 100000000,
+   "min": 0,
+   "step": 100000,
+   "type": "number"
+  },
+  {
+   "default": "fixture",
+   "key": "dispute_type",
+   "label": "분쟁 유형",
+   "options": [
+    {
+     "label": "이식체 탈락",
+     "value": "fixture"
+    },
+    {
+     "label": "보철물 탈락",
+     "value": "prosthesis"
+    },
+    {
+     "label": "나사 파손",
+     "value": "screw"
+    }
+   ],
+   "type": "select"
+  },
+  {
+   "default": 2,
+   "key": "repeat_count",
+   "label": "반복 횟수 (회)",
+   "max": 10,
+   "min": 1,
+   "step": 1,
+   "type": "number"
+  },
+  {
+   "default": 6,
+   "key": "months_since",
+   "label": "시술 후 경과 (개월)",
+   "max": 120,
+   "min": 0,
+   "step": 1,
+   "type": "number"
+  },
+  {
+   "default": false,
+   "key": "patient_fault",
+   "label": "환자 측 사유가 있나요? (진료비 지체·정기검진 2회 이상 불참·병력 미고지·부주의)",
+   "type": "toggle"
+  }
+ ],
+ "outputs": {
+  "applied": [
+   {
+    "text": "이식체 탈락 2회 반복 — 치료비 전액 환급 {treatment_cost}원",
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "name": "is_fixture",
+       "op": "var"
+      },
+      {
+       "name": "repeat_twice",
+       "op": "var"
+      }
+     ]
+    }
+   },
+   {
+    "text": "이식체 탈락 1회 — 병원이 비용을 부담해 다시 시술합니다 (환급액 0원)",
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "name": "is_fixture",
+       "op": "var"
+      },
+      {
+       "op": "not",
+       "value": {
+        "name": "repeat_twice",
+        "op": "var"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "text": "보철물 탈락 — 병원이 비용을 부담해 다시 장착합니다 (환급액 0원)",
+    "when": {
+     "name": "is_prosthesis",
+     "op": "var"
+    }
+   },
+   {
+    "text": "나사 파손 3회 미만 — 병원이 비용을 부담해 나사를 교체합니다 (환급액 0원)",
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "name": "is_screw",
+       "op": "var"
+      },
+      {
+       "op": "not",
+       "value": {
+        "name": "repeat_thrice",
+        "op": "var"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "text": "나사 파손 3회 반복 — 환자는 타 의료기관을 선택할 수 있고, 소요되는 치료 비용은 당초 치료한 의료기관이 부담합니다 (환급액 0원)",
+    "when": {
+     "op": "and",
+     "values": [
+      {
+       "name": "is_screw",
+       "op": "var"
+      },
+      {
+       "name": "repeat_thrice",
+       "op": "var"
+      }
+     ]
+    }
+   }
+  ],
+  "caution": {
+   "text": "참고용 계산이며 법률 자문이 아닙니다. 소비자분쟁해결기준은 별도 합의가 없을 때 적용되는 기준이며, 환자 측 사유가 있으면 병원이 별도 비용을 청구할 수 있습니다. 이 사례(2020년 시술·2024년 파절)는 시술 후 1년이 지난 뒤의 일이라 현행 기준이 아니라 조정·감정으로 판단됐습니다."
+  },
+  "comparison": {
+   "format": "krw",
+   "label": "분쟁 유형·반복 횟수별 환급액",
+   "scenarios": [
+    {
+     "inputs": {
+      "dispute_type": "fixture",
+      "repeat_count": 1
+     },
+     "label": "이식체 탈락 1회"
+    },
+    {
+     "inputs": {
+      "dispute_type": "fixture",
+      "repeat_count": 2
+     },
+     "label": "이식체 탈락 2회"
+    },
+    {
+     "inputs": {
+      "dispute_type": "screw",
+      "repeat_count": 3
+     },
+     "label": "나사 파손 3회"
+    },
+    {
+     "inputs": {
+      "dispute_type": "prosthesis",
+      "repeat_count": 1
+     },
+     "label": "보철물 탈락 1회"
+    }
+   ],
+   "type": "scenarios"
+  },
+  "headline": {
+   "format": "krw",
+   "label": "환급액 (치료비 전액 환급 해당 시)",
+   "value": {
+    "name": "refund_amount",
+    "op": "var"
+   }
+  },
+  "next_action": {
+   "items": [
+    "원본 기록(수술 날짜·ISQ 수치·나사 조임 이력·파절 진단 날짜)을 모으세요",
+    "분쟁 유형과 반복 횟수를 확인해 위 기준에 따른 구제를 정리하세요",
+    "합의가 안 되면 한국소비자원 상담(1372) 또는 한국의료분쟁조정중재원 조정신청을 검토하세요",
+    "시술 후 1년이 지났다면 기준이 아니라 조정·감정으로 판단될 수 있습니다"
+   ],
+   "title": "다음에 할 일"
+  },
+  "rows": [
+   {
+    "format": "krw",
+    "label": "치료비",
+    "value": {
+     "name": "treatment_cost",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "환급액",
+    "value": {
+     "name": "refund_amount",
+     "op": "var"
+    }
+   },
+   {
+    "format": "krw",
+    "label": "환자 추가 부담",
+    "value": {
+     "name": "patient_extra",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "시술 후 경과 (개월)",
+    "value": {
+     "name": "months_since",
+     "op": "var"
+    }
+   },
+   {
+    "format": "raw",
+    "label": "반복 횟수 (회)",
+    "value": {
+     "name": "repeat_count",
+     "op": "var"
+    }
+   }
+  ]
+ },
+ "schema": "calc_spec/v1",
+ "sources": [
+  {
+   "label": "소비자분쟁해결기준 [시행 2025. 12. 18.] [공정거래위원회고시 제2025-14호, 2025. 12. 18., 일부개정]",
+   "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulNm=%EC%86%8C%EB%B9%84%EC%9E%90%EB%B6%84%EC%9F%81%ED%95%B4%EA%B2%B0%EA%B8%B0%EC%A4%80"
+  },
+  {
+   "label": "한국소비자원 소비자시대 2026년 11월호 — 임플란트 시술 관련 소비자분쟁해결기준 표",
+   "url": "http://www.kca.go.kr/webzine/board/view?menuId=MENU00307&linkId=1090&div=kca_2611"
+  },
+  {
+   "label": "한국의료분쟁조정중재원 조정중재사례 seq=2744 — #26 임플란트 나사 풀림·파절 사례",
+   "url": "https://www.k-medi.or.kr/web/lay1/program/S1T118C291/dispute/view.do?seq=2744"
+  }
+ ],
+ "steps": {
+  "in_window": {
+   "left": {
+    "name": "months_since",
+    "op": "var"
+   },
+   "op": "le",
+   "right": {
+    "op": "const",
+    "value": 12
+   }
+  },
+  "is_fixture": {
+   "left": {
+    "name": "dispute_type",
+    "op": "var"
+   },
+   "op": "eq",
+   "right": {
+    "op": "const",
+    "value": "fixture"
+   }
+  },
+  "is_prosthesis": {
+   "left": {
+    "name": "dispute_type",
+    "op": "var"
+   },
+   "op": "eq",
+   "right": {
+    "op": "const",
+    "value": "prosthesis"
+   }
+  },
+  "is_screw": {
+   "left": {
+    "name": "dispute_type",
+    "op": "var"
+   },
+   "op": "eq",
+   "right": {
+    "op": "const",
+    "value": "screw"
+   }
+  },
+  "repeat_twice": {
+   "left": {
+    "name": "repeat_count",
+    "op": "var"
+   },
+   "op": "ge",
+   "right": {
+    "op": "const",
+    "value": 2
+   }
+  },
+  "repeat_thrice": {
+   "left": {
+    "name": "repeat_count",
+    "op": "var"
+   },
+   "op": "ge",
+   "right": {
+    "op": "const",
+    "value": 3
+   }
+  },
+  "refund_amount": {
+   "cond": {
+    "op": "and",
+    "values": [
+     {
+      "name": "is_fixture",
+      "op": "var"
+     },
+     {
+      "name": "repeat_twice",
+      "op": "var"
+     }
+    ]
+   },
+   "else": {
+    "op": "const",
+    "value": 0
+   },
+   "op": "if",
+   "then": {
+    "name": "treatment_cost",
+    "op": "var"
+   }
+  },
+  "patient_extra": {
+   "op": "const",
+   "value": 0
+  }
+ },
+ "test_vectors": [
+  {
+   "expect": {
+    "headline": 2000000,
+    "values": {
+     "patient_extra": 0,
+     "refund_amount": 2000000
+    }
+   },
+   "inputs": {
+    "dispute_type": "fixture",
+    "months_since": 6,
+    "patient_fault": false,
+    "repeat_count": 2,
+    "treatment_cost": 2000000
+   },
+   "name": "V1 이식체 탈락 2회 · 치료비 200만 원",
+   "note": "기본값: 이식체 탈락 2회 반복이면 치료비 전액 환급"
+  },
+  {
+   "expect": {
+    "headline": 0,
+    "values": {
+     "patient_extra": 0,
+     "refund_amount": 0
+    }
+   },
+   "inputs": {
+    "dispute_type": "fixture",
+    "months_since": 6,
+    "patient_fault": false,
+    "repeat_count": 1,
+    "treatment_cost": 2000000
+   },
+   "name": "V2 이식체 탈락 1회",
+   "note": "1회면 재시술(병원 부담), 환급액 0원"
+  },
+  {
+   "expect": {
+    "headline": 0,
+    "values": {
+     "patient_extra": 0,
+     "refund_amount": 0
+    }
+   },
+   "inputs": {
+    "dispute_type": "screw",
+    "months_since": 6,
+    "patient_fault": false,
+    "repeat_count": 3,
+    "treatment_cost": 2000000
+   },
+   "name": "V3 나사 파손 3회",
+   "note": "3회면 타 기관 선택·당초 병원 부담, 환급액 0원"
+  },
+  {
+   "expect": {
+    "headline": 0,
+    "values": {
+     "patient_extra": 0,
+     "refund_amount": 0
+    }
+   },
+   "inputs": {
+    "dispute_type": "prosthesis",
+    "months_since": 12,
+    "patient_fault": false,
+    "treatment_cost": 3000000
+   },
+   "name": "V4 보철물 탈락 · 치료비 300만 원",
+   "note": "12개월은 1년 이내라 기준 적용, 보철물 탈락은 재장착(병원 부담)으로 환급액 0원"
+  },
+  {
+   "expect": {
+    "eligible": false,
+    "gate": "out_of_window"
+   },
+   "inputs": {
+    "dispute_type": "fixture",
+    "months_since": 13,
+    "patient_fault": false,
+    "repeat_count": 2,
+    "treatment_cost": 1500000
+   },
+   "name": "V5 이식체 탈락 2회 · 13개월 경과 (탈락)",
+   "note": "시술 후 1년이 지나 기준 미적용"
+  },
+  {
+   "expect": {
+    "eligible": false,
+    "gate": "patient_fault"
+   },
+   "inputs": {
+    "dispute_type": "screw",
+    "months_since": 6,
+    "patient_fault": true,
+    "repeat_count": 2,
+    "treatment_cost": 2000000
+   },
+   "name": "V6 나사 파손 2회 · 환자 측 사유 있음 (탈락)",
+   "note": "환자 측 사유가 있으면 병원 별도 비용 청구 가능"
+  },
+  {
+   "expect": {
+    "headline": 5000000,
+    "values": {
+     "patient_extra": 0,
+     "refund_amount": 5000000
+    }
+   },
+   "inputs": {
+    "dispute_type": "fixture",
+    "months_since": 3,
+    "patient_fault": false,
+    "repeat_count": 4,
+    "treatment_cost": 5000000
+   },
+   "name": "V7 이식체 탈락 4회 · 치료비 500만 원",
+   "note": "2회 이상 반복이면 치료비 전액 환급"
+  }
+ ],
+ "title": "임플란트 분쟁 — 2025 소비자분쟁해결기준 구제 계산기",
+ "version": 1
+}
