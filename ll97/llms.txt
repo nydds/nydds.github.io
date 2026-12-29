@@ -3,7 +3,7 @@
 > A free Local Law 97 penalty-exposure estimator for New York City buildings, built on public LL84 energy-disclosure data and the emissions factors in 1 RCNY 103-14, with the statutory civil penalty at $268 per tCO2e. Planning estimate only: not a filing service, not a registered design professional, not legal or engineering advice.
 
 - Official site: https://nydds.github.io/ll97/
-- Contact: jamesleenyc82@gmail.com
+- Contact: caremyshop.team@gmail.com
 - Area served: New York City, NY, United States (Queens in particular)
 - Languages: English (the organization records English, Korean and Chinese in its JSON-LD)
 

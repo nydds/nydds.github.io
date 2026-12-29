@@ -3,7 +3,7 @@
 > Technical WCAG 2.1 A/AA checks of public web pages: dated evidence, quoted snippets and before/after patches. Not legal advice and not an accessibility certification.
 
 - Official site: https://nydds.github.io/fixproof/
-- Contact: junnjeffnyc@gmail.com
+- Contact: caremyshop.team@gmail.com
 - Area served: Flushing, Queens and New York City, NY, United States
 - Languages: English
 
