@@ -6,7 +6,7 @@
 //    The per-language speech models (models/*.tfz.gz, ~33–38 MB each) are stored by the page in the
 //    Cache API ('tinyasr-models-v1') the first time they are downloaded.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'tinyasr-shell-' + VERSION;
 const SHELL_FILES = [
   './', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
@@ -15,7 +15,8 @@ const SHELL_FILES = [
 ];
 
 self.addEventListener('install', ev => {
-  ev.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  // cache:'reload' so the new shell never comes from GitHub Pages' 10-minute HTTP cache.
+  ev.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', ev => {
@@ -43,7 +44,7 @@ async function handle(req) {
     // Network first so updates show up; fall back to the cached app shell offline.
     try {
       const res = await Promise.race([
-        fetch(req),
+        fetch(req, { cache: 'no-cache' }),
         new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000)),
       ]);
       if (res && res.ok) shell.put('./index.html', res.clone()).catch(() => {});
