@@ -5,8 +5,11 @@
 // 2) Precaches the app shell (HTML, icons, WASM engine, VAD + punctuation models) for offline boot.
 //    The per-language speech models (models/*.tfz.gz, ~33–38 MB each) are stored by the page in the
 //    Cache API ('tinyasr-models-v1') the first time they are downloaded.
+// 3) v3: index.html now registers and calls reg.update() on every load (also when crossOriginIsolated),
+//    so returning users / the installed Android WebAPK leave the old v1/v2 shells; this activate step
+//    deletes every other 'tinyasr-shell-*' cache.
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = 'tinyasr-shell-' + VERSION;
 const SHELL_FILES = [
   './', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
