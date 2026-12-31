@@ -1,0 +1,16 @@
+TinyASR 한영 (nydds/tinyasr-app)
+================================
+
+This app bundles and redistributes unmodified components from the open-source project tinyasr:
+
+  Source : https://github.com/dkaraush/tinyasr
+  Author : dkaraush
+  License: Apache License, Version 2.0 (see LICENSE)
+
+Unmodified files from tinyasr (taken as-is from the upstream repository):
+  engine/tinyasr.wasm, engine/tinyasr-relaxed.wasm, engine/tinyasr-mt.wasm, engine/tinyasr-mt-relaxed.wasm   (web/*.wasm)
+  models/ko.tzf.gz, models/en-ru-uk.tzf.gz, models/silero_vad.onnx.gz, models/tinypar.tpar.gz               (models/*)
+  The recognition worker / thread helper scripts embedded in index.html                                     (web/index.html, script blocks)
+
+The UI, PWA manifest, service worker (sw.js, COOP/COEP header injection adapted from tinyasr's web/sw.js)
+and icons in this repository are offered under the same Apache-2.0 license.

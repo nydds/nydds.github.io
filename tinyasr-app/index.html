@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="description" content="TinyASR 한영 — 기기 안에서만 도는 한국어·영어 음성 인식 PWA. 녹음·오디오·영상 파일 전사, .txt·.srt 저장, 오프라인 지원.">
+<title>TinyASR 한영</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TinyASR">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light dark;
+  --bg: #f2f4f7; --card: #ffffff; --text: #14181f; --muted: #5d6675; --faint: #98a1af;
+  --line: #e2e6ec; --line2: #cfd5de;
+  --accent: #2563eb; --accent-strong: #1d4ed8; --accent-soft: #e3ecff;
+  --rec: #dc2626; --rec-soft: #fee2e2;
+  --ok: #0f8a5f; --ok-soft: #d9f5e8;
+  --warn: #b45309;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 18px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0e13; --card: #151a22; --text: #e9edf3; --muted: #98a3b3; --faint: #5f6a7a;
+    --line: #232a36; --line2: #2f3847;
+    --accent: #4f8cff; --accent-strong: #6ea0ff; --accent-soft: #172645;
+    --rec: #ef4444; --rec-soft: #3a1717;
+    --ok: #34d399; --ok-soft: #0f2d24;
+    --warn: #fbbf24;
+    --shadow: none;
+  }
+}
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+.top { display: flex; align-items: center; gap: 12px; padding: 2px 2px 0; }
+.logo { width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); display: grid; place-items: center; flex: none; }
+.logo svg { width: 26px; height: 26px; display: block; }
+h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+h1 em { font-style: normal; color: var(--accent); }
+.sub { margin: 1px 0 0; color: var(--muted); font-size: 12.5px; }
+.segwrap { display: flex; flex-direction: column; gap: 6px; }
+.seglabel { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .02em; padding-left: 2px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px; }
+.segbtn { height: 48px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; }
+.segbtn.active { background: var(--accent); color: #fff; box-shadow: var(--shadow); }
+.segbtn:disabled { opacity: .55; cursor: default; }
+.chip { font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+.segbtn.active .chip { background: rgba(255,255,255,.22); color: #fff; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+.modelbar { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.mrow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mlabel { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+.mstate { font-size: 12.5px; color: var(--muted); text-align: right; }
+.mstate.ok { color: var(--ok); font-weight: 600; }
+.mstate.busy { color: var(--accent); font-weight: 600; }
+.mstate.err { color: var(--warn); font-weight: 600; }
+progress { width: 100%; height: 10px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px; overflow: hidden; background: var(--line); display: block; }
+progress::-webkit-progress-bar { background: var(--line); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+.mfoot { font-size: 12px; color: var(--faint); }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.recbtn { width: 100%; height: 64px; border: 0; border-radius: 20px; background: var(--accent); color: #fff; font: inherit; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; box-shadow: 0 6px 16px rgba(37,99,235,.28); transition: transform .08s ease, background .15s ease; }
+.recbtn:active:not(:disabled) { transform: scale(.985); }
+.recbtn:disabled { opacity: .5; cursor: default; box-shadow: none; }
+.recbtn .dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; flex: none; }
+.recbtn.recording { background: var(--rec); box-shadow: 0 6px 16px rgba(220,38,38,.3); }
+.recbtn.recording .dot { border-radius: 3px; animation: blink 1s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .recbtn.recording .dot { animation: none; } }
+.filebtn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 16px; border: 1px solid var(--line2); background: var(--card); color: var(--text); font-size: 15.5px; font-weight: 700; cursor: pointer; }
+.filebtn input { display: none; }
+.filebtn.disabled { opacity: .5; pointer-events: none; }
+.status { min-height: 22px; font-size: 14px; color: var(--muted); padding: 0 2px; word-break: break-word; }
+.rhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.rhead h2 { margin: 0; font-size: 15px; font-weight: 800; }
+.meta { font-size: 12px; color: var(--muted); text-align: right; }
+.out { white-space: pre-wrap; word-break: break-word; font-size: 17px; line-height: 1.65; min-height: 150px; max-height: 42vh; overflow-y: auto; padding: 2px; }
+.empty { color: var(--faint); font-size: 14.5px; }
+.rbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.rbtns button { height: 48px; border-radius: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.rbtns button:active:not(:disabled) { background: var(--accent-soft); }
+.rbtns button:disabled { opacity: .4; cursor: default; }
+.foot { font-size: 12px; color: var(--faint); text-align: center; line-height: 1.6; }
+.foot a { color: var(--muted); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 10; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect x="208" y="120" width="96" height="176" rx="48" fill="#fff"/><path d="M168 252a88 88 0 0 0 176 0" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"/><line x1="256" y1="340" x2="256" y2="392" stroke="#fff" stroke-width="26" stroke-linecap="round"/><line x1="208" y1="396" x2="304" y2="396" stroke="#fff" stroke-width="26" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h1>TinyASR <em>한영</em></h1>
+      <p class="sub">기기 안에서만 도는 음성 인식 · 서버 전송 0</p>
+    </div>
+  </header>
+
+  <section class="segwrap">
+    <div class="seglabel" id="seglabel">인식 언어</div>
+    <div class="seg" role="group" aria-labelledby="seglabel">
+      <button type="button" class="segbtn" data-lang="ko" aria-pressed="true">한국어 <span class="chip" id="chip-ko" hidden>저장됨</span></button>
+      <button type="button" class="segbtn" data-lang="en" aria-pressed="false">English <span class="chip" id="chip-en" hidden>저장됨</span></button>
+    </div>
+  </section>
+
+  <section class="card modelbar" aria-live="polite">
+    <div class="mrow">
+      <span class="mlabel" id="modelLabel">한국어 모델</span>
+      <span class="mstate" id="modelState">확인 중…</span>
+    </div>
+    <progress id="modelProg" max="1" value="0" hidden></progress>
+    <div class="mfoot" id="engineState">엔진 준비 중…</div>
+  </section>
+
+  <section class="actions">
+    <button type="button" id="rec" class="recbtn" disabled aria-pressed="false">
+      <span class="dot" aria-hidden="true"></span><span id="recLabel">녹음 시작</span>
+    </button>
+    <label class="filebtn disabled" id="filebtn">오디오/영상 파일 선택
+      <input type="file" id="file" accept="audio/*,video/*" disabled>
+    </label>
+    <div id="status" class="status" role="status">엔진 준비 중…</div>
+  </section>
+
+  <section class="card result">
+    <div class="rhead">
+      <h2>전사 결과</h2>
+      <span class="meta" id="meta"></span>
+    </div>
+    <div id="out" class="out"><span class="empty">녹음 버튼을 누르거나 오디오·영상 파일을 고르면 여기에 글이 나와요.</span></div>
+    <div class="rbtns">
+      <button type="button" id="copy" disabled>전체 복사</button>
+      <button type="button" id="savetxt" disabled>.txt 저장</button>
+      <button type="button" id="savesrt" disabled>.srt 저장</button>
+      <button type="button" id="clear" disabled>지우기</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    음성 인식 <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">tinyasr</a> © dkaraush · Apache-2.0 · <a href="./LICENSE" target="_blank" rel="noopener">라이선스</a><br>
+    오디오는 이 기기를 떠나지 않아요 · $0 · GitHub Pages
+  </footer>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script id="threads-src" type="text/plain">
+// Each engine has its own memory and helpers: live recognition and language ID can run concurrently.
+let MEM, H = 0, ctl, runTask;
+const mem = () => new Uint8Array(MEM.buffer);
+function str(p) { if (!p) return null; const m = mem(); let e = p; while (m[e]) e++; return new TextDecoder().decode(m.slice(p, e)); }
+const SPIN = 2000;  // checks before sleeping (the next step usually comes within microseconds)
+function parallel_for(n, task, ctx) {
+  ctl[1] = n; ctl[4] = task; ctl[5] = ctx; Atomics.store(ctl, 2, 0); Atomics.store(ctl, 3, 0);
+  Atomics.add(ctl, 0, 1); Atomics.notify(ctl, 0);
+  for (;;) { const i = Atomics.add(ctl, 2, 1); if (i >= n) break; runTask(task, ctx, i); }
+  // every helper reports once per step (all of them started before the first): ctx is not used after this returns
+  for (let k = 0, done; (done = Atomics.load(ctl, 3)) < H; k++) if (k > SPIN) Atomics.wait(ctl, 3, done, 1);
+}
+async function instantiate(m, name) {
+  const now = () => performance.now() / 1000;
+  if (m.mt && m.threads > 1 && self.crossOriginIsolated && typeof SharedArrayBuffer === "function") {
+    const helpers = [];
+    let src, timeout;
+    try {
+      MEM = new WebAssembly.Memory({ initial: 1024, maximum: 16384, shared: true });
+      ctl = new Int32Array(new SharedArrayBuffer(64));  // step, n, next task, helpers done, task, ctx
+      const mod = new WebAssembly.Module(m.mt);
+      const ex = new WebAssembly.Instance(mod, { env: { memory: MEM, now, parallel_for } }).exports;
+      runTask = ex[name + "_web_task"];
+      if (!runTask) throw new Error("not a threaded build");
+      const STACK = 1 << 20, alloc = ex[name + "_alloc"];
+      src = URL.createObjectURL(new Blob([m.helper], { type: "text/javascript" }));
+      await new Promise((resolve, reject) => {
+        let up = 0;
+        timeout = setTimeout(() => reject(new Error("helper startup timed out")), 10000);
+        for (let k = 1; k < m.threads; k++) {
+          const w = new Worker(src);
+          helpers.push(w);
+          w.onerror = w.onmessageerror = e => { e.preventDefault(); reject(e); };
+          w.onmessage = () => { if (++up === m.threads - 1) resolve(); };
+          w.postMessage({ mod, name, memory: MEM, ctl, top: alloc(STACK) + STACK, tls: alloc(ex.__tls_size.value), spin: SPIN });
+        }
+      });
+      H = helpers.length;
+      for (const w of helpers) w.onerror = w.onmessageerror = w.onmessage = null;
+      return ex;
+    } catch (err) {
+      helpers.forEach(w => w.terminate());
+      runTask = null;
+      console.warn(name + ": using one thread", err);
+    } finally {
+      clearTimeout(timeout);
+      if (src) URL.revokeObjectURL(src);
+    }
+  }
+  const ex = new WebAssembly.Instance(new WebAssembly.Module(m.wasm), { env: { now } }).exports;
+  MEM = ex.memory;
+  return ex;
+}
+</script>
+
+<script id="worker-src" type="text/plain">
+// Recognition worker: tinyasr (WebAssembly), one Models per downloaded model, one Session per recording. All the
+// session logic (streaming pass, re-decodes, Silero VAD, end of turn) is in the library; this only moves bytes and JSON.
+let x = null;
+const models = {};  // file -> tinyasr_models pointer
+const BEAM = 1;  // beam width of the full-context pass (0: the library's default, 4; 1: greedy): greedy, beam 4 is ~20% slower in wasm
+let S = 0, M = 0;
+function put(b) { const p = x.tinyasr_alloc(b.length); mem().set(b, p); return [p, b.length]; }
+function cstr(s) { return put(new TextEncoder().encode(s + "\0")); }
+function free([p, n]) { x.tinyasr_dealloc(p, n); }
+function withPcm(a, f) {
+  const p = x.tinyasr_alloc(a.length * 4);
+  new Float32Array(MEM.buffer, p, a.length).set(a);
+  try { return f(p); } finally { x.tinyasr_dealloc(p, a.length * 4); }
+}
+let vad = null, para = null;
+
+function load(file, buf) {
+  if (models[file]) return;
+  const a = put(new Uint8Array(buf)), v = put(vad), err = x.tinyasr_alloc(256);
+  const m = x.tinyasr_load(a[0], a[1], v[0], v[1], err, 256);
+  free(a); free(v);
+  const e = str(err); x.tinyasr_dealloc(err, 256);
+  if (!m) throw new Error(e || "could not load " + file);
+  if (para) {
+    const pb = put(para), pe = x.tinyasr_alloc(256);
+    x.tinyasr_set_para(m, pb[0], pb[1], pe, 256);
+    free(pb); x.tinyasr_dealloc(pe, 256);
+  }
+  if (H) x.tinyasr_set_parallel_for(m, x.tinyasr_web_parallel_for(), 0, H + 1);
+  models[file] = m;
+}
+// A session / file takes exactly one language (tinylid picks it, below); without one, or with several, the library
+// returns NULL and says why
+function create(make, lang) {
+  const l = cstr(lang || ""), err = x.tinyasr_alloc(512);
+  mem()[err] = 0;
+  const p = make(l[0], err, 512), e = str(err);
+  free(l); x.tinyasr_dealloc(err, 512);
+  if (!p) throw new Error(e || "could not start recognition");
+  return p;
+}
+const newSession = lang => create((l, err, n) => x.tinyasr_session_new(M, l, x.tinyasr_clock(), BEAM, 0, err, n), lang);
+function stop() {
+  if (!S) return;
+  postMessage({ type: "events", ev: JSON.parse(str(x.tinyasr_session_finish(S))) });
+  x.tinyasr_session_free(S); S = 0;
+}
+
+onmessage = async ev => {
+  const m = ev.data;
+  try {
+    if (m.type === "init") {
+      vad = new Uint8Array(m.vad);
+      para = m.para ? new Uint8Array(m.para) : null;
+      x = await instantiate(m, "tinyasr");
+      postMessage({ type: "ready", threads: H + 1 });
+    } else if (m.type === "model") {
+      const t = performance.now();
+      load(m.file, m.buf);
+      postMessage({ type: "loaded", file: m.file, ms: performance.now() - t });
+    } else if (m.type === "start") {
+      stop();
+      M = models[m.file];
+      S = newSession(m.lang);
+    } else if (m.type === "replay") {
+      // auto-detect switched the language: the old session is dropped (no events), a new one hears the recording so far
+      if (S) { x.tinyasr_session_free(S); S = 0; }
+      M = models[m.file];
+      S = newSession(m.lang);
+      const ev = [];
+      for (const c of m.chunks) ev.push(...JSON.parse(str(withPcm(c, p => x.tinyasr_session_push(S, p, c.length)))));
+      postMessage({ type: "events", reset: true, ev });
+      if (m.finish) stop();
+    } else if (m.type === "audio") {
+      if (S) postMessage({ type: "events", ev: JSON.parse(str(withPcm(m.x, p => x.tinyasr_session_push(S, p, m.x.length)))) });
+    } else if (m.type === "stop") {
+      stop(); postMessage({ type: "stopped" });
+    } else if (m.type === "file") {
+      stop();
+      const t = performance.now();
+      const totalSec = m.x.length / 16000;
+      const f = create((l, err, n) => x.tinyasr_file_new(models[m.file], l, BEAM, err, n), m.lang);
+      const drain = () => {
+        for (let r; (r = x.tinyasr_file_next(f));) {
+          postMessage({ type: "events", ev: [{ type: "commit", words: JSON.parse(str(r)) }] });
+          postMessage({ type: "progress", done: totalSec > 0 ? Math.min(1, x.tinyasr_file_position(f) / totalSec) : 1, lang: str(x.tinyasr_file_lang(f)) });
+        }
+      };
+      for (let off = 0; off < m.x.length; off += 80000) {
+        const ch = m.x.subarray(off, Math.min(off + 80000, m.x.length));
+        withPcm(ch, p => x.tinyasr_file_push(f, p, ch.length));
+        drain();
+      }
+      x.tinyasr_file_finish(f);
+      drain();
+      const lang = str(x.tinyasr_file_lang(f));
+      x.tinyasr_file_free(f);
+      postMessage({ type: "filedone", rtf: (performance.now() - t) / 1000 / totalSec, lang });
+    }
+  } catch (err) { postMessage({ type: "error", text: String(err && err.stack || err) }); }
+};
+</script>
+
+<script id="helper-src" type="text/plain">
+// A helper thread of either engine: the same module on the shared memory, its own stack and thread-local
+// storage; runs its share of every parallel step (see parallel_for there)
+onmessage = ev => {
+  const w = ev.data;
+  const e = new WebAssembly.Instance(w.mod, { env: { memory: w.memory, now: () => performance.now() / 1000, parallel_for: () => { throw new Error("nested parallel step"); } } }).exports;
+  e.__stack_pointer.value = w.top; e.__wasm_init_tls(w.tls);
+  postMessage("up");
+  const ctl = w.ctl, runTask = e[w.name + "_web_task"]; let seen = 0;
+  for (;;) {
+    for (let k = 0; Atomics.load(ctl, 0) === seen; k++) if (k > w.spin) Atomics.wait(ctl, 0, seen);
+    seen = Atomics.load(ctl, 0);
+    const n = ctl[1], task = ctl[4], ctx = ctl[5];
+    for (;;) { const i = Atomics.add(ctl, 2, 1); if (i >= n) break; runTask(task, ctx, i); }
+    Atomics.add(ctl, 3, 1); Atomics.notify(ctl, 3);
+  }
+};
+</script>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+
+const LANGS = {
+  ko: { label: '한국어', model: 'ko.tzf', file: 'ko.tzf.gz', code: 'ko', mb: 37.8 },
+  en: { label: 'English', model: 'en-ru-uk.tzf', file: 'en-ru-uk.tzf.gz', code: 'en', mb: 33.4 },
+};
+const MODEL_CACHE = 'tinyasr-models-v1';
+
+// Small diagnostics hook (used by automated live checks; harmless otherwise).
+const diag = { errors: [] };
+window.__tinyasr = diag;
+window.addEventListener('error', e => diag.errors.push(String((e && (e.message || e.error)) || e)));
+window.addEventListener('unhandledrejection', e => diag.errors.push('rejection: ' + String(e.reason)));
+
+let curLang = 'ko';
+try { const s = localStorage.getItem('tinyasr-app.lang'); if (s && LANGS[s]) curLang = s; } catch {}
+
+let worker = null, ready = false, threadsN = 1;
+let recording = null;      // active mic token
+let busy = false;          // file decode / transcribe in progress
+let starting = false;      // preparing model + mic
+let finalizing = false;    // waiting for finish events after stop
+let segments = [[]];       // paragraphs of committed words
+let activePara = segments[0];
+let partial = null;        // { open, tail } live words
+let pendingMeta = '';
+let fileSec = 0;
+let engineCached = false;
+
+const loadedModels = {};   // lang -> true (loaded in worker)
+const loadWaiters = {};    // model file -> resolve
+const cachedModel = { ko: false, en: false };
+const modelUi = { ko: { state: 'checking', frac: 0, got: 0, total: 0 }, en: { state: 'checking', frac: 0, got: 0, total: 0 } };
+
+// ---------- small UI helpers ----------
+function setStatus(t) { $('status').textContent = t; }
+function toast(t) {
+  const el = $('toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { el.hidden = true; }, 1600);
+}
+function fmtDur(sec) {
+  sec = Math.max(0, sec);
+  const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+  return m ? `${m}분 ${s}초` : `${s}초`;
+}
+function stripCount(t) { return t.replace(/\s/g, '').length; }
+
+// ---------- model bar ----------
+function renderModelBar() {
+  const L = LANGS[curLang], u = modelUi[curLang];
+  $('modelLabel').textContent = L.label + ' 모델';
+  const prog = $('modelProg'), st = $('modelState');
+  if (loadedModels[curLang]) {
+    st.textContent = '캐시 완료 ✓ · 오프라인 사용 가능';
+    st.className = 'mstate ok'; prog.hidden = true;
+  } else if (u.state === 'downloading') {
+    st.textContent = `다운로드 중 ${Math.floor(u.frac * 100)}% (${(u.got / 1e6).toFixed(1)} / ${(u.total / 1e6).toFixed(1)} MB)`;
+    st.className = 'mstate busy'; prog.hidden = false; prog.value = u.frac; prog.max = 1;
+  } else if (u.state === 'loading') {
+    st.textContent = '기기에 올리는 중…';
+    st.className = 'mstate busy'; prog.hidden = false; prog.value = 1; prog.max = 1;
+  } else if (u.state === 'error') {
+    st.textContent = '다운로드 실패 · 다시 눌러 재시도';
+    st.className = 'mstate err'; prog.hidden = true;
+  } else if (cachedModel[curLang]) {
+    st.textContent = `저장됨 (${L.mb} MB) · 오프라인 사용 가능`;
+    st.className = 'mstate ok'; prog.hidden = true;
+  } else {
+    st.textContent = `미다운로드 · 첫 사용 때 1회 받음 (${L.mb} MB)`;
+    st.className = 'mstate'; prog.hidden = true;
+  }
+  for (const k of ['ko', 'en']) {
+    const chip = $('chip-' + k);
+    if (chip) chip.hidden = !(cachedModel[k] || loadedModels[k]);
+  }
+  $('engineState').textContent = ready
+    ? `엔진 준비 ✓ · ${threadsN}스레드${engineCached ? ' · 오프라인 캐시됨' : ''}`
+    : '엔진 준비 중…';
+}
+
+async function checkCaches() {
+  try {
+    if (typeof caches === 'undefined') return;
+    for (const k of ['ko', 'en']) cachedModel[k] = !!(await caches.match('./models/' + LANGS[k].file));
+    engineCached = !!(await caches.match('./engine/tinyasr.wasm')) && !!(await caches.match('./engine/tinyasr-relaxed.wasm')) && !!(await caches.match('./models/silero_vad.onnx.gz'));
+  } catch (e) { diag.errors.push('cache check: ' + e); }
+  renderModelBar();
+}
+
+async function gunzip(buf) {
+  const b = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+  if (b[0] !== 0x1f || b[1] !== 0x8b) return buf;
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+
+function ensureModel(lang) {
+  if (loadedModels[lang]) return Promise.resolve();
+  const L = LANGS[lang], u = modelUi[lang];
+  if (u.promise) return u.promise;
+  u.promise = (async () => {
+    try {
+      const url = './models/' + L.file;
+      let bytes = null, cache = null;
+      try { if (typeof caches !== 'undefined') cache = await caches.open(MODEL_CACHE); } catch {}
+      const hit = cache ? await cache.match(url) : null;
+      if (hit) {
+        bytes = await hit.arrayBuffer();
+        cachedModel[lang] = true;
+        u.frac = 1; u.state = 'loading'; renderModelBar();
+        setStatus('저장된 모델을 여는 중…');
+      } else {
+        u.state = 'downloading'; u.frac = 0; u.got = 0; u.total = L.mb * 1e6; renderModelBar();
+        setStatus('모델을 처음 받는 중… (1회만 받으면 돼요)');
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const total = +res.headers.get('content-length') || Math.round(L.mb * 1e6);
+        u.total = total;
+        if (res.body && res.body.getReader) {
+          const rd = res.body.getReader(); const parts = []; let got = 0;
+          for (;;) {
+            const { done, value } = await rd.read();
+            if (done) break;
+            parts.push(value); got += value.length;
+            u.got = got; u.frac = Math.min(1, got / total); renderModelBar();
+          }
+          bytes = await new Blob(parts).arrayBuffer();
+        } else {
+          bytes = await res.arrayBuffer();
+        }
+        if (cache) {
+          try {
+            await cache.put(url, new Response(bytes, { headers: { 'Content-Type': 'application/gzip' } }));
+            cachedModel[lang] = true;
+          } catch (e) { diag.errors.push('cache put: ' + e); }
+        }
+        u.state = 'loading'; u.frac = 1; renderModelBar();
+      }
+      const buf = await gunzip(bytes);
+      const p = new Promise(res => { loadWaiters[L.model] = res; });
+      worker.postMessage({ type: 'model', file: L.model, buf }, [buf]);
+      await p;
+      loadedModels[lang] = true;
+      u.state = 'ready';
+      renderModelBar();
+    } catch (e) {
+      u.state = 'error'; u.promise = null;
+      renderModelBar();
+      throw e;
+    }
+  })();
+  return u.promise;
+}
+
+// ---------- transcript text ----------
+function paraText(ws) {
+  let s = '', prev = false;
+  for (const w of ws) {
+    const t = w.text;
+    if (t === '\n' || t === '\n\n') {
+      if (t === '\n\n' && s && !s.endsWith('\n')) s += '\n\n'; else s += '\n';
+      prev = false; continue;
+    }
+    if (prev && !w.join) s += ' ';
+    s += t; prev = true;
+  }
+  return s;
+}
+function allText() {
+  return segments.map(paraText).map(t => t.replace(/\n+$/, '')).filter(t => t.trim()).join('\n\n');
+}
+function renderResult() {
+  const committed = allText();
+  let live = '';
+  if (partial) live = paraText([...partial.open, ...partial.tail]);
+  const out = $('out');
+  const shown = committed + (live ? (committed ? ' ' : '') + live : '');
+  if (!shown.trim()) {
+    out.innerHTML = '<span class="empty">녹음 버튼을 누르거나 오디오·영상 파일을 고르면 여기에 글이 나와요.</span>';
+  } else {
+    out.textContent = shown;
+    out.scrollTop = out.scrollHeight;
+  }
+  const has = committed.trim().length > 0;
+  $('copy').disabled = !has; $('savetxt').disabled = !has; $('savesrt').disabled = !has;
+  $('clear').disabled = !shown.trim();
+}
+function clearText() {
+  segments = [[]]; activePara = segments[0]; partial = null;
+  pendingMeta = ''; $('meta').textContent = '';
+  renderResult();
+}
+function newPara() {
+  if (segments[segments.length - 1].length) segments.push([]);
+  activePara = segments[segments.length - 1];
+  partial = null;
+}
+
+// ---------- exports: copy / txt / srt ----------
+function download(name, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function stamp() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+}
+$('copy').onclick = async () => {
+  const t = allText(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); toast('전체 복사됨'); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    ta.remove(); toast(ok ? '전체 복사됨' : '복사 실패 · 길게 눌러 선택해 주세요');
+  }
+};
+$('savetxt').onclick = () => {
+  const t = allText(); if (!t) return;
+  download(`tinyasr-${stamp()}.txt`, t + '\n', 'text/plain;charset=utf-8');
+  toast('.txt 저장됨');
+};
+
+const SENT_END = /[.!?。？！…]$/;
+function srtTime(t) {
+  const ms = Math.max(0, Math.round(t * 1000));
+  const p = (n, w) => String(n).padStart(w, '0');
+  return `${p(Math.floor(ms / 3600000), 2)}:${p(Math.floor(ms / 60000) % 60, 2)}:${p(Math.floor(ms / 1000) % 60, 2)},${p(ms % 1000, 3)}`;
+}
+function wrapCue(text) {
+  if (text.length <= 42) return text;
+  const words = text.split(' '), lines = []; let line = '';
+  for (const w of words) {
+    if (line && (line + ' ' + w).length > 42) { lines.push(line); line = w; }
+    else line = line ? line + ' ' + w : w;
+  }
+  if (line) lines.push(line);
+  return lines.join('\n');
+}
+function buildSrt() {
+  const cues = [];
+  for (const para of segments) {
+    let cur = null;
+    const flush = () => { if (cur && cur.text.trim()) cues.push(cur); cur = null; };
+    for (const w of para) {
+      if (w.text === '\n' || w.text === '\n\n') { flush(); continue; }
+      const st = typeof w.start === 'number' ? w.start : 0;
+      const en = typeof w.end === 'number' ? Math.max(w.end, st) : st;
+      if (cur) {
+        const gap = st - cur.end;
+        const dur = en - cur.start;
+        const would = cur.text.length + (w.join ? 0 : 1) + w.text.length;
+        if (gap > 1.0 || dur > 6.5 || would > 84 || (SENT_END.test(cur.last) && cur.text.length >= 10)) flush();
+      }
+      if (!cur) cur = { start: st, end: en, text: w.text, last: w.text };
+      else { cur.text += (w.join ? '' : ' ') + w.text; cur.end = Math.max(cur.end, en); cur.last = w.text; }
+      if (cur && cur.text.length >= 84) flush();
+    }
+    flush();
+  }
+  if (!cues.length) return '';
+  let prevEnd = 0;
+  return cues.map((c, i) => {
+    let s = Math.max(0, c.start), e = Math.max(c.end, s + 0.4);
+    if (s < prevEnd) s = prevEnd;
+    if (e <= s) e = s + 0.4;
+    prevEnd = e;
+    return `${i + 1}\n${srtTime(s)} --> ${srtTime(e)}\n${wrapCue(c.text)}\n`;
+  }).join('\n');
+}
+$('savesrt').onclick = () => {
+  const srt = buildSrt();
+  if (!srt) { toast('자막을 만들 타임스탬프가 없어요'); return; }
+  download(`tinyasr-${stamp()}.srt`, srt, 'application/x-subrip;charset=utf-8');
+  toast('.srt 저장됨');
+};
+$('clear').onclick = clearText;
+
+// ---------- engine ----------
+const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.arrayBuffer(); });
+const pick = name => get(name + '-relaxed.wasm').catch(() => null).then(b => b && WebAssembly.validate(b) ? b : get(name + '.wasm'));
+
+const threads = self.crossOriginIsolated && typeof SharedArrayBuffer === 'function'
+  ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+
+function engineWorker(id) {
+  const src = URL.createObjectURL(new Blob([$('threads-src').textContent, $(id).textContent], { type: 'text/javascript' }));
+  const w = new Worker(src);
+  const release = () => URL.revokeObjectURL(src);
+  w.addEventListener('message', release, { once: true });
+  w.addEventListener('error', release, { once: true });
+  return w;
+}
+
+async function boot() {
+  try {
+    const [wasm, vad, para, mt] = await Promise.all([
+      pick('./engine/tinyasr'),
+      fetch('./models/silero_vad.onnx.gz').then(r => { if (!r.ok) throw new Error('vad ' + r.status); return r.arrayBuffer(); }).then(gunzip),
+      fetch('./models/tinypar.tpar.gz').then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? gunzip(b) : null).catch(() => null),
+      threads > 1 ? pick('./engine/tinyasr-mt').catch(() => null) : null,
+    ]);
+    worker = engineWorker('worker-src');
+    worker.onmessage = onWorker;
+    worker.postMessage(
+      { type: 'init', wasm, vad, para, mt, threads, helper: $('helper-src').textContent },
+      [wasm, vad].concat(para ? [para] : []).concat(mt ? [mt] : [])
+    );
+  } catch (e) {
+    diag.errors.push('boot: ' + (e && e.message || e));
+    setStatus('엔진을 불러오지 못했어요: ' + (e && e.message || e));
+  }
+}
+
+function onWorker(ev) {
+  const m = ev.data;
+  if (m.type === 'ready') {
+    ready = true; threadsN = m.threads || 1;
+    setStatus('준비됐어요 · 녹음 버튼을 누르면 바로 시작해요');
+    syncButtons(); renderModelBar();
+  } else if (m.type === 'loaded') {
+    if (loadWaiters[m.file]) { loadWaiters[m.file](); delete loadWaiters[m.file]; }
+  } else if (m.type === 'error') {
+    diag.errors.push('worker: ' + m.text);
+    busy = false; starting = false; finalizing = false;
+    syncButtons();
+    setStatus('오류: ' + (m.text || '알 수 없음'));
+  } else if (m.type === 'events') {
+    for (const e of m.ev) {
+      if (e.type === 'commit') { activePara.push(...e.words); partial = null; renderResult(); }
+      else if (e.type === 'replace') { activePara.splice(0, activePara.length, ...e.words); partial = null; renderResult(); }
+      else if (e.type === 'partial') { partial = { open: e.open, tail: e.tail }; renderResult(); }
+    }
+  } else if (m.type === 'progress') {
+    setStatus(`변환 중… ${Math.round(100 * m.done)}%`);
+  } else if (m.type === 'filedone') {
+    busy = false; syncButtons();
+    $('meta').textContent = `${LANGS[curLang].label} · ${fmtDur(fileSec)} · ${(1 / (m.rtf || 1)).toFixed(1)}× 실시간`;
+    setStatus(allText().trim() ? `변환 완료 ✓ · ${stripCount(allText())}자` : '들을 수 있는 말이 없었어요');
+    renderResult();
+  } else if (m.type === 'stopped') {
+    finalizing = false; syncButtons();
+    if (pendingMeta) { $('meta').textContent = pendingMeta; pendingMeta = ''; }
+    const t = allText();
+    setStatus(t.trim() ? `전사 완료 ✓ · ${stripCount(t)}자` : '들을 수 있는 말이 없었어요. 다시 시도해 보세요.');
+  }
+}
+
+// ---------- buttons ----------
+function syncButtons() {
+  const lockOthers = busy || starting || finalizing || !!recording;
+  $('rec').disabled = !ready || busy || starting || finalizing;
+  $('file').disabled = !ready || lockOthers;
+  document.querySelectorAll('.segbtn').forEach(b => { b.disabled = lockOthers; });
+  $('filebtn').classList.toggle('disabled', !ready || lockOthers);
+}
+function setRecordingUI(on) {
+  $('rec').classList.toggle('recording', on);
+  $('recLabel').textContent = on ? '녹음 정지' : '녹음 시작';
+  $('rec').setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function setLang(lang) {
+  if (!LANGS[lang] || recording || busy || starting || finalizing) return;
+  curLang = lang;
+  try { localStorage.setItem('tinyasr-app.lang', lang); } catch {}
+  document.querySelectorAll('.segbtn').forEach(b => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderModelBar();
+}
+document.querySelectorAll('.segbtn').forEach(b => { b.addEventListener('click', () => setLang(b.dataset.lang)); });
+
+// ---------- microphone ----------
+async function openMic(raw, onChunk) {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: raw ? { echoCancellation: false, noiseSuppression: false, autoGainControl: false } : true
+  });
+  try {
+    const ctx = new AudioContext();
+    const proc = `class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.t=0;this.p=0;this.q=0;this.o=[]}
+process(i){const c=i[0][0];if(!c)return true;const r=this.r,n=c.length,x=new Float32Array(n);
+for(let j=0;j<n;j++){const a=j>0?c[j-1]:this.p,b=c[j],d=j+1<n?c[j+1]:c[j];x[j]=r>=2?(a+b+d)/3:b}
+let t=this.t;while(t<n-1){const k=Math.floor(t),f=t-k,a=k<0?this.q:x[k];this.o.push(a+(x[k+1]-a)*f);t+=r}
+this.t=t-n;this.p=c[n-1];this.q=x[n-1];
+if(this.o.length>=640){const o=Float32Array.from(this.o);this.o=[];this.port.postMessage(o,[o.buffer])}return true}}
+registerProcessor("p",P)`;
+    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([proc], { type: 'text/javascript' })));
+    const src = ctx.createMediaStreamSource(stream), node = new AudioWorkletNode(ctx, 'p');
+    node.port.onmessage = ev => onChunk(ev.data);
+    src.connect(node);
+    if (ctx.state === 'suspended') await ctx.resume();
+    return { stream, ctx };
+  } catch (e) {
+    try { stream.getTracks().forEach(t => t.stop()); } catch {}
+    throw e;
+  }
+}
+function closeMic(m) {
+  try { m.stream.getTracks().forEach(t => t.stop()); } catch {}
+  try { m.ctx.close(); } catch {}
+}
+
+async function startRec() {
+  if (!ready || recording || busy || starting || finalizing) return;
+  const lang = curLang, L = LANGS[lang];
+  starting = true; syncButtons();
+  try { await ensureModel(lang); }
+  catch (e) {
+    starting = false; syncButtons();
+    setStatus('모델을 받지 못했어요: ' + (e && e.message || e));
+    return;
+  }
+  starting = false;
+  if (!ready || recording || busy) { syncButtons(); return; }
+  newPara(); renderResult();
+  const token = { alive: true, mic: null, raw: true, peak: 0, heard: 0, lang, t0: performance.now(), timer: 0 };
+  recording = token;
+  worker.postMessage({ type: 'start', file: L.model, lang: L.code });
+  const onChunk = x => {
+    if (!token.alive) return;
+    token.heard += x.length;
+    for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > token.peak) token.peak = v; }
+    if (token.raw && token.heard >= 32000 && token.peak < 0.001) {
+      // Some setups only deliver sound with the browser's own processing: reopen that way and keep recording.
+      token.raw = false; token.peak = 0; token.heard = 0;
+      if (token.mic) closeMic(token.mic);
+      openMic(false, onChunk)
+        .then(m2 => { if (token.alive) token.mic = m2; else closeMic(m2); })
+        .catch(err => setStatus('마이크: ' + (err && err.message || err)));
+    }
+    worker.postMessage({ type: 'audio', x }, [x.buffer]);
+  };
+  try {
+    const m = await openMic(true, onChunk);
+    if (!token.alive) { closeMic(m); return; }
+    token.mic = m;
+  } catch (err) {
+    token.alive = false; recording = null;
+    worker.postMessage({ type: 'stop' });
+    syncButtons();
+    setStatus('마이크를 열지 못했어요: ' + (err && err.message || err));
+    return;
+  }
+  setRecordingUI(true);
+  token.timer = setInterval(() => {
+    if (!token.alive) return;
+    const s = (performance.now() - token.t0) / 1000;
+    setStatus(`듣는 중… ${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`);
+  }, 250);
+  syncButtons();
+}
+
+function stopRec() {
+  const token = recording; if (!token) return;
+  recording = null; token.alive = false;
+  if (token.timer) clearInterval(token.timer);
+  if (token.mic) closeMic(token.mic);
+  finalizing = true;
+  pendingMeta = `${LANGS[token.lang].label} · ${fmtDur((performance.now() - token.t0) / 1000)}`;
+  worker.postMessage({ type: 'stop' });
+  setRecordingUI(false);
+  setStatus('마무리 중…');
+  syncButtons();
+}
+$('rec').onclick = () => { if (recording) stopRec(); else startRec(); };
+
+// ---------- file ----------
+async function transcribeFile(f) {
+  if (!ready || busy || recording || starting || finalizing) return;
+  busy = true; syncButtons();
+  clearText();
+  const lang = curLang, L = LANGS[lang];
+  try {
+    setStatus(`파일 읽는 중… ${f.name}`);
+    const tmp = new AudioContext();
+    let dec;
+    try { dec = await tmp.decodeAudioData(await f.arrayBuffer()); }
+    finally { try { tmp.close(); } catch {} }
+    const n = Math.max(1, Math.ceil(dec.duration * 16000));
+    const off = new OfflineAudioContext(1, n, 16000);
+    const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
+    const x = (await off.startRendering()).getChannelData(0).slice();
+    fileSec = x.length / 16000;
+    setStatus('모델 준비 중…');
+    await ensureModel(lang);
+    if (!ready) throw new Error('엔진이 준비되지 않았어요');
+    setStatus('변환 중…');
+    worker.postMessage({ type: 'file', file: L.model, x, lang: L.code }, [x.buffer]);
+  } catch (e) {
+    busy = false; syncButtons();
+    diag.errors.push('file: ' + (e && e.message || e));
+    setStatus('파일 처리 실패: ' + (e && e.message || e));
+  }
+}
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0];
+  if (f) transcribeFile(f);
+  $('file').value = '';
+});
+document.addEventListener('dragover', ev => ev.preventDefault());
+document.addEventListener('drop', ev => {
+  ev.preventDefault();
+  const f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+  if (f) transcribeFile(f);
+});
+
+// ---------- diagnostics ----------
+diag.snapshot = () => ({
+  ready, threadsN, crossOriginIsolated: self.crossOriginIsolated, curLang,
+  recording: !!recording, busy, starting, finalizing, engineCached,
+  cached: { ...cachedModel }, loaded: { ...loadedModels },
+  model: Object.fromEntries(Object.entries(modelUi).map(([k, u]) => [k, { state: u.state, frac: u.frac }])),
+  text: allText(),
+  partial: partial ? paraText([...partial.open, ...partial.tail]) : '',
+  status: $('status').textContent, errors: diag.errors.slice(),
+});
+diag.srt = buildSrt;
+
+// ---------- service worker: COOP/COEP for threads + offline cache ----------
+if (!self.crossOriginIsolated && window.isSecureContext && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+    let tried = false;
+    try { tried = sessionStorage.getItem('tinyasr-app.coi') === '1'; sessionStorage.setItem('tinyasr-app.coi', '1'); } catch {}
+    if (!tried) location.reload();
+  }).catch(err => { diag.errors.push('sw: ' + err); console.warn('sw.js:', err); });
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(checkCaches).catch(() => {});
+navigator.serviceWorker && navigator.serviceWorker.addEventListener && navigator.serviceWorker.addEventListener('controllerchange', checkCaches);
+
+// ---------- init ----------
+(function init() {
+  document.querySelectorAll('.segbtn').forEach(b => {
+    const on = b.dataset.lang === curLang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderModelBar();
+  renderResult();
+  checkCaches();
+  boot();
+})();
+})();
+</script>
+</body>
+</html>
