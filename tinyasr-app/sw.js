@@ -8,8 +8,10 @@
 // 3) v3: index.html now registers and calls reg.update() on every load (also when crossOriginIsolated),
 //    so returning users / the installed Android WebAPK leave the old v1/v2 shells; this activate step
 //    deletes every other 'tinyasr-shell-*' cache.
+// 4) v4: mic capture fix (silent GainNode sink + ScriptProcessor fallback + live level meter). Bump purges
+//    the v1/v2/v3 shells the same way.
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = 'tinyasr-shell-' + VERSION;
 const SHELL_FILES = [
   './', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png',

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
 <meta name="description" content="TinyASR 한영 — 기기 안에서만 도는 한국어·영어 음성 인식 PWA. 녹음·오디오·영상 파일 전사, .txt·.srt 저장, 오프라인 지원.">
-<meta name="app-version" content="v3">
+<meta name="app-version" content="v4">
 <title>TinyASR 한영</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -83,6 +83,9 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 .filebtn input { display: none; }
 .filebtn.disabled { opacity: .5; pointer-events: none; }
 .status { min-height: 22px; font-size: 14px; color: var(--muted); padding: 0 2px; word-break: break-word; }
+.level { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.level i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .12s linear; }
+.level.live i { background: var(--ok); }
 .rhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .rhead h2 { margin: 0; font-size: 15px; font-weight: 800; }
 .meta { font-size: 12px; color: var(--muted); text-align: right; }
@@ -130,6 +133,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
     <button type="button" id="rec" class="recbtn" disabled aria-pressed="false">
       <span class="dot" aria-hidden="true"></span><span id="recLabel">녹음 시작</span>
     </button>
+    <div id="level" class="level" hidden aria-hidden="true"><i id="levelBar"></i></div>
     <label class="filebtn disabled" id="filebtn">오디오/영상 파일 선택
       <input type="file" id="file" accept="audio/*,video/*" disabled>
     </label>
@@ -152,7 +156,7 @@ progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
 
   <footer class="foot">
     음성 인식 <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">tinyasr</a> © dkaraush · Apache-2.0 · <a href="./LICENSE" target="_blank" rel="noopener">라이선스</a><br>
-    <span id="ver" title="앱 버전">v3</span> · 오디오는 이 기기를 떠나지 않아요 · $0 · GitHub Pages
+    <span id="ver" title="앱 버전">v4</span> · 오디오는 이 기기를 떠나지 않아요 · $0 · GitHub Pages
   </footer>
 </main>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -341,7 +345,7 @@ onmessage = ev => {
 'use strict';
 const $ = id => document.getElementById(id);
 
-const APP_VERSION = 'v3';
+const APP_VERSION = 'v4';
 const LANGS = {
   ko: { label: '한국어', model: 'ko.tzf', file: 'ko.tzf.gz', code: 'ko', mb: 37.8 },
   en: { label: 'English', model: 'en-ru-uk.tzf', file: 'en-ru-uk.tzf.gz', code: 'en', mb: 33.4 },
@@ -363,6 +367,7 @@ let pendingStart = null;   // mic acquired inside the click while the model is s
 let lastRecClick = 0;      // debounce for Android duplicate touch/pointer clicks on the record button
 let lastStopDiag = '';     // short "why was the transcript empty" diagnostics for the stopped message
 let lastStopMicEnded = false;
+let abortingStart = false; // drop the events/stopped reply of a worker `start` that failed before recording began
 let busy = false;          // file decode / transcribe in progress
 let starting = false;      // preparing model + mic
 let finalizing = false;    // waiting for finish events after stop
@@ -677,6 +682,7 @@ function onWorker(ev) {
     syncButtons();
     setStatus('오류: ' + (m.text || '알 수 없음'));
   } else if (m.type === 'events') {
+    if (abortingStart) return;
     for (const e of m.ev) {
       if (e.type === 'commit') { activePara.push(...e.words); partial = null; renderResult(); }
       else if (e.type === 'replace') { activePara.splice(0, activePara.length, ...e.words); partial = null; renderResult(); }
@@ -690,6 +696,7 @@ function onWorker(ev) {
     setStatus(allText().trim() ? `변환 완료 ✓ · ${stripCount(allText())}자` : '들을 수 있는 말이 없었어요');
     renderResult();
   } else if (m.type === 'stopped') {
+    if (abortingStart) { abortingStart = false; return; }
     finalizing = false; syncButtons();
     if (pendingMeta) { $('meta').textContent = pendingMeta; pendingMeta = ''; }
     const t = allText();
@@ -714,6 +721,9 @@ function setRecordingUI(on) {
   $('rec').classList.toggle('recording', on);
   $('recLabel').textContent = on ? '녹음 정지' : '녹음 시작';
   $('rec').setAttribute('aria-pressed', on ? 'true' : 'false');
+  const lv = $('level'), bar = $('levelBar');
+  if (lv) { lv.hidden = !on; lv.classList.remove('live'); }
+  if (bar) bar.style.width = '0%';
 }
 function setLang(lang) {
   if (!LANGS[lang] || recording || busy || starting || finalizing) return;
@@ -763,22 +773,112 @@ function micErrorText(err) {
   return base + ' · Android Chrome 마이크 권한(주소창 왼쪽 사이트 정보 → 권한 → 마이크)을 확인한 뒤 다시 눌러 주세요.';
 }
 
-// Wire an already-acquired stream + AudioContext into the 16 kHz mono AudioWorklet feed.
+// Streaming 16 kHz mono resampler for the ScriptProcessorNode fallback (same math as MIC_PROC).
+function makeResampler(sr) {
+  const ratio = (sr || 44100) / 16000;
+  let t = 0, prev = 0, prevX = 0, out = [];
+  return c => {
+    const n = c.length, x = new Float32Array(n);
+    for (let j = 0; j < n; j++) {
+      const a = j > 0 ? c[j - 1] : prev, b = c[j], d = j + 1 < n ? c[j + 1] : c[j];
+      x[j] = ratio >= 2 ? (a + b + d) / 3 : b;
+    }
+    let tt = t;
+    while (tt < n - 1) {
+      const k = Math.floor(tt), f = tt - k, a = k < 0 ? prevX : x[k];
+      out.push(a + (x[k + 1] - a) * f);
+      tt += ratio;
+    }
+    t = tt - n; prev = c[n - 1]; prevX = x[n - 1];
+    if (out.length >= 640) { const o = Float32Array.from(out); out = []; return o; }
+    return null;
+  };
+}
+
+// Fallback feed: a 4096-frame ScriptProcessorNode → resample to 16 kHz mono → the same onChunk.
+function makeScriptFeed(ctx, onChunk) {
+  const node = ctx.createScriptProcessor(4096, 1, 1);
+  const resample = makeResampler(ctx.sampleRate);
+  node.onaudioprocess = ev => {
+    const out = resample(ev.inputBuffer.getChannelData(0));
+    if (out && out.length) onChunk(out);
+    const o = ev.outputBuffer.numberOfChannels ? ev.outputBuffer.getChannelData(0) : null;
+    if (o) o.fill(0);
+  };
+  return node;
+}
+
+// Wire an already-acquired stream + AudioContext into the 16 kHz mono feed.
+// The graph always ends in a silent GainNode (gain 0) → ctx.destination: some Android Chrome builds stop
+// pulling / throttle an AudioWorklet whose output is not connected to the destination.
+// If AudioWorklet is missing, throws or times out, transparently swap in the ScriptProcessorNode feed.
 async function connectMic(stream, ctx, onChunk) {
   if (!ctx) throw new Error('AudioContext를 만들 수 없어요');
-  const url = URL.createObjectURL(new Blob([MIC_PROC], { type: 'text/javascript' }));
-  try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
-  const src = ctx.createMediaStreamSource(stream), node = new AudioWorkletNode(ctx, 'p');
-  node.port.onmessage = ev => onChunk(ev.data);
-  src.connect(node);
+  const src = ctx.createMediaStreamSource(stream);
+  const sink = ctx.createGain(); sink.gain.value = 0; sink.connect(ctx.destination);
+  const mic = { stream, ctx, src, sink, node: null, mode: 'worklet' };
+  const attachScript = () => {
+    const old = mic.node;
+    if (old) {
+      try { if (old.port) old.port.onmessage = null; } catch {}
+      try { old.disconnect(); } catch {}
+    }
+    try { src.disconnect(); } catch {}
+    const s = makeScriptFeed(ctx, onChunk);
+    src.connect(s); s.connect(sink);
+    mic.node = s; mic.mode = 'script';
+  };
+  mic.useScript = attachScript;
+  try {
+    const url = URL.createObjectURL(new Blob([MIC_PROC], { type: 'text/javascript' }));
+    try {
+      await new Promise((resolve, reject) => {
+        const to = setTimeout(() => reject(new Error('audioWorklet.addModule timed out')), 2000);
+        let p;
+        try { p = ctx.audioWorklet.addModule(url); } catch (e) { clearTimeout(to); reject(e); return; }
+        if (!p || !p.then) { clearTimeout(to); reject(new Error('AudioWorklet 없음')); return; }
+        p.then(() => { clearTimeout(to); resolve(); }, e => { clearTimeout(to); reject(e); });
+      });
+    } finally { URL.revokeObjectURL(url); }
+    const node = new AudioWorkletNode(ctx, 'p');
+    node.port.onmessage = ev => { if (mic.mode === 'worklet') onChunk(ev.data); };
+    src.connect(node); node.connect(sink);
+    mic.node = node;
+  } catch (err) {
+    diag.errors.push('worklet: ' + errText(err));
+    attachScript();
+  }
   if (ctx.state === 'suspended') await ctx.resume();
-  return { stream, ctx, src, node };
+  return mic;
+}
+
+// Live switch AudioWorklet → ScriptProcessorNode while recording (0 samples after 1.5 s).
+function switchToScript(token) {
+  const mic = token && token.mic;
+  if (!token || !token.alive || !mic || mic.mode === 'script' || !mic.useScript) return false;
+  try {
+    mic.useScript();
+    token.feedMode = mic.mode;
+    diag.feedFallback = { at: +((performance.now() - token.t0) / 1000).toFixed(2), heard: token.heard };
+    console.warn('mic: worklet delivered 0 samples → ScriptProcessor fallback');
+    return true;
+  } catch (e) {
+    diag.errors.push('script fallback: ' + errText(e));
+    return false;
+  }
 }
 
 function closeMic(m) {
   if (!m) return;
-  try { m.node && m.node.disconnect(); } catch {}
+  try {
+    if (m.node) {
+      if (m.node.port) m.node.port.onmessage = null;
+      if (m.node.onaudioprocess) m.node.onaudioprocess = null;
+      m.node.disconnect();
+    }
+  } catch {}
   try { m.src && m.src.disconnect(); } catch {}
+  try { m.sink && m.sink.disconnect(); } catch {}
   stopStream(m.stream);
   try { m.ctx && m.ctx.close(); } catch {}
 }
@@ -801,6 +901,15 @@ function cancelStart(quiet) {
   return !!token;
 }
 
+// A `start` was posted to the worker but connecting the mic failed / was cancelled before recording began:
+// tell the worker to drop that armed session and ignore its events + stopped reply.
+function abortWorkerStart(token) {
+  if (!token || !token.workerStarted) return;
+  token.workerStarted = false;
+  try { abortingStart = true; worker.postMessage({ type: 'stop' }); }
+  catch (e) { abortingStart = false; diag.errors.push('abort start: ' + e); }
+}
+
 // The mic permission must be requested synchronously inside the click gesture (before ANY await):
 // on Android Chrome/WebAPK a request made after a long await (the 38 MB model download) has lost
 // user activation and fails with "권한을 요청할 수 없음". The stream stays open while the model loads.
@@ -821,7 +930,8 @@ async function startRec() {
 
   starting = true;
   const token = {
-    alive: true, mic: null, peak: 0, heard: 0, lang, t0: 0, timer: 0, ctx: audioCtx, stream: null,
+    alive: true, mic: null, peak: 0, heard: 0, livePeak: 0, feedMode: 'worklet', fallbackTried: false,
+    workerStarted: false, lang, t0: 0, timer: 0, ctx: audioCtx, stream: null,
     trackState: 'none', trackMuted: false, micEnded: false,
     ctxState: audioCtx ? audioCtx.state : 'none', sampleRate: audioCtx ? audioCtx.sampleRate : 0,
   };
@@ -863,17 +973,29 @@ async function startRec() {
   }
   setStatus('마이크 연결 중…');
 
-  // 3) connect the audio graph on the pre-acquired stream / gesture-created AudioContext
+  // 3) arm the worker session BEFORE the audio graph can deliver chunks (chunks pushed into an unarmed
+  //    session are dropped). If connecting throws, stop the armed session so the next recording starts clean.
+  worker.postMessage({ type: 'start', file: L.model, lang: L.code });
+  token.workerStarted = true;
+
+  // connect the audio graph on the pre-acquired stream / gesture-created AudioContext
   const onChunk = x => {
     if (!token.alive) return;
     token.heard += x.length;
-    for (let i = 0; i < x.length; i++) { const v = x[i] < 0 ? -x[i] : x[i]; if (v > token.peak) token.peak = v; }
+    let pk = 0;
+    for (let i = 0; i < x.length; i++) {
+      const v = x[i] < 0 ? -x[i] : x[i];
+      if (v > pk) pk = v;
+      if (v > token.peak) token.peak = v;
+    }
+    if (pk > token.livePeak) token.livePeak = pk;
     worker.postMessage({ type: 'audio', x }, [x.buffer]);
   };
   let track = null;
   try {
     const mic = await connectMic(stream, audioCtx, onChunk);
     token.mic = mic; token.stream = null; token.ctx = null;
+    token.feedMode = mic.mode;
     if (mic.ctx) { token.ctxState = mic.ctx.state; token.sampleRate = mic.ctx.sampleRate; }
     // The plain `{audio:true}` stream is used as-is: applyConstraints({echoCancellation:false,…}) made
     // some Samsung/Android devices drop or silence the track mid-recording.
@@ -892,6 +1014,7 @@ async function startRec() {
     }
   } catch (err) {
     diag.errors.push('mic connect: ' + errText(err));
+    abortWorkerStart(token);
     if (!token.alive) { releaseToken(token); return; }
     if (pendingStart === token) pendingStart = null;
     token.alive = false; releaseToken(token);
@@ -899,13 +1022,12 @@ async function startRec() {
     setStatus('마이크를 열지 못했어요: ' + errText(err));
     return;
   }
-  if (!token.alive) { releaseToken(token); return; }   // cancelled while connecting
+  if (!token.alive) { abortWorkerStart(token); releaseToken(token); return; }   // cancelled while connecting
   if (pendingStart === token) pendingStart = null;
   starting = false;
   recording = token;
   token.t0 = performance.now();
   newPara(); renderResult();
-  worker.postMessage({ type: 'start', file: L.model, lang: L.code });
   setRecordingUI(true);
   if (track && track.readyState === 'ended') {
     // The mic went away right at start (another app took it): finish immediately with the mic-ended diagnostic
@@ -916,8 +1038,23 @@ async function startRec() {
   }
   token.timer = setInterval(() => {
     if (!token.alive) return;
+    const nowCtx = token.mic && token.mic.ctx;
+    if (nowCtx && nowCtx.state === 'suspended') { try { const p = nowCtx.resume(); if (p && p.catch) p.catch(() => {}); } catch {} }
     const s = (performance.now() - token.t0) / 1000;
-    setStatus(`듣는 중… ${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`);
+    const tstr = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    // Watchdog: 1.5 s with zero samples → the AudioWorklet is not being pulled here; switch to ScriptProcessor.
+    if (!token.fallbackTried && token.feedMode === 'worklet' && token.heard === 0 && s >= 1.5) {
+      token.fallbackTried = true;
+      switchToScript(token);
+    }
+    const livePeak = token.livePeak || 0;
+    token.livePeak = livePeak * 0.55;   // slow decay so the bar bounces cleanly with speech
+    if (token.livePeak < 0.0005) token.livePeak = 0;
+    if (token.heard === 0) setStatus(`듣는 중… ${tstr} · 샘플 대기(0)`);
+    else setStatus(`듣는 중… ${tstr} · 입력 ${livePeak.toFixed(3)} (${token.feedMode})`);
+    const bar = $('level'), lv = $('levelBar');
+    if (lv) lv.style.width = Math.min(100, Math.round(livePeak * 250)) + '%';
+    if (bar) bar.classList.toggle('live', token.heard > 0);
   }, 250);
   syncButtons();
 }
@@ -936,10 +1073,10 @@ function finishRecording(token, micEnded) {
   const ended = !!(micEnded || token.micEnded);
   diag.lastStop = {
     elapsed: +elapsed.toFixed(2), heard: token.heard, peak: +token.peak.toFixed(4),
-    track: trackState, trackMuted, ctxState, sampleRate, micEnded: ended,
+    feedMode: token.feedMode, track: trackState, trackMuted, ctxState, sampleRate, micEnded: ended,
   };
   lastStopDiag = `(녹음 ${elapsed.toFixed(1)}초 · 수신 ${token.heard} 샘플 · peak ${token.peak.toFixed(3)}` +
-    ` · track ${trackState}${trackMuted ? ' muted' : ''} · mic ${ended ? '끊김' : '연결'}` +
+    ` · ${token.feedMode} · track ${trackState}${trackMuted ? ' muted' : ''} · mic ${ended ? '끊김' : '연결'}` +
     ` · audioCtx ${ctxState}${sampleRate ? ' ' + sampleRate + 'Hz' : ''})`;
   lastStopMicEnded = ended;
   recording = null; token.alive = false;
@@ -1008,6 +1145,13 @@ document.addEventListener('drop', ev => {
 diag.snapshot = () => ({
   version: APP_VERSION, ready, threadsN, crossOriginIsolated: self.crossOriginIsolated, curLang,
   recording: !!recording, busy, starting, finalizing, engineCached,
+  live: recording ? {
+    feedMode: recording.feedMode, heard: recording.heard, peak: +recording.peak.toFixed(4),
+    livePeak: +(recording.livePeak || 0).toFixed(4),
+    elapsed: +((performance.now() - recording.t0) / 1000).toFixed(2),
+    levelWidth: $('levelBar') ? $('levelBar').style.width : null,
+  } : null,
+  feedFallback: diag.feedFallback || null,
   lastStop: diag.lastStop || null, lastStopDiag: diag.lastStopDiag || '',
   sw: (navigator.serviceWorker && navigator.serviceWorker.controller) ? navigator.serviceWorker.controller.scriptURL : null,
   cached: { ...cachedModel }, loaded: { ...loadedModels },
@@ -1040,7 +1184,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(checkCaches
 if (navigator.serviceWorker && navigator.serviceWorker.addEventListener) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     checkCaches();
-    // A newly installed worker (v3) just claimed this page: reload once so the new HTML/JS is what runs.
+    // A newly installed worker (v4) just claimed this page: reload once so the new HTML/JS is what runs.
     // Skip while recording/transcribing so a session in progress is never interrupted; the next launch picks it up.
     if (!hadSwController || recording || busy || starting || finalizing) return;
     let done = false;
