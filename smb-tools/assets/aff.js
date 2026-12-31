@@ -65,19 +65,38 @@
     var links = document.querySelectorAll("a[data-aff-program]");
     for (var i = 0; i < links.length; i++) {
       var program = links[i].getAttribute("data-aff-program");
-      var entry = AFF_LINKS[program];
+      var entry = Object.prototype.hasOwnProperty.call(AFF_LINKS, program) ? AFF_LINKS[program] : null;
       if (entry && entry.url) {
+        if (entry.label && (!links[i].textContent.trim() || (!links[i].hasAttribute("aria-label") && links[i].classList.contains("cta")))) {
+          links[i].setAttribute("aria-label", entry.label);
+        }
         links[i].setAttribute("href", entry.url);
         links[i].setAttribute("rel", relFor(program));
         links[i].setAttribute("target", "_blank");
+      } else {
+        links[i].setAttribute("data-aff-missing", "1");
+        links[i].setAttribute("rel", "noopener");
+        if (/^https?:\/\//i.test(links[i].getAttribute("href") || "")) {
+          links[i].setAttribute("target", "_blank");
+        } else {
+          links[i].removeAttribute("target");
+        }
       }
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applyLinks);
-  } else {
+  function init() {
     applyLinks();
+    var results = document.querySelectorAll(".result:not([aria-live])");
+    for (var i = 0; i < results.length; i++) results[i].setAttribute("aria-live", "polite");
+    var inputs = document.querySelectorAll('input[type="number"]:not([inputmode])');
+    for (var j = 0; j < inputs.length; j++) inputs[j].setAttribute("inputmode", "decimal");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 
   /* Exposed for debugging, for the future affiliate-link swap, and so the

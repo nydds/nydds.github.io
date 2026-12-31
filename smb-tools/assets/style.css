@@ -52,10 +52,17 @@ input[type="number"], input[type="range"], select { width: 100%; padding: 10px 1
 .tile h3 a { text-decoration: none; }
 .tile p { font-size: 14px; color: #475569; margin: 4px 0; }
 .tile .tag { display: inline-block; font-size: 12px; font-weight: 700; background: #eff6ff; color: #1d4ed8; border-radius: 999px; padding: 2px 9px; margin-bottom: 6px; }
+a:focus-visible, .cta:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.cta { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+input, select { min-height: 44px; }
+table caption { text-align: left; font-weight: 700; padding: 8px 0; }
+.table-scroll { overflow-x: auto; }
 @media (max-width: 560px) {
   h1 { font-size: 22px; }
   .wrap { padding: 16px 12px 44px; }
   .result .v { font-size: 22px; }
+  table { font-size: 13px; }
+  th, td { padding: 8px; }
 }
 
 /* ============================================================
