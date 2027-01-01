@@ -165,3 +165,8 @@ details summary{
   min-height:44px;box-sizing:border-box;align-content:center;
   overflow-wrap:anywhere
 }
+
+/* Wave 6.7 touch-target 44px (2027-01-01, P0 closure) */
+@layer wave67TapTargets {
+  .card h2 a:not([hidden]) { display:inline-flex;align-items:center;min-height:44px;min-width:44px;box-sizing:border-box; }
+}
