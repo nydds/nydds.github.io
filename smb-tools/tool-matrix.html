@@ -484,7 +484,25 @@
       var program = links[i].getAttribute('data-aff-program');
       var entry = map[program];
       if (entry && entry.url) {
-        links[i].setAttribute('href', entry.url);
+        /* Same deep-link guard as assets/aff.js: approved/tracking
+         * always wins; a same-host, strictly deeper static path
+         * (e.g. /pricing vs /) is kept for non-approved programs. */
+        var curHref = links[i].getAttribute('href') || '';
+        var hostOf = function (u) {
+          var m = /^(?:https?:)?\/\/([^/?#]+)/i.exec(u);
+          return m ? m[1].toLowerCase() : '';
+        };
+        var depthOf = function (u) {
+          var p = u.replace(/[?#].*$/, '')
+                   .replace(/^(?:https?:)?\/\/[^/]+/i, '');
+          return p.split('/').filter(Boolean).length;
+        };
+        var keepDeep = !approved[program] && hostOf(curHref) &&
+          hostOf(curHref) === hostOf(entry.url) &&
+          depthOf(curHref) > depthOf(entry.url);
+        if (!keepDeep) {
+          links[i].setAttribute('href', entry.url);
+        }
         links[i].setAttribute('rel', approved[program] ? 'sponsored noopener' : 'noopener');
         links[i].setAttribute('target', '_blank');
       }

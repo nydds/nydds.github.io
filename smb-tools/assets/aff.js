@@ -70,7 +70,28 @@
         if (entry.label && (!links[i].textContent.trim() || (!links[i].hasAttribute("aria-label") && links[i].classList.contains("cta")))) {
           links[i].setAttribute("aria-label", entry.label);
         }
-        links[i].setAttribute("href", entry.url);
+        /* Deep-link guard: only an APPROVED (paid) program replaces the
+         * static href with its tracking URL. For pending/no-program CTAs,
+         * keep a same-host static href whose path is strictly deeper
+         * (segment count) than the map entry, e.g. /pricing vs /,
+         * instead of downgrading it to the homepage. Same-depth,
+         * shallower, cross-host and relative hrefs follow the map. */
+        var curHref = links[i].getAttribute("href") || "";
+        var hostOf = function (u) {
+          var m = /^(?:https?:)?\/\/([^/?#]+)/i.exec(u);
+          return m ? m[1].toLowerCase() : "";
+        };
+        var depthOf = function (u) {
+          var p = u.replace(/[?#].*$/, "")
+                   .replace(/^(?:https?:)?\/\/[^/]+/i, "");
+          return p.split("/").filter(Boolean).length;
+        };
+        var keepDeep = !APPROVED[program] && hostOf(curHref) &&
+          hostOf(curHref) === hostOf(entry.url) &&
+          depthOf(curHref) > depthOf(entry.url);
+        if (!keepDeep) {
+          links[i].setAttribute("href", entry.url);
+        }
         links[i].setAttribute("rel", relFor(program));
         links[i].setAttribute("target", "_blank");
       } else {
