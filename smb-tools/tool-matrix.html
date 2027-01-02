@@ -497,7 +497,9 @@
                    .replace(/^(?:https?:)?\/\/[^/]+/i, '');
           return p.split('/').filter(Boolean).length;
         };
-        var keepDeep = !approved[program] && hostOf(curHref) &&
+        var safeDeep = !/[\\\s\u0000-\u001f\u007f]/.test(curHref) && !/^http:\/\//i.test(curHref) &&
+          !/(^|\/)(\.|%2e){1,2}(\/|$)/i.test(curHref.replace(/[?#].*$/, ''));
+        var keepDeep = !approved[program] && safeDeep && hostOf(curHref) &&
           hostOf(curHref) === hostOf(entry.url) &&
           depthOf(curHref) > depthOf(entry.url);
         if (!keepDeep) {
