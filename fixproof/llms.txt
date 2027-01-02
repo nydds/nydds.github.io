@@ -18,9 +18,7 @@
 ## Prices (USD)
 
 - **One-page report:** $0 — one public page, every finding with its before/after patch, a dated snapshot and the SHA-256 of the HTML read, reply by email, no signup and no card.
-- **Full diagnostic:** $249 — up to 25 pages, the same evidence page by page, one prioritised fix order across the site, delivered as a PDF you keep.
-- **Template fix sprint:** $749–$1,290 — we write the patches into the theme or hand over a copy-paste set; fixed price, quoted after the diagnostic, with a re-scan of the repaired pages included.
-- **Monthly re-scan:** $149/month — the same pages re-scanned, an alert when a fixed item regresses, refreshed dated evidence, cancel any time.
+- **Managed FixProof (Plan B):** $149 one-time setup + $79/month ($228 first charge) — static accessibility check, copy-paste repair patches, dated evidence PDF, monthly re-scans, and regression alerts. Cancel by email before your next renewal. Not an ADA/WCAG guarantee.
 
 ## Boundaries
 
